@@ -174,7 +174,7 @@ end SndTT
 
 namespace TwistH
 
-theorem tent_one (d : ℕ) : max 0 (1 - |(1 : ℚ) - (d : ℚ)|) = if d = 1 then 1 else 0 := by
+private theorem tent_one (d : ℕ) : max 0 (1 - |(1 : ℚ) - (d : ℚ)|) = if d = 1 then 1 else 0 := by
   by_cases h : d = 1
   · subst h; simp
   · rw [if_neg h]

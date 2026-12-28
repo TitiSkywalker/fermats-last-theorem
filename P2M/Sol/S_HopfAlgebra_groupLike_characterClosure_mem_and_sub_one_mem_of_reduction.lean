@@ -197,7 +197,7 @@ structure PtHyp (S : Submonoid (WithConv (A →ₐ[F] L))) : Prop where
   sep : ∀ x : QS S ⊗[F] QS S,
     (∀ ν ν' (hν : ν ∈ ptSet S) (hν' : ν' ∈ ptSet S), evalPair (ptSet S) ν ν' hν hν' x = 0) → x = 0
 
-theorem ofConv_mul (x y : WithConv (A →ₐ[F] L)) :
+private theorem ofConv_mul (x y : WithConv (A →ₐ[F] L)) :
     WithConv.ofConv (x * y) = convPt (WithConv.ofConv x) (WithConv.ofConv y) := rfl
 
 theorem PtHyp.of_isPtSubgroup {S : Submonoid (WithConv (A →ₐ[F] L))}
@@ -217,7 +217,7 @@ theorem PtHyp.of_isPtSubgroup {S : Submonoid (WithConv (A →ₐ[F] L))}
 
 variable {S : Submonoid (WithConv (A →ₐ[F] L))}
 
-noncomputable def comulQ (h : PtHyp S) : QS S →ₗ[F] QS S ⊗[F] QS S :=
+private noncomputable def comulQ (h : PtHyp S) : QS S →ₗ[F] QS S ⊗[F] QS S :=
   ((vanishingIdeal (ptSet S)).restrictScalars F).liftQ
     ((Algebra.TensorProduct.map (Ideal.Quotient.mkₐ F (vanishingIdeal (ptSet S)))
         (Ideal.Quotient.mkₐ F (vanishingIdeal (ptSet S)))).toLinearMap ∘ₗ Coalgebra.comul (R := F) (A := A))
@@ -226,7 +226,7 @@ noncomputable def comulQ (h : PtHyp S) : QS S →ₗ[F] QS S ⊗[F] QS S :=
       rw [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply]
       exact map_mk_comul_eq_zero h.mul_mem h.sep ha)
 
-theorem comulQ_mk (h : PtHyp S) (a : A) :
+private theorem comulQ_mk (h : PtHyp S) (a : A) :
     comulQ h (Ideal.Quotient.mk _ a)
       = Algebra.TensorProduct.map (Ideal.Quotient.mkₐ F (vanishingIdeal (ptSet S)))
           (Ideal.Quotient.mkₐ F (vanishingIdeal (ptSet S))) (Coalgebra.comul (R := F) a) := rfl
@@ -235,7 +235,7 @@ noncomputable def ptQ (ν : ↥S) : QS S →ₐ[F] L := liftPt (ptSet S) (WithCo
 
 theorem ptQ_mk (ν : ↥S) (a : A) : ptQ ν (Ideal.Quotient.mk _ a) = (WithConv.ofConv ν.1) a := rfl
 
-theorem ptQ_mul (h : PtHyp S) (ν ν' : ↥S) (q : QS S) :
+private theorem ptQ_mul (h : PtHyp S) (ν ν' : ↥S) (q : QS S) :
     ptQ (ν * ν') q = LinearMap.mul' F L (TensorProduct.map (ptQ ν).toLinearMap (ptQ ν').toLinearMap (comulQ h q)) := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
   rw [ptQ_mk, Submonoid.coe_mul, ofConv_mul, convPt_apply, comulQ_mk]
@@ -247,13 +247,13 @@ theorem ptQ_mul (h : PtHyp S) (ν ν' : ↥S) (q : QS S) :
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
-noncomputable def counitQ (h : PtHyp S) : QS S →ₗ[F] F :=
+private noncomputable def counitQ (h : PtHyp S) : QS S →ₗ[F] F :=
   ((vanishingIdeal (ptSet S)).restrictScalars F).liftQ (Coalgebra.counit (R := F) (A := A))
     (by intro a ha; rw [LinearMap.mem_ker]; exact counit_eq_zero_of_mem_vanishingIdeal h.one_mem ha)
 
-theorem counitQ_mk (h : PtHyp S) (a : A) : counitQ h (Ideal.Quotient.mk _ a) = Coalgebra.counit (R := F) a := rfl
+private theorem counitQ_mk (h : PtHyp S) (a : A) : counitQ h (Ideal.Quotient.mk _ a) = Coalgebra.counit (R := F) a := rfl
 
-theorem ptQ_one (h : PtHyp S) (q : QS S) : ptQ (1 : ↥S) q = algebraMap F L (counitQ h q) := by
+private theorem ptQ_one (h : PtHyp S) (q : QS S) : ptQ (1 : ↥S) q = algebraMap F L (counitQ h q) := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
   rw [ptQ_mk, counitQ_mk]
   rfl
@@ -286,17 +286,17 @@ theorem evQ_eq_ptQL (x : L ⊗[F] QS S) (ν : ↥S) : evQ S x ν = ptQL ν x := 
     rw [evQ_tmul, ptQL_tmul, ptQ_mk]
   | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
 
-noncomputable def comulQL (h : PtHyp S) :
+private noncomputable def comulQL (h : PtHyp S) :
     L ⊗[F] QS S →ₗ[L] (L ⊗[F] QS S) ⊗[L] (L ⊗[F] QS S) :=
   (TensorProduct.AlgebraTensorModule.distribBaseChange F L (QS S) (QS S)).toLinearMap
     ∘ₗ (comulQ h).baseChange L
 
-theorem comulQL_tmul (h : PtHyp S) (c : L) (q : QS S) :
+private theorem comulQL_tmul (h : PtHyp S) (c : L) (q : QS S) :
     comulQL h (c ⊗ₜ[F] q)
       = TensorProduct.AlgebraTensorModule.distribBaseChange F L (QS S) (QS S) (c ⊗ₜ[F] comulQ h q) := by
   simp only [comulQL, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul]
 
-theorem mul'_map_ptQL_distribBaseChange (ν ν' : ↥S) (c : L) (t : QS S ⊗[F] QS S) :
+private theorem mul'_map_ptQL_distribBaseChange (ν ν' : ↥S) (c : L) (t : QS S ⊗[F] QS S) :
     LinearMap.mul' L L (TensorProduct.map (ptQL ν).toLinearMap (ptQL ν').toLinearMap
       (TensorProduct.AlgebraTensorModule.distribBaseChange F L (QS S) (QS S) (c ⊗ₜ[F] t)))
       = c * LinearMap.mul' F L (TensorProduct.map (ptQ ν).toLinearMap (ptQ ν').toLinearMap t) := by
@@ -309,7 +309,7 @@ theorem mul'_map_ptQL_distribBaseChange (ν ν' : ↥S) (c : L) (t : QS S ⊗[F]
     ring
   | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, mul_add, hx, hy]
 
-theorem ptQL_mul (h : PtHyp S) (ν ν' : ↥S) (x : L ⊗[F] QS S) :
+private theorem ptQL_mul (h : PtHyp S) (ν ν' : ↥S) (x : L ⊗[F] QS S) :
     ptQL (ν * ν') x
       = LinearMap.mul' L L (TensorProduct.map (ptQL ν).toLinearMap (ptQL ν').toLinearMap (comulQL h x)) := by
   induction x using TensorProduct.induction_on with
@@ -317,7 +317,7 @@ theorem ptQL_mul (h : PtHyp S) (ν ν' : ↥S) (x : L ⊗[F] QS S) :
   | tmul c q => rw [ptQL_tmul, ptQ_mul h, comulQL_tmul, mul'_map_ptQL_distribBaseChange]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-theorem ptQL_one (h : PtHyp S) (c : L) (q : QS S) :
+private theorem ptQL_one (h : PtHyp S) (c : L) (q : QS S) :
     ptQL (1 : ↥S) (c ⊗ₜ[F] q) = c * algebraMap F L (counitQ h q) := by
   rw [ptQL_tmul, ptQ_one h]
 
@@ -373,7 +373,7 @@ theorem toDualQ_surjective (h : PtHyp S) : Function.Surjective (toDualQ h) := by
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
     rfl
 
-theorem toDualQ_mul (h : PtHyp S) (θ θ' : ↥(CSub h)) (q : QS S) :
+private theorem toDualQ_mul (h : PtHyp S) (θ θ' : ↥(CSub h)) (q : QS S) :
     toDualQ h (θ * θ') q
       = TensorProduct.dualDistrib F (QS S) (QS S) (toDualQ h θ ⊗ₜ[F] toDualQ h θ') (comulQ h q) := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -382,7 +382,7 @@ theorem toDualQ_mul (h : PtHyp S) (θ θ' : ↥(CSub h)) (q : QS S) :
       (CartierDual.toDual F A θ'.1) θ.2 θ'.2]
   rfl
 
-theorem toDualQ_one (h : PtHyp S) (q : QS S) : toDualQ h 1 q = counitQ h q := by
+private theorem toDualQ_one (h : PtHyp S) (q : QS S) : toDualQ h 1 q = counitQ h q := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
   rw [toDualQ_mk, Subalgebra.coe_one, CartierDual.one_apply, counitQ_mk]
 
@@ -420,7 +420,7 @@ theorem Θ_tmul_tmul (h : PtHyp S) (c : L) (θ : ↥(CSub h)) (c' : L) (q : QS S
     Θ h (c ⊗ₜ[F] θ) (c' ⊗ₜ[F] q) = c * (c' * algebraMap F L (toDualQ h θ q)) := by
   simp only [Θ, LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul, dualBC_tmul_tmul]
 
-noncomputable def pairQ (f g : Module.Dual L (L ⊗[F] QS S)) : QS S ⊗[F] QS S →ₗ[F] L :=
+private noncomputable def pairQ (f g : Module.Dual L (L ⊗[F] QS S)) : QS S ⊗[F] QS S →ₗ[F] L :=
   TensorProduct.lift
     (LinearMap.mk₂ F (fun q₁ q₂ => f ((1 : L) ⊗ₜ[F] q₁) * g ((1 : L) ⊗ₜ[F] q₂))
       (fun q q' q₂ => by simp only [TensorProduct.tmul_add, map_add, add_mul])
@@ -428,10 +428,10 @@ noncomputable def pairQ (f g : Module.Dual L (L ⊗[F] QS S)) : QS S ⊗[F] QS S
       (fun q q₂ q₂' => by simp only [TensorProduct.tmul_add, map_add, mul_add])
       (fun c q q₂ => by simp only [TensorProduct.tmul_smul, LinearMap.map_smul_of_tower, mul_smul_comm]))
 
-theorem pairQ_tmul (f g : Module.Dual L (L ⊗[F] QS S)) (q₁ q₂ : QS S) :
+private theorem pairQ_tmul (f g : Module.Dual L (L ⊗[F] QS S)) (q₁ q₂ : QS S) :
     pairQ f g (q₁ ⊗ₜ[F] q₂) = f ((1 : L) ⊗ₜ[F] q₁) * g ((1 : L) ⊗ₜ[F] q₂) := rfl
 
-theorem mul'_map_distribBaseChange (f g : Module.Dual L (L ⊗[F] QS S)) (c : L) (t : QS S ⊗[F] QS S) :
+private theorem mul'_map_distribBaseChange (f g : Module.Dual L (L ⊗[F] QS S)) (c : L) (t : QS S ⊗[F] QS S) :
     LinearMap.mul' L L (TensorProduct.map f g
       (TensorProduct.AlgebraTensorModule.distribBaseChange F L (QS S) (QS S) (c ⊗ₜ[F] t)))
       = c * pairQ f g t := by
@@ -445,7 +445,7 @@ theorem mul'_map_distribBaseChange (f g : Module.Dual L (L ⊗[F] QS S)) (c : L)
     rw [this, mul_assoc]
   | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, mul_add, hx, hy]
 
-theorem pairQ_Θ_tmul (h : PtHyp S) (c c' : L) (θ θ' : ↥(CSub h)) (t : QS S ⊗[F] QS S) :
+private theorem pairQ_Θ_tmul (h : PtHyp S) (c c' : L) (θ θ' : ↥(CSub h)) (t : QS S ⊗[F] QS S) :
     pairQ (Θ h (c ⊗ₜ[F] θ)) (Θ h (c' ⊗ₜ[F] θ')) t
       = c * c' * algebraMap F L (TensorProduct.dualDistrib F (QS S) (QS S) (toDualQ h θ ⊗ₜ[F] toDualQ h θ') t) := by
   induction t using TensorProduct.induction_on with
@@ -455,7 +455,7 @@ theorem pairQ_Θ_tmul (h : PtHyp S) (c c' : L) (θ θ' : ↥(CSub h)) (t : QS S 
     ring
   | add x y hx hy => simp only [map_add, mul_add, hx, hy]
 
-theorem Θ_mul (h : PtHyp S) (w w' : L ⊗[F] ↥(CSub h)) (x : L ⊗[F] QS S) :
+private theorem Θ_mul (h : PtHyp S) (w w' : L ⊗[F] ↥(CSub h)) (x : L ⊗[F] QS S) :
     Θ h (w * w') x = LinearMap.mul' L L (TensorProduct.map (Θ h w) (Θ h w') (comulQL h x)) := by
   induction w using TensorProduct.induction_on generalizing x with
   | zero => simp only [zero_mul, map_zero, LinearMap.zero_apply, TensorProduct.map_zero_left]
@@ -520,7 +520,7 @@ noncomputable def ΘEquiv (h : PtHyp S) : L ⊗[F] ↥(CSub h) ≃ₗ[L] Module.
 
 theorem ΘEquiv_apply (h : PtHyp S) (w : L ⊗[F] ↥(CSub h)) : ΘEquiv h w = Θ h w := rfl
 
-theorem Θ_one (h : PtHyp S) : Θ h 1 = (ptQL (1 : ↥S)).toLinearMap := by
+private theorem Θ_one (h : PtHyp S) : Θ h 1 = (ptQL (1 : ↥S)).toLinearMap := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro c q
   rw [Algebra.TensorProduct.one_def, Θ_tmul_tmul, one_mul, AlgHom.toLinearMap_apply, ptQL_one h, toDualQ_one]
@@ -530,7 +530,7 @@ noncomputable def dElt (h : PtHyp S) (ν : ↥S) : L ⊗[F] ↥(CSub h) := (ΘEq
 theorem Θ_dElt (h : PtHyp S) (ν : ↥S) : Θ h (dElt h ν) = (ptQL ν).toLinearMap := by
   rw [dElt, ← ΘEquiv_apply, LinearEquiv.apply_symm_apply]
 
-noncomputable def dHom (h : PtHyp S) : ↥S →* L ⊗[F] ↥(CSub h) where
+private noncomputable def dHom (h : PtHyp S) : ↥S →* L ⊗[F] ↥(CSub h) where
   toFun := dElt h
   map_one' := by
     apply (ΘEquiv h).injective
@@ -541,12 +541,12 @@ noncomputable def dHom (h : PtHyp S) : ↥S →* L ⊗[F] ↥(CSub h) where
     apply LinearMap.ext; intro x
     rw [Θ_mul, Θ_dElt, Θ_dElt, AlgHom.toLinearMap_apply, ptQL_mul h]
 
-theorem dHom_apply (h : PtHyp S) (ν : ↥S) : dHom h ν = dElt h ν := rfl
+private theorem dHom_apply (h : PtHyp S) (ν : ↥S) : dHom h ν = dElt h ν := rfl
 
-noncomputable def ΨHom (h : PtHyp S) : MonoidAlgebra L ↥S →ₐ[L] L ⊗[F] ↥(CSub h) :=
+private noncomputable def ΨHom (h : PtHyp S) : MonoidAlgebra L ↥S →ₐ[L] L ⊗[F] ↥(CSub h) :=
   MonoidAlgebra.lift L _ ↥S (dHom h)
 
-theorem ΨHom_single (h : PtHyp S) (ν : ↥S) (c : L) : ΨHom h (MonoidAlgebra.single ν c) = c • dElt h ν := by
+private theorem ΨHom_single (h : PtHyp S) (ν : ↥S) (c : L) : ΨHom h (MonoidAlgebra.single ν c) = c • dElt h ν := by
   rw [ΨHom, MonoidAlgebra.lift_single, dHom_apply]
 
 end Bij
@@ -588,7 +588,7 @@ theorem dBasis_apply [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ 
     dBasis h hev ν = dElt h ν := by
   rw [dBasis, Module.Basis.map_apply, evalBasis_apply]; rfl
 
-theorem ΨHom_bijective [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
+private theorem ΨHom_bijective [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
     Function.Bijective (ΨHom h) := by
   classical
   let b₁ : Module.Basis ↥S L (MonoidAlgebra L ↥S) := MonoidAlgebra.basis ↥S L
@@ -602,24 +602,24 @@ theorem ΨHom_bijective [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (e
   have : Function.Bijective (ΨHom h).toLinearMap := by rw [key]; exact LinearEquiv.bijective _
   exact this
 
-noncomputable def Ψ [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
+private noncomputable def Ψ [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
     MonoidAlgebra L ↥S ≃ₐ[L] L ⊗[F] ↥(CSub h) :=
   AlgEquiv.ofBijective (ΨHom h) (ΨHom_bijective h hev)
 
-noncomputable def extL (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) : L ⊗[F] ↥(CSub h) →ₐ[L] L :=
+private noncomputable def extL (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) : L ⊗[F] ↥(CSub h) →ₐ[L] L :=
   Algebra.TensorProduct.lift (Algebra.ofId L L) Φ (fun _ _ => Commute.all _ _)
 
-theorem extL_tmul (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) (c : L) (θ : ↥(CSub h)) :
+private theorem extL_tmul (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) (c : L) (θ : ↥(CSub h)) :
     extL h Φ (c ⊗ₜ[F] θ) = c * Φ θ := by
   simp only [extL, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
-noncomputable def resF (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) : ↥(CSub h) →ₐ[F] L :=
+private noncomputable def resF (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) : ↥(CSub h) →ₐ[F] L :=
   (Φ'.restrictScalars F).comp Algebra.TensorProduct.includeRight
 
-theorem resF_apply (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) (θ : ↥(CSub h)) :
+private theorem resF_apply (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) (θ : ↥(CSub h)) :
     resF h Φ' θ = Φ' ((1 : L) ⊗ₜ[F] θ) := rfl
 
-noncomputable def extEquiv (h : PtHyp S) : (↥(CSub h) →ₐ[F] L) ≃ (L ⊗[F] ↥(CSub h) →ₐ[L] L) where
+private noncomputable def extEquiv (h : PtHyp S) : (↥(CSub h) →ₐ[F] L) ≃ (L ⊗[F] ↥(CSub h) →ₐ[L] L) where
   toFun := extL h
   invFun := resF h
   left_inv Φ := by
@@ -632,7 +632,7 @@ noncomputable def extEquiv (h : PtHyp S) : (↥(CSub h) →ₐ[F] L) ≃ (L ⊗[
     have : c ⊗ₜ[F] θ = c • ((1 : L) ⊗ₜ[F] θ) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     rw [this, map_smul, smul_eq_mul]
 
-noncomputable def ptChar [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
+private noncomputable def ptChar [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
     (↥(CSub h) →ₐ[F] L) ≃ (↥S →* L) :=
   (extEquiv h).trans (((Ψ h hev).arrowCongr AlgEquiv.refl).symm.trans (MonoidAlgebra.lift L L ↥S).symm)
 
@@ -679,7 +679,7 @@ variable {G : Type} [CommRing G] [Algebra R G]
 
 end GenericFibreCoe
 
-def convEquiv (X : Type*) : WithConv X ≃ X :=
+private def convEquiv (X : Type*) : WithConv X ≃ X :=
   ⟨WithConv.ofConv, WithConv.toConv, fun _ => rfl, fun _ => rfl⟩
 
 section LiftGeneric
@@ -896,7 +896,7 @@ theorem Ω_tmul (h : IPtHyp S) (c : L) (e : ↥(ES h)) :
 noncomputable def β (h : IPtHyp S) : (↥(ES h) →ₐ[O] L) ≃ (↥(CSub h.toPtHyp) →ₐ[F] L) :=
   (liftSEquiv F).trans (AlgEquiv.arrowCongr (genericFibreES h) AlgEquiv.refl)
 
-noncomputable def chi [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (evQ S)) :
+private noncomputable def chi [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (evQ S)) :
     ptsE h ≃ (↥S →* L) :=
   ((convEquiv _).trans (β h)).trans (ptChar h.toPtHyp hev)
 
@@ -1080,7 +1080,7 @@ variable {S : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))}
 
 noncomputable abbrev galO (σ : L ≃ₐ[F] L) : L →ₐ[O] L := (σ : L →ₐ[F] L).restrictScalars O
 
-theorem galO_apply (σ : L ≃ₐ[F] L) (c : L) : galO (O := O) σ c = σ c := rfl
+private theorem galO_apply (σ : L ≃ₐ[F] L) (c : L) : galO (O := O) σ c = σ c := rfl
 
 end Equivariance
 p2m_reactivate "P2MW.S_HopfAlgebra_groupLike_characterClosure_mem_and_sub_one_mem_of_reduction.P2MMultE"

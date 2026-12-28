@@ -29,7 +29,7 @@ attribute [local instance] ModularCurve.instDecidableEqResidueFieldSemistable
 
 namespace T2Body
 
-theorem charP_residue (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q) :
+private theorem charP_residue (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q) :
     CharP (ResidueField ↥A) q := by
   have hq : ((q : ↥A) : AlgebraicClosure ℚ) = (q : AlgebraicClosure ℚ) := by norm_cast
   have hmem : (q : ↥A) ∈ maximalIdeal ↥A := by
@@ -38,7 +38,7 @@ theorem charP_residue (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicC
     rw [← map_natCast (IsLocalRing.residue ↥A), IsLocalRing.residue_eq_zero_iff]; exact hmem
   exact (CharP.charP_iff_prime_eq_zero (Fact.out : q.Prime)).mpr h0
 
-theorem nonempty_algebra_galoisField (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
+private theorem nonempty_algebra_galoisField (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime q) (halgc : IsAlgClosed (ResidueField ↥A)) :
     Nonempty (Algebra (GaloisField q 2) (ResidueField ↥A)) := by
   haveI := charP_residue q A hA
@@ -46,7 +46,7 @@ theorem nonempty_algebra_galoisField (q : ℕ) [Fact q.Prime] (A : ValuationSubr
   letI : Algebra (ZMod q) (ResidueField ↥A) := ZMod.algebra _ q
   exact ⟨(IsAlgClosed.lift (M := ResidueField ↥A) (R := ZMod q) (S := GaloisField q 2)).toRingHom.toAlgebra⟩
 
-theorem exists_transcendental_of_isCurveOver {K F : Type*} [Field K] [Field F] [Algebra K F] [PerfectField K]
+private theorem exists_transcendental_of_isCurveOver {K F : Type*} [Field K] [Field F] [Algebra K F] [PerfectField K]
     [IsCurveOver K F] : ∃ x : F, Transcendental K x := by
   by_contra h
   push Not at h

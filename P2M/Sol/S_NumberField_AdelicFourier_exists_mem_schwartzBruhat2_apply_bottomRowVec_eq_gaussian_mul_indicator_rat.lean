@@ -35,7 +35,7 @@ scoped instance instUniqueRealPlaces : Unique {w : InfinitePlace ℚ // w.IsReal
 def coordEquiv : mixedEmbedding.mixedSpace ℚ ≃ₗ[ℝ] ℝ :=
   (LinearEquiv.prodUnique).trans (LinearEquiv.funUnique {w : InfinitePlace ℚ // w.IsReal} ℝ ℝ)
 
-theorem coordEquiv_apply (y : mixedEmbedding.mixedSpace ℚ) :
+private theorem coordEquiv_apply (y : mixedEmbedding.mixedSpace ℚ) :
     coordEquiv y = y.1 ⟨default, IsTotallyReal.isReal _⟩ := by
   have h : (default : {w : InfinitePlace ℚ // w.IsReal}) = ⟨default, IsTotallyReal.isReal _⟩ := Subsingleton.elim _ _
   simp [coordEquiv, LinearEquiv.prodUnique, h]
@@ -44,7 +44,7 @@ def pairEquiv : (Fin 2 → mixedEmbedding.mixedSpace ℚ) ≃L[ℝ] EuclideanSpa
   ((LinearEquiv.piCongrRight fun _ : Fin 2 => coordEquiv).trans
     (EuclideanSpace.equiv (Fin 2) ℝ).toLinearEquiv.symm).toContinuousLinearEquiv
 
-theorem pairEquiv_apply (y : Fin 2 → mixedEmbedding.mixedSpace ℚ) (i : Fin 2) :
+private theorem pairEquiv_apply (y : Fin 2 → mixedEmbedding.mixedSpace ℚ) (i : Fin 2) :
     (pairEquiv y).ofLp i = (y i).1 ⟨default, IsTotallyReal.isReal _⟩ := by
   simp [pairEquiv, coordEquiv_apply]
 

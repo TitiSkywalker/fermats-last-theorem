@@ -97,7 +97,7 @@ noncomputable scoped instance instAct (c : Z1) : DistribMulAction Γp (DL p ρba
     · simp only [Prod.fst_add, Prod.snd_add, map_add, Prod.mk_add_mk]
       abel
 
-theorem smul_def (c : Z1) (σ : Γp) (x : DL p ρbar c) :
+private theorem smul_def (c : Z1) (σ : Γp) (x : DL p ρbar c) :
     σ • x = toDL c (ρbar.dualLiftModuleActAd p c σ (ofDL x)) := rfl
 
 theorem ofDL_smul (c : Z1) (σ : Γp) (x : DL p ρbar c) :

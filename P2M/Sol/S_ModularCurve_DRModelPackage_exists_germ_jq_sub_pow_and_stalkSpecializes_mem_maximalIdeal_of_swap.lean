@@ -317,7 +317,7 @@ end HorSwapG
 
 namespace HunrDR
 
-theorem isPullback_baseChangeMap (p : ℕ) [Fact p.Prime] {O k : Type} [CommRing O] [CommRing k] (toκ : O →+* k) :
+private theorem isPullback_baseChangeMap (p : ℕ) [Fact p.Prime] {O k : Type} [CommRing O] [CommRing k] (toκ : O →+* k) :
     IsPullback (DRModel.baseChangeMap (p := p) toκ)
       (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k))))
       (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))

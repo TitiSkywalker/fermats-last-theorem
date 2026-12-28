@@ -35,7 +35,7 @@ section Consts
 
 variable (N : ℕ) {ℓ : ℕ} (h : ℓ ∣ N)
 
-noncomputable def tB : base N := -(invNat N ℓ h * (((ℓ ^ 2 - 1) * ℓ / 24 : ℕ) : base N))
+private noncomputable def tB : base N := -(invNat N ℓ h * (((ℓ ^ 2 - 1) * ℓ / 24 : ℕ) : base N))
 
 variable {N} [NeZero N] {F : Type*} [Field F] {z : F} (hz : IsPrimitiveRoot z N)
 include hz

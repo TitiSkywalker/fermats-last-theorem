@@ -73,15 +73,15 @@ theorem eisenstein4_cube_sub_eisenstein6_sq :
     eisenstein4 ^ 3 - eisenstein6 ^ 2 = 1728 * (PowerSeries.X * dedekindEtaUnit) :=
   eisenstein4_cube_sub_mk_sq
 
-theorem jqModC_eq_single_mul_laurentOfInt (K : Type*) [CommRing K] :
+private theorem jqModC_eq_single_mul_laurentOfInt (K : Type*) [CommRing K] :
     jqModC K = HahnSeries.single (-1 : ℤ) 1 * laurentOfInt K jNum := rfl
 
-theorem single_neg_one_mul_laurentOfInt_X (K : Type*) [CommRing K] :
+private theorem single_neg_one_mul_laurentOfInt_X (K : Type*) [CommRing K] :
     (HahnSeries.single (-1 : ℤ) (1 : K)) * laurentOfInt K PowerSeries.X = 1 := by
   rw [laurentOfInt_apply, PowerSeries.map_X, ofPowerSeries_X, single_mul_single,
     neg_add_cancel, mul_one, single_zero_one]
 
-theorem laurentOfInt_dedekindEtaUnitInv_mul (K : Type*) [CommRing K] :
+private theorem laurentOfInt_dedekindEtaUnitInv_mul (K : Type*) [CommRing K] :
     laurentOfInt K dedekindEtaUnitInv * laurentOfInt K dedekindEtaUnit = 1 := by
   rw [← map_mul, mul_comm, dedekindEtaUnit_mul_inv, map_one]
 
@@ -96,7 +96,7 @@ theorem Δ_tatePowerSeries :
     rw [map_ofNat, map_zero] at this; exact absurd this (by decide)
   exact mul_left_cancel₀ h1728 hc
 
-theorem c₄_pow_three_tateLaurent (K : Type*) [CommRing K] :
+private theorem c₄_pow_three_tateLaurent (K : Type*) [CommRing K] :
     (tateLaurent K).c₄ ^ 3 = jqModC K * (tateLaurent K).Δ := by
   rw [tateLaurent, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ, c₄_tatePowerSeries,
     Δ_tatePowerSeries, ← map_pow, jqModC_eq_single_mul_laurentOfInt,

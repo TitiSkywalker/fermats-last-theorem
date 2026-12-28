@@ -40,25 +40,25 @@ local notation "M2" => Matrix (Fin 2) (Fin 2) (L ⊗[K] HeightOneSpectrum.adicCo
 attribute [local instance 9999] Algebra.toModule
 
 theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
-theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
 attribute [local instance] isTopologicalRing_E t2Space_E locallyCompactSpace_E continuousSMul_E
   isScalarTower_FEE smulCommClass_FEE finite_KL
 
-def triv : E ≃L[F] (Fin (Module.finrank F E) → F) :=
+private def triv : E ≃L[F] (Fin (Module.finrank F E) → F) :=
   let e : E ≃ₗ[F] (Fin (Module.finrank F E) → F) := (Module.finBasis F E).equivFun
   { e with
     continuous_toFun := IsModuleTopology.continuous_of_linearMap e.toLinearMap
     continuous_invFun := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap }
 
-theorem secondCountableTopology_E : SecondCountableTopology E :=
+private theorem secondCountableTopology_E : SecondCountableTopology E :=
   (triv (K := K) (L := L) (v := v)).toHomeomorph.secondCountableTopology
 
 attribute [local instance] secondCountableTopology_E
@@ -66,7 +66,7 @@ attribute [local instance] secondCountableTopology_E
 theorem isReduced_E : IsReduced E := Algebra.isReduced_tensorProduct_of_perfectField K F L
 
 theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
-theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
+private theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
 theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
 
 @[reducible] def measurableSpace_GL : MeasurableSpace G := AutomorphicForm.glBorelOf E
@@ -77,7 +77,7 @@ theorem t1Space_GL : T1Space G := @T2Space.t1Space G _ t2Space_GL
 
 attribute [local instance] t1Space_GL
 
-theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
+private theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
 
 attribute [local instance] borelSpace_GL
 

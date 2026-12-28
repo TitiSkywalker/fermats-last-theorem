@@ -124,7 +124,7 @@ noncomputable def zero (r d c : ℕ) (hd : d ≠ 0) : WindingDatum r d c where
   lam := fun _ => 0
   hsum := by simpa using summable_zero
 
-theorem coeff_zero (r d c : ℕ) (hd : d ≠ 0) (n : Fin d → ℤ) : (zero r d c hd).coeff n = 0 := by
+private theorem coeff_zero (r d c : ℕ) (hd : d ≠ 0) (n : Fin d → ℤ) : (zero r d c hd).coeff n = 0 := by
   unfold coeff
   simp [zero]
 

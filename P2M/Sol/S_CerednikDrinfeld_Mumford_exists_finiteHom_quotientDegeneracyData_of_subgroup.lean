@@ -119,12 +119,12 @@ variable {G : Type} [Group G] {W : Type} [MulAction G W] {𝒯 : SimpleGraph W} 
 section Generic
 variable {E V : Type} [Fintype E] [DecidableEq V]
 
-theorem pushforward_apply (f : E → V) (x : E → ℤ) (v : V) :
+private theorem pushforward_apply (f : E → V) (x : E → ℤ) (v : V) :
     pushforward f x v = ∑ e : E, if f e = v then x e else 0 := by
   simp only [pushforward, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, degeneracyMatrix, Matrix.of_apply,
     ite_mul, one_mul, zero_mul]
 
-theorem mem_ribbonKernel_iff' (D : DegeneracyData E V) (x : E → ℤ) :
+private theorem mem_ribbonKernel_iff' (D : DegeneracyData E V) (x : E → ℤ) :
     x ∈ ribbonKernel D ↔ pushforward D.a x = 0 ∧ pushforward D.b x = 0 := by
   rw [mem_ribbonKernel]
   constructor
@@ -430,15 +430,15 @@ theorem sum_nq_fibre_snd [Fintype (QuotEdge (↥Γ') 𝒯)] [DecidableEq (QuotEd
 
 variable (G Γ') in
 
-def iota₀ : (QuotEdge G 𝒯 → ℤ) →ₗ[ℤ] (QuotEdge (↥Γ') 𝒯 → ℤ) where
+private def iota₀ : (QuotEdge G 𝒯 → ℤ) →ₗ[ℤ] (QuotEdge (↥Γ') 𝒯 → ℤ) where
   toFun x e' := (nq G Γ' e' : ℤ) * x (piq G Γ' e')
   map_add' x y := by funext e'; simp only [Pi.add_apply]; ring
   map_smul' c x := by funext e'; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-theorem iota₀_apply (x : QuotEdge G 𝒯 → ℤ) (e' : QuotEdge (↥Γ') 𝒯) :
+private theorem iota₀_apply (x : QuotEdge G 𝒯 → ℤ) (e' : QuotEdge (↥Γ') 𝒯) :
     iota₀ G Γ' x e' = (nq G Γ' e' : ℤ) * x (piq G Γ' e') := rfl
 
-theorem pushforward_iota₀_eq_zero [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)] [DecidableEq (QuotEdge G 𝒯)]
+private theorem pushforward_iota₀_eq_zero [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)] [DecidableEq (QuotEdge G 𝒯)]
     [DecidableEq (QuotVert G W)] [DecidableEq (QuotVert (↥Γ') W)]
     (f' : QuotEdge (↥Γ') 𝒯 → QuotVert (↥Γ') W) (f : QuotEdge G 𝒯 → QuotVert G W) (c : W → ℕ)
     (hcount : ∀ (vt : W) (e : QuotEdge G 𝒯),
@@ -473,7 +473,7 @@ theorem pushforward_iota₀_eq_zero [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype 
     · rw [if_neg h, if_neg h, mul_zero, zero_mul]
   rw [Finset.sum_congr rfl (fun e _ => h2 e), ← Finset.sum_mul, h0, zero_mul]
 
-theorem iota₀_mem [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
+private theorem iota₀_mem [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
     [DecidableEq (QuotVert G W)] [DecidableEq (QuotVert (↥Γ') W)]
     (hfinV : ∀ v : W, Finite (stabilizer G v)) (hfinD : ∀ d : 𝒯.Dart, Finite (stabilizer G d))
     (x : ↥(ribbonKernel (quotientDegeneracyData G 𝒯))) :
@@ -488,7 +488,7 @@ theorem iota₀_mem [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯
 
 variable (G Γ') in
 
-def iota [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
+private def iota [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
     [DecidableEq (QuotVert G W)] [DecidableEq (QuotVert (↥Γ') W)]
     (hfinV : ∀ v : W, Finite (stabilizer G v)) (hfinD : ∀ d : 𝒯.Dart, Finite (stabilizer G d)) :
     ↥(ribbonKernel (quotientDegeneracyData G 𝒯)) →ₗ[ℤ] ↥(ribbonKernel (quotientDegeneracyData (↥Γ') 𝒯)) :=

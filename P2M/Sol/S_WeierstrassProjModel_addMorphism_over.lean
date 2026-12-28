@@ -431,7 +431,7 @@ theorem kw_lrOuter_toE_over (hcov : KwLRSixUCoverage W)
   exact ((Category.assoc _ _ _).trans
     (congrArg (pullback.fst _ _ ≫ ·) (kw_lrAddMorphismOver_coverL_f_comp W i))).symm
 
-theorem kw_lrAddMorphism_over (hcov : KwLRSixUCoverage W)
+private theorem kw_lrAddMorphism_over (hcov : KwLRSixUCoverage W)
     (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W) :
     kw_lrAddMorphism W hcov hcompat houter ≫ projModelStrCR W.toProjective
       = pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective)

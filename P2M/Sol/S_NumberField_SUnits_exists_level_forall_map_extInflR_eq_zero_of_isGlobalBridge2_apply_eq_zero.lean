@@ -63,7 +63,7 @@ variable {G G' : Type} [Group G] [Group G'] (π : G' →* G) (B E : Rep ℤ G) (
 noncomputable abbrev homB : Rep.res π ((ihom B).obj E) ⟶ (ihom (Rep.res π B)).obj E' :=
   Rep.resIhom π B E ≫ (ihom (Rep.res π B)).map φ
 
-theorem extInflR_hom_apply (f : Rep.res π ((ihom (Rep.relationModuleInt B)).obj E)) (y : Rep.relationModuleInt (Rep.res π B)) :
+private theorem extInflR_hom_apply (f : Rep.res π ((ihom (Rep.relationModuleInt B)).obj E)) (y : Rep.relationModuleInt (Rep.res π B)) :
     LinearMap.toAddMonoidHom ((Rep.extInflR π B E E' φ).hom f) y =
       φ.hom (LinearMap.toAddMonoidHom (show (ihom (Rep.relationModuleInt B)).obj E from f) ((Rep.relationModuleInt.resMap π B).hom y)) := rfl
 
@@ -246,7 +246,7 @@ universe u
 
 variable {k G G' G'' : Type u} [CommRing k] [Group G] [Group G'] [Group G''] (π : G' →* G) (π' : G'' →* G')
 
-theorem freeResMap_comp (B : Rep.{u} k G) :
+private theorem freeResMap_comp (B : Rep.{u} k G) :
     Rep.freeResMap (π.comp π') B = Rep.freeResMap π' (Rep.res π B) ≫ (Rep.resFunctor π').map (Rep.freeResMap π B) :=
   Rep.free_ext k G'' _ _ _ (fun b => by simp [Rep.freeResMap, Rep.resMap])
 
@@ -257,7 +257,7 @@ section trans
 variable {G G' G'' : Type} [Group G] [Group G'] [Group G''] (π : G' →* G) (π' : G'' →* G')
   (B E : Rep ℤ G) (E' : Rep ℤ G') (E'' : Rep ℤ G'') (φ : Rep.res π E ⟶ E') (φ' : Rep.res π' E' ⟶ E'')
 
-theorem resMap_comp :
+private theorem resMap_comp :
     Rep.relationModuleInt.resMap (π.comp π') B =
       Rep.relationModuleInt.resMap π' (Rep.res π B) ≫ (Rep.resFunctor π').map (Rep.relationModuleInt.resMap π B) :=
   Rep.hom_ext (DFunLike.ext _ _ fun y => Subtype.ext
@@ -265,7 +265,7 @@ theorem resMap_comp :
 
 attribute [local instance 10000] Rep.hV1 Rep.hV2 in
 
-theorem extInflR_comp :
+private theorem extInflR_comp :
     Rep.extInflR (π.comp π') B E E'' ((Rep.resFunctor π').map φ ≫ φ') =
       (Rep.resFunctor π').map (Rep.extInflR π B E E' φ) ≫ Rep.extInflR π' (Rep.res π B) E' E'' φ' := by
   apply Rep.hom_ext
@@ -278,7 +278,7 @@ theorem extInflR_comp :
   exact congrArg (fun ψ => LinearMap.toAddMonoidHom (show (ihom (Rep.relationModuleInt B)).obj E from f)
     (show Rep.relationModuleInt B from ψ.hom y)) (resMap_comp π π' B)
 
-theorem inf_comp (x : groupCohomology ((ihom (Rep.relationModuleInt B)).obj E) 1) :
+private theorem inf_comp (x : groupCohomology ((ihom (Rep.relationModuleInt B)).obj E) 1) :
     (groupCohomology.map (π.comp π') (Rep.extInflR (π.comp π') B E E'' ((Rep.resFunctor π').map φ ≫ φ')) 1).hom x =
       (groupCohomology.map π' (Rep.extInflR π' (Rep.res π B) E' E'' φ') 1).hom
         ((groupCohomology.map π (Rep.extInflR π B E E' φ) 1).hom x) := by
@@ -479,14 +479,14 @@ variable {G : Type} [Group G] (B E : Rep ℤ G)
 
 attribute [local instance 10000] Rep.hV1 Rep.hV2
 
-theorem ihom_ext {c c' : (ihom B).obj E}
+private theorem ihom_ext {c c' : (ihom B).obj E}
     (h : ∀ b, LinearMap.toAddMonoidHom c b = LinearMap.toAddMonoidHom c' b) : c = c' :=
   LinearMap.ext h
 
-theorem ihom_add_apply (c c' : (ihom B).obj E) (b : B) :
+private theorem ihom_add_apply (c c' : (ihom B).obj E) (b : B) :
     LinearMap.toAddMonoidHom (c + c') b = LinearMap.toAddMonoidHom c b + LinearMap.toAddMonoidHom c' b := rfl
 
-theorem ihom_rho_apply (g : G) (c : (ihom B).obj E) (b : B) :
+private theorem ihom_rho_apply (g : G) (c : (ihom B).obj E) (b : B) :
     LinearMap.toAddMonoidHom (((ihom B).obj E).ρ g c) b = E.ρ g (LinearMap.toAddMonoidHom c (B.ρ g⁻¹ b)) := by
   erw [Rep.ihom_obj_ρ_apply]; rfl
 
@@ -511,15 +511,15 @@ variable {Γ D D' : Type} [Group Γ] [Group D] [Group D'] (q : Γ →* D') (hq :
 private noncomputable abbrev _root_.KD2.homB : Rep.res π ((ihom B).obj E) ⟶ (ihom (Rep.res π B)).obj E' := Rep.resIhom π B E ≫ (ihom (Rep.res π B)).map jE
 
 p2m_export "KD2" "homB"
-theorem homB_apply (ψ : (ihom B).obj E) (b₀ : B) :
+private theorem homB_apply (ψ : (ihom B).obj E) (b₀ : B) :
     LinearMap.toAddMonoidHom ((homB π B E E' jE).hom ψ) b₀ = jE.hom (LinearMap.toAddMonoidHom ψ b₀) := rfl
 
 noncomputable def sec : D' → Γ := Function.surjInv hq
 
-theorem q_sec (g : D') : q (sec q hq g) = g := Function.surjInv_eq hq g
+private theorem q_sec (g : D') : q (sec q hq g) = g := Function.surjInv_eq hq g
 
 include hb in
-theorem b_sec_mul (g₁ g₂ : D') : b (sec q hq (g₁ * g₂)) = b (sec q hq g₁ * sec q hq g₂) := by
+private theorem b_sec_mul (g₁ g₂ : D') : b (sec q hq (g₁ * g₂)) = b (sec q hq g₁ * sec q hq g₂) := by
   have h : q ((sec q hq g₁ * sec q hq g₂)⁻¹ * sec q hq (g₁ * g₂)) = 1 := by
     rw [map_mul, map_inv, map_mul, q_sec, q_sec, q_sec, inv_mul_cancel]
   have := hb (sec q hq g₁ * sec q hq g₂) _ h
@@ -543,13 +543,13 @@ noncomputable def readAdd (m : M) : B →+ E' where
 
 noncomputable def β (g : D') : (ihom (Rep.res π B)).obj E' := mkIhom (Rep.res π B) E' (readAdd B E' ι' hι' κ hval (b (sec q hq g)))
 
-theorem ι'_β_apply (g : D') (b₀ : B) : ι' (LinearMap.toAddMonoidHom (β q hq π B E' ι' hι' κ hval b g) b₀) = κ b₀ (b (sec q hq g)) := by
+private theorem ι'_β_apply (g : D') (b₀ : B) : ι' (LinearMap.toAddMonoidHom (β q hq π B E' ι' hι' κ hval b g) b₀) = κ b₀ (b (sec q hq g)) := by
   change ι' (readFun B E' ι' κ hval (b (sec q hq g)) b₀) = _
   exact ι'_readFun B E' ι' κ hval _ b₀
 
 include hιj hι'eq hκeq hb in
 
-theorem d₁₂_β_eq (c : D × D → (ihom B).obj E)
+private theorem d₁₂_β_eq (c : D × D → (ihom B).obj E)
     (hbm : ∀ (γ₁ γ₂ : Γ) (b₀ : B), κ b₀ ((d₁₂ M).hom b (γ₁, γ₂)) =
       ι (LinearMap.toAddMonoidHom (c (π (q γ₁), π (q γ₂))) b₀)) :
     (d₁₂ ((ihom (Rep.res π B)).obj E')).hom (β q hq π B E' ι' hι' κ hval b) =
@@ -591,7 +591,7 @@ theorem d₁₂_β_eq (c : D × D → (ihom B).obj E)
 
 include hq hι' hval hιj hι'eq hκeq hb in
 
-theorem map_H2π_eq_zero (c : cocycles₂ ((ihom B).obj E))
+private theorem map_H2π_eq_zero (c : cocycles₂ ((ihom B).obj E))
     (hbm : ∀ (γ₁ γ₂ : Γ) (b₀ : B), κ b₀ ((d₁₂ M).hom b (γ₁, γ₂)) =
       ι (LinearMap.toAddMonoidHom ((c : D × D → (ihom B).obj E) (π (q γ₁), π (q γ₂))) b₀)) :
     (groupCohomology.map π (homB π B E E' jE) 2).hom ((H2π _).hom c) = 0 := by
@@ -620,7 +620,7 @@ theorem iotaE_injective : Function.Injective ιE := by
     Units.ext ((algebraMap ↥L (AlgebraicClosure ℚ)).injective h')
   exact Subtype.ext (congrArg Additive.ofMul h'')
 
-theorem iotaE_rho [IsGalois ℚ ↥L] (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : (NumberField.SUnits.sUnitsRep ℚ ↥L Sℚ)) :
+private theorem iotaE_rho [IsGalois ℚ ↥L] (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : (NumberField.SUnits.sUnitsRep ℚ ↥L Sℚ)) :
     ιE ((NumberField.SUnits.sUnitsRep ℚ ↥L Sℚ).ρ (AlgEquiv.restrictNormalHom ↥L γ) x) = (Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)).ρ γ (ιE x) := by
   change _ = (Rep.ofMulDistribMulAction _ (AlgebraicClosure ℚ)ˣ).ρ γ (ιE x)
   rw [Rep.ofMulDistribMulAction_ρ_apply_apply]
@@ -652,16 +652,16 @@ theorem mem_fixingSubgroup_of_restrictNormalHom_eq_one [IsGalois ℚ ↥L] (s : 
 
 end sunits
 
-theorem relationModuleInt_ι_injective {G : Type} [Group G] (B : Rep ℤ G) : Function.Injective (Rep.relationModuleInt.ι B).hom :=
+private theorem relationModuleInt_ι_injective {G : Type} [Group G] (B : Rep ℤ G) : Function.Injective (Rep.relationModuleInt.ι B).hom :=
   fun _ _ h => Subtype.ext h
 
-theorem exact_ι_freeCover {G : Type} [Group G] (B : Rep ℤ G) : Function.Exact (Rep.relationModuleInt.ι B).hom (Rep.freeCover B).hom := by
+private theorem exact_ι_freeCover {G : Type} [Group G] (B : Rep ℤ G) : Function.Exact (Rep.relationModuleInt.ι B).hom (Rep.freeCover B).hom := by
   intro y
   constructor
   · intro hy; exact ⟨(⟨y, hy⟩ : Rep.relationModule B), rfl⟩
   · rintro ⟨x, rfl⟩; exact x.2
 
-theorem freeCover_surjective {G : Type} [Group G] (B : Rep ℤ G) : Function.Surjective (Rep.freeCover B).hom := by
+private theorem freeCover_surjective {G : Type} [Group G] (B : Rep ℤ G) : Function.Surjective (Rep.freeCover B).hom := by
   intro b
   refine ⟨Finsupp.single b (MonoidAlgebra.single 1 1), ?_⟩
   simp [Rep.freeCover]
@@ -670,7 +670,7 @@ theorem freeCover_surjective {G : Type} [Group G] (B : Rep ℤ G) : Function.Sur
 scoped instance moduleFinite_free {G : Type} [Group G] [Finite G] (B : Rep ℤ G) [Finite B] : Module.Finite ℤ (Rep.free ℤ G B) :=
   Module.Finite.finsupp
 
-theorem ι_comp_freeResMap {G G' : Type} [Group G] [Group G'] (π : G' →* G) (B : Rep ℤ G) :
+private theorem ι_comp_freeResMap {G G' : Type} [Group G] [Group G'] (π : G' →* G) (B : Rep ℤ G) :
     Rep.relationModuleInt.ι (Rep.res π B) ≫ Rep.freeResMap π B =
       Rep.relationModuleInt.resMap π B ≫ (Rep.resFunctor π).map (Rep.relationModuleInt.ι B) :=
   Rep.hom_ext (DFunLike.ext _ _ fun _ => rfl)
@@ -683,19 +683,19 @@ variable {Γ D : Type} [Group Γ] [Group D] (q' : Γ →* D) (B X : Rep ℤ D)
   (hκeq : ∀ (γ : Γ) (b : B) (m : M), κ (B.ρ (q' γ) b) (M.ρ γ m) = A.ρ γ (κ b m))
   (hκ : ∀ c : B →+ A, ∃! m : M, ∀ b, κ b m = c b)
 
-noncomputable def mRead (c : D × D → (ihom B).obj X) (γ : Γ × Γ) : M :=
+private noncomputable def mRead (c : D × D → (ihom B).obj X) (γ : Γ × Γ) : M :=
   (hκ (ι.comp (LinearMap.toAddMonoidHom (c (q' γ.1, q' γ.2))))).exists.choose
 
-theorem κ_mRead (c : D × D → (ihom B).obj X) (γ₁ γ₂ : Γ) (b : B) :
+private theorem κ_mRead (c : D × D → (ihom B).obj X) (γ₁ γ₂ : Γ) (b : B) :
     κ b (mRead q' B X ι κ hκ c (γ₁, γ₂)) = ι (LinearMap.toAddMonoidHom (c (q' γ₁, q' γ₂)) b) :=
   (hκ (ι.comp (LinearMap.toAddMonoidHom (c (q' γ₁, q' γ₂))))).exists.choose_spec b
 
 include hκ in
-theorem κ_inj {m m' : M} (h : ∀ b, κ b m = κ b m') : m = m' :=
+private theorem κ_inj {m m' : M} (h : ∀ b, κ b m = κ b m') : m = m' :=
   (hκ (κ.flip m')).unique h (fun _ => rfl)
 
 include hιeq hκeq in
-theorem mRead_mem_cocycles₂ (c : cocycles₂ ((ihom B).obj X)) : mRead q' B X ι κ hκ c ∈ cocycles₂ M := by
+private theorem mRead_mem_cocycles₂ (c : cocycles₂ ((ihom B).obj X)) : mRead q' B X ι κ hκ c ∈ cocycles₂ M := by
   rw [mem_cocycles₂_iff]
   intro γ₁ γ₂ γ₃
   apply κ_inj B κ hκ

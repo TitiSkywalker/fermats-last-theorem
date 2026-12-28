@@ -37,7 +37,7 @@ theorem coe_divElem (I : Ideal A) (a : A) (g : A) (hg : g ∈ I) :
         (⟨a, Submonoid.mem_powers a⟩ : Submonoid.powers a) :=
   rfl
 
-theorem coe_algebraMap (I : Ideal A) (a : A) (g : A) :
+private theorem coe_algebraMap (I : Ideal A) (a : A) (g : A) :
     ((algebraMap A (Ring I a) g : Ring I a) : Localization.Away a) =
       algebraMap A (Localization.Away a) g :=
   rfl

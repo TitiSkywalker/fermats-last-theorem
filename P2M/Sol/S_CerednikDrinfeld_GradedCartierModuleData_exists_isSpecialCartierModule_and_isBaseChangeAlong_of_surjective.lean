@@ -597,7 +597,7 @@ def quot : GradedCartierModuleData p C (ψ.comp j) where
 
 def proj : D.M →+ (quot ψ hψ D).M := (MJ ψ D hψ).mkQ.toAddMonoidHom
 
-theorem proj_apply (m : D.M) : proj ψ hψ D m = (Submodule.Quotient.mk m : Q ψ hψ D) := rfl
+private theorem proj_apply (m : D.M) : proj ψ hψ D m = (Submodule.Quotient.mk m : Q ψ hψ D) := rfl
 
 theorem quot_isHomogeneousVBasis {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ) :
     (quot ψ hψ D).IsHomogeneousVBasis (fun i => proj ψ hψ D (γ i)) := by

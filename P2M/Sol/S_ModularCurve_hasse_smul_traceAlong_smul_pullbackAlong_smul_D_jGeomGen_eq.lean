@@ -64,7 +64,7 @@ theorem thetaL_qExpand (m : ℕ) [NeZero m] (x : LaurentSeries K) :
     ring
   · rw [qExpand_coeff_of_not_dvd m _ hn, qExpand_coeff_of_not_dvd m _ hn, mul_zero, mul_zero]
 
-theorem qTwist_qExpand_of_pow_eq_one (m : ℕ) [NeZero m] {u : Kˣ} (hu : u ^ m = 1)
+private theorem qTwist_qExpand_of_pow_eq_one (m : ℕ) [NeZero m] {u : Kˣ} (hu : u ^ m = 1)
     (x : LaurentSeries K) : qTwist u (qExpand K m x) = qExpand K m x := by
   rw [qTwist_qExpand, zpow_natCast, hu, qTwist_one_apply]
 
@@ -189,7 +189,7 @@ scoped instance algFLβ : Algebra (modularFunctionFieldC K N) (Lβ K N ℓ) :=
   ((toLβ K N ℓ).toRingHom.comp ((qExpand K ℓ).comp
     (algebraMap (modularFunctionFieldC K N) (LaurentSeries K)))).toAlgebra
 
-theorem algebraMap_FLβ (f : modularFunctionFieldC K N) :
+private theorem algebraMap_FLβ (f : modularFunctionFieldC K N) :
     algebraMap (modularFunctionFieldC K N) (Lβ K N ℓ) f = toLβ K N ℓ (qExpand K ℓ (f : LaurentSeries K)) :=
   rfl
 
@@ -198,12 +198,12 @@ abbrev Ebar : Type _ := AlgebraicClosure (Lβ K N ℓ)
 abbrev ιE : LaurentSeries K →+* Ebar K N ℓ :=
   (algebraMap (Lβ K N ℓ) (Ebar K N ℓ)).comp (toLβ K N ℓ).toRingHom
 
-theorem algebraMap_FE (f : modularFunctionFieldC K N) :
+private theorem algebraMap_FE (f : modularFunctionFieldC K N) :
     algebraMap (modularFunctionFieldC K N) (Ebar K N ℓ) f = ιE K N ℓ (qExpand K ℓ (f : LaurentSeries K)) := by
   rw [IsScalarTower.algebraMap_apply (modularFunctionFieldC K N) (Lβ K N ℓ) (Ebar K N ℓ), algebraMap_FLβ]
   rfl
 
-def embInf :
+private def embInf :
     letI := algebraAlong (heckeAlphaC K N ℓ)
     charLDegeneracyRoof K N ℓ →ₐ[modularFunctionFieldC K N] Ebar K N ℓ :=
   letI := algebraAlong (heckeAlphaC K N ℓ)
@@ -212,7 +212,7 @@ def embInf :
       rw [algebraMap_FE]
       rfl }
 
-def embTwist (w : charLDegeneracyRoof K N ℓ ≃ₐ[K] charLDegeneracyRoof K N ℓ)
+private def embTwist (w : charLDegeneracyRoof K N ℓ ≃ₐ[K] charLDegeneracyRoof K N ℓ)
     (hwα : ∀ f, w (heckeAlphaC K N ℓ f) = heckeBetaC K N ℓ f) (u : Kˣ) (hu : u ^ ℓ = 1) :
     letI := algebraAlong (heckeAlphaC K N ℓ)
     charLDegeneracyRoof K N ℓ →ₐ[modularFunctionFieldC K N] Ebar K N ℓ :=
@@ -225,11 +225,11 @@ def embTwist (w : charLDegeneracyRoof K N ℓ ≃ₐ[K] charLDegeneracyRoof K N 
       rw [hwα, coe_heckeBetaC, qTwist_qExpand_of_pow_eq_one ℓ hu] }
 
 omit [NeZero N] hℓ in
-theorem zeta_pow_pow (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) (b : ℕ) : (ζ ^ b) ^ ℓ = 1 := by
+private theorem zeta_pow_pow (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) (b : ℕ) : (ζ ^ b) ^ ℓ = 1 := by
   have hζu : IsPrimitiveRoot ζ ℓ := (IsPrimitiveRoot.coe_units_iff).mp hζ
   rw [← pow_mul, mul_comm, pow_mul, hζu.pow_eq_one, one_pow]
 
-def emb (w : charLDegeneracyRoof K N ℓ ≃ₐ[K] charLDegeneracyRoof K N ℓ)
+private def emb (w : charLDegeneracyRoof K N ℓ ≃ₐ[K] charLDegeneracyRoof K N ℓ)
     (hwα : ∀ f, w (heckeAlphaC K N ℓ f) = heckeBetaC K N ℓ f) (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ)
     (i : Fin (ℓ + 1)) :
     letI := algebraAlong (heckeAlphaC K N ℓ)

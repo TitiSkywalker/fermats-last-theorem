@@ -34,9 +34,9 @@ local notation "ℓ" => Module.finrank K L
 
 attribute [local instance 9999] Algebra.toModule
 
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 

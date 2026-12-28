@@ -39,7 +39,7 @@ namespace CycBaseArchSplit
 
 open Representation
 
-lemma Complex.conj_eq_neg_of_sq_eq_neg_one {z : ℂ} (hz : z ^ 2 = -1) : starRingEnd ℂ z = -z := by
+private lemma Complex.conj_eq_neg_of_sq_eq_neg_one {z : ℂ} (hz : z ^ 2 = -1) : starRingEnd ℂ z = -z := by
   have h : (z - Complex.I) * (z + Complex.I) = 0 := by
     have : (z - Complex.I) * (z + Complex.I) = z ^ 2 + 1 := by ring_nf; rw [Complex.I_sq]; ring
     rw [this, hz]; ring
@@ -47,7 +47,7 @@ lemma Complex.conj_eq_neg_of_sq_eq_neg_one {z : ℂ} (hz : z ^ 2 = -1) : starRin
   · rw [sub_eq_zero.mp h1, Complex.conj_I]
   · rw [eq_neg_of_add_eq_zero_left h1, map_neg, Complex.conj_I, neg_neg]
 
-lemma complexConjugation_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj : j ^ 2 = -1) :
+private lemma complexConjugation_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj : j ^ 2 = -1) :
     complexConjugation j = -j := by
   apply complexEmbedding.toRingHom.injective
   show complexEmbedding (complexConjugation j) = complexEmbedding (-j)
@@ -194,12 +194,12 @@ open Representation
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem finite_quotient_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
+private theorem finite_quotient_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
     [FiniteDimensional ℚ E] :
     Finite ((AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) ⧸ E.fixingSubgroup) :=
   Subgroup.quotient_finite_of_isOpen _ (IntermediateField.fixingSubgroup_isOpen E)
 
-theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
+private theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
     [FiniteDimensional ℚ E] : E.fixingSubgroup.FiniteIndex :=
   haveI := finite_quotient_fixingSubgroup E
   Subgroup.finiteIndex_of_finite_quotient
@@ -278,7 +278,7 @@ lemma finrank_ker_add_one_add_finrank_ker_sub_one {k V : Type} [Field k] [AddCom
   exact h.symm
 
 omit [Fact p.Prime] in
-lemma coe_mem_fixingSubgroup_of_sq_eq_one (K L : IntermediateField ℚ (AlgebraicClosure ℚ))
+private lemma coe_mem_fixingSubgroup_of_sq_eq_one (K L : IntermediateField ℚ (AlgebraicClosure ℚ))
     (hnorm : ∀ g ∈ K.fixingSubgroup, ∀ s ∈ L.fixingSubgroup, g * s * g⁻¹ ∈ L.fixingSubgroup)
     (hcop : (L.fixingSubgroup.relIndex K.fixingSubgroup).Coprime p) (hp : p = 2)
     (d : ↥K.fixingSubgroup) (hd : d ^ 2 = 1) :
@@ -300,7 +300,7 @@ lemma coe_mem_fixingSubgroup_of_sq_eq_one (K L : IntermediateField ℚ (Algebrai
   exact Subgroup.mem_subgroupOf.mp ((QuotientGroup.eq_one_iff _).mp hq1)
 
 omit [Fact p.Prime] in
-lemma p_ne_two_of_conj_mem (K L : IntermediateField ℚ (AlgebraicClosure ℚ))
+private lemma p_ne_two_of_conj_mem (K L : IntermediateField ℚ (AlgebraicClosure ℚ))
     (hnorm : ∀ g ∈ K.fixingSubgroup, ∀ s ∈ L.fixingSubgroup, g * s * g⁻¹ ∈ L.fixingSubgroup)
     (hcop : (L.fixingSubgroup.relIndex K.fixingSubgroup).Coprime p)
     (h4 : p = 2 → ∃ i ∈ L, i ^ 2 = -1)

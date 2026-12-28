@@ -35,11 +35,11 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral X :=
   GeometricallyIntegral.isIntegral_of_isLocallyNoetherian q
 
-theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral ↑(pullback q q) := by
   haveI : IsIntegral X := isIntegral_of_smooth_of_geometricallyIntegral q
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
@@ -71,7 +71,7 @@ variable {X} {R : Type u} [CommRing R] (q : X ⟶ Spec (CommRingCat.of R))
 abbrev functionFieldAlgebra : Algebra R X.functionField :=
   (Spec.preimage (genericInclusion X ≫ q)).hom.toAlgebra
 
-theorem genericInclusion_comp :
+private theorem genericInclusion_comp :
     letI := functionFieldAlgebra q
     genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)) := by
   letI := functionFieldAlgebra q
@@ -140,31 +140,31 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
+private theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
 
 section ChartClassification
 
-theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
+private theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
   refine HomogeneousLocalization.val_injective _ ?_
   rw [kw_lrChart_gen_val, HomogeneousLocalization.val_one]
   exact Localization.mk_self
     (⟨mk₃ (X i : MvPolynomial (Fin 3) R), 1, pow_one _⟩ : Submonoid.powers _)
 
-theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ i = 1 := by
   unfold kw_lrApt_chartEval
   rw [kw_lrApt_gen_self W i, map_one]
 
-theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     (aeval (kw_lrApt_chartEval W F i ψ) : MvPolynomial (Fin 3) R →ₐ[R] F)
       = ψ.comp (dehom i) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   show aeval _ (X m) = ψ (aeval _ (X m))
   rw [aeval_X, aeval_X]; rfl
 
-theorem kw_lrApt_dehom_surjective (i : Fin 3) :
+private theorem kw_lrApt_dehom_surjective (i : Fin 3) :
     Function.Surjective (kw_lrChart_dehom W i) := fun x => by
   obtain ⟨n, a, ha, rfl⟩ := HomogeneousLocalization.Away.mk_surjective
     (projModelGradingCR W.toProjective) (kw_lrChart_mkX_mem_one W i) x
@@ -175,7 +175,7 @@ theorem kw_lrApt_dehom_surjective (i : Fin 3) :
   apply HomogeneousLocalization.val_injective
   rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk, hpeq]
 
-theorem kw_lrApt_chartEval_injective (i : Fin 3) :
+private theorem kw_lrApt_chartEval_injective (i : Fin 3) :
     Function.Injective (kw_lrApt_chartEval W F i) := fun ψ ψ' h => by
   have hd : ψ.comp (dehom i) = ψ'.comp (dehom i) := by
     rw [← kw_lrApt_aeval_chartEval, ← kw_lrApt_aeval_chartEval, h]
@@ -188,7 +188,7 @@ p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain.W
 
 section ChartFactorization
 
-theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (hrange : Set.range φ.1 ⊆ Set.range (awayι₃ i)) :
     ∃ ψ : (𝒜 i) →ₐ[R] F,
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
@@ -209,7 +209,7 @@ theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     by rw [show (⟨ρ.hom, RingHom.congr_fun hcomm⟩ : (𝒜 i) →ₐ[R] F).toRingHom = ρ.hom from rfl,
         CommRingCat.ofHom_hom, hρ, hgfac]⟩
 
-theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     ∃ (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F),
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
   let pt : ↑(Spec (CommRingCat.of F)) := default
@@ -220,26 +220,26 @@ theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     exact (coverE).covers (φ.1.base pt)
   exact ⟨i, kw_lrApt_factor_of_range W F φ i hrange⟩
 
-noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
+private noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
   (kw_lrApt_schemeHom_factor W F φ).choose
 
-noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
     (𝒜 (kw_lrApt_chartIdx W F φ)) →ₐ[R] F :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose
 
-theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
 
-theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
+private theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
       (kw_lrChart_mkX_mem_one W i) 1 (mk₃ (X m : MvPolynomial (Fin 3) R))
       (kw_lrChart_mk_mem_of_isHomogeneous W 1 (X m) (isHomogeneous_X R m)) := by
   have h := kw_lrChart_dehom_isHomogeneous W i 1 (X m) (isHomogeneous_X R m)
   rw [kw_lrChart_dehom, aeval_X] at h; exact h
 
-theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
+private theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     HomogeneousLocalization.awayMap (projModelGradingCR W.toProjective)
         (kw_lrChart_mkX_mem_one W i)
         (mul_comm (mk₃ (X i : MvPolynomial (Fin 3) R)) (mk₃ (X j : _))) (gen j m)
@@ -257,7 +257,7 @@ theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by push_cast; ring⟩
 
-theorem kw_lrApt_chartEval_compat {i j : Fin 3}
+private theorem kw_lrApt_chartEval_compat {i j : Fin 3}
     {ψᵢ : (𝒜 i) →ₐ[R] F} {ψⱼ : (𝒜 j) →ₐ[R] F}
     (hfac_i : ∃ φ : SchemeHomOver (t_F) π,
       φ.1 = Spec.map (CommRingCat.ofHom ψᵢ.toRingHom) ≫ (coverE).f i ∧
@@ -325,14 +325,14 @@ p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain.W
 
 section Forward
 
-noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
+private noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
   kw_lrApt_chartEval W F (kw_lrApt_chartIdx W F φ) (kw_lrApt_chartHom W F φ)
 
-noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
     Projective.PointClass F :=
   ⟦kw_lrApt_toVec W F φ⟧
 
-theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (ψ : (𝒜 i) →ₐ[R] F)
     (hfac : φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i) :
     kw_lrApt_toPointClass W F φ = ⟦kw_lrApt_chartEval W F i ψ⟧ := by
@@ -351,7 +351,7 @@ p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain.W
 
 section Inverse
 
-theorem kw_lrApt_eq_of_equiv_of_apply_eq_one {P Q : Fin 3 → F} {i : Fin 3}
+private theorem kw_lrApt_eq_of_equiv_of_apply_eq_one {P Q : Fin 3 → F} {i : Fin 3}
     (heq : P ≈ Q) (hPi : P i = 1) (hQi : Q i = 1) : P = Q := by
   obtain ⟨u, hu⟩ := heq
   change u • Q = P at hu
@@ -362,7 +362,7 @@ theorem kw_lrApt_eq_of_equiv_of_apply_eq_one {P Q : Fin 3 → F} {i : Fin 3}
     exact h.trans hPi
   rw [← hu, hui, one_smul]
 
-theorem kw_lrApt_range_subset_of_gen_ne_zero {j : Fin 3} (ψ : (𝒜 j) →ₐ[R] F)
+private theorem kw_lrApt_range_subset_of_gen_ne_zero {j : Fin 3} (ψ : (𝒜 j) →ₐ[R] F)
     (i : Fin 3) (hij : ψ (gen j i) ≠ 0) :
     Set.range (Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (awayι₃ j))
       ⊆ Set.range (awayι₃ i) := by
@@ -399,7 +399,7 @@ theorem kw_lrApt_range_subset_of_gen_ne_zero {j : Fin 3} (ψ : (𝒜 j) →ₐ[R
   rw [hrefac]
   exact fun x hx => Set.range_comp_subset_range _ _ hx
 
-theorem kw_lrApt_toPointClass_injective :
+private theorem kw_lrApt_toPointClass_injective :
     Function.Injective (kw_lrApt_toPointClass W F) := by
   intro φ φ' h
   set i := kw_lrApt_chartIdx W F φ with hi
@@ -464,7 +464,7 @@ universe u
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-theorem kw_lrSixU_toE_over (i j : Fin 3) (l : Fin 3 ⊕ Fin 3) :
+private theorem kw_lrSixU_toE_over (i j : Fin 3) (l : Fin 3 ⊕ Fin 3) :
     kw_lrSixU_toE W i j l ≫ projModelStrCR W.toProjective
       = kw_lrSixU_locMap W i j l
           ≫ Spec.map (CommRingCat.ofHom (algebraMap R
@@ -519,7 +519,7 @@ local notation "ℬ" => ProjModelRingCR W.toProjective
 
 variable (i j k : Fin 3)
 
-theorem kw_lrT3d_away_val (k : Fin 3) (z : 𝒜 k) :
+private theorem kw_lrT3d_away_val (k : Fin 3) (z : 𝒜 k) :
     (kw_lrThirdChart_away W k z).val = kw_lrThirdChart_aux W k z := by
   let e := RingEquiv.ofLeftInverse
     (f := algebraMap (HomogeneousLocalization.Away (kw_lrComul_biGrading W)
@@ -529,7 +529,7 @@ theorem kw_lrT3d_away_val (k : Fin 3) (z : 𝒜 k) :
       kw_lrThirdChart_aux_range_subset W k ⟨z, rfl⟩⟩)).1 = kw_lrThirdChart_aux W k z
   rw [e.apply_symm_apply]
 
-theorem kw_lrT3d_tensor_mk (n : ℕ) (a : ℬ)
+private theorem kw_lrT3d_tensor_mk (n : ℕ) (a : ℬ)
     (ha : a ∈ projModelGradingCR W.toProjective (n • 1)) :
     kw_lrThirdChart_tensor W i j k
         (HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -547,7 +547,7 @@ theorem kw_lrT3d_tensor_mk (n : ℕ) (a : ℬ)
   simp only [map_pow]
   rfl
 
-theorem kw_lrT3d_tensor_comp_algebraMap :
+private theorem kw_lrT3d_tensor_comp_algebraMap :
     (kw_lrThirdChart_tensor W i j k).comp (algebraMap R (𝒜 k))
       = (algebraMap ((𝒜 i) ⊗[R] (𝒜 j))
             (Localization.Away (kw_lrThirdChart_u W i j k))).comp
@@ -569,13 +569,13 @@ theorem kw_lrT3d_tensor_comp_algebraMap :
       : Submonoid.powers (kw_lrThirdChart_u W i j k)) = 1 := Subtype.ext (pow_zero _)
   rw [h2, hden, Localization.mk_one_eq_algebraMap, RingHom.comp_apply]
 
-theorem kw_lrT3d_awayι_comp :
+private theorem kw_lrT3d_awayι_comp :
     Proj.awayι (projModelGradingCR W.toProjective) _ (kw_lrChart_mkX_mem_one W k) one_pos
         ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 k))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective k
 
-theorem kw_lrThird_toE₃_over :
+private theorem kw_lrThird_toE₃_over :
     kw_lrThird_toE₃ W i j k ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom
             (algebraMap ((𝒜 i) ⊗[R] (𝒜 j)) (Localization.Away (kw_lrThird_u₃ W i j k))))
@@ -661,14 +661,14 @@ abbrev kw_lrT3d_tV : kw_lrT3d_V W i j k l ⟶ Spec (CommRingCat.of R) :=
     ≫ kw_lrT3d_locMap W i j k
     ≫ Spec.map (CommRingCat.ofHom (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j))))
 
-theorem kw_lrT3d_fst_toE_over :
+private theorem kw_lrT3d_fst_toE_over :
     (pullback.fst (kw_lrT3d_locMap W i j k) (kw_lrSixU_locMap W i j l)
         ≫ kw_lrThird_toE₃ W i j k) ≫ π
       = kw_lrT3d_tV W i j k l := by
   rw [Category.assoc, kw_lrThird_toE₃_over]
   rfl
 
-theorem kw_lrT3d_snd_toE_over :
+private theorem kw_lrT3d_snd_toE_over :
     (pullback.snd (kw_lrT3d_locMap W i j k) (kw_lrSixU_locMap W i j l)
         ≫ kw_lrSixU_toE W i j l) ≫ π
       = kw_lrT3d_tV W i j k l := by
@@ -685,7 +685,7 @@ variable (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
 set_option quotPrecheck false in
 local notation "t_K" => kw_lrAptb_tF (R := R) K
 
-theorem kw_lrDcp_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (l : Fin 3 ⊕ Fin 3)
+private theorem kw_lrDcp_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (l : Fin 3 ⊕ Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l))) :
     (Spec.map (CommRingCat.ofHom
         (IsLocalization.Away.lift (kw_lrSixU W i j l)
@@ -716,7 +716,7 @@ variable (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
 set_option quotPrecheck false in
 local notation "t_K" => kw_lrAptb_tF (R := R) K
 
-theorem kw_lrT3d_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (k : Fin 3)
+private theorem kw_lrT3d_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (k : Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k))) :
     (Spec.map (CommRingCat.ofHom
         (IsLocalization.Away.lift (kw_lrThird_u₃ W i j k)
@@ -740,7 +740,7 @@ theorem kw_lrT3d_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) �
 end LiftOver3
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain.WeierstrassProjModel.Density"
 
-def KwLRSixUClassEqAddMap : Prop :=
+private def KwLRSixUClassEqAddMap : Prop :=
   ∀ (K : Type u) [Field K] [Algebra R K] (_hΔK : algebraMap R K W.Δ ≠ 0) (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (l : Fin 3 ⊕ Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l))),
@@ -754,7 +754,7 @@ def KwLRSixUClassEqAddMap : Prop :=
 
 section Compat
 
-def KwLRThirdClassEqAddMap : Prop :=
+private def KwLRThirdClassEqAddMap : Prop :=
   ∀ (K : Type u) [Field K] [Algebra R K] (_hΔK : algebraMap R K W.Δ ≠ 0) (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (k : Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k))),
@@ -766,7 +766,7 @@ def KwLRThirdClassEqAddMap : Prop :=
          kw_lrT3d_liftToE_over W K i j ψᵢ ψⱼ k hu⟩
       = (kw_lrApt_WF W K).addMap ⟦kw_lrApt_chartEval W K i ψᵢ⟧ ⟦kw_lrApt_chartEval W K j ψⱼ⟧
 
-theorem kw_lrT3d_eval (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
+private theorem kw_lrT3d_eval (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
     (f : (𝒜 i) ⊗[R] (𝒜 j))
     (ρl : Localization.Away f →+* K)
     (ha : Spec.map (CommRingCat.ofHom ρl)
@@ -813,7 +813,7 @@ theorem kw_lrT3d_eval (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
   · refine IsLocalization.ringHom_ext (Submonoid.powers f) ?_
     rw [IsLocalization.Away.lift_comp, hprod]
 
-theorem kw_lrT3d_generic_agree (hclass₃ : KwLRThirdClassEqAddMap W)
+private theorem kw_lrT3d_generic_agree (hclass₃ : KwLRThirdClassEqAddMap W)
     (hclass : KwLRSixUClassEqAddMap W)
     (K : Type u) [Field K] [Algebra R K] (hΔK : algebraMap R K W.Δ ≠ 0)
     (i j k : Fin 3) (l : Fin 3 ⊕ Fin 3)
@@ -866,7 +866,7 @@ variable [IsDomain R] [IsNoetherianRing R]
 
 set_option maxHeartbeats 25600000 in
 
-theorem kw_lrT3d_compat (hsm : Smooth π) (hgi : GeometricallyIntegral π)
+private theorem kw_lrT3d_compat (hsm : Smooth π) (hgi : GeometricallyIntegral π)
     (hΔ : IsUnit W.Δ) (hclass₃ : KwLRThirdClassEqAddMap W) (hclass : KwLRSixUClassEqAddMap W)
     (i j k : Fin 3) (l : Fin 3 ⊕ Fin 3) :
     pullback.fst (kw_lrT3d_locMap W i j k) (kw_lrSixU_locMap W i j l)
@@ -940,7 +940,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-theorem kw_lrT3d_sixU_classEqAddMap (W : WeierstrassCurve R) : KwLRSixUClassEqAddMap W := by
+private theorem kw_lrT3d_sixU_classEqAddMap (W : WeierstrassCurve R) : KwLRSixUClassEqAddMap W := by
   intro K _ _ hΔK i j ψᵢ ψⱼ l hu
   obtain ⟨k, ψₖ, hfac⟩ :=
     kw_lrApt_schemeHom_factor W K ⟨_, kw_lrDcp_liftToE_over W K i j ψᵢ ψⱼ l hu⟩
@@ -948,7 +948,7 @@ theorem kw_lrT3d_sixU_classEqAddMap (W : WeierstrassCurve R) : KwLRSixUClassEqAd
   exact WeierstrassProjModel.kw_a2_sixU_class_eq_addMap_of_delta_ne_zero W K hΔK i j ψᵢ ψⱼ l hu
     k ψₖ hfac
 
-theorem kw_lrT3d_third_classEqAddMap (W : WeierstrassCurve R) : KwLRThirdClassEqAddMap W := by
+private theorem kw_lrT3d_third_classEqAddMap (W : WeierstrassCurve R) : KwLRThirdClassEqAddMap W := by
   intro K _ _ hΔK i j ψᵢ ψⱼ k hu
   obtain ⟨k', ψₖ, hfac⟩ :=
     kw_lrApt_schemeHom_factor W K ⟨_, kw_lrT3d_liftToE_over W K i j ψᵢ ψⱼ k hu⟩

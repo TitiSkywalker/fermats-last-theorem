@@ -1075,7 +1075,7 @@ namespace XCL6
 variable (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
   (w : IsDedekindDomain.HeightOneSpectrum (𝓞 F))
 
-theorem isDiscreteValuationRing : IsDiscreteValuationRing ↥(w.valuation F).valuationSubring :=
+private theorem isDiscreteValuationRing : IsDiscreteValuationRing ↥(w.valuation F).valuationSubring :=
   (w.valuation F).valuationSubring_isDiscreteValuationRing
 
 theorem faithfulSMul_decomp_valuationSubring :

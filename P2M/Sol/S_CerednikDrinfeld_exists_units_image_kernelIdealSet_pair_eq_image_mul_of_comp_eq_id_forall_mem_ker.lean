@@ -217,7 +217,7 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 
 variable (Λ : Submodule ℤ ℍ[ℚ, a, b])
 
-def place (p : ℕ) (hp : p.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
+private def place (p : ℕ) (hp : p.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
   (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp⟩
 
 end Adelic

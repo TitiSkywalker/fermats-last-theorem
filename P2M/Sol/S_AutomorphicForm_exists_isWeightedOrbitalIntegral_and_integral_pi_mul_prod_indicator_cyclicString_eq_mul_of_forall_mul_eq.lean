@@ -533,7 +533,7 @@ variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
 local notation "Kv" => HeightOneSpectrum.adicCompletion K v
 
-theorem borelSpace_centralizer' (γ : GL (Fin 2) Kv) : BorelSpace (localCentralizer K v γ) := ⟨rfl⟩
+private theorem borelSpace_centralizer' (γ : GL (Fin 2) Kv) : BorelSpace (localCentralizer K v γ) := ⟨rfl⟩
 
 attribute [local instance] borelSpace_centralizer'
 

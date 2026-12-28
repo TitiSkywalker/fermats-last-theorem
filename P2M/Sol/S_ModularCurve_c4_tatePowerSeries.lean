@@ -19,7 +19,7 @@ namespace ModularCurve
 p2m_export "ModularCurve" "tateB twelve_mul_tateB tateA4 tateA6 eisenstein6 coeff_tateA4 coeff_tateA6 coeff_zero_tateA4 coeff_zero_tateA6 constantCoeff_tateA4 constantCoeff_tateA6 coeff_one_tateA4 coeff_one_tateA6 tatePowerSeries tatePowerSeries_a₁ tatePowerSeries_a₂ tatePowerSeries_a₃ tatePowerSeries_a₄ tatePowerSeries_a₆ laurentOfInt laurentOfInt_apply tateLaurent eisenstein4 ofPowerSeries_coeff_of_neg coeffMap coeffMap_coeff coeffEmb"
 p2m_open "ModularCurve"
 
-theorem Δ_tatePowerSeries_eq :
+private theorem Δ_tatePowerSeries_eq :
     tatePowerSeries.Δ =
       -tateA6 + tateA4 ^ 2 - PowerSeries.C 64 * tateA4 ^ 3 - PowerSeries.C 432 * tateA6 ^ 2
         + PowerSeries.C 72 * (tateA4 * tateA6) := by
@@ -31,13 +31,13 @@ theorem Δ_tatePowerSeries_eq :
     tatePowerSeries_a₄, tatePowerSeries_a₆]
   ring
 
-theorem constantCoeff_Δ_tatePowerSeries :
+private theorem constantCoeff_Δ_tatePowerSeries :
     PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
   rw [Δ_tatePowerSeries_eq]
   simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
   ring
 
-theorem coeff_one_Δ_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.Δ = 1 := by
+private theorem coeff_one_Δ_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.Δ = 1 := by
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +
         PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
@@ -73,7 +73,7 @@ theorem c₄_tatePowerSeries_eq_one_sub :
     tatePowerSeries_a₂, tatePowerSeries_a₃, tatePowerSeries_a₄]
   ring
 
-theorem c₆_tatePowerSeries_eq :
+private theorem c₆_tatePowerSeries_eq :
     tatePowerSeries.c₆ = -1 + PowerSeries.C 72 * tateA4 - PowerSeries.C 864 * tateA6 := by
   rw [show (PowerSeries.C (72 : ℤ)) = (72 : PowerSeries ℤ) from map_ofNat _ 72,
     show (PowerSeries.C (864 : ℤ)) = (864 : PowerSeries ℤ) from map_ofNat _ 864]
@@ -95,7 +95,7 @@ theorem c₄_tatePowerSeries : tatePowerSeries.c₄ = eisenstein4 := by
       Finset.sum_congr rfl fun d _ => by ring]
     ring
 
-theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
+private theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
   rw [c₆_tatePowerSeries_eq]
   ext n
   rw [map_neg, eisenstein6, PowerSeries.coeff_mk, map_sub, map_add, map_neg,
@@ -117,7 +117,7 @@ theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
       ring
     linarith [hSb, hE6]
 
-theorem isUnit_Δ_tateLaurent (K : Type*) [CommRing K] : IsUnit (tateLaurent K).Δ :=
+private theorem isUnit_Δ_tateLaurent (K : Type*) [CommRing K] : IsUnit (tateLaurent K).Δ :=
   (tateLaurent K).isUnit_Δ
 
 private theorem map_coeffMap_tateLaurent (K : Type*) [CommRing K] (K' : Type*) [CommRing K']

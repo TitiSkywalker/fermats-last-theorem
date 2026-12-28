@@ -25,7 +25,7 @@ theorem AlgHom.sub_dvd_sub_of_mem_adjoin_singleton {A R : Type*} [CommSemiring A
   rw [← Polynomial.aeval_algHom_apply]
   exact Polynomial.sub_dvd_aeval_sub _ _ _
 
-theorem AlgHom.sub_dvd_sub_of_adjoin_singleton_eq_top {A R : Type*} [CommSemiring A]
+private theorem AlgHom.sub_dvd_sub_of_adjoin_singleton_eq_top {A R : Type*} [CommSemiring A]
     [CommRing R] [Algebra A R] (σ : R →ₐ[A] R) {x : R} (hx : Algebra.adjoin A {x} = ⊤)
     (r : R) : σ x - x ∣ σ r - r :=
   σ.sub_dvd_sub_of_mem_adjoin_singleton (by rw [hx]; exact Algebra.mem_top)

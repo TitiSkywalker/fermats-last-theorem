@@ -213,7 +213,7 @@ noncomputable def toIntegers (R : RegularProlongation A F Fbar) : A →+* R.inte
   map_zero' := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
 
-theorem coe_toIntegers (R : RegularProlongation A F Fbar) (a : A) : ((toIntegers R a : R.integers) : F) = algebraMap L F a := rfl
+private theorem coe_toIntegers (R : RegularProlongation A F Fbar) (a : A) : ((toIntegers R a : R.integers) : F) = algebraMap L F a := rfl
 
 theorem residue_toIntegers (R : RegularProlongation A F Fbar) (a : A) :
     R.residue (toIntegers R a) = algebraMap (ResidueField A) Fbar (IsLocalRing.residue A a) :=

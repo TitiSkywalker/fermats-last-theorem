@@ -128,7 +128,7 @@ def G : OModulePresheaf π where
   res_refl U := LinearMap.ext fun t => Subtype.ext (funext fun W => rfl)
   res_comp h h' := LinearMap.ext fun t => Subtype.ext (funext fun W => rfl)
 
-theorem G_obj (U : V.Opens) : D.G.obj U = ↥(D.fam U) := rfl
+private theorem G_obj (U : V.Opens) : D.G.obj U = ↥(D.fam U) := rfl
 
 theorem G_res_coe {U U' : V.Opens} (h : U ≤ U') (t : D.G.obj U') (W : Mem (B := B) U) :
     (D.G.res h t).1 W = t.1 ⟨W.1, W.2.trans h⟩ := rfl
@@ -193,7 +193,7 @@ def resO (O : V.Opens) {W W' : Mem (B := B) O} (h : W'.1.1.1 ≤ W.1.1.1) : D.MO
     show D.res h ((toMem O W).hom a • (show D.M W.1 from x)) = (toMem O W').hom a • D.res h _
     rw [D.res_smul, map_toMem]
 
-theorem resO_apply (O : V.Opens) {W W' : Mem (B := B) O} (h : W'.1.1.1 ≤ W.1.1.1) (x : D.MO O W) :
+private theorem resO_apply (O : V.Opens) {W W' : Mem (B := B) O} (h : W'.1.1.1 ≤ W.1.1.1) (x : D.MO O W) :
     D.resO O h x = (show D.MO O W' from D.res h (show D.M W.1 from x)) := rfl
 
 theorem resO_resO (O : V.Opens) {W W' W'' : Mem (B := B) O} (h : W'.1.1.1 ≤ W.1.1.1) (h' : W''.1.1.1 ≤ W'.1.1.1)

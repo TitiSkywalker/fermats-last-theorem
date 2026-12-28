@@ -30,7 +30,7 @@ noncomputable def vcAddEquiv (γ : VariableChange k) (W : WeierstrassCurve k) :
   AddEquiv.mk' (Point.variableChangeEquiv γ W.toAffine).symm
     (fun P Q => Point.vcInvFun_add γ W.toAffine P Q)
 
-theorem vcAddEquiv_apply (γ : VariableChange k) (W : WeierstrassCurve k) (P : W.toAffine.Point) :
+private theorem vcAddEquiv_apply (γ : VariableChange k) (W : WeierstrassCurve k) (P : W.toAffine.Point) :
     vcAddEquiv γ W P = Point.vcInvFun γ W.toAffine P := rfl
 
 noncomputable def vcHom (γ : VariableChange k) (W : WeierstrassCurve k) :

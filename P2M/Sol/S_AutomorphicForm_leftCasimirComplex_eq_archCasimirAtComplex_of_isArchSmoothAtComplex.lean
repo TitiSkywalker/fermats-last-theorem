@@ -467,7 +467,7 @@ def cf (M : GL (Fin 2) ℂ) (d e : ArchDir) : ℂ :=
   | .E => (AdM M (archDirMatrixComplex d.toComplex)) 0 1
   | .Fm => (AdM M (archDirMatrixComplex d.toComplex)) 1 0
 
-def cr (M : GL (Fin 2) ℂ) (d : ArchDirComplex) (e : ArchDirComplex) : ℝ :=
+private def cr (M : GL (Fin 2) ℂ) (d : ArchDirComplex) (e : ArchDirComplex) : ℝ :=
   match e with
   | .H => ((AdM M (archDirMatrixComplex d)) 0 0).re
   | .iH => ((AdM M (archDirMatrixComplex d)) 0 0).im

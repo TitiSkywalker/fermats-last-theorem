@@ -41,7 +41,7 @@ omit [NeZero ℓ] in
 def taylorCoeff (f : ℂ → ℂ) (n : ℕ) : ℂ := ((n.factorial : ℂ))⁻¹ * iteratedDeriv n f 0
 
 omit [NeZero ℓ] in
-lemma taylorCoeff_zero (f : ℂ → ℂ) : taylorCoeff f 0 = f 0 := by
+private lemma taylorCoeff_zero (f : ℂ → ℂ) : taylorCoeff f 0 = f 0 := by
   simp [taylorCoeff]
 
 def bPS : PowerSeries ℂ := PowerSeries.mk (taylorCoeff (Φ ℓ))

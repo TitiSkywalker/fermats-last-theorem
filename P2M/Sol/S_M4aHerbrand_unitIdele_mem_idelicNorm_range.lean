@@ -673,10 +673,10 @@ open HerbrandPair LocalUnitsCohomology LocalUnitsCarrier
 variable {B : Type*} [AddCommGroup B] (σ : AddAut B) (n : ℕ) (ord : B →+ ℤ)
 variable (hσ : σ ^ n = 1)
 
-def FixedValuationSurjective : Prop :=
+private def FixedValuationSurjective : Prop :=
   ∀ k : ℤ, ∃ b ∈ (ofAddAut σ n hσ).derive.ker, ord b = k
 
-def UnitNormSurjective : Prop :=
+private def UnitNormSurjective : Prop :=
   ∀ b ∈ (ofAddAut σ n hσ).derive.ker, ord b = 0 → b ∈ (ofAddAut σ n hσ).norm.range
 
 variable {σ n ord}

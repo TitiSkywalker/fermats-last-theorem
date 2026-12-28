@@ -78,7 +78,7 @@ section Level
 
 variable (v : HeightOneSpectrum (𝓞 ℚ)) (b : ℕ)
 
-theorem idealBound_pow :
+private theorem idealBound_pow :
     NumberField.AdelicLevel.idealBound (𝓞 ℚ) (v.asIdeal ^ b) v = WithZero.exp (-(b : ℤ)) := by
   rw [NumberField.AdelicLevel.idealBound_of_ne_bot (pow_ne_zero _ v.ne_bot), Associates.mk_pow,
     Associates.count_pow (Associates.mk_ne_zero.mpr v.ne_bot) (Associates.irreducible_mk.mpr v.irreducible),

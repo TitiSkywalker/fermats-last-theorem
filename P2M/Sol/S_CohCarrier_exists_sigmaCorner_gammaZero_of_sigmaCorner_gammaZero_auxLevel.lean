@@ -220,7 +220,7 @@ noncomputable def tF0 (S : Finset ℕ) (M r : ℕ) [NeZero M] (𝒪 : Type) [Com
     ↥(D0 S M r 𝒪 c0).opSubalgebra :=
   ⟨CohCarrier.opFamily M ⊤ (↑(insert r S) : Set ℕ) 𝒪 g, Algebra.subset_adjoin ⟨g, rfl⟩⟩
 
-noncomputable def DT (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
+private noncomputable def DT (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
     (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) :
     CohCarrier.HeckeData 𝒪 (H1 L ⊤ 𝒪) (ResidueField 𝒪) where
   Gen := {g : CohCarrier.Gen L (↑S : Set ℕ) // ∀ (q : ℕ) (hq : q.Prime) (hqL : q ∣ L), g = CohCarrier.Gen.U q hq hqL → q ∣ M}

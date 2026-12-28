@@ -38,7 +38,7 @@ namespace RamHecke
 
 section Places
 
-def place (q : ℕ) (hq : q.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
+private def place (q : ℕ) (hq : q.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
   (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨q, hq⟩
 
 variable (q : ℕ) (hq : q.Prime)

@@ -157,7 +157,7 @@ def iotaHomeo : Kinf ≃ₜ MS := by
     ((InfiniteAdeleRing.ringEquiv_mixedSpace K).toAddMonoidHom.isOpenMap_of_sigmaCompact
       (InfiniteAdeleRing.ringEquiv_mixedSpace K).surjective (AdelicBox.continuous_ringEquiv_mixedSpace K))
 
-theorem iotaHomeo_apply (x : Kinf) : iotaHomeo K x = InfiniteAdeleRing.ringEquiv_mixedSpace K x := rfl
+private theorem iotaHomeo_apply (x : Kinf) : iotaHomeo K x = InfiniteAdeleRing.ringEquiv_mixedSpace K x := rfl
 
 theorem continuous_iota_symm : Continuous (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm := by
   have h : ⇑(InfiniteAdeleRing.ringEquiv_mixedSpace K).symm = ⇑(iotaHomeo K).symm := by

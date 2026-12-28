@@ -112,7 +112,7 @@ variable {R : Type} [CommRing R] {L : Type} [Field L] [Algebra R L]
   {H H₀ : Type} [CommRing H] [CommRing H₀] [Bialgebra R H] [Bialgebra R H₀]
   {M : Type*} [AddCommGroup M]
 
-noncomputable def pullbackHom (π : H →ₐc[R] H₀) (e : WithConv (H →ₐ[R] L) → M) (he : ∀ f g, e (f * g) = e f + e g) :
+private noncomputable def pullbackHom (π : H →ₐc[R] H₀) (e : WithConv (H →ₐ[R] L) → M) (he : ∀ f g, e (f * g) = e f + e g) :
     Additive (WithConv (H₀ →ₐ[R] L)) →+ M :=
   AddMonoidHom.mk'
     (fun x => e (WithConv.toConv ((WithConv.ofConv (Additive.toMul x)).comp (π : H →ₐ[R] H₀))))
@@ -120,7 +120,7 @@ noncomputable def pullbackHom (π : H →ₐc[R] H₀) (e : WithConv (H →ₐ[R
       try dsimp only
       rw [toMul_add, AlgHom.convMul_comp_bialgHom_distrib, WithConv.toConv_ofConv, he])
 
-theorem pullbackHom_apply (π : H →ₐc[R] H₀) (e : WithConv (H →ₐ[R] L) → M)
+private theorem pullbackHom_apply (π : H →ₐc[R] H₀) (e : WithConv (H →ₐ[R] L) → M)
     (he : ∀ f g, e (f * g) = e f + e g) (x : Additive (WithConv (H₀ →ₐ[R] L))) :
     pullbackHom π e he x = e (WithConv.toConv ((WithConv.ofConv (Additive.toMul x)).comp (π : H →ₐ[R] H₀))) :=
   rfl
@@ -163,7 +163,7 @@ noncomputable def antipodeAlgHom : A →ₐ[R] A :=
 
 variable {R A L}
 
-theorem antipodeAlgHom_apply (a : A) : antipodeAlgHom R A a = HopfAlgebra.antipode R a := rfl
+private theorem antipodeAlgHom_apply (a : A) : antipodeAlgHom R A a = HopfAlgebra.antipode R a := rfl
 
 theorem convMul_apply_eq_sum (f g : WithConv (A →ₐ[R] L)) {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr R a ι) :
     (f * g) a = ∑ i ∈ 𝓡.index, f (𝓡.left i) * g (𝓡.right i) := by

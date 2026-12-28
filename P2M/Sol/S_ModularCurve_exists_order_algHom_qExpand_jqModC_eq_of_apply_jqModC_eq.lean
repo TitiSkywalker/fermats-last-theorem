@@ -38,10 +38,10 @@ namespace CuspCountModC
 
 section Numerics
 
-def slotFinset (N : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
+private def slotFinset (N : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
   N.divisors.sigma fun a => (Finset.range (N / a)).filter fun b => Nat.gcd (Nat.gcd a b) (N / a) = 1
 
-theorem mem_slotFinset {N : ℕ} [NeZero N] (s : Σ _ : ℕ, ℕ) :
+private theorem mem_slotFinset {N : ℕ} [NeZero N] (s : Σ _ : ℕ, ℕ) :
     s ∈ slotFinset N ↔ s.1 ∣ N ∧ s.2 < N / s.1 ∧ Nat.gcd (Nat.gcd s.1 s.2) (N / s.1) = 1 := by
   cases s with
   | mk a b =>
@@ -158,7 +158,7 @@ theorem isIntegral_jqNModC : IsIntegral K⟮jqModC K⟯ (jqNModC K N) := by
   have h := IsIntegral.of_finite K⟮jqModC K⟯ (AdjoinSimple.gen K⟮jqModC K⟯ (jqNModC K N))
   rwa [isIntegral_iff, AdjoinSimple.coe_gen] at h
 
-theorem separable_minpoly (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
+private theorem separable_minpoly (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
     (minpoly K⟮jqModC K⟯ (jqNModC K N)).Separable := by
   have hζu : IsPrimitiveRoot ζ N := IsPrimitiveRoot.coe_units_iff.mp hζ
   rw [← Polynomial.separable_map ((qExpand K N).comp (algebraMap K⟮jqModC K⟯ (LaurentSeries K))),
@@ -204,7 +204,7 @@ theorem separable_minpoly (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
   subst this
   rfl
 
-theorem isSeparable_adjoin (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
+private theorem isSeparable_adjoin (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
     Algebra.IsSeparable K⟮jqModC K⟯ K⟮jqModC K⟯⟮jqNModC K N⟯ :=
   (isSeparable_adjoin_simple_iff_isSeparable _ _).2 (separable_minpoly K N ζ hζ)
 
@@ -223,7 +223,7 @@ def jTr : K⟮jqModC K⟯⟮jqNModC K N⟯ ≃+* modularFunctionFieldFullC K N w
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-theorem coe_jTr (x : K⟮jqModC K⟯⟮jqNModC K N⟯) :
+private theorem coe_jTr (x : K⟮jqModC K⟯⟮jqNModC K N⟯) :
     ((jTr K N x : modularFunctionFieldFullC K N) : LaurentSeries K) = x := by
   unfold jTr; rfl
 
@@ -231,22 +231,22 @@ def phiRF : RatFunc K →+* modularFunctionFieldFullC K N :=
   (jTr K N).toRingHom.comp
     ((algebraMap (K⟮jqModC K⟯) (K⟮jqModC K⟯⟮jqNModC K N⟯)).comp (sigmaA K).toRingEquiv.toRingHom)
 
-theorem phiRF_apply (x : RatFunc K) :
+private theorem phiRF_apply (x : RatFunc K) :
     phiRF K N x = jTr K N (algebraMap (K⟮jqModC K⟯) (K⟮jqModC K⟯⟮jqNModC K N⟯) (sigmaA K x)) :=
   rfl
 
 omit [NeZero (N : K)] in
-theorem coe_algebraMap_tower (y : K⟮jqModC K⟯) :
+private theorem coe_algebraMap_tower (y : K⟮jqModC K⟯) :
     ((algebraMap (K⟮jqModC K⟯) (K⟮jqModC K⟯⟮jqNModC K N⟯) y : K⟮jqModC K⟯⟮jqNModC K N⟯) :
       LaurentSeries K) = y := by
   rw [IntermediateField.coe_algebraMap_apply]
   rfl
 
-theorem coe_phiRF (x : RatFunc K) :
+private theorem coe_phiRF (x : RatFunc K) :
     ((phiRF K N x : modularFunctionFieldFullC K N) : LaurentSeries K) = (sigmaA K x : LaurentSeries K) := by
   rw [phiRF_apply, coe_jTr, coe_algebraMap_tower]
 
-theorem phiRF_algebraMap (k : K) :
+private theorem phiRF_algebraMap (k : K) :
     phiRF K N (algebraMap K (RatFunc K) k) = algebraMap K (modularFunctionFieldFullC K N) k := by
   apply Subtype.ext
   rw [coe_phiRF, AlgEquiv.commutes]
@@ -256,12 +256,12 @@ abbrev algRatFunc : Algebra (RatFunc K) (modularFunctionFieldFullC K N) := (phiR
 
 attribute [local instance] algRatFunc
 
-theorem isScalarTower_ratFunc : IsScalarTower K (RatFunc K) (modularFunctionFieldFullC K N) :=
+private theorem isScalarTower_ratFunc : IsScalarTower K (RatFunc K) (modularFunctionFieldFullC K N) :=
   IsScalarTower.of_algebraMap_eq fun k => (phiRF_algebraMap K N k).symm
 
 attribute [local instance] isScalarTower_ratFunc
 
-theorem he_compat :
+private theorem he_compat :
     (algebraMap (RatFunc K) (modularFunctionFieldFullC K N)).comp
         ((sigmaA K).symm.toRingEquiv : K⟮jqModC K⟯ ≃+* RatFunc K).toRingHom
       = (jTr K N).toRingHom.comp (algebraMap (K⟮jqModC K⟯) (K⟮jqModC K⟯⟮jqNModC K N⟯)) := by
@@ -270,7 +270,7 @@ theorem he_compat :
   show phiRF K N ((sigmaA K).symm y) = jTr K N (algebraMap _ _ y)
   rw [phiRF_apply, AlgEquiv.apply_symm_apply]
 
-theorem finite_ratFunc : Module.Finite (RatFunc K) (modularFunctionFieldFullC K N) := by
+private theorem finite_ratFunc : Module.Finite (RatFunc K) (modularFunctionFieldFullC K N) := by
   haveI : FiniteDimensional (K⟮jqModC K⟯) (K⟮jqModC K⟯⟮jqNModC K N⟯) :=
     Module.finite_of_finrank_pos
       (by rw [finrank_adjoin_jqNModC K N]; exact dedekindPsi_pos N (NeZero.ne N))
@@ -279,7 +279,7 @@ theorem finite_ratFunc : Module.Finite (RatFunc K) (modularFunctionFieldFullC K 
 
 attribute [local instance] finite_ratFunc
 
-theorem isSeparable_ratFunc (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
+private theorem isSeparable_ratFunc (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) :
     Algebra.IsSeparable (RatFunc K) (modularFunctionFieldFullC K N) := by
   haveI := isSeparable_adjoin K N ζ hζ
   exact Algebra.IsSeparable.of_equiv_equiv

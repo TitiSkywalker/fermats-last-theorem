@@ -182,7 +182,7 @@ theorem map_mem_pSub (f : ℛ →+* ℛ') {z : Localization.Away (p : ℛ)} (hz 
     map p f z ∈ pSub p ℛ' :=
   map_mem_powSub p f hz
 
-theorem map_id (z : Localization.Away (p : ℛ)) : map p (RingHom.id ℛ) z = z := by
+private theorem map_id (z : Localization.Away (p : ℛ)) : map p (RingHom.id ℛ) z = z := by
   obtain ⟨k, a, rfl⟩ := exists_eq_invPow_mul_algebraMap p z
   rw [map_mul, map_invPow, map_algebraMap, RingHom.id_apply]
 

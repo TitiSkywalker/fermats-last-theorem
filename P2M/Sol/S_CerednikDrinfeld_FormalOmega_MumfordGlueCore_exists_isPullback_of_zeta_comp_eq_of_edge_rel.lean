@@ -137,10 +137,10 @@ variable (N : Subgroup (PGL(2, K₀))) (M : MumfordGlueCore 𝒪 π K₀ r g₁ 
 
 section Wrev
 
-def swapO : Matrix.GeneralLinearGroup (Fin 2) 𝒪 :=
+private def swapO : Matrix.GeneralLinearGroup (Fin 2) 𝒪 :=
   ⟨!![0, 1; 1, 0], !![0, 1; 1, 0], by ext i j; fin_cases i <;> fin_cases j <;> simp, by ext i j; fin_cases i <;> fin_cases j <;> simp⟩
 
-def swap : Matrix.GeneralLinearGroup (Fin 2) K₀ := Matrix.GeneralLinearGroup.map (algebraMap 𝒪 K₀) (swapO 𝒪)
+private def swap : Matrix.GeneralLinearGroup (Fin 2) K₀ := Matrix.GeneralLinearGroup.map (algebraMap 𝒪 K₀) (swapO 𝒪)
 
 end Wrev
 

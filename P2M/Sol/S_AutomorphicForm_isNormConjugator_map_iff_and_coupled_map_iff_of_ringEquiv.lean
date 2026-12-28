@@ -85,7 +85,7 @@ def glEquiv (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) : GL (
   Units.mapContinuousMulEquiv (matEquiv e he he')
 
 omit [IsTopologicalRing R] [IsTopologicalRing S] in
-theorem glEquiv_apply (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) (g : GL (Fin 2) R) :
+private theorem glEquiv_apply (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) (g : GL (Fin 2) R) :
     glEquiv e he he' g = Matrix.GeneralLinearGroup.map e.toRingHom g := by
   ext i j
   rfl

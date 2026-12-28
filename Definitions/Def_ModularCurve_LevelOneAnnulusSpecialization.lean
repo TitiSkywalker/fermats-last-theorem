@@ -59,7 +59,7 @@ def endSlopeFst (a : TwistVector (k := k) W) (w : Place k (modularFunctionFieldC
 def endSlopeSnd (a : TwistVector (k := k) W) (w : Place k (modularFunctionFieldC k 1)) : ℤ :=
   dat.chainVal a w (dat.width w - 1) - dat.chainVal a w (dat.width w)
 
-def IsNodeAnnulusPlace (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : Prop :=
+private def IsNodeAnnulusPlace (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : Prop :=
   P.reduceFst V ∈ W ∧
     (∀ σ ∈ A.inertiaSubgroupIn ℚ, arithmeticGalois (modularFunctionFieldFull (1 * q)) σ • V = V) ∧
     0 < dat.depth V ∧ dat.depth V < dat.width (P.reduceFst V)

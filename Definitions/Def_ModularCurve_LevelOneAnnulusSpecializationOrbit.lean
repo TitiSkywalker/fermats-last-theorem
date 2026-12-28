@@ -48,7 +48,7 @@ variable {W : Finset (Place k (modularFunctionFieldC k 1))} (dat : R.AnnulusDatu
 
 namespace AnnulusDatumQ
 
-def ofAnnulusDatum (dat₀ : R.AnnulusDatum W) : R.AnnulusDatumQ W where
+private def ofAnnulusDatum (dat₀ : R.AnnulusDatum W) : R.AnnulusDatumQ W where
   K := dat₀.K
   coord := dat₀.coord
   width := dat₀.width

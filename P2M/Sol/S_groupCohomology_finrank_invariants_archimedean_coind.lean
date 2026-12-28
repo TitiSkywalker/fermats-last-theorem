@@ -38,12 +38,12 @@ local instance CycBaseMackeyInf.normalQbar : Normal ℚ (AlgebraicClosure ℚ) :
 
 namespace CycBaseMackeyInf
 
-theorem finite_quotient_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
+private theorem finite_quotient_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
     [FiniteDimensional ℚ E] :
     Finite ((AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) ⧸ E.fixingSubgroup) :=
   Subgroup.quotient_finite_of_isOpen _ (IntermediateField.fixingSubgroup_isOpen E)
 
-theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
+private theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
     [FiniteDimensional ℚ E] : E.fixingSubgroup.FiniteIndex :=
   haveI := finite_quotient_fixingSubgroup E
   Subgroup.finiteIndex_of_finite_quotient

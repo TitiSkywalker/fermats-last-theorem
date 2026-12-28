@@ -28,12 +28,12 @@ local notation "GF" => GL (Fin 2) (v.adicCompletion K)
 
 attribute [local instance 9999] Algebra.toModule
 
-theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
-theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -58,7 +58,7 @@ def Pset : Set G :=
 
 attribute [local instance] measurableSpace_GL
 
-theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
+private theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
 
 attribute [local instance] borelSpace_GL
 
@@ -70,11 +70,11 @@ variable {a b : v.adicCompletion K} {γ : GL (Fin 2) (v.adicCompletion K)}
 
 local notation "T" => AutomorphicForm.localCentralizer K v γ
 
-theorem t2Space_GF : T2Space GF := by
+private theorem t2Space_GF : T2Space GF := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) F) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → F))
   exact Units.isEmbedding_embedProduct.t2Space
 
-theorem secondCountableTopology_GF : SecondCountableTopology GF := by
+private theorem secondCountableTopology_GF : SecondCountableTopology GF := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) F) :=
     inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → F))
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) F)ᵐᵒᵖ :=
@@ -84,16 +84,16 @@ theorem secondCountableTopology_GF : SecondCountableTopology GF := by
 attribute [local instance] t2Space_GF secondCountableTopology_GF
   AutomorphicForm.locallyCompactSpace_localGL AutomorphicForm.localCentralizerBorel
 
-theorem borelSpace_T : @BorelSpace T _ (AutomorphicForm.localCentralizerBorel K v γ) :=
+private theorem borelSpace_T : @BorelSpace T _ (AutomorphicForm.localCentralizerBorel K v γ) :=
   @BorelSpace.mk _ _ (AutomorphicForm.localCentralizerBorel K v γ) rfl
 
-theorem isClosed_T : IsClosed ((AutomorphicForm.localCentralizer K v γ : Subgroup GF) : Set GF) :=
+private theorem isClosed_T : IsClosed ((AutomorphicForm.localCentralizer K v γ : Subgroup GF) : Set GF) :=
   Set.isClosed_centralizer _
 
-theorem locallyCompactSpace_T : LocallyCompactSpace T :=
+private theorem locallyCompactSpace_T : LocallyCompactSpace T :=
   (isClosed_T (γ := γ)).isClosedEmbedding_subtypeVal.locallyCompactSpace
 
-theorem secondCountableTopology_T : SecondCountableTopology T :=
+private theorem secondCountableTopology_T : SecondCountableTopology T :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
 attribute [local instance] borelSpace_T locallyCompactSpace_T secondCountableTopology_T

@@ -140,7 +140,7 @@ variable (ρ : Representation k G V) (a : V →ₗ[k] V)
 variable {K : Subgroup G} {K' : Subgroup G'} (φ : K →* G) (φ' : K' →* G') (j : G' →* G)
 variable (hK : ∀ x : G', x ∈ K' ↔ j x ∈ K)
 
-def betaQ (hK : ∀ x : G', x ∈ K' ↔ j x ∈ K) : RQ K' → RQ K :=
+private def betaQ (hK : ∀ x : G', x ∈ K' ↔ j x ∈ K) : RQ K' → RQ K :=
   Quotient.map' j fun x y h => by
     rw [QuotientGroup.rightRel_apply] at h ⊢
     rw [← map_inv, ← map_mul]
@@ -148,7 +148,7 @@ def betaQ (hK : ∀ x : G', x ∈ K' ↔ j x ∈ K) : RQ K' → RQ K :=
 
 variable (β : RQ K' ≃ RQ K) (hβ : ∀ q, β q = betaQ j hK q)
 
-noncomputable def Transversal.push (T' : Transversal K') : Transversal K where
+private noncomputable def Transversal.push (T' : Transversal K') : Transversal K where
   R Q := j (T'.R (β.symm Q))
   hR Q := by
     have : (Quotient.mk'' (j (T'.R (β.symm Q))) : RQ K) = betaQ j hK (Quotient.mk'' (T'.R (β.symm Q))) := rfl

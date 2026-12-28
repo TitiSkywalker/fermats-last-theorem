@@ -38,14 +38,14 @@ p2m_open "HahnSeries"
 
 variable {K : Type*} [Field K]
 
-theorem algebraMap_eq_C' (a : K) : algebraMap K (HahnSeries ℚ K) a = C a := by
+private theorem algebraMap_eq_C' (a : K) : algebraMap K (HahnSeries ℚ K) a = C a := by
   rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, ofPowerSeries_C]
 
-theorem C_mem_puiseuxRamSubfield {e : ℕ} (he : 0 < e) (a : K) :
+private theorem C_mem_puiseuxRamSubfield {e : ℕ} (he : 0 < e) (a : K) :
     (C a : HahnSeries ℚ K) ∈ puiseuxRamSubfield K he :=
   RingHom.mem_fieldRange.mpr ⟨C a, embDomainRingHom_C⟩
 
-theorem single_one_mem_puiseuxRamSubfield {e : ℕ} (he : 0 < e) (c : K) :
+private theorem single_one_mem_puiseuxRamSubfield {e : ℕ} (he : 0 < e) (c : K) :
     single (1 : ℚ) c ∈ puiseuxRamSubfield K he := by
   refine RingHom.mem_fieldRange.mpr ⟨single (e : ℤ) c, ?_⟩
   change embDomain _ (single (e : ℤ) c) = single (1 : ℚ) c
@@ -253,7 +253,7 @@ p2m_open "HahnSeries"
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-theorem algebraMap_eq_C_algebraMap (k : K) :
+private theorem algebraMap_eq_C_algebraMap (k : K) :
     algebraMap K (HahnSeries ℚ L) k = C (algebraMap K L k) := by
   rw [HahnSeries.algebraMap_apply',
     show algebraMap K (PowerSeries L) k = PowerSeries.C (algebraMap K L k) from
@@ -262,7 +262,7 @@ theorem algebraMap_eq_C_algebraMap (k : K) :
 
 omit [Algebra K L] in
 
-theorem eval₂_C_single_one_eq_ofPowerSeries (r : L[X]) :
+private theorem eval₂_C_single_one_eq_ofPowerSeries (r : L[X]) :
     r.eval₂ (C : L →+* HahnSeries ℚ L) (single (1 : ℚ) (1 : L)) = ofPowerSeries ℚ L (r : PowerSeries L) := by
   have h : (Polynomial.eval₂RingHom (C : L →+* HahnSeries ℚ L) (single (1 : ℚ) 1))
       = (ofPowerSeries ℚ L).comp (Polynomial.coeToPowerSeries.ringHom : L[X] →+* PowerSeries L) := by
@@ -275,7 +275,7 @@ theorem eval₂_C_single_one_eq_ofPowerSeries (r : L[X]) :
 
 omit [Algebra K L] in
 
-theorem eval₂_C_single_one_ne_zero_and_order_eq_one (q : L[X]) (h0 : q.coeff 0 = 0) (h1 : q.coeff 1 ≠ 0) :
+private theorem eval₂_C_single_one_ne_zero_and_order_eq_one (q : L[X]) (h0 : q.coeff 0 = 0) (h1 : q.coeff 1 ≠ 0) :
     q.eval₂ (C : L →+* HahnSeries ℚ L) (single (1 : ℚ) (1 : L)) ≠ 0 ∧
       (q.eval₂ (C : L →+* HahnSeries ℚ L) (single (1 : ℚ) (1 : L))).order = 1 := by
   have hq : q = q.divX * Polynomial.X := by
@@ -302,14 +302,14 @@ theorem eval₂_C_single_one_ne_zero_and_order_eq_one (q : L[X]) (h0 : q.coeff 0
   rw [hq, Polynomial.eval₂_mul, Polynomial.eval₂_X, hs']
   exact ⟨mul_ne_zero hsne ht, by rw [order_mul hsne ht, hord_s, order_single one_ne_zero, zero_add]⟩
 
-theorem eval₂_C_comp_add_single_eq_taylor (p : K[X]) (a : L) :
+private theorem eval₂_C_comp_add_single_eq_taylor (p : K[X]) (a : L) :
     p.eval₂ ((C : L →+* HahnSeries ℚ L).comp (algebraMap K L)) (C a + single (1 : ℚ) (1 : L))
       = (Polynomial.taylor a (p.map (algebraMap K L))).eval₂ (C : L →+* HahnSeries ℚ L)
           (single (1 : ℚ) (1 : L)) := by
   rw [← Polynomial.eval₂_map, Polynomial.taylor_apply, Polynomial.eval₂_comp, Polynomial.eval₂_add,
     Polynomial.eval₂_X, Polynomial.eval₂_C, add_comm]
 
-theorem eval₂_C_add_single_ne_zero_and_order_eq_one (p : K[X]) (a : L) (ha : Polynomial.aeval a p = 0)
+private theorem eval₂_C_add_single_ne_zero_and_order_eq_one (p : K[X]) (a : L) (ha : Polynomial.aeval a p = 0)
     (ha' : Polynomial.aeval a (Polynomial.derivative p) ≠ 0) :
     p.eval₂ ((C : L →+* HahnSeries ℚ L).comp (algebraMap K L)) (C a + single (1 : ℚ) (1 : L)) ≠ 0 ∧
       (p.eval₂ ((C : L →+* HahnSeries ℚ L).comp (algebraMap K L)) (C a + single (1 : ℚ) (1 : L))).order = 1 := by

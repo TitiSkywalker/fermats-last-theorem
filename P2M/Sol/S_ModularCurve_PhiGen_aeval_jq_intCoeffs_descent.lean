@@ -86,7 +86,7 @@ private theorem _root_.ModularCurve.PhiGen.TPoleOrderLE.qExpand {K : Type*} [Fie
 end TPoleOrderLE
 p2m_export "ModularCurve.PhiGen" "TPoleOrderLE.qExpand"
 
-theorem tPoleOrderLE_of_jSimplePole {K : Type*} [Field K] (J : LaurentSeries K)
+private theorem tPoleOrderLE_of_jSimplePole {K : Type*} [Field K] (J : LaurentSeries K)
     (hJ : JSimplePole J) : TPoleOrderLE J 1 := by
   intro m hm
   exact hJ m (by push_cast at hm; omega)
@@ -108,7 +108,7 @@ private theorem sum_conjPoleBound (ℓ : ℕ) :
   simp only [conjPoleBound_succ]
   simp
 
-theorem tPoleOrderLE_conj_zero {K : Type*} [Field K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)]
+private theorem tPoleOrderLE_conj_zero {K : Type*} [Field K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)]
     {J : LaurentSeries K} {conj : Fin (ℓ + 1) → LaurentSeries K}
     (hconj0 : conj 0 = qExpand K (ℓ * ℓ) J) (hJ : JSimplePole J) :
     TPoleOrderLE (conj 0) (ℓ * ℓ) := by
@@ -116,7 +116,7 @@ theorem tPoleOrderLE_conj_zero {K : Type*} [Field K] {ℓ : ℕ} [hℓ : Fact (N
   have h := (tPoleOrderLE_of_jSimplePole J hJ).qExpand (ℓ * ℓ)
   simpa using h
 
-theorem tPoleOrderLE_conj_succ {K : Type*} [Field K] {ℓ : ℕ} {ζ : Kˣ}
+private theorem tPoleOrderLE_conj_succ {K : Type*} [Field K] {ℓ : ℕ} {ζ : Kˣ}
     {J : LaurentSeries K} {conj : Fin (ℓ + 1) → LaurentSeries K}
     (hconjS : ∀ b : Fin ℓ, conj b.succ = ModularCurve.qTwist (ζ ^ (b : ℕ)) J)
     (hJ : JSimplePole J) (b : Fin ℓ) : TPoleOrderLE (conj b.succ) 1 := by

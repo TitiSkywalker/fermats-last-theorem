@@ -233,7 +233,7 @@ def psi (p : ℕ) (hp : p.Prime) (hcomm : HeckeOperatorsCommuteBar N)
       uniformization_heckeEvalBar N hcomm u hu t _ _ (u_psiAdd N p hp u hinj htors l),
       map_smul]
 
-theorem psi_apply (p : ℕ) (hp : p.Prime) (hcomm : HeckeOperatorsCommuteBar N)
+private theorem psi_apply (p : ℕ) (hp : p.Prime) (hcomm : HeckeOperatorsCommuteBar N)
     (hst : PeriodLatticeHeckeStable N) (u : JZero N →+ (D N ⧸ periodLattice N))
     (hinj : Function.Injective u) (htors : ∀ y, IsOfFinAddOrder y → y ∈ u.range)
     (hu : ∀ (ℓ : Nat.Primes) (x : JZero N) (φ : D N),

@@ -466,7 +466,7 @@ local notation "𝓞v" => HeightOneSpectrum.adicCompletionIntegers ℚ v
 local notation "M₂" => Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ v)
 local notation "ϖ" => (((pr v : ℕ) : HeightOneSpectrum.adicCompletion ℚ v))
 
-def E01 : M₂ := !![0, 1; 0, 0]
+private def E01 : M₂ := !![0, 1; 0, 0]
 
 end Eichler
 

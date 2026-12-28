@@ -301,7 +301,7 @@ variable (R : Type) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
 theorem borelSpace_GL : BorelSpace (GL (Fin 2) R) := ⟨rfl⟩
 
-theorem borelSpace_centralizer (γ : GL (Fin 2) R) :
+private theorem borelSpace_centralizer (γ : GL (Fin 2) R) :
     BorelSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) R))) := ⟨rfl⟩
 
 theorem t2Space_GL [T2Space R] : T2Space (GL (Fin 2) R) := by
@@ -337,9 +337,9 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 theorem borelSpace_twistedCentralizer (δ : GL (Fin 2) (L ⊗[K] A)) :
     BorelSpace (twistedCentralizer K L A σ δ) := ⟨rfl⟩
 
-theorem t2Space_tensor' [T2Space A] : T2Space (L ⊗[K] A) := t2Space_tensor K L A
+private theorem t2Space_tensor' [T2Space A] : T2Space (L ⊗[K] A) := t2Space_tensor K L A
 
-theorem locallyCompactSpace_tensor' [T2Space A] [LocallyCompactSpace A] : LocallyCompactSpace (L ⊗[K] A) :=
+private theorem locallyCompactSpace_tensor' [T2Space A] [LocallyCompactSpace A] : LocallyCompactSpace (L ⊗[K] A) :=
   locallyCompactSpace_tensor K L A
 
 end TensorTopology

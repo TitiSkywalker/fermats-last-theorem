@@ -105,7 +105,7 @@ p2m_export "ModularCurve" "qExpand qExpand_coeff_mul qExpand_coeff_of_not_dvd qE
 namespace W1
 p2m_open "ModularCurve~coeffEmb_qExpand"
 
-theorem jqNModC_congr {L : Type*} [Field L] [Algebra ℚ L] {n m : ℕ} [NeZero n] [NeZero m]
+private theorem jqNModC_congr {L : Type*} [Field L] [Algebra ℚ L] {n m : ℕ} [NeZero n] [NeZero m]
     (h : n = m) : jqNModC L n = jqNModC L m := by
   subst h
   rfl

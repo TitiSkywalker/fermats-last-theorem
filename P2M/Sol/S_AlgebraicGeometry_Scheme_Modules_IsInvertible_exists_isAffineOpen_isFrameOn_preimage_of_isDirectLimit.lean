@@ -72,7 +72,7 @@ noncomputable def isColimitRingCocone : IsColimit (ringCocone φ g hR.compatibil
 
 noncomputable def specCone : Cone (specDiag φ) := Scheme.Spec.mapCone (ringCocone φ g hR.compatibility).op
 
-theorem specCone_pt : (specCone φ g hR).pt = Spec (CommRingCat.of R) := rfl
+private theorem specCone_pt : (specCone φ g hR).pt = Spec (CommRingCat.of R) := rfl
 
 noncomputable def isLimitSpecCone : IsLimit (specCone φ g hR) :=
   haveI : PreservesLimitsOfSize.{u, u} Scheme.Spec.{u} := ΓSpec.adjunction.rightAdjoint_preservesLimits

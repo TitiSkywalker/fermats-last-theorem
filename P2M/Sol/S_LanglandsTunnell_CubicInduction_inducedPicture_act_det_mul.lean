@@ -44,7 +44,7 @@ theorem pdX (i j a b : Fin 3) :
   simp only [Prod.mk.injEq]
 
 theorem lt01 : (0 : Fin 3) < 1 := by decide
-theorem lt02 : (0 : Fin 3) < 2 := by decide
+private theorem lt02 : (0 : Fin 3) < 2 := by decide
 theorem lt12 : (1 : Fin 3) < 2 := by decide
 theorem nlt10 : ¬ (1 : Fin 3) < 0 := by decide
 theorem nlt20 : ¬ (2 : Fin 3) < 0 := by decide

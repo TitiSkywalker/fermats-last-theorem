@@ -518,13 +518,13 @@ section TensorBridge
 
 open Algebra.TensorProduct
 
-noncomputable def kw_lrComul_incL : (ℬ) →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
+private noncomputable def kw_lrComul_incL : (ℬ) →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
   Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := ℬ) (B := ℬ)
 
-noncomputable def kw_lrComul_incR : (ℬ) →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
+private noncomputable def kw_lrComul_incR : (ℬ) →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
   Algebra.TensorProduct.includeRight (R := R) (A := ℬ) (B := ℬ)
 
-noncomputable def kw_lrComul_tensorProj : P₆ →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
+private noncomputable def kw_lrComul_tensorProj : P₆ →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
   aeval (Sum.elim
     (fun i => kw_lrComul_incL W
       (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal (X i)))

@@ -99,7 +99,7 @@ theorem isFrameOn_app_of_iso {N : X.Modules} (φ : M ≅ N) {U V : X.Opens} {s :
   rw [this]
   exact hb.comp (h hWU hWV)
 
-theorem unitSection_eq_toUnitSection (U : X.Opens) :
+private theorem unitSection_eq_toUnitSection (U : X.Opens) :
     Scheme.Modules.unitSection U = Scheme.Modules.toUnitSection U 1 := rfl
 
 theorem eq_zero_or_support_zeroSchemeIdeal_eq_empty {Y : Scheme.{u}} {N : Y.Modules}

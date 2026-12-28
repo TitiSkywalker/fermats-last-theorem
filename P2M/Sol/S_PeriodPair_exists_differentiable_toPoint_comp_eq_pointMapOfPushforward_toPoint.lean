@@ -92,7 +92,7 @@ def IsFinitePlace.centre {v : AlgebraicCurve.Place F W.FunctionField} (hv : IsFi
     Ideal W.CoordinateRing :=
   (IsLocalRing.maximalIdeal v.toValuationSubring).comap hv.ringHom
 
-theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
+private theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
     (hv : IsFinitePlace v) : hv.centre.IsPrime :=
   Ideal.IsPrime.comap _
 

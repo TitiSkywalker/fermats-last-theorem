@@ -96,7 +96,7 @@ def resEquiv (hev : ev.comp (algebraMap k A) = RingHom.id k) (M : Type u) [AddCo
       | H a => rfl)
     (by apply LinearMap.ext; intro D; apply Subtype.ext; apply LinearMap.ext; intro a; rfl)
 
-theorem resEquiv_apply (hev : ev.comp (algebraMap k A) = RingHom.id k) (M : Type u) [AddCommGroup M] [Module k M] (D : ↥(PointDerivations k A ev M)) :
+private theorem resEquiv_apply (hev : ev.comp (algebraMap k A) = RingHom.id k) (M : Type u) [AddCommGroup M] [Module k M] (D : ↥(PointDerivations k A ev M)) :
     resEquiv ev hev M D = res ev M D := rfl
 
 theorem res_map {M M' : Type u} [AddCommGroup M] [Module k M] [AddCommGroup M'] [Module k M'] (g : M →ₗ[k] M')

@@ -298,7 +298,7 @@ variable (N)
 
 def Rel (σ σ' : SL(2, ℤ)) : Prop := ∃ γ : SL(2, ℤ), γ ∈ Gamma0 N ∧ ∃ j : ℤ, σ' = γ * σ * ModularGroup.T ^ j
 
-theorem Rel.refl (σ : SL(2, ℤ)) : Rel N σ σ := ⟨1, Subgroup.one_mem _, 0, by simp⟩
+private theorem Rel.refl (σ : SL(2, ℤ)) : Rel N σ σ := ⟨1, Subgroup.one_mem _, 0, by simp⟩
 
 variable {N}
 

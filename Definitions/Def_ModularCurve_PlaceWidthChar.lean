@@ -32,7 +32,7 @@ theorem jWidthChar_of_five_le {K : Type*} [Field K] [DecidableEq K] {q : ℕ} (h
     jWidthChar q j = jWidth j :=
   jWidthChar_of_ne (by omega) (by omega) j
 
-theorem jWidthChar_zero_char {K : Type*} [Field K] [DecidableEq K] (j : K) :
+private theorem jWidthChar_zero_char {K : Type*} [Field K] [DecidableEq K] (j : K) :
     jWidthChar 0 j = jWidth j :=
   jWidthChar_of_ne (by decide) (by decide) j
 

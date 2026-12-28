@@ -26,7 +26,7 @@ section Constants
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem coe_algebraMap (a : (AlgebraicClosure ℚ)) :
+private theorem coe_algebraMap (a : (AlgebraicClosure ℚ)) :
     ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) a : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = HahnSeries.C a := by
   rw [show ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) a : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) a from
     (IsScalarTower.algebraMap_apply (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) (LaurentSeries (AlgebraicClosure ℚ)) a).symm, HahnSeries.algebraMap_apply', ← PowerSeries.C_eq_algebraMap, HahnSeries.ofPowerSeries_C]

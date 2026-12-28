@@ -48,7 +48,7 @@ def perp (N : Submodule ℤ (ι → ℤ)) : Submodule ℤ (ι → ℤ) where
     intro c v hv n hn
     rw [smul_dotProduct, hv n hn, smul_zero]
 
-theorem mem_perp {N : Submodule ℤ (ι → ℤ)} {v : ι → ℤ} : v ∈ perp N ↔ ∀ n ∈ N, v ⬝ᵥ n = 0 :=
+private theorem mem_perp {N : Submodule ℤ (ι → ℤ)} {v : ι → ℤ} : v ∈ perp N ↔ ∀ n ∈ N, v ⬝ᵥ n = 0 :=
   Iff.rfl
 
 def Saturated (N : Submodule ℤ (ι → ℤ)) : Prop := ∀ (n : ℤ) (v : ι → ℤ), n ≠ 0 → n • v ∈ N → v ∈ N

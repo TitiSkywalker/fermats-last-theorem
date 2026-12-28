@@ -204,12 +204,12 @@ theorem coeff_zero_single_mul_ofPowerSeries {q : ℚ} (hq : 0 < q) (f : PowerSer
   HahnSeries.coeff_eq_zero_of_lt_orderTop
     (lt_of_lt_of_le (WithTop.coe_pos.mpr hq) (orderTop_single_mul_ofPowerSeries q f))
 
-theorem orderTop_pow_eq_nsmul (x : H) (n : ℕ) : (x ^ n).orderTop = n • x.orderTop := by
+private theorem orderTop_pow_eq_nsmul (x : H) (n : ℕ) : (x ^ n).orderTop = n • x.orderTop := by
   induction n with
   | zero => rw [pow_zero, HahnSeries.orderTop_one, zero_nsmul]
   | succ n ih => rw [pow_succ, HahnSeries.orderTop_mul, ih, succ_nsmul]
 
-theorem coeff_one_jNear (j₀ : Qbar) : (jNear j₀).coeff 1 = 1 := by
+private theorem coeff_one_jNear (j₀ : Qbar) : (jNear j₀).coeff 1 = 1 := by
   simp [jNear]
 
 private theorem jNear_ne_zero (j₀ : Qbar) : jNear j₀ ≠ 0 := fun h => by
@@ -227,7 +227,7 @@ theorem jNear_zero : jNear 0 = HahnSeries.single 1 1 := by
 theorem jNear_sub_ofNat (j₀ : Qbar) : jNear j₀ - 1728 = jNear (j₀ - 1728) := by
   simp only [jNear, map_sub, map_ofNat]; ring
 
-theorem orderTop_jNear_of_ne {j₀ : Qbar} (h : j₀ ≠ 0) : (jNear j₀).orderTop = 0 := by
+private theorem orderTop_jNear_of_ne {j₀ : Qbar} (h : j₀ ≠ 0) : (jNear j₀).orderTop = 0 := by
   have h1 : (HahnSeries.C j₀ : H).orderTop = (0 : ℚ) := by
     rw [HahnSeries.C_apply, HahnSeries.orderTop_single h]
   have h2 : (HahnSeries.single (1 : ℚ) (1 : Qbar)).orderTop = (1 : ℚ) :=
@@ -235,10 +235,10 @@ theorem orderTop_jNear_of_ne {j₀ : Qbar} (h : j₀ ≠ 0) : (jNear j₀).order
   rw [jNear, HahnSeries.orderTop_add_eq_left
       (by rw [h1, h2]; exact WithTop.coe_lt_coe.mpr zero_lt_one), h1, WithTop.coe_zero]
 
-theorem orderTop_jNear_zero : (jNear 0).orderTop = (1 : ℚ) := by
+private theorem orderTop_jNear_zero : (jNear 0).orderTop = (1 : ℚ) := by
   rw [jNear_zero, HahnSeries.orderTop_single one_ne_zero]
 
-theorem nearCurve_Δ (j₀ : Qbar) :
+private theorem nearCurve_Δ (j₀ : Qbar) :
     (nearCurve j₀).Δ = jNear j₀ ^ 2 * jNear (j₀ - 1728) ^ 9 := by
   rw [nearCurve_eq_ofJNe0Or1728, WeierstrassCurve.ofJNe0Or1728_Δ, jNear_sub_ofNat]
 

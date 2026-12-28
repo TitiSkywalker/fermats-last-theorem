@@ -14,7 +14,7 @@ universe u
 
 namespace L3gen
 
-theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
+private theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
     IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
   set I := Scheme.IdealSheafData.vanishingIdeal Z with hI
   have hrad : I.radical = I := by

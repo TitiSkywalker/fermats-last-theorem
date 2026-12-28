@@ -193,7 +193,7 @@ variable {κ : Type u} [Field κ] [IsAlgClosed κ]
     {s : ℕ} (a b : Fin s → κˣ) (ha : Function.Injective a)
     {T : Scheme.{u}} (h : T ⟶ Spec (.of κ)) (u : Fin s → Γ(T, ⊤)ˣ)
 
-def uSec (i : Fin s) (W : (pullback x h).Opens) : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W) :=
+private def uSec (i : Fin s) (W : (pullback x h).Opens) : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W) :=
   (pullback.snd M₁.toBase h).appLE ⊤ ((curveChange i₁ hi₁ h) ⁻¹ᵁ W) le_top (u i : Γ(T, ⊤))
 
 def toR₁ (W : (pullback x h).Opens) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W) := f
@@ -203,7 +203,7 @@ def toR₂ (W : (pullback x h).Opens) (g : Γ((Scheme.Modules.pushforward (curve
 @[scoped simp] lemma ofR₁_toR₁ (W : (pullback x h).Opens) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) : ofR₁ x M₁ i₁ hi₁ h W (toR₁ x M₁ i₁ hi₁ h W f) = f := rfl
 lemma toR₁_injective (W : (pullback x h).Opens) : Function.Injective (toR₁ x M₁ i₁ hi₁ h W) := fun _ _ e => e
 
-def twist (i : Fin s) (W : (pullback x h).Opens) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W) :=
+private def twist (i : Fin s) (W : (pullback x h).Opens) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W) :=
   (ofR₁ x M₁ i₁ hi₁ h W (uSec x M₁ i₁ hi₁ h u i W * toR₁ x M₁ i₁ hi₁ h W p.1), p.2)
 
 lemma toR₁_smul (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) :
@@ -674,7 +674,7 @@ variable {κ : Type u} [Field κ] [IsAlgClosed κ]
   {s : ℕ} (a b : Fin s → κˣ)
   {T : Scheme.{u}} (h : T ⟶ Spec (.of κ)) (u : Fin s → Γ(T, ⊤)ˣ)
 
-theorem mul (W : (pullback x h).Opens) (i : Fin s)
+private theorem mul (W : (pullback x h).Opens) (i : Fin s)
     (hK : nodeSectionFst M₁ a h i ≫ curveChange i₁ hi₁ h = nodeSectionSnd M₂ b h i ≫ curveChange i₂ hi₂ h)
     (r : Γ(pullback x h, W))
     (f : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W))

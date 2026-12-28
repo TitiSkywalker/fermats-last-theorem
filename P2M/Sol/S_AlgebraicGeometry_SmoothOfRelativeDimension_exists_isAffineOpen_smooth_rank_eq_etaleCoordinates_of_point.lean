@@ -140,7 +140,7 @@ def evalAlgHom (P : Spec (CommRingCat.of K) ⟶ X) (hP1 : P ≫ f = 𝟙 _) (hP 
       rw [← Category.assoc (f.appLE ⊤ U le_top), h1]
       simp }
 
-theorem evalAlgHom_apply (P : Spec (CommRingCat.of K) ⟶ X) (hP1 : P ≫ f = 𝟙 _) (hP : ⊤ ≤ P ⁻¹ᵁ U)
+private theorem evalAlgHom_apply (P : Spec (CommRingCat.of K) ⟶ X) (hP1 : P ≫ f = 𝟙 _) (hP : ⊤ ≤ P ⁻¹ᵁ U)
     (s : Γ(X, U)) :
     evalAlgHom f U P hP1 hP s = (Scheme.ΓSpecIso (CommRingCat.of K)).hom ((P.appLE U ⊤ hP) s) := rfl
 

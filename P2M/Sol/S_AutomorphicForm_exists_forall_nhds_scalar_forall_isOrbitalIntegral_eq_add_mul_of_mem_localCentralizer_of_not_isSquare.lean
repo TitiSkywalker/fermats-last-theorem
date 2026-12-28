@@ -186,7 +186,7 @@ theorem t2Space_GL : T2Space (GL (Fin 2) (v.adicCompletion K)) := by
     inferInstanceAs (T2Space (Fin 2 → Fin 2 → v.adicCompletion K))
   exact Units.isEmbedding_embedProduct.t2Space
 
-theorem secondCountableTopology_GL : SecondCountableTopology (GL (Fin 2) (v.adicCompletion K)) := by
+private theorem secondCountableTopology_GL : SecondCountableTopology (GL (Fin 2) (v.adicCompletion K)) := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) :=
     inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → v.adicCompletion K))
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (v.adicCompletion K))ᵐᵒᵖ :=
@@ -196,7 +196,7 @@ theorem secondCountableTopology_GL : SecondCountableTopology (GL (Fin 2) (v.adic
 theorem secondCountableTopology_units : SecondCountableTopology (v.adicCompletion K)ˣ :=
   Units.isEmbedding_val₀.secondCountableTopology
 
-theorem borelSpace_localCentralizer (γ : GL (Fin 2) (v.adicCompletion K)) :
+private theorem borelSpace_localCentralizer (γ : GL (Fin 2) (v.adicCompletion K)) :
     @BorelSpace (localCentralizer K v γ) _ (localCentralizerBorel K v γ) :=
   @BorelSpace.mk _ _ (localCentralizerBorel K v γ) rfl
 

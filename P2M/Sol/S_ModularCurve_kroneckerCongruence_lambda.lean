@@ -40,7 +40,7 @@ variable {R}
 @[scoped simp] theorem swap_C (p : Polynomial R) : swap R (C p) = inner R p := by simp [swap]
 @[scoped simp] theorem swap_X : swap R X = C X := by simp [swap]
 theorem swap_C_C (r : R) : swap R (C (C r)) = C (C r) := by rw [swap_C, inner_C]
-theorem swap_C_X : swap R (C X) = X := by rw [swap_C, inner_X]
+private theorem swap_C_X : swap R (C X) = X := by rw [swap_C, inner_X]
 
 theorem swap_swap (P : Polynomial (Polynomial R)) : swap R (swap R P) = P := by
   have h : (swap R).comp (swap R) = RingHom.id _ := by

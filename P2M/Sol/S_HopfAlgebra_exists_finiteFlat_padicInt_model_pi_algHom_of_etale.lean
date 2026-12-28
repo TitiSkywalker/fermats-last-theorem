@@ -44,7 +44,7 @@ variable {G : Type} [CommRing G] [Algebra R G]
 noncomputable def psi (ψ : G →ₐ[R] B ⊗[R] L) : (B →ₐ[R] L) → (G →ₐ[R] L) :=
   fun τ => (ev τ).comp ψ
 
-theorem psi_apply (ψ : G →ₐ[R] B ⊗[R] L) (τ : B →ₐ[R] L) (x : G) : psi ψ τ x = ev τ (ψ x) := rfl
+private theorem psi_apply (ψ : G →ₐ[R] B ⊗[R] L) (τ : B →ₐ[R] L) (x : G) : psi ψ τ x = ev τ (ψ x) := rfl
 
 noncomputable def piEquiv {X : Type} : (G →ₐ[R] (X → L)) ≃ (X → (G →ₐ[R] L)) where
   toFun φ := fun x => (Pi.evalAlgHom R (fun _ => L) x).comp φ

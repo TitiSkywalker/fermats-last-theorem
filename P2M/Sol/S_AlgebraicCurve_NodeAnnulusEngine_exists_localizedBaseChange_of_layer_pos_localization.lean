@@ -44,7 +44,7 @@ noncomputable def evalHom (A : ValuationSubring L) (P : Place L F) (hP : P.IsRat
   map_zero' := by ext; change P.evalAt 0 = 0; exact evalAt_zero P
   map_add' f g := by ext; change P.evalAt (f + g) = P.evalAt f + P.evalAt g; exact evalAt_add_of_mem P hP (hN _ f.2) (hN _ g.2)
 
-theorem evalHom_apply (A : ValuationSubring L) (P : Place L F) (hP : P.IsRational) (N : Subring F)
+private theorem evalHom_apply (A : ValuationSubring L) (P : Place L F) (hP : P.IsRational) (N : Subring F)
     (hN : ∀ f : F, f ∈ N → f ∈ P.toValuationSubring) (hval : ∀ f : F, f ∈ N → P.evalAt f ∈ A) (f : ↥N) :
     ((evalHom A P hP N hN hval f : ↥A) : L) = P.evalAt (f : F) := rfl
 

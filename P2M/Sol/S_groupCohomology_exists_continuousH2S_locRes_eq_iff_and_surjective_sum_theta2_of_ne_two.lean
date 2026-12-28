@@ -94,7 +94,7 @@ variable {p : ℕ} [Fact p.Prime]
 
 include hsm in
 
-lemma exists_uniform_level : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+private lemma exists_uniform_level : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
     ∀ s ∈ F.fixingSubgroup, ∀ m : M, M.ρ s m = m := by
   classical
   let b := Module.finBasis (ZMod p) M
@@ -107,7 +107,7 @@ lemma exists_uniform_level : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ
     have : M.ρ s = LinearMap.id := b.ext fun i => hfix i
     simp [this]
 
-lemma exists_level_cycloChar : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+private lemma exists_level_cycloChar : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
     ∀ s ∈ F.fixingSubgroup, ((cycloChar p s : (ZMod p)ˣ) : ZMod p) = 1 := by
   obtain ⟨F, hF, h⟩ := exists_level_ofChar_cycloChar_comp (p := p)
     (MonoidHom.id (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (1 : ZMod p)
@@ -127,12 +127,12 @@ abbrev Nq (p : ℕ) [Fact p.Prime] (q : Nat.Primes) : Rep (ZMod p) (primeLocalGa
   ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))
 
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
-lemma D₁_ρ_eq_D₂_ρ : (D₁ M q).ρ = (D₂ M q).ρ := by
+private lemma D₁_ρ_eq_D₂_ρ : (D₁ M q).ρ = (D₂ M q).ρ := by
   ext g f m
   simp [Representation.twist_apply_apply]
 
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
-lemma D₁_invariants_eq : (D₁ M q).ρ.invariants = (D₂ M q).ρ.invariants := by
+private lemma D₁_invariants_eq : (D₁ M q).ρ.invariants = (D₂ M q).ρ.invariants := by
   rw [D₁_ρ_eq_D₂_ρ]
 
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
@@ -178,7 +178,7 @@ lemma theta2_mk_apply
 
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
 
-lemma theta2_unique
+private lemma theta2_unique
     (inv : continuousH2 rq (Nq p q) →ₗ[ZMod p] ZMod p)
     (θ θ' : continuousH2 rq (Rep.res rq M) →ₗ[ZMod p] Dual (ZMod p) (D₁ M q).ρ.invariants)
     (hθ : IsTheta2 rq (Module.Dual.eval (ZMod p) M : Rep.res rq M →ₗ[ZMod p] D₁ M q →ₗ[ZMod p] Nq p q) inv θ)
@@ -193,14 +193,14 @@ lemma theta2_unique
 include hsm in
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
 
-lemma hsm_res : ∀ m : Rep.res rq M, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+private lemma hsm_res : ∀ m : Rep.res rq M, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
     ∀ s, rq s ∈ F.fixingSubgroup → (Rep.res rq M).ρ s m = m :=
   fun m => let ⟨F, hF, h⟩ := hsm m; ⟨F, hF, fun s hs => h (rq s) hs⟩
 
 include hsm in
 omit [Fact ((q : ℕ)).Prime] in
 
-lemma hsm_D₂ : ∀ x : D₂ M q, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+private lemma hsm_D₂ : ∀ x : D₂ M q, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
     ∀ s, rq s ∈ F.fixingSubgroup → (D₂ M q).ρ s x = x := by
   obtain ⟨F₀, hF₀, h₀⟩ := exists_uniform_level M hsm
   obtain ⟨F₁, hF₁, h₁⟩ := exists_level_cycloChar (p := p)
@@ -214,7 +214,7 @@ lemma hsm_D₂ : ∀ x : D₂ M q, ∃ F : IntermediateField ℚ (AlgebraicClosu
 
 omit [FiniteDimensional (ZMod p) M] [Fact ((q : ℕ)).Prime] in
 
-lemma eval_isEquivariantBilinear_D₂ :
+private lemma eval_isEquivariantBilinear_D₂ :
     Rep.IsEquivariantBilinear (Rep.res rq M) (D₂ M q) (Nq p q)
       (Module.Dual.eval (ZMod p) M : Rep.res rq M →ₗ[ZMod p] D₂ M q →ₗ[ZMod p] Nq p q) := by
   intro g a b
@@ -222,7 +222,7 @@ lemma eval_isEquivariantBilinear_D₂ :
 
 include hsm in
 
-theorem bijective_theta2 (ζ : AlgebraicClosure ℚ) (hζ : IsPrimitiveRoot ζ p)
+private theorem bijective_theta2 (ζ : AlgebraicClosure ℚ) (hζ : IsPrimitiveRoot ζ p)
     (θ : continuousH2 rq (Rep.res rq M) →ₗ[ZMod p] Dual (ZMod p) (D₁ M q).ρ.invariants)
     (hθ : IsTheta2 rq (Module.Dual.eval (ZMod p) M : Rep.res rq M →ₗ[ZMod p] D₁ M q →ₗ[ZMod p] Nq p q)
       (localInv p ζ q) θ) :
@@ -290,7 +290,7 @@ def ιqLin : (M.dualTwist (cycloChar p)).ρ.invariants →ₗ[ZMod p] (D₁ M (q
   map_smul' _ _ := rfl
 
 omit [FiniteDimensional (ZMod p) M] in
-lemma ιqLin_injective : Function.Injective (ιqLin S M q) := by
+private lemma ιqLin_injective : Function.Injective (ιqLin S M q) := by
   intro d d' h
   apply Subtype.ext
   exact congrArg (fun x : (D₁ M (q : Nat.Primes)).ρ.invariants => (x : Dual (ZMod p) M)) h
@@ -445,7 +445,7 @@ lemma Lam_surjective : Function.Surjective (Lam S M θ₂) := by
 
 include hsm hζ hθ₂ in
 
-lemma finite_locProd : Module.Finite (ZMod p) (LocProd S M) := by
+private lemma finite_locProd : Module.Finite (ZMod p) (LocProd S M) := by
   have hq : ∀ q : ↥S, Module.Finite (ZMod p)
       (continuousH2 (extArithLoc S (Sum.inr q)) (Rep.res (extArithLoc S (Sum.inr q)) M)) := fun q =>
     Module.Finite.of_injective (θ₂ q) (bijective_theta2_at S M hsm ζ hζ θ₂ hθ₂ q).1

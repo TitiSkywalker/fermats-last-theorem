@@ -43,7 +43,7 @@ theorem unitsModPow.pow_eq_one (q : unitsModPow F p) : q ^ p = 1 := by
   exact unitsModPow.mk_pow F p x
 
 omit [NumberField E] [NumberField F] in
-theorem nsmul_additive_unitsModPow (a : Additive (unitsModPow F p)) : p • a = 0 :=
+private theorem nsmul_additive_unitsModPow (a : Additive (unitsModPow F p)) : p • a = 0 :=
   Additive.toMul.injective (by rw [toMul_nsmul, toMul_zero]; exact unitsModPow.pow_eq_one F p _)
 
 omit [NumberField E] [NumberField F] in

@@ -17,11 +17,11 @@ p2m_open "ModularCurve"
 
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 
-theorem coeff_jqNModC_pow_self (i : ℕ) : (jqNModC K N ^ i).coeff (-((N : ℤ) * i)) = 1 := by
+private theorem coeff_jqNModC_pow_self (i : ℕ) : (jqNModC K N ^ i).coeff (-((N : ℤ) * i)) = 1 := by
   rw [jqNModC, ← map_pow, show -((N : ℤ) * i) = (N : ℤ) * (-(i : ℤ)) by ring, qExpand_coeff_mul,
     coeff_jqModC_pow_self]
 
-theorem coeff_jqNModC_pow_of_lt (i : ℕ) {m : ℤ} (hm : m < -((N : ℤ) * i)) :
+private theorem coeff_jqNModC_pow_of_lt (i : ℕ) {m : ℤ} (hm : m < -((N : ℤ) * i)) :
     (jqNModC K N ^ i).coeff m = 0 := by
   rw [jqNModC, ← map_pow]
   by_cases hdvd : (N : ℤ) ∣ m
@@ -33,7 +33,7 @@ theorem coeff_jqNModC_pow_of_lt (i : ℕ) {m : ℤ} (hm : m < -((N : ℤ) * i)) 
     exact lt_of_mul_lt_mul_left h1 hN.le
   · exact qExpand_coeff_of_not_dvd N _ hdvd
 
-theorem coeff_aeval_jqNModC_natDegree (P : K[X]) :
+private theorem coeff_aeval_jqNModC_natDegree (P : K[X]) :
     (aeval (jqNModC K N) P).coeff (-((N : ℤ) * P.natDegree)) = P.leadingCoeff := by
   have hN : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   rw [aeval_eq_sum_range, HahnSeries.coeff_sum, Finset.sum_eq_single P.natDegree]
@@ -47,7 +47,7 @@ theorem coeff_aeval_jqNModC_natDegree (P : K[X]) :
   · intro h
     exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self _)) h
 
-theorem aeval_jqNModC_ne_zero (P : K[X]) (hP : P ≠ 0) : aeval (jqNModC K N) P ≠ 0 :=
+private theorem aeval_jqNModC_ne_zero (P : K[X]) (hP : P ≠ 0) : aeval (jqNModC K N) P ≠ 0 :=
   HahnSeries.ne_zero_of_coeff_ne_zero
     (by rw [coeff_aeval_jqNModC_natDegree]; exact leadingCoeff_ne_zero.mpr hP)
 

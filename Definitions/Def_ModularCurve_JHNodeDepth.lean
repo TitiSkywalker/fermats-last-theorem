@@ -36,7 +36,7 @@ namespace ProlongationDatum
 variable {P : JHPlaceSpecialization p M H hpM A}
 variable {θ : ↥(xHFunctionFieldBar M H) ≃ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H)}
 
-def nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
+private def nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
     (w : Place κ Fb) : Subring FM where
   carrier := {f | f ∈ R.R₁.integers ∧ f ∈ R.R₂.integers ∧
     ∀ V : Place (AlgebraicClosure ℚ) FM, P.reduceFst α hα V = w → f ∈ V.toValuationSubring}

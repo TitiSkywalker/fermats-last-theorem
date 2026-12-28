@@ -446,13 +446,13 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 theorem borelSpace_twistedCentralizer (δ : GL (Fin 2) (L ⊗[K] A)) :
     BorelSpace (twistedCentralizer K L A σ δ) := ⟨rfl⟩
 
-theorem t2Space_tensor' [T2Space A] : T2Space (L ⊗[K] A) := t2Space_tensor K L A
+private theorem t2Space_tensor' [T2Space A] : T2Space (L ⊗[K] A) := t2Space_tensor K L A
 
-theorem locallyCompactSpace_tensor' [T2Space A] [LocallyCompactSpace A] : LocallyCompactSpace (L ⊗[K] A) :=
+private theorem locallyCompactSpace_tensor' [T2Space A] [LocallyCompactSpace A] : LocallyCompactSpace (L ⊗[K] A) :=
   locallyCompactSpace_tensor K L A
 
 variable {K L} in
-theorem secondCountableTopology_tensor [SecondCountableTopology A] : SecondCountableTopology (L ⊗[K] A) := by
+private theorem secondCountableTopology_tensor [SecondCountableTopology A] : SecondCountableTopology (L ⊗[K] A) := by
   haveI : ContinuousAdd (L ⊗[K] A) := IsModuleTopology.toContinuousAdd A _
   let b := aBasis K L A
   let e : (L ⊗[K] A) ≃ₗ[A] (Fin (Module.finrank K L) → A) := b.equivFun

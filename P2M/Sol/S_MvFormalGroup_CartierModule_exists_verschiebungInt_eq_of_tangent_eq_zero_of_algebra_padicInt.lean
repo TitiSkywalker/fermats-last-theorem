@@ -153,7 +153,7 @@ abbrev wN (p : ℕ) : ℕ → ℕ := fun m => p ^ m
 def Cong (N : ℕ) (a b : CartierModule p Φ) : Prop :=
   ∀ j, WV (wN p) N (a.toPowerSeries j - b.toPowerSeries j)
 
-theorem Cong.refl (N : ℕ) (a : CartierModule p Φ) : Cong N a a :=
+private theorem Cong.refl (N : ℕ) (a : CartierModule p Φ) : Cong N a a :=
   fun j => by rw [sub_self]; exact WV.zero N
 
 theorem Cong.symm {N : ℕ} {a b : CartierModule p Φ} (h : Cong N a b) : Cong N b a :=

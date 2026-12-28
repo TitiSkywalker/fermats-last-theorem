@@ -66,7 +66,7 @@ lemma associator_tmul (A B C : Rep.{u} k G) (a : A) (b : B) (c : C) :
     (α_ A B C).hom.hom ((a ⊗ₜ[k] b) ⊗ₜ[k] c : ((A ⊗ B) ⊗ C : Rep.{u} k G))
       = (a ⊗ₜ[k] (b ⊗ₜ[k] c) : (A ⊗ (B ⊗ C) : Rep.{u} k G)) := rfl
 
-lemma tensorUnit_eq : (𝟙_ (Rep.{u} k G)) = Rep.trivial k G k := rfl
+private lemma tensorUnit_eq : (𝟙_ (Rep.{u} k G)) = Rep.trivial k G k := rfl
 
 lemma rightUnitor_tmul (C : Rep.{u} k G) (c : C) (r : k) :
     (ρ_ C).hom.hom (c ⊗ₜ[k] r : (C ⊗ Rep.trivial k G k : Rep.{u} k G)) = r • c := rfl

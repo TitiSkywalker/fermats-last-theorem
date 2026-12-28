@@ -310,10 +310,10 @@ variable {a b : ℚ}
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
-def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
+private def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
   ∀ v ∉ S, (ev v) (β : ℍ𝔸) = 1
 
-theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
+private theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
     (hγ : IsSupportedOn S γ) : IsSupportedOn S (β * γ) := fun v hv => by
   rw [Units.val_mul, map_mul, hβ v hv, hγ v hv, mul_one]
 

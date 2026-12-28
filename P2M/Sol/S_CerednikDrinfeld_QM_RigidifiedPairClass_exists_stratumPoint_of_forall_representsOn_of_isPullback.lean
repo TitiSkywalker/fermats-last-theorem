@@ -569,7 +569,7 @@ def ξ (r : ℕ) {𝒪 : Type} [CommRing 𝒪] (π : 𝒪) {Onr : Type} [CommRin
     (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
     (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) : X r π A₀ n fM ptF hM C ψ 𝔄 g𝔄 h𝔄 Xbar qbar κ hB1 hloc T ψT hψT u ρ ⟶ Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π})) := (loc r π A₀ n fM ptF hM C ψ 𝔄 g𝔄 h𝔄 Xbar qbar κ hB1 hloc T ψT hψT u ρ).choose_spec.choose
 
-theorem lfp (r : ℕ) {𝒪 : Type} [CommRing 𝒪] (π : 𝒪) {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
+private theorem lfp (r : ℕ) {𝒪 : Type} [CommRing 𝒪] (π : 𝒪) {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
     (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
     (n : ℕ) {M : Scheme.{0}} (fM : M ⟶ Spec (CommRingCat.of 𝒪))
     (ptF : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),

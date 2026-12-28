@@ -4294,7 +4294,7 @@ noncomputable def Yι (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G
     (glueFunctor 𝒪 π X xb xt G a RC n).obj C ⟶ Yglue 𝒪 π X xb xt G a RC n :=
   Limits.colimit.ι (glueFunctor 𝒪 π X xb xt G a RC n) C
 
-theorem openCover_f (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C) (n : ℕ) (C : GChain X xt G a) :
+private theorem openCover_f (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C) (n : ℕ) (C : GChain X xt G a) :
     (Scheme.IsLocallyDirected.openCover (glueFunctor 𝒪 π X xb xt G a RC n)).f C = Yι 𝒪 π X xb xt G a RC n C := rfl
 
 scoped instance (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C) (n : ℕ) (C : GChain X xt G a) :

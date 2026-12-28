@@ -80,7 +80,7 @@ section Degenerate
 
 variable {R : Type*} [Ring R] {M : Type*} [Monoid M] [MulSemiringAction M R]
 
-theorem subring_eq_top_of_forall_smul_eq (h : ∀ (m : M) (x : R), m • x = x) :
+private theorem subring_eq_top_of_forall_smul_eq (h : ∀ (m : M) (x : R), m • x = x) :
     FixedPoints.subring R M = ⊤ :=
   (Subring.eq_top_iff' _).mpr fun x => mem_subring_iff.mpr fun m => h m x
 

@@ -171,8 +171,8 @@ lemma p_smul_val (t : repTorsionP p E) : (p : k) • val E p t = 0 := (Submodule
 
 lemma val_injective : Function.Injective (val E p) := fun _ _ h => Subtype.ext h
 
-lemma val_add (t t' : repTorsionP p E) : val E p (t + t') = val E p t + val E p t' := rfl
-lemma val_zero : val E p (0 : repTorsionP p E) = 0 := rfl
+private lemma val_add (t t' : repTorsionP p E) : val E p (t + t') = val E p t + val E p t' := rfl
+private lemma val_zero : val E p (0 : repTorsionP p E) = 0 := rfl
 
 def mkT (e : E) (he : (p : k) • e = 0) : repTorsionP p E := ⟨e, (Submodule.mem_torsionBy_iff _ _).mpr he⟩
 

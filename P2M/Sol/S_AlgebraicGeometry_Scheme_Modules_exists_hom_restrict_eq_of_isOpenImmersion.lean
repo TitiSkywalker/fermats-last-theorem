@@ -173,7 +173,7 @@ def resHom (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹�
       rw [hp, hq, ring_map_map]
       rfl)⟩
 
-theorem resHom_apply (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹ᵁ W)) (N : X.Modules) (W : X.Opens)
+private theorem resHom_apply (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹ᵁ W)) (N : X.Modules) (W : X.Opens)
     (s : Γ((pushforward p).obj (N.restrict p), W)) :
     (resHom p q hle N).app W s = N.presheaf.map (homOfLE (hle W)).op s := rfl
 

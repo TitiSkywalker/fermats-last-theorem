@@ -57,12 +57,12 @@ local notation "G" => GL (Fin 2) (L ⊗[K] v.adicCompletion K)
 attribute [local instance 9999] Algebra.toModule
 
 theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
-theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul (R := F) (A := E)
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -180,7 +180,7 @@ theorem continuous_ringInverse_comp {X : Type*} [TopologicalSpace X] {f : X → 
 
 end Inverse
 
-theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
+private theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
 
 theorem secondCountableTopology_GL : SecondCountableTopology G := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) E) :=
@@ -189,16 +189,16 @@ theorem secondCountableTopology_GL : SecondCountableTopology G := by
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
-theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
+private theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
 
-theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
+private theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
 
 @[reducible] def measurableSpace_GL : MeasurableSpace G := AutomorphicForm.glBorelOf E
 
 attribute [local instance] t2Space_GL secondCountableTopology_GL locallyCompactSpace_GL
   isTopologicalGroup_GL measurableSpace_GL
 
-theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
+private theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
 
 private theorem _root_.KcSemiLocalIwasawaHaar.isHaarMeasure_semiLocalHaar : (AutomorphicForm.semiLocalHaar K L v).IsHaarMeasure :=
   AutomorphicForm.isHaarMeasure_semiLocalHaar K L v
@@ -206,8 +206,8 @@ private theorem _root_.KcSemiLocalIwasawaHaar.isHaarMeasure_semiLocalHaar : (Aut
 p2m_export "KcSemiLocalIwasawaHaar" "isHaarMeasure_semiLocalHaar"
 attribute [local instance] borelSpace_GL isHaarMeasure_semiLocalHaar
 
-theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
-theorem measurableInv_GL : MeasurableInv G := inferInstance
+private theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
+private theorem measurableInv_GL : MeasurableInv G := inferInstance
 
 attribute [local instance] measurableMul_GL measurableInv_GL
 

@@ -388,13 +388,13 @@ p2m_export "ModularCurve" "qTwist qTwist_coeff qTwist_single qExpand qExpand_coe
 namespace W1
 p2m_open "ModularCurve"
 
-theorem coeff_one_mul {R : Type*} [CommRing R] (φ ψ : PowerSeries R) :
+private theorem coeff_one_mul {R : Type*} [CommRing R] (φ ψ : PowerSeries R) :
     PowerSeries.coeff 1 (φ * ψ) =
       PowerSeries.coeff 0 φ * PowerSeries.coeff 1 ψ + PowerSeries.coeff 1 φ * PowerSeries.coeff 0 ψ := by
   rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero,
     Finset.sum_singleton]
 
-theorem coeff_one_pow_of_constantCoeff {R : Type*} [CommRing R] (e : PowerSeries R)
+private theorem coeff_one_pow_of_constantCoeff {R : Type*} [CommRing R] (e : PowerSeries R)
     (h0 : PowerSeries.constantCoeff e = 1) (N : ℕ) :
     PowerSeries.coeff 1 (e ^ N) = N * PowerSeries.coeff 1 e := by
   induction N with
@@ -405,7 +405,7 @@ theorem coeff_one_pow_of_constantCoeff {R : Type*} [CommRing R] (e : PowerSeries
     push_cast
     ring
 
-theorem coeff_one_etaProd : PowerSeries.coeff 1 etaProd = -1 := by
+private theorem coeff_one_etaProd : PowerSeries.coeff 1 etaProd = -1 := by
   have hmul := PowerSeries.WithPiTopology.multipliable_one_sub_X_pow ℤ
   have ht : Filter.Tendsto
       (fun s : Finset ℕ => PowerSeries.coeff 1

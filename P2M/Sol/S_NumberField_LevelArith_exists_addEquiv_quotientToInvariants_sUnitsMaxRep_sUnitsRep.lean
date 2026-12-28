@@ -340,7 +340,7 @@ def bwd (hF : F.IsUnramifiedOutside S) (u : SU S L F hLF) : Inv S L F :=
 lemma val_bwd (hF : F.IsUnramifiedOutside S) (u : SU S L F hLF) :
     sUnitsMaxRep.val S L ((bwd S L F hLF hF u).1 : sUnitsMaxRep S L) = sval S L F hLF u := rfl
 
-def equiv (hF : F.IsUnramifiedOutside S) : Inv S L F ≃+ SU S L F hLF where
+private def equiv (hF : F.IsUnramifiedOutside S) : Inv S L F ≃+ SU S L F hLF where
   toFun := fwd S L F hLF
   invFun := bwd S L F hLF hF
   left_inv x := val_injective' S L F (show sUnitsMaxRep.val S L ((bwd S L F hLF hF (fwd S L F hLF x)).1 : sUnitsMaxRep S L) = sUnitsMaxRep.val S L (x.1 : sUnitsMaxRep S L) by
@@ -354,13 +354,13 @@ def equiv (hF : F.IsUnramifiedOutside S) : Inv S L F ≃+ SU S L F hLF where
     rw [map_mul]
     exact (congrArg₂ (· * ·) (sval_fwd S L F hLF x) (sval_fwd S L F hLF y)).symm)
 
-lemma equiv_apply (hF : F.IsUnramifiedOutside S) (x : Inv S L F) : equiv S L F hLF hF x = fwd S L F hLF x := rfl
+private lemma equiv_apply (hF : F.IsUnramifiedOutside S) (x : Inv S L F) : equiv S L F hLF hF x = fwd S L F hLF x := rfl
 
-lemma coe_equiv (hF : F.IsUnramifiedOutside S) (x : Inv S L F) :
+private lemma coe_equiv (hF : F.IsUnramifiedOutside S) (x : Inv S L F) :
     (((Additive.toMul ((equiv S L F hLF hF x).1) : (K' L F hLF)ˣ) : K' L F hLF) : Qbar) =
       ((sUnitsMaxRep.val S L (x.1 : sUnitsMaxRep S L) : Qbarˣ) : Qbar) := rfl
 
-lemma equiv_ρ (hF : F.IsUnramifiedOutside S) (g : ↥L.fixingSubgroup) (x : Inv S L F) :
+private lemma equiv_ρ (hF : F.IsUnramifiedOutside S) (g : ↥L.fixingSubgroup) (x : Inv S L F) :
     equiv S L F hLF hF ((Inv S L F).ρ (g : ↥L.fixingSubgroup ⧸ UF L F) x) = (SU S L F hLF).ρ (levelGal L F hLF g) (equiv S L F hLF hF x) := by
   apply sval_injective S L F hLF
   rw [equiv_apply, sval_fwd]

@@ -730,7 +730,7 @@ theorem brConv_mul_apply (x y : WithConv (H →ₐ[R] C)) (a : H) :
     (x * y).ofConv a = Algebra.TensorProduct.lmul' R (S := C)
       (Algebra.TensorProduct.map x.ofConv y.ofConv (Coalgebra.comul (R := R) a)) := rfl
 
-theorem brConv_one_apply (a : H) :
+private theorem brConv_one_apply (a : H) :
     (1 : WithConv (H →ₐ[R] C)).ofConv a = algebraMap R C (Coalgebra.counit (R := R) a) := rfl
 
 end ConvBridge
@@ -1118,7 +1118,7 @@ theorem liftS_mul_of_isGroupLikeElem (h : IPtHyp S) (ψ ψ' : ptsE h) {z : L ⊗
   rw [liftS_mul_apply, hz.comul_eq_tmul_self, TensorProduct.map_tmul, LinearMap.mul'_apply]
   rfl
 
-theorem liftS_one_apply (h : IPtHyp S) (z : L ⊗[O] ↥(ES h)) :
+private theorem liftS_one_apply (h : IPtHyp S) (z : L ⊗[O] ↥(ES h)) :
     letI := hopfES h
     liftS L (1 : ptsE h).ofConv z = Coalgebra.counit (R := L) z := by
   letI := hopfES h
@@ -1138,7 +1138,7 @@ theorem chi_mul [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (evQ S)) 
   rw [MonoidHom.mul_apply, chi_apply', chi_apply', chi_apply',
     liftS_mul_of_isGroupLikeElem h ψ ψ' (isGroupLikeElem_dhat h ν)]
 
-theorem chi_one [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (evQ S)) :
+private theorem chi_one [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (evQ S)) :
     letI := hopfES h
     chi h hev 1 = 1 := by
   letI := hopfES h

@@ -36,32 +36,32 @@ section FreeSection
 variable {H : Type} [Group H] (r : H →* Γ) (U : Subgroup Γ)
   (hfree : ∀ (γ : Γ) (h : H), γ * r h * γ⁻¹ ∈ U → h = 1)
 
-def rep (γ : Γ) : Γ := (DoubleCoset.mk U r.range γ : DoubleCoset.Quotient (U : Set Γ) r.range).out
+private def rep (γ : Γ) : Γ := (DoubleCoset.mk U r.range γ : DoubleCoset.Quotient (U : Set Γ) r.range).out
 
-lemma rep_spec (γ : Γ) : ∃ u ∈ U, ∃ h : H, rep r U γ = u * γ * r h := by
+private lemma rep_spec (γ : Γ) : ∃ u ∈ U, ∃ h : H, rep r U γ = u * γ * r h := by
   obtain ⟨u, k, hu, hk, h⟩ := DoubleCoset.mk_out_eq_mul U r.range γ
   obtain ⟨h0, rfl⟩ := hk
   exact ⟨u, hu, h0, h⟩
 
-lemma rep_eq_of_rel {γ γ' : Γ} (h : ∃ u ∈ U, ∃ h : H, γ' = u * γ * r h) : rep r U γ' = rep r U γ := by
+private lemma rep_eq_of_rel {γ γ' : Γ} (h : ∃ u ∈ U, ∃ h : H, γ' = u * γ * r h) : rep r U γ' = rep r U γ := by
   obtain ⟨u, hu, h0, rfl⟩ := h
   unfold rep
   congr 1
   exact ((DoubleCoset.eq U r.range γ _).2 ⟨u, hu, r h0, ⟨h0, rfl⟩, rfl⟩).symm
 
-lemma exists_dec (γ : Γ) : ∃ h : H, ∃ u ∈ U, γ = u * rep r U γ * r h := by
+private lemma exists_dec (γ : Γ) : ∃ h : H, ∃ u ∈ U, γ = u * rep r U γ * r h := by
   obtain ⟨u, hu, h0, h⟩ := rep_spec r U γ
   refine ⟨h0⁻¹, u⁻¹, inv_mem hu, ?_⟩
   rw [h, map_inv]
   group
 
-def hsec (γ : Γ) : H := (exists_dec r U γ).choose
+private def hsec (γ : Γ) : H := (exists_dec r U γ).choose
 
-lemma hsec_spec (γ : Γ) : ∃ u ∈ U, γ = u * rep r U γ * r (hsec r U γ) := (exists_dec r U γ).choose_spec
+private lemma hsec_spec (γ : Γ) : ∃ u ∈ U, γ = u * rep r U γ * r (hsec r U γ) := (exists_dec r U γ).choose_spec
 
 include hfree in
 
-lemma dec_unique {ρ u u' : Γ} (hu : u ∈ U) (hu' : u' ∈ U) {h h' : H}
+private lemma dec_unique {ρ u u' : Γ} (hu : u ∈ U) (hu' : u' ∈ U) {h h' : H}
     (e : u * ρ * r h = u' * ρ * r h') : h = h' := by
   have e2 : u'⁻¹ * u * ρ = ρ * r h' * (r h)⁻¹ := by
     calc u'⁻¹ * u * ρ = u'⁻¹ * (u * ρ * r h) * (r h)⁻¹ := by group
@@ -79,7 +79,7 @@ lemma dec_unique {ρ u u' : Γ} (hu : u ∈ U) (hu' : u' ∈ U) {h h' : H}
   exact this.symm
 
 include hfree in
-lemma hsec_mul (γ : Γ) (g : H) : hsec r U (γ * r g) = hsec r U γ * g := by
+private lemma hsec_mul (γ : Γ) (g : H) : hsec r U (γ * r g) = hsec r U γ * g := by
   obtain ⟨u, hu, e⟩ := hsec_spec r U (γ * r g)
   obtain ⟨u', hu', e'⟩ := hsec_spec r U γ
   have hrep : rep r U (γ * r g) = rep r U γ := rep_eq_of_rel r U ⟨1, one_mem U, g, by rw [one_mul]⟩
@@ -88,7 +88,7 @@ lemma hsec_mul (γ : Γ) (g : H) : hsec r U (γ * r g) = hsec r U γ * g := by
   rw [← e, map_mul, ← mul_assoc, ← e']
 
 include hfree in
-lemma hsec_umul (γ : Γ) {u : Γ} (hu : u ∈ U) : hsec r U (u * γ) = hsec r U γ := by
+private lemma hsec_umul (γ : Γ) {u : Γ} (hu : u ∈ U) : hsec r U (u * γ) = hsec r U γ := by
   obtain ⟨u₁, hu₁, e⟩ := hsec_spec r U (u * γ)
   obtain ⟨u', hu', e'⟩ := hsec_spec r U γ
   have hrep : rep r U (u * γ) = rep r U γ := rep_eq_of_rel r U ⟨u, hu, 1, by rw [map_one, mul_one]⟩
@@ -106,32 +106,32 @@ variable {k : Type} [CommRing k] {H : Type} [Group H] (r : H →* Γ) (U : Subgr
 
 abbrev M : Rep k H := Rep.res r (Rep.coind U.subtype N)
 
-lemma coind_apply_umul (f : M r U N) (u : ↥U) (x : Γ) : (f : Γ → N) ((u : Γ) * x) = N.ρ u ((f : Γ → N) x) :=
+private lemma coind_apply_umul (f : M r U N) (u : ↥U) (x : Γ) : (f : Γ → N) ((u : Γ) * x) = N.ρ u ((f : Γ → N) x) :=
   f.2 u x
 
-lemma M_ρ_apply (g : H) (f : M r U N) (x : Γ) : ((M r U N).ρ g f : Γ → N) x = (f : Γ → N) (x * r g) := rfl
+private lemma M_ρ_apply (g : H) (f : M r U N) (x : Γ) : ((M r U N).ρ g f : Γ → N) x = (f : Γ → N) (x * r g) := rfl
 
 variable (hfree : ∀ (γ : Γ) (h : H), γ * r h * γ⁻¹ ∈ U → h = 1)
 
-def contract₁Fun (f : H → M r U N) (x : Γ) : N :=
+private def contract₁Fun (f : H → M r U N) (x : Γ) : N :=
   (f (hsec r U x) : Γ → N) (x * (r (hsec r U x))⁻¹)
 
 include hfree in
-lemma contract₁Fun_umul (f : H → M r U N) (u : ↥U) (x : Γ) :
+private lemma contract₁Fun_umul (f : H → M r U N) (u : ↥U) (x : Γ) :
     contract₁Fun r U N f ((u : Γ) * x) = N.ρ u (contract₁Fun r U N f x) := by
   unfold contract₁Fun
   rw [hsec_umul r U hfree x u.2, mul_assoc]
   exact coind_apply_umul r U N _ u _
 
-def contract₁ (f : H → M r U N) : M r U N :=
+private def contract₁ (f : H → M r U N) : M r U N :=
   ⟨contract₁Fun r U N f, fun u x => contract₁Fun_umul r U N hfree f u x⟩
 
-lemma contract₁_apply (f : H → M r U N) (x : Γ) :
+private lemma contract₁_apply (f : H → M r U N) (x : Γ) :
     (contract₁ r U N hfree f : Γ → N) x = (f (hsec r U x) : Γ → N) (x * (r (hsec r U x))⁻¹) := rfl
 
 include hfree in
 
-theorem mem_coboundaries₁_of_free (f : cocycles₁ (M r U N)) : (f : H → M r U N) ∈ coboundaries₁ (M r U N) := by
+private theorem mem_coboundaries₁_of_free (f : cocycles₁ (M r U N)) : (f : H → M r U N) ∈ coboundaries₁ (M r U N) := by
   refine ⟨contract₁ r U N hfree f, ?_⟩
   funext g
   rw [d₀₁_hom_apply]
@@ -153,7 +153,7 @@ theorem mem_coboundaries₁_of_free (f : cocycles₁ (M r U N)) : (f : H → M r
   rw [e, hcy, ← hy, add_sub_cancel_right]
 
 include hfree in
-theorem subsingleton_H1_of_free : Subsingleton (H1 (M r U N)) := by
+private theorem subsingleton_H1_of_free : Subsingleton (H1 (M r U N)) := by
   refine ⟨fun a b => ?_⟩
   induction a using H1_induction_on with
   | h a =>
@@ -168,7 +168,7 @@ section ArchFree
 
 variable {p : ℕ} [Fact p.Prime]
 
-lemma coe_eq_one_or_eq_cc (h : ↥archimedeanDecomposition) :
+private lemma coe_eq_one_or_eq_cc (h : ↥archimedeanDecomposition) :
     (h : Γ) = 1 ∨ (h : Γ) = complexConjugation := by
   obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1 h.2
   have h2 : complexConjugation ^ (2 : ℤ) = 1 := by
@@ -180,7 +180,7 @@ lemma coe_eq_one_or_eq_cc (h : ↥archimedeanDecomposition) :
   · left; rw [hn', h0, zpow_zero]
   · right; rw [hn', h1, zpow_one]
 
-lemma cc_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj : j ^ 2 = -1) : complexConjugation j = -j := by
+private lemma cc_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj : j ^ 2 = -1) : complexConjugation j = -j := by
   apply complexEmbedding.toRingHom.injective
   change complexEmbedding (complexConjugation j) = complexEmbedding (-j)
   rw [complexEmbedding_complexConjugation, map_neg]
@@ -203,7 +203,7 @@ lemma cc_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj : j ^ 2 = -1) : c
   · simp [hre0]
   · simp
 
-lemma cc_apply_ne_of_isPrimitiveRoot (hp2 : p ≠ 2) {ζ : AlgebraicClosure ℚ} (hζ : IsPrimitiveRoot ζ p) :
+private lemma cc_apply_ne_of_isPrimitiveRoot (hp2 : p ≠ 2) {ζ : AlgebraicClosure ℚ} (hζ : IsPrimitiveRoot ζ p) :
     complexConjugation ζ ≠ ζ := by
   intro h
   have hp : p.Prime := Fact.out
@@ -235,7 +235,7 @@ variable (F : IntermediateField ℚ (AlgebraicClosure ℚ))
 
 include h4 hFζ in
 
-lemma conj_cc_not_mem (γ : Γ) : γ * complexConjugation * γ⁻¹ ∉ F.fixingSubgroup := by
+private lemma conj_cc_not_mem (γ : Γ) : γ * complexConjugation * γ⁻¹ ∉ F.fixingSubgroup := by
   intro hmem
   have hp : p.Prime := Fact.out
   by_cases hp2 : p = 2
@@ -272,7 +272,7 @@ lemma conj_cc_not_mem (γ : Γ) : γ * complexConjugation * γ⁻¹ ∉ F.fixing
 
 include h4 hFζ in
 
-theorem arch_free : ∀ (γ : Γ) (h : ↥archimedeanDecomposition),
+private theorem arch_free : ∀ (γ : Γ) (h : ↥archimedeanDecomposition),
     γ * archimedeanLoc h * γ⁻¹ ∈ F.fixingSubgroup → h = 1 := by
   intro γ h hmem
   rcases coe_eq_one_or_eq_cc h with h1 | hc
@@ -290,15 +290,15 @@ variable {k : Type} [Field k] (U : Subgroup Γ) (N : Rep k ↥U)
 
 abbrev C : Rep k Γ := Rep.coind U.subtype N
 
-lemma C_apply_umul (f : C U N) (u : ↥U) (x : Γ) : (f : Γ → N) ((u : Γ) * x) = N.ρ u ((f : Γ → N) x) := f.2 u x
+private lemma C_apply_umul (f : C U N) (u : ↥U) (x : Γ) : (f : Γ → N) ((u : Γ) * x) = N.ρ u ((f : Γ → N) x) := f.2 u x
 
-lemma C_ρ_apply (g : Γ) (f : C U N) (x : Γ) : ((C U N).ρ g f : Γ → N) x = (f : Γ → N) (x * g) := rfl
+private lemma C_ρ_apply (g : Γ) (f : C U N) (x : Γ) : ((C U N).ρ g f : Γ → N) x = (f : Γ → N) (x * g) := rfl
 
 variable [U.FiniteIndex]
 
 attribute [local instance] Fintype.ofFinite
 
-lemma finiteDimensional_C [FiniteDimensional k N] : FiniteDimensional k (C U N) := by
+private lemma finiteDimensional_C [FiniteDimensional k N] : FiniteDimensional k (C U N) := by
   classical
   let ev : C U N →ₗ[k] (Γ ⧸ U → N) :=
     { toFun := fun f c => (f : Γ → N) (Quotient.out c)⁻¹
@@ -321,7 +321,7 @@ lemma finiteDimensional_C [FiniteDimensional k N] : FiniteDimensional k (C U N) 
 
 variable (χ : Γ →* kˣ) (hχ : ∀ u ∈ U, χ u = 1) (hN : ∀ u : ↥U, N.ρ u = 1)
 
-def frTerm (φ : Module.Dual k N) (f : C U N) : Γ ⧸ U → k :=
+private def frTerm (φ : Module.Dual k N) (f : C U N) : Γ ⧸ U → k :=
   Quotient.lift (fun γ : Γ => (χ γ : k) * φ ((f : Γ → N) γ⁻¹)) (by
     intro a b hab'
     have hab : a⁻¹ * b ∈ U := QuotientGroup.leftRel_apply.mp hab'
@@ -334,10 +334,10 @@ def frTerm (φ : Module.Dual k N) (f : C U N) : Γ ⧸ U → k :=
     rw [this, hN, Module.End.one_apply])
 
 omit [U.FiniteIndex] in
-lemma frTerm_mk (φ : Module.Dual k N) (f : C U N) (γ : Γ) :
+private lemma frTerm_mk (φ : Module.Dual k N) (f : C U N) (γ : Γ) :
     frTerm U N χ hχ hN φ f (QuotientGroup.mk γ) = (χ γ : k) * φ ((f : Γ → N) γ⁻¹) := rfl
 
-def frFun (φ : Module.Dual k N) : Module.Dual k (C U N) where
+private def frFun (φ : Module.Dual k N) : Module.Dual k (C U N) where
   toFun f := ∑ c : Γ ⧸ U, frTerm U N χ hχ hN φ f c
   map_add' f f' := by
     rw [← Finset.sum_add_distrib]
@@ -350,10 +350,10 @@ def frFun (φ : Module.Dual k N) : Module.Dual k (C U N) where
     induction c using QuotientGroup.induction_on with
     | H g => simp [frTerm_mk, mul_left_comm]
 
-lemma frFun_apply (φ : Module.Dual k N) (f : C U N) :
+private lemma frFun_apply (φ : Module.Dual k N) (f : C U N) :
     frFun U N χ hχ hN φ f = ∑ c : Γ ⧸ U, frTerm U N χ hχ hN φ f c := rfl
 
-lemma frFun_ρ (φ : Module.Dual k N) (g : Γ) (f : C U N) :
+private lemma frFun_ρ (φ : Module.Dual k N) (g : Γ) (f : C U N) :
     frFun U N χ hχ hN φ ((C U N).ρ g f) = (χ g : k) * frFun U N χ hχ hN φ f := by
   classical
   rw [frFun_apply, frFun_apply, Finset.mul_sum]
@@ -366,7 +366,7 @@ lemma frFun_ρ (φ : Module.Dual k N) (g : Γ) (f : C U N) :
     rw [frTerm_mk, frTerm_mk, C_ρ_apply, mul_inv_rev, inv_inv, map_mul, map_inv, Units.val_mul, ← mul_assoc,
       Units.mul_inv_cancel_left]
 
-lemma frFun_mem_invariants (φ : Module.Dual k N) :
+private lemma frFun_mem_invariants (φ : Module.Dual k N) :
     frFun U N χ hχ hN φ ∈ ((C U N).dualTwist χ).ρ.invariants := by
   intro g
   rw [Rep.dualTwist_ρ_apply]
@@ -375,7 +375,7 @@ lemma frFun_mem_invariants (φ : Module.Dual k N) :
   rw [LinearMap.smul_apply, LinearMap.comp_apply, frFun_ρ, smul_eq_mul, ← mul_assoc, map_inv, Units.val_inv_eq_inv_val,
     mul_inv_cancel₀ (χ g).ne_zero, one_mul]
 
-def frLin : Module.Dual k N →ₗ[k] ((C U N).dualTwist χ).ρ.invariants where
+private def frLin : Module.Dual k N →ₗ[k] ((C U N).dualTwist χ).ρ.invariants where
   toFun φ := ⟨frFun U N χ hχ hN φ, frFun_mem_invariants U N χ hχ hN φ⟩
   map_add' φ ψ := by
     apply Subtype.ext; apply LinearMap.ext; intro f
@@ -392,7 +392,7 @@ def frLin : Module.Dual k N →ₗ[k] ((C U N).dualTwist χ).ρ.invariants where
     induction c using QuotientGroup.induction_on with
     | H g => simp [frTerm_mk, mul_left_comm]
 
-def deltaC (n : N) : C U N :=
+private def deltaC (n : N) : C U N :=
   ⟨fun x => by classical exact if x ∈ U then n else 0, by
     classical
     intro u x
@@ -402,9 +402,9 @@ def deltaC (n : N) : C U N :=
     · rw [if_neg hx, if_neg (fun h => hx (by simpa using mul_mem (inv_mem u.2) h)), map_zero]⟩
 
 omit [U.FiniteIndex] in
-lemma deltaC_apply (n : N) (x : Γ) : (deltaC U N hN n : Γ → N) x = by classical exact if x ∈ U then n else 0 := rfl
+private lemma deltaC_apply (n : N) (x : Γ) : (deltaC U N hN n : Γ → N) x = by classical exact if x ∈ U then n else 0 := rfl
 
-lemma frFun_deltaC (φ : Module.Dual k N) (n : N) : frFun U N χ hχ hN φ (deltaC U N hN n) = φ n := by
+private lemma frFun_deltaC (φ : Module.Dual k N) (n : N) : frFun U N χ hχ hN φ (deltaC U N hN n) = φ n := by
   classical
   rw [frFun_apply, Finset.sum_eq_single (QuotientGroup.mk 1 : Γ ⧸ U)]
   · rw [frTerm_mk, inv_one, deltaC_apply, if_pos (one_mem U), map_one, Units.val_one, one_mul]
@@ -418,7 +418,7 @@ lemma frFun_deltaC (φ : Module.Dual k N) (n : N) : frFun U N χ hχ hN φ (delt
       exact hx
   · intro h; exact absurd (Finset.mem_univ _) h
 
-lemma frLin_injective : Function.Injective (frLin U N χ hχ hN) := by
+private lemma frLin_injective : Function.Injective (frLin U N χ hχ hN) := by
   intro φ ψ h
   apply LinearMap.ext
   intro n
@@ -428,7 +428,7 @@ lemma frLin_injective : Function.Injective (frLin U N χ hχ hN) := by
 
 include hχ hN in
 
-theorem finrank_le_finrank_invariants_dualTwist [FiniteDimensional k N] :
+private theorem finrank_le_finrank_invariants_dualTwist [FiniteDimensional k N] :
     Module.finrank k N ≤ Module.finrank k ((C U N).dualTwist χ).ρ.invariants := by
   haveI : FiniteDimensional k (C U N) := finiteDimensional_C U N
   haveI : FiniteDimensional k ((C U N).dualTwist χ) := by

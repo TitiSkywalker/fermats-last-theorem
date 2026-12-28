@@ -114,7 +114,7 @@ section Gates
 
 variable (R K : Type u) [CommRing R] [IsLocalRing R] [Field K] [Algebra R K]
 
-def ModelFamily.trivial : ModelFamily R K (𝟙 (Spec (CommRingCat.of K))) where
+private def ModelFamily.trivial : ModelFamily R K (𝟙 (Spec (CommRingCat.of K))) where
   ι := PUnit
   X := fun _ => Spec (CommRingCat.of R)
   str := fun _ => 𝟙 _

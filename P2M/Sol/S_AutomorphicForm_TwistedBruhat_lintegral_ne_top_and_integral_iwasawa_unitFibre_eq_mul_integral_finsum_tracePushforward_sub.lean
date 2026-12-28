@@ -92,7 +92,7 @@ attribute [local instance] borelSpace_adele
 scoped instance isAddHaarMeasure_adelicAddHaar' : (adelicAddHaar (𝓞 L) L).IsAddHaarMeasure :=
   isAddHaarMeasure_adelicAddHaar (𝓞 L) L
 
-theorem countable_numberField : Countable L :=
+private theorem countable_numberField : Countable L :=
   (Module.Free.chooseBasis ℚ L).equivFun.toEquiv.countable_iff.2 inferInstance
 
 scoped instance regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
@@ -361,7 +361,7 @@ variable (L : Type) [Field L] [NumberField L]
 attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicHaar.glBorel
 attribute [local instance] borelSpace_adele
 
-theorem borelSpace_GL2 : BorelSpace (AdelicGL2 (𝓞 L) L) := borelSpace_glBorel (Fin 2) (𝓞 L) L
+private theorem borelSpace_GL2 : BorelSpace (AdelicGL2 (𝓞 L) L) := borelSpace_glBorel (Fin 2) (𝓞 L) L
 
 attribute [local instance] borelSpace_GL2
 

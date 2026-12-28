@@ -51,7 +51,7 @@ theorem flat_specMap_chartAlg (hinj : Function.Injective (algebraMap R F)) (S : 
   rw [HasRingHomProperty.Spec_iff (P := @Flat), CommRingCat.hom_ofHom, RingHom.flat_algebraMap_iff]
   infer_instance
 
-noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F j).OpenCover :=
+private noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F j).OpenCover :=
   Scheme.Cover.mkOfCovers Bool (fun b => bif b then XFin R F j else XInf R F j)
     (fun b => match b with
       | true => ιFin R F j
@@ -65,7 +65,7 @@ noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F 
       · exact isOpenImmersion_ιInf R F j
       · exact isOpenImmersion_ιFin R F j)
 
-theorem flat_toBase_impl (hinj : Function.Injective (algebraMap R F)) : Flat (toBase R F j) := by
+private theorem flat_toBase_impl (hinj : Function.Injective (algebraMap R F)) : Flat (toBase R F j) := by
   refine IsZariskiLocalAtSource.of_openCover (P := @Flat) (twoChartOpenCover R F j) fun b => ?_
   cases b
   · show Flat (ιInf R F j ≫ toBase R F j)

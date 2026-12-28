@@ -30,7 +30,7 @@ theorem canonicalDivisorOf_apply [HasCanonicalDivisor (K := K) (F := F)]
     canonicalDivisorOf hω v = v.ordDifferential ω :=
   (HasCanonicalDivisor.exists_divisor ω hω).choose_spec v
 
-def canonicalClass (K F : Type*) [Field K] [Field F] [Algebra K F]
+private def canonicalClass (K F : Type*) [Field K] [Field F] [Algebra K F]
     [HasCanonicalDivisor (K := K) (F := F)] : Pic K F :=
   letI := Classical.propDecidable
   if h : ∃ ω : Ω[F⁄K], ω ≠ 0 then QuotientAddGroup.mk (canonicalDivisorOf h.choose_spec)

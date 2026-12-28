@@ -110,14 +110,14 @@ def postcompHom (Q : SchemeHomOver f' f') (hQ : IsHomPt L' Q) : letI := L'.point
 
 theorem postcompHom_apply (Q : SchemeHomOver f' f') (hQ : IsHomPt L' Q) (P : SchemeHomOver f' f') : letI := L'.pointCommGroup hc' f'; postcompHom L' hc' Q hQ P = cmp P Q := rfl
 
-def evalHom {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S')} (X : SchemeHomOver t f') :
+private def evalHom {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S')} (X : SchemeHomOver t f') :
     letI := L'.pointCommGroup hc' f'; letI := L'.pointCommGroup hc' t; SchemeHomOver f' f' →* SchemeHomOver t f' :=
   letI := L'.pointCommGroup hc' f'; letI := L'.pointCommGroup hc' t
   { toFun := fun P => pushPt P.1 P.2 X
     map_one' := pushPt_one L' X
     map_mul' := fun P Q => pushPt_mul L' P Q X }
 
-theorem evalHom_apply {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S')} (X : SchemeHomOver t f') (P : SchemeHomOver f' f') :
+private theorem evalHom_apply {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S')} (X : SchemeHomOver t f') (P : SchemeHomOver f' f') :
     letI := L'.pointCommGroup hc' f'; letI := L'.pointCommGroup hc' t; evalHom L' hc' X P = pushPt P.1 P.2 X := rfl
 
 end ActDict16

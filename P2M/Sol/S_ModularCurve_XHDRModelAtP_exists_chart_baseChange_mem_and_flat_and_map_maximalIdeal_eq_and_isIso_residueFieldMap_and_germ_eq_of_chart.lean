@@ -30,7 +30,7 @@ universe u
 
 namespace N2aAsm
 
-theorem flat_stalkMap_of_etale_restrict {X Y : Scheme.{u}} (g : X ⟶ Y) (V : X.Opens) [Etale (V.ι ≫ g)]
+private theorem flat_stalkMap_of_etale_restrict {X Y : Scheme.{u}} (g : X ⟶ Y) (V : X.Opens) [Etale (V.ι ≫ g)]
     (x : ↥X) (hx : x ∈ V) : (g.stalkMap x).hom.Flat := by
   have hF : Flat (V.ι ≫ g) := inferInstance
   have h := (Flat.iff_flat_stalkMap (V.ι ≫ g)).mp hF ⟨x, hx⟩
@@ -46,11 +46,11 @@ theorem flat_stalkMap_of_etale_restrict {X Y : Scheme.{u}} (g : X ⟶ Y) (V : X.
   rw [e]
   exact h.comp hi
 
-theorem isIso_residueFieldMap_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) (x : ↥X)
+private theorem isIso_residueFieldMap_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) (x : ↥X)
     (h : Function.Surjective (f.residueFieldMap x).hom) : IsIso (f.residueFieldMap x) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr ⟨(f.residueFieldMap x).hom.injective, h⟩
 
-theorem isIso_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T) (c : P ⟶ Z) (q : Z ⟶ T)
+private theorem isIso_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T) (c : P ⟶ Z) (q : Z ⟶ T)
     (hc : c ≫ q = s) (t : ↥P) (hs : Function.Surjective (s.residueFieldMap t).hom) :
     IsIso (c.residueFieldMap t) := by
   subst hc
@@ -59,7 +59,7 @@ theorem isIso_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T) (c :
   change Function.Surjective (⇑(c.residueFieldMap t).hom ∘ ⇑(q.residueFieldMap (c.base t)).hom) at hs
   exact Function.Surjective.of_comp hs
 
-theorem surjective_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T) (c : P ⟶ Z) (q : Z ⟶ T)
+private theorem surjective_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T) (c : P ⟶ Z) (q : Z ⟶ T)
     (hc : c ≫ q = s) (t : ↥P) [IsIso (c.residueFieldMap t)]
     (hq : Function.Surjective (q.residueFieldMap (c.base t)).hom) :
     Function.Surjective (s.residueFieldMap t).hom := by
@@ -68,7 +68,7 @@ theorem surjective_residueFieldMap_of_comp_eq {P Z T : Scheme.{u}} (s : P ⟶ T)
   change Function.Surjective (⇑(c.residueFieldMap t).hom ∘ ⇑(q.residueFieldMap (c.base t)).hom)
   exact (ConcreteCategory.bijective_of_isIso (c.residueFieldMap t)).2.comp hq
 
-theorem surjective_residueFieldMap_of_chart {X T Z : Scheme.{u}} (s : X ⟶ T) (U : X.Opens)
+private theorem surjective_residueFieldMap_of_chart {X T Z : Scheme.{u}} (s : X ⟶ T) (U : X.Opens)
     (f : (↑U : Scheme.{u}) ⟶ Z) (q : Z ⟶ T) (hover : f ≫ q = U.ι ≫ s) (y : ↥(↑U : Scheme.{u}))
     [IsIso (f.residueFieldMap y)] (hq : Function.Surjective (q.residueFieldMap (f.base y)).hom) :
     Function.Surjective (s.residueFieldMap (U.ι.base y)).hom := by
@@ -77,7 +77,7 @@ theorem surjective_residueFieldMap_of_chart {X T Z : Scheme.{u}} (s : X ⟶ T) (
   change Function.Surjective (⇑(U.ι.residueFieldMap y).hom ∘ ⇑(s.residueFieldMap (U.ι.base y)).hom) at h1
   exact (Function.Surjective.of_comp_iff' (ConcreteCategory.bijective_of_isIso (U.ι.residueFieldMap y)) _).mp h1
 
-theorem isIso_residueFieldMap_of_chart_over {Y X' T Z : Scheme.{u}} (ι : Y ⟶ X') [IsOpenImmersion ι] (s' : X' ⟶ T)
+private theorem isIso_residueFieldMap_of_chart_over {Y X' T Z : Scheme.{u}} (ι : Y ⟶ X') [IsOpenImmersion ι] (s' : X' ⟶ T)
     (g : Y ⟶ Z) (q : Z ⟶ T) (hover : g ≫ q = ι ≫ s') (y : ↥Y)
     (hs : Function.Surjective (s'.residueFieldMap (ι.base y)).hom) : IsIso (g.residueFieldMap y) := by
   apply isIso_residueFieldMap_of_comp_eq _ g q hover y

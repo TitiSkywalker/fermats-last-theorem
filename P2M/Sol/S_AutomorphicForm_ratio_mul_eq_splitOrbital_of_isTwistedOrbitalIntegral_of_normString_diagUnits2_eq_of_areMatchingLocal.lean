@@ -33,7 +33,7 @@ section Centralizer
 
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-theorem t2Space_GL : T2Space (GL (Fin 2) (v.adicCompletion K)) := inferInstance
+private theorem t2Space_GL : T2Space (GL (Fin 2) (v.adicCompletion K)) := inferInstance
 
 attribute [local instance] AutomorphicForm.locallyCompactSpace_localGL
   AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel AutomorphicForm.isHaarMeasure_localHaar
@@ -48,7 +48,7 @@ theorem isClosedEmbedding_localCentralizer (γ : GL (Fin 2) (v.adicCompletion K)
     Topology.IsClosedEmbedding ((↑) : localCentralizer K v γ → GL (Fin 2) (v.adicCompletion K)) :=
   (isClosed_localCentralizer K v γ).isClosedEmbedding_subtypeVal
 
-theorem locallyCompactSpace_localCentralizer (γ : GL (Fin 2) (v.adicCompletion K)) :
+private theorem locallyCompactSpace_localCentralizer (γ : GL (Fin 2) (v.adicCompletion K)) :
     LocallyCompactSpace (localCentralizer K v γ) :=
   (isClosedEmbedding_localCentralizer K v γ).locallyCompactSpace
 

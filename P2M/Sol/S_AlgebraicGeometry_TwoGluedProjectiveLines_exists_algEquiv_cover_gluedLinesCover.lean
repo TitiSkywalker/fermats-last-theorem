@@ -365,13 +365,13 @@ p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover"
 
 variable (k : Type u) [Field k]
 
-noncomputable def ιₐ : LaurentPolynomial k →ₐ[k] RatFunc k :=
+private noncomputable def ιₐ : LaurentPolynomial k →ₐ[k] RatFunc k :=
   { LaurentPolynomial.eval₂ (algebraMap k (RatFunc k)) (Units.mk0 (RatFunc.X : RatFunc k) RatFunc.X_ne_zero) with
     commutes' := fun r => by
       change LaurentPolynomial.eval₂ _ _ (algebraMap k (LaurentPolynomial k) r) = _
       rw [LaurentPolynomial.algebraMap_apply, LaurentPolynomial.eval₂_C]; rfl }
 
-noncomputable def ιι : (LaurentPolynomial k × LaurentPolynomial k) →ₐ[k] (RatFunc k × RatFunc k) :=
+private noncomputable def ιι : (LaurentPolynomial k × LaurentPolynomial k) →ₐ[k] (RatFunc k × RatFunc k) :=
   ((ιₐ k).comp (AlgHom.fst k _ _)).prod ((ιₐ k).comp (AlgHom.snd k _ _))
 
 variable {k}

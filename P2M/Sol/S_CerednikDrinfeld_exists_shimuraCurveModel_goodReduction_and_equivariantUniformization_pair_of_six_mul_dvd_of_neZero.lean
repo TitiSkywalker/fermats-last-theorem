@@ -250,7 +250,7 @@ theorem isScalarTower_algFC (α : Arr q q') :
   letI := 𝔉.algFC α
   exact IsScalarTower.of_algebraMap_eq fun c => ((𝔉.φC α).commutes c).symm
 
-theorem hφC (α : Arr q q') :
+private theorem hφC (α : Arr q q') :
     letI := 𝔉.algFC α
     haveI := 𝔉.isScalarTower_algFC α
     (IsScalarTower.toAlgHom A.valuation.Completion (𝔉.FC (cod α)) (𝔉.FC (dom α))).toRingHom.IsIntegral := by

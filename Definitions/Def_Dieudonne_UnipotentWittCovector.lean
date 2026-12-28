@@ -210,7 +210,7 @@ noncomputable def map (f : S →+* T) : UnipotentWittCovector p S →+ Unipotent
     map p f (of p S n x) = of p T n (TruncWitt.map f x) :=
   lift_of _ _ _
 
-theorem map_id (z : UnipotentWittCovector p S) : map p (RingHom.id S) z = z := by
+private theorem map_id (z : UnipotentWittCovector p S) : map p (RingHom.id S) z = z := by
   induction z using UnipotentWittCovector.induction_on with
   | ih n x => rw [map_of, TruncWitt.map_id]
 

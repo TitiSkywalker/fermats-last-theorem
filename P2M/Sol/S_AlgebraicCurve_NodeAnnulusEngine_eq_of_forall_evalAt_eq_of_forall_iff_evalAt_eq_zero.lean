@@ -277,7 +277,7 @@ variable {N : Type*} [CommRing N] [IsLocalRing N] [IsNoetherianRing N]
   {R : Type*} [CommRing R] [IsLocalRing R]
   (ι : AdicCompletion (maximalIdeal N) N ≃+* R)
 
-noncomputable def jmap : N →+* R := ι.toRingHom.comp (algebraMap N (AdicCompletion (maximalIdeal N) N))
+private noncomputable def jmap : N →+* R := ι.toRingHom.comp (algebraMap N (AdicCompletion (maximalIdeal N) N))
 
 end Frame
 

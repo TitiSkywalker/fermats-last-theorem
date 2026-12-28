@@ -427,12 +427,12 @@ theorem coe_mem (b : OO Γ p j) : (b : FG Γ) ∈ W₀ := by
   rw [← hy]
   exact y.2
 
-def toW₀ : OO Γ p j →+* ↥W₀ :=
+private def toW₀ : OO Γ p j →+* ↥W₀ :=
   (algebraMap (OO Γ p j) (FG Γ)).codRestrict W₀.toSubring (fun b => coe_mem Γ p j hj W₀ hW₀ b)
 
-def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
+private def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
 
-theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
+private theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
   unfold centre
   exact Ideal.comap_isPrime _ _
 

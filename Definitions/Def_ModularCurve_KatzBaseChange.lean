@@ -74,7 +74,7 @@ variable (R₁ : Type u) [CommRing R₁] [Algebra R₀ R₁]
   rw [smul_toFun, Algebra.smul_def, Algebra.smul_def]
   rfl
 
-theorem baseChange_mul {l : ℤ} (g : KatzModularForm R₀ k) (h : KatzModularForm R₀ l) :
+private theorem baseChange_mul {l : ℤ} (g : KatzModularForm R₀ k) (h : KatzModularForm R₀ l) :
     (g.mul h).baseChange R₁ = (g.baseChange R₁).mul (h.baseChange R₁) := rfl
 
 end KatzModularForm
@@ -132,7 +132,7 @@ theorem baseChange_toFun (F : KatzLevelPForm R₀ p k) {A : Type u} [CommRing A]
   rw [smul_toFun, Algebra.smul_def, Algebra.smul_def]
   rfl
 
-theorem baseChange_mul {l : ℤ} (F : KatzLevelPForm R₀ p k) (G : KatzLevelPForm R₀ p l) :
+private theorem baseChange_mul {l : ℤ} (F : KatzLevelPForm R₀ p k) (G : KatzLevelPForm R₀ p l) :
     (F.mul G).baseChange R₁ = (F.baseChange R₁).mul (G.baseChange R₁) := rfl
 
 @[simp] theorem baseChange_swap (F : KatzLevelPForm R₀ p k) :

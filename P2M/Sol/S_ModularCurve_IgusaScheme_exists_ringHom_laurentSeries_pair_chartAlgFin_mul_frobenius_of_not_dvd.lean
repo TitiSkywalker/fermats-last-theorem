@@ -739,7 +739,7 @@ theorem frobRel_tmul (x : C.κ) (b : ↥(chartAlgFin N p)) :
 
 abbrev valL : LC C.κ N →ₐ[C.κ] LaurentSeries C.κ := (modularFunctionFieldFullC C.κ N).val
 
-theorem valL_apply (x : LC C.κ N) : C.valL x = (x : LaurentSeries C.κ) := rfl
+private theorem valL_apply (x : LC C.κ N) : C.valL x = (x : LaurentSeries C.κ) := rfl
 
 theorem algHom_ext_of_jdO (F G : C.B N →ₐ[C.κ] LaurentSeries C.κ) (hF : Function.Injective F)
     (h : ∀ (d : ℕ) (_ : NeZero d) (hd : d ∣ N),

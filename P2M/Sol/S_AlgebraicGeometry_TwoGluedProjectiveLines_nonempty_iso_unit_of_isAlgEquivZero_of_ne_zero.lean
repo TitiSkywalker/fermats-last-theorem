@@ -47,7 +47,7 @@ p2m_open "AlgebraicGeometry.TwoGluedProjectiveLines AlgebraicGeometry"
 
 open Opposite
 
-def comapCover {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffineHom i] (𝒲 : X.TwoAffineOpenCover) :
+private def comapCover {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffineHom i] (𝒲 : X.TwoAffineOpenCover) :
     Y.TwoAffineOpenCover where
   U0 := i ⁻¹ᵁ 𝒲.U0
   U1 := i ⁻¹ᵁ 𝒲.U1

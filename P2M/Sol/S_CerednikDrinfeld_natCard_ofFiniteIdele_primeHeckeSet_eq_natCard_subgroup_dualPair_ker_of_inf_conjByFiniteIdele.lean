@@ -480,10 +480,10 @@ variable {a b : ℚ}
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
-def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
+private def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
   ∀ v ∉ S, (ev v) (β : ℍ𝔸) = 1
 
-theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
+private theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
     (hγ : IsSupportedOn S γ) : IsSupportedOn S (β * γ) := fun v hv => by
   rw [Units.val_mul, map_mul, hβ v hv, hγ v hv, mul_one]
 
@@ -1351,7 +1351,7 @@ def ann (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (U : AddSubgroup (Pt κ W
     change (-u) P = 0
     rw [AddMonoidHom.neg_apply, show u P = 0 from hu.2 hP, neg_zero]⟩
 
-theorem mem_ann {U : AddSubgroup (Pt κ W)} {ρ : Pt κ W →+ Pt κ X₀} :
+private theorem mem_ann {U : AddSubgroup (Pt κ W)} {ρ : Pt κ W →+ Pt κ X₀} :
     ρ ∈ ann X₀ U ↔ ρ ∈ rationalHomSet κ W X₀ ∧ U ≤ ρ.ker := Iff.rfl
 
 theorem closure_ann (U : AddSubgroup (Pt κ W)) :

@@ -265,7 +265,7 @@ def dualPull : (D₁ B q).ρ.invariants →ₗ[ZMod p] (D₁ A q).ρ.invariants 
 @[scoped simp] lemma coe_dualPull (d : (D₁ B q).ρ.invariants) :
     ((dualPull q ψ hψ d : (D₁ A q).ρ.invariants) : Dual (ZMod p) A) = (d : Dual (ZMod p) B) ∘ₗ ψ := rfl
 
-lemma theta2_locPush_apply (inv : continuousH2 rq (Nq p q) →ₗ[ZMod p] ZMod p)
+private lemma theta2_locPush_apply (inv : continuousH2 rq (Nq p q) →ₗ[ZMod p] ZMod p)
     (θA : continuousH2 rq (Rep.res rq A) →ₗ[ZMod p] Dual (ZMod p) (D₁ A q).ρ.invariants)
     (hθA : IsTheta2 rq (Module.Dual.eval (ZMod p) A : Rep.res rq A →ₗ[ZMod p] D₁ A q →ₗ[ZMod p] Nq p q) inv θA)
     (θB : continuousH2 rq (Rep.res rq B) →ₗ[ZMod p] Dual (ZMod p) (D₁ B q).ρ.invariants)
@@ -508,7 +508,7 @@ lemma Lam_surjective [FiniteDimensional (ZMod p) M] : Function.Surjective (Lam S
 
 include hsm hζ hθ₂ in
 
-lemma finite_locProd [FiniteDimensional (ZMod p) M] : Module.Finite (ZMod p) (LocProd S M) := by
+private lemma finite_locProd [FiniteDimensional (ZMod p) M] : Module.Finite (ZMod p) (LocProd S M) := by
   have hq : ∀ q : ↥S, Module.Finite (ZMod p)
       (continuousH2 (extArithLoc S (Sum.inr q)) (Rep.res (extArithLoc S (Sum.inr q)) M)) := fun q =>
     Module.Finite.of_injective (θ₂ q) (bijective_theta2_at S M θ₂ ζ hζ hθ₂ hsm q).1

@@ -44,7 +44,7 @@ theorem secondCountable_units : SecondCountableTopology (AdeleRing (𝓞 K) K)ˣ
 
 theorem t1Space_A : T1Space (AdeleRing (𝓞 K) K) := T2Space.t1Space
 
-theorem locallyCompactSpace_units : LocallyCompactSpace (AdeleRing (𝓞 K) K)ˣ := inferInstance
+private theorem locallyCompactSpace_units : LocallyCompactSpace (AdeleRing (𝓞 K) K)ˣ := inferInstance
 
 attribute [local instance] secondCountable_A secondCountable_units t1Space_A locallyCompactSpace_units
 

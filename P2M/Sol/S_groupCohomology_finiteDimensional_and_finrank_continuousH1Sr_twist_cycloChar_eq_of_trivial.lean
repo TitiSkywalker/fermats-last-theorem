@@ -46,7 +46,7 @@ local notation "Γ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 section EqFun
 variable {k : Type} [CommRing k] {H : Type} [Group H] (Z : Type) [MulAction H Z] (N : Rep.{0} k H)
 
-def eqFun : Submodule k (Z → N) where
+private def eqFun : Submodule k (Z → N) where
   carrier := {F | ∀ (h : H) (z : Z), F (h • z) = N.ρ h (F z)}
   add_mem' {F G} hF hG := fun h z => by
     show F (h • z) + G (h • z) = N.ρ h (F z + G z)
@@ -67,10 +67,10 @@ variable {k : Type} [CommRing k] {H : Type} [Group H] (Z : Type) [MulAction H Z]
 noncomputable def E : ((Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H)) ≃ₗ[k] (Z → N) :=
   (TensorProduct.finsuppScalarLeft k N Z).trans (Finsupp.linearEquivFunOnFinite k N Z)
 
-lemma E_tmul (f : Z →₀ k) (n : N) (z : Z) : E Z N (f ⊗ₜ[k] n) z = f z • n := by
+private lemma E_tmul (f : Z →₀ k) (n : N) (z : Z) : E Z N (f ⊗ₜ[k] n) z = f z • n := by
   simp [E]
 
-lemma E_ρ (h : H) (t : (Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H)) (z : Z) :
+private lemma E_ρ (h : H) (t : (Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H)) (z : Z) :
     E Z N ((Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H).ρ h t) z = N.ρ h (E Z N t (h⁻¹ • z)) := by
   induction t using TensorProduct.induction_on generalizing z with
   | zero => simp
@@ -82,7 +82,7 @@ lemma E_ρ (h : H) (t : (Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H)) (z :
   | add x y hx hy =>
     rw [map_add, map_add, Pi.add_apply, hx, hy, ← map_add, map_add (E Z N) x y, Pi.add_apply]
 
-noncomputable def invariantsEquivEqFun :
+private noncomputable def invariantsEquivEqFun :
     (Rep.ofMulActionFinsupp k H Z ⊗ N : Rep.{0} k H).ρ.invariants ≃ₗ[k] eqFun Z N where
   toFun v := ⟨E Z N v.1, fun h z => by
     have hv := (Representation.mem_invariants _ _).1 v.2 h
@@ -112,7 +112,7 @@ variable (K L : IntermediateField ℚ (AlgebraicClosure ℚ)) (hLK : L.fixingSub
 
 abbrev Q : Type := MulAction.orbitRel.Quotient ↥L.fixingSubgroup X
 
-noncomputable def pull :
+private noncomputable def pull :
     (letI := orbitQuotientAction K L hnorm X; eqFun (Q L X) N) →ₗ[k] eqFun X N :=
   letI := orbitQuotientAction K L hnorm X
   { toFun := fun F => ⟨fun x => F.1 (Quotient.mk'' x), fun h x => F.2 h (Quotient.mk'' x)⟩
@@ -120,7 +120,7 @@ noncomputable def pull :
     map_smul' := fun _ _ => rfl }
 
 include hLK htriv in
-lemma const_on_orbit (G : eqFun X N) (a b : X) (hab : (MulAction.orbitRel ↥L.fixingSubgroup X) a b) :
+private lemma const_on_orbit (G : eqFun X N) (a b : X) (hab : (MulAction.orbitRel ↥L.fixingSubgroup X) a b) :
     G.1 a = G.1 b := by
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hab
   obtain ⟨s, rfl⟩ := hab
@@ -128,7 +128,7 @@ lemma const_on_orbit (G : eqFun X N) (a b : X) (hab : (MulAction.orbitRel ↥L.f
   rw [htriv ⟨(s : Γ), hLK s.2⟩ s.2] at this
   exact this
 
-noncomputable def push :
+private noncomputable def push :
     eqFun X N →ₗ[k] (letI := orbitQuotientAction K L hnorm X; eqFun (Q L X) N) :=
   letI := orbitQuotientAction K L hnorm X
   { toFun := fun G => ⟨Quotient.lift G.1 (fun a b hab => const_on_orbit K L hLK X N htriv G a b hab), fun h q => by
@@ -137,7 +137,7 @@ noncomputable def push :
     map_add' := fun _ _ => by apply Subtype.ext; funext q; induction q using Quotient.inductionOn with | h x => rfl
     map_smul' := fun _ _ => by apply Subtype.ext; funext q; induction q using Quotient.inductionOn with | h x => rfl }
 
-noncomputable def eqFunQuotEquiv :
+private noncomputable def eqFunQuotEquiv :
     (letI := orbitQuotientAction K L hnorm X; eqFun (Q L X) N) ≃ₗ[k] eqFun X N :=
   LinearEquiv.ofLinear (pull K L hnorm X N) (push K L hLK hnorm X N htriv)
     (by apply LinearMap.ext; intro G; rfl)
@@ -155,13 +155,13 @@ noncomputable abbrev V := (Rep.res φ (Rep.coind H.subtype N)).ρ.invariants
 
 variable {H φ N}
 
-lemma V_mul_left (f : V H φ N) (h : ↥H) (x : Γ) : f.1.1 ((h : Γ) * x) = N.ρ h (f.1.1 x) := f.1.2 h x
+private lemma V_mul_left (f : V H φ N) (h : ↥H) (x : Γ) : f.1.1 ((h : Γ) * x) = N.ρ h (f.1.1 x) := f.1.2 h x
 
-lemma V_mul_right (f : V H φ N) (d : D) (x : Γ) : f.1.1 (x * φ d) = f.1.1 x := by
+private lemma V_mul_right (f : V H φ N) (d : D) (x : Γ) : f.1.1 (x * φ d) = f.1.1 x := by
   have := (Representation.mem_invariants _ _).1 f.2 d
   exact congrFun (congrArg Subtype.val this) x
 
-lemma V_coset (f : V H φ N) {x y : Γ} (hxy : (x : Γ ⧸ φ.range) = (y : Γ ⧸ φ.range)) : f.1.1 x = f.1.1 y := by
+private lemma V_coset (f : V H φ N) {x y : Γ} (hxy : (x : Γ ⧸ φ.range) = (y : Γ ⧸ φ.range)) : f.1.1 x = f.1.1 y := by
   rw [QuotientGroup.eq] at hxy
   obtain ⟨d, hd⟩ := hxy
   have := V_mul_right f d x
@@ -170,7 +170,7 @@ lemma V_coset (f : V H φ N) {x y : Γ} (hxy : (x : Γ ⧸ φ.range) = (y : Γ �
 
 variable (H φ N)
 
-noncomputable def toEqFun : V H φ N →ₗ[k] eqFun (Γ ⧸ φ.range) N where
+private noncomputable def toEqFun : V H φ N →ₗ[k] eqFun (Γ ⧸ φ.range) N where
   toFun f := ⟨fun c => f.1.1 c.out, fun h c => by
     show f.1.1 (h • c).out = N.ρ h (f.1.1 c.out)
     rw [← V_mul_left]
@@ -182,7 +182,7 @@ noncomputable def toEqFun : V H φ N →ₗ[k] eqFun (Γ ⧸ φ.range) N where
   map_add' f g := rfl
   map_smul' c f := rfl
 
-noncomputable def ofEqFun : eqFun (Γ ⧸ φ.range) N →ₗ[k] V H φ N where
+private noncomputable def ofEqFun : eqFun (Γ ⧸ φ.range) N →ₗ[k] V H φ N where
   toFun F := ⟨⟨fun x => F.1 (x : Γ ⧸ φ.range), fun h x => F.2 h (x : Γ ⧸ φ.range)⟩, by
     rw [Representation.mem_invariants]
     intro d
@@ -193,7 +193,7 @@ noncomputable def ofEqFun : eqFun (Γ ⧸ φ.range) N →ₗ[k] V H φ N where
   map_add' F G := rfl
   map_smul' c F := rfl
 
-noncomputable def invariantsCoindEquivEqFun : V H φ N ≃ₗ[k] eqFun (Γ ⧸ φ.range) N :=
+private noncomputable def invariantsCoindEquivEqFun : V H φ N ≃ₗ[k] eqFun (Γ ⧸ φ.range) N :=
   LinearEquiv.ofLinear (toEqFun H φ N) (ofEqFun H φ N)
     (by
       apply LinearMap.ext; intro F; apply Subtype.ext; funext c
@@ -222,7 +222,7 @@ local notation "Γ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 section finiteQ
 variable (H D : Subgroup Γ)
 
-noncomputable def orbOfRightCoset : Quotient (QuotientGroup.rightRel H) → MulAction.orbitRel.Quotient ↥H (Γ ⧸ D) :=
+private noncomputable def orbOfRightCoset : Quotient (QuotientGroup.rightRel H) → MulAction.orbitRel.Quotient ↥H (Γ ⧸ D) :=
   Quotient.lift (fun x : Γ => (Quotient.mk'' (x : Γ ⧸ D) : MulAction.orbitRel.Quotient ↥H (Γ ⧸ D))) fun a b hab => by
     have hab' : b * a⁻¹ ∈ H := QuotientGroup.rightRel_apply.1 hab
     apply Quotient.sound
@@ -232,21 +232,21 @@ noncomputable def orbOfRightCoset : Quotient (QuotientGroup.rightRel H) → MulA
     change (((a * b⁻¹) * b : Γ) : Γ ⧸ D) = (a : Γ ⧸ D)
     rw [inv_mul_cancel_right]
 
-lemma orbOfRightCoset_surjective : Function.Surjective (orbOfRightCoset H D) := by
+private lemma orbOfRightCoset_surjective : Function.Surjective (orbOfRightCoset H D) := by
   intro q
   induction q using Quotient.inductionOn' with
   | h c =>
     induction c using QuotientGroup.induction_on with
     | H x => exact ⟨Quotient.mk _ x, rfl⟩
 
-lemma finite_orbitQuotient [H.FiniteIndex] : Finite (MulAction.orbitRel.Quotient ↥H (Γ ⧸ D)) := by
+private lemma finite_orbitQuotient [H.FiniteIndex] : Finite (MulAction.orbitRel.Quotient ↥H (Γ ⧸ D)) := by
   haveI : Finite (Quotient (QuotientGroup.rightRel H)) :=
     Finite.of_equiv _ (QuotientGroup.quotientRightRelEquivQuotientLeftRel H).symm
   exact Finite.of_surjective _ (orbOfRightCoset_surjective H D)
 
 end finiteQ
 
-theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ E] :
+private theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ E] :
     E.fixingSubgroup.FiniteIndex :=
   haveI : Finite (Γ ⧸ E.fixingSubgroup) :=
     Subgroup.quotient_finite_of_isOpen _ (IntermediateField.fixingSubgroup_isOpen E)
@@ -255,7 +255,7 @@ theorem finiteIndex_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure 
 section invIso
 variable {k : Type} [CommRing k] {G : Type} [Group G]
 
-noncomputable def invariantsEquiv {A B : Rep.{0} k G} (e : A ≅ B) : A.ρ.invariants ≃ₗ[k] B.ρ.invariants where
+private noncomputable def invariantsEquiv {A B : Rep.{0} k G} (e : A ≅ B) : A.ρ.invariants ≃ₗ[k] B.ρ.invariants where
   toFun v := ⟨e.hom.hom v.1, fun g => by rw [← Rep.hom_comm_apply, v.2 g]⟩
   invFun w := ⟨e.inv.hom w.1, fun g => by rw [← Rep.hom_comm_apply, w.2 g]⟩
   map_add' v w := by apply Subtype.ext; exact map_add _ _ _
@@ -263,7 +263,7 @@ noncomputable def invariantsEquiv {A B : Rep.{0} k G} (e : A ≅ B) : A.ρ.invar
   left_inv v := by apply Subtype.ext; simp
   right_inv w := by apply Subtype.ext; simp
 
-lemma finrank_invariants_eq_of_iso {A B : Rep.{0} k G} (e : A ≅ B) :
+private lemma finrank_invariants_eq_of_iso {A B : Rep.{0} k G} (e : A ≅ B) :
     Module.finrank k A.ρ.invariants = Module.finrank k B.ρ.invariants :=
   LinearEquiv.finrank_eq (invariantsEquiv e)
 

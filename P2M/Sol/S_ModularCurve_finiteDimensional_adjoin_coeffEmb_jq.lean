@@ -101,7 +101,7 @@ def jb : modularFunctionFieldBar ℓ := ⟨coeffEmb 𝕂 jq, coeffEmb_mem_lauren
 
 theorem coe_jb : (jb ℓ : LaurentSeries 𝕂) = coeffEmb 𝕂 jq := rfl
 
-theorem isScalarTower_rat :
+private theorem isScalarTower_rat :
     @IsScalarTower ℚ 𝕂 (LaurentSeries 𝕂) Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
   IsScalarTower.of_algebraMap_eq fun r =>
     RingHom.congr_fun (Subsingleton.elim (algebraMap ℚ (LaurentSeries 𝕂))

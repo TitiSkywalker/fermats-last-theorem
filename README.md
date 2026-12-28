@@ -37,3 +37,12 @@ Previous stage: `treant/02-dead_commands`. Next stage: `treant/04-merge`. Whole 
 ## The project's README
 
 The project's original README is [here](https://github.com/TitiSkywalker/fermats-last-theorem/blob/3a5151899/README.md), the text these branches replace.
+
+## FLT performance from modularization 218419005
+
+Each stage passed FinalCheck. Measurements use det_cost --async with 84 workers. Disk includes the Lean library and IR build directories.
+
+| Stage | Modules | User instructions | p99 peak RSS (GiB) | Build disk (GiB) |
+|---|---:|---:|---:|---:|
+| 05 modularize (all) | 60,475 | 2,929,302,371,948,546 | 6.127 | 393.12 |
+| 06-privatize | 60,475 | 2,928,971,071,532,828 | 6.130 | 390.31 |

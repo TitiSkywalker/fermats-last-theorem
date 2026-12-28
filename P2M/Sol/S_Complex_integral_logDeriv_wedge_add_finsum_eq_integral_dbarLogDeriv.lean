@@ -274,7 +274,7 @@ theorem fderiv_vEk {z : ℂ} (hz : z ∈ ball a r) (w : ℂ) :
 
 include hE hk hkr in
 
-theorem D_vEk (z : ℂ) : D (vEk E k) z = E z * D k z := by
+private theorem D_vEk (z : ℂ) : D (vEk E k) z = E z * D k z := by
   by_cases hz : z ∈ ball a r
   · simp only [D, fderiv_vEk hE hk hkr hz]
     have : I * I = -1 := Complex.I_mul_I

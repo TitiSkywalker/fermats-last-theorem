@@ -179,7 +179,7 @@ noncomputable def Λₗ {M : Type} [AddCommGroup M] [Module 𝒪 M] :
     simp only [Matrix.map_apply, LinearMap.smul_apply, RingHom.id_apply, Pi.smul_apply,
       Matrix.smul_apply]
 
-noncomputable def Fbar (M : Type) [CommRing M] [Algebra 𝒪 M] (g : G) :
+private noncomputable def Fbar (M : Type) [CommRing M] [Algebra 𝒪 M] (g : G) :
     Matrix (Fin 2) (Fin 2) M :=
   (LinearMap.toMatrix b b (ρ g)).map ((algebraMap 𝒪 M).comp (x : B →+* 𝒪))
 

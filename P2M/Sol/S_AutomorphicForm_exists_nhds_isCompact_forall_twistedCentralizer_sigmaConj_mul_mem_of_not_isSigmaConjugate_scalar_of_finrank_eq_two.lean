@@ -214,7 +214,7 @@ theorem continuous_sigmaTensor :
     (TensorProduct.RightActions.AlgebraMap.baseChange K L L (v.adicCompletion K) σ.toAlgHom).toLinearMap
   exact h
 
-theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
+private theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     ((AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
         Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))
       = (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)).map

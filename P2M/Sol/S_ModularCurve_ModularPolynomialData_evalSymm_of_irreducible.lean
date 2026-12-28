@@ -319,7 +319,7 @@ private theorem coeff_sum_conj_succ_ne_zero
     rw [h0] at h1
     norm_num at h1
 
-theorem aeval_jq_ne_jqN_of_isPrimitiveRoot
+private theorem aeval_jq_ne_jqN_of_isPrimitiveRoot
     (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (hζ : IsPrimitiveRoot (ζ : K) ℓ)
     (P : Polynomial ℚ) : Polynomial.aeval jq P ≠ jqN ℓ := by
   intro h
@@ -334,7 +334,7 @@ section Headline
 
 variable (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)]
 
-theorem aeval_jq_ne_jqN (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (P : Polynomial ℚ) :
+private theorem aeval_jq_ne_jqN (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (P : Polynomial ℚ) :
     Polynomial.aeval jq P ≠ jqN ℓ := by
   haveI : NeZero ((ℓ : ℕ) : ℚ) := ⟨Nat.cast_ne_zero.mpr hℓ.out.ne_zero⟩
   haveI : IsCyclotomicExtension {ℓ} ℚ (CyclotomicField ℓ ℚ) :=
@@ -346,7 +346,7 @@ theorem aeval_jq_ne_jqN (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (
   rw [hzu.unit_spec]
   exact hz
 
-theorem jqN_not_mem_adjoin_jq (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) :
+private theorem jqN_not_mem_adjoin_jq (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) :
     jqN ℓ ∉ Algebra.adjoin ℚ {jq} := by
   intro hmem
   obtain ⟨P, hP⟩ := Algebra.adjoin_mem_exists_aeval _ _ hmem

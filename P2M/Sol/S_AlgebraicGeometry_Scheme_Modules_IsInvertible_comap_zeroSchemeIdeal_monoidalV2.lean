@@ -79,7 +79,7 @@ lemma map_cf (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {V V' : (
 
 variable {U} in
 
-def gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
+private def gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
     Γ(M, U.ι ''ᵁ V) :=
   τ.inv.app V (toUnitSection V 1)
 

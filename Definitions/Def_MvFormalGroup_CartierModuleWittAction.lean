@@ -492,7 +492,7 @@ instance instModuleWittVector [Φ.IsComm] : Module (WittVector p R) (CartierModu
   add_smul := wittSMul_add_left
   zero_smul := wittSMul_zero_left
 
-theorem smul_def [Φ.IsComm] (w : WittVector p R) (f : CartierModule p Φ) : w • f = wittSMul w f := rfl
+private theorem smul_def [Φ.IsComm] (w : WittVector p R) (f : CartierModule p Φ) : w • f = wittSMul w f := rfl
 
 theorem smul_eq_precomp [Φ.IsComm] (w : WittVector p R) (f : CartierModule p Φ) :
     w • f = precomp (WittLaw.isEndo_mulFam w) f := rfl

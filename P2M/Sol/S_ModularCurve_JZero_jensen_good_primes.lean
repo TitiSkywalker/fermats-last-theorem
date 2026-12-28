@@ -38,7 +38,7 @@ noncomputable def pullback {K K' : Type*} [Field K] [Field K'] (w : AbsoluteValu
   eq_zero' x := w.eq_zero.trans (map_eq_zero_iff ι ι.injective)
   add_le' x y := by rw [map_add]; exact w.add_le _ _
 
-theorem pullback_apply {K K' : Type*} [Field K] [Field K'] (w : AbsoluteValue K' ℝ)
+private theorem pullback_apply {K K' : Type*} [Field K] [Field K'] (w : AbsoluteValue K' ℝ)
     (ι : K →+* K') (x : K) : pullback w ι x = w (ι x) := rfl
 
 theorem exists_finitePlace_rpow_eq {K K' : Type*} [Field K] [NumberField K] [Field K']

@@ -99,7 +99,7 @@ theorem ord_zero (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ)
 
 def jb : modularFunctionFieldBar ℓ := ⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full ℓ)⟩
 
-theorem isScalarTower_rat :
+private theorem isScalarTower_rat :
     @IsScalarTower ℚ 𝕂 (LaurentSeries 𝕂) Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
   IsScalarTower.of_algebraMap_eq fun r =>
     RingHom.congr_fun (Subsingleton.elim (algebraMap ℚ (LaurentSeries 𝕂))

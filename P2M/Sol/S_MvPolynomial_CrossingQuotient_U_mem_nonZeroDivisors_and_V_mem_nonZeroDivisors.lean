@@ -24,13 +24,13 @@ variable {W : Type u} [CommRing W] (t : W)
 noncomputable def gen₁ : Fin 2 → W[T;T⁻¹] :=
   ![LaurentPolynomial.T 1, LaurentPolynomial.C t * LaurentPolynomial.T (-1)]
 
-noncomputable def gen₂ : Fin 2 → W[T;T⁻¹] :=
+private noncomputable def gen₂ : Fin 2 → W[T;T⁻¹] :=
   ![LaurentPolynomial.C t * LaurentPolynomial.T 1, LaurentPolynomial.T (-1)]
 
 theorem gen₁_zero : gen₁ t 0 = LaurentPolynomial.T 1 := rfl
 theorem gen₁_one : gen₁ t 1 = LaurentPolynomial.C t * LaurentPolynomial.T (-1) := rfl
-theorem gen₂_zero : gen₂ t 0 = LaurentPolynomial.C t * LaurentPolynomial.T 1 := rfl
-theorem gen₂_one : gen₂ t 1 = LaurentPolynomial.T (-1) := rfl
+private theorem gen₂_zero : gen₂ t 0 = LaurentPolynomial.C t * LaurentPolynomial.T 1 := rfl
+private theorem gen₂_one : gen₂ t 1 = LaurentPolynomial.T (-1) := rfl
 
 theorem T_one_mul_T_neg_one :
     (LaurentPolynomial.T 1 : W[T;T⁻¹]) * LaurentPolynomial.T (-1) = 1 := by
@@ -40,7 +40,7 @@ theorem rel₁ : (LaurentPolynomial.T 1 : W[T;T⁻¹]) * (LaurentPolynomial.C t 
     = LaurentPolynomial.C t := by
   rw [mul_left_comm, T_one_mul_T_neg_one, mul_one]
 
-theorem rel₂ : (LaurentPolynomial.C t * LaurentPolynomial.T 1 : W[T;T⁻¹]) * LaurentPolynomial.T (-1)
+private theorem rel₂ : (LaurentPolynomial.C t * LaurentPolynomial.T 1 : W[T;T⁻¹]) * LaurentPolynomial.T (-1)
     = LaurentPolynomial.C t := by
   rw [mul_assoc, T_one_mul_T_neg_one, mul_one]
 
@@ -48,7 +48,7 @@ theorem aeval_gen₁_rel : aeval (gen₁ t) (X 0 * X 1 - C t : MvPolynomial (Fin
   rw [map_sub, map_mul, aeval_X, aeval_X, aeval_C, gen₁_zero, gen₁_one, rel₁,
     ← LaurentPolynomial.C_eq_algebraMap, sub_self]
 
-theorem aeval_gen₂_rel : aeval (gen₂ t) (X 0 * X 1 - C t : MvPolynomial (Fin 2) W) = 0 := by
+private theorem aeval_gen₂_rel : aeval (gen₂ t) (X 0 * X 1 - C t : MvPolynomial (Fin 2) W) = 0 := by
   rw [map_sub, map_mul, aeval_X, aeval_X, aeval_C, gen₂_zero, gen₂_one, rel₂,
     ← LaurentPolynomial.C_eq_algebraMap, sub_self]
 
@@ -57,7 +57,7 @@ noncomputable def φ₁ : CrossingQuotient W t →ₐ[W] W[T;T⁻¹] :=
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hp
     rw [map_mul, aeval_gen₁_rel, mul_zero])
 
-noncomputable def φ₂ : CrossingQuotient W t →ₐ[W] W[T;T⁻¹] :=
+private noncomputable def φ₂ : CrossingQuotient W t →ₐ[W] W[T;T⁻¹] :=
   Ideal.Quotient.liftₐ _ (aeval (gen₂ t)) (fun p hp => by
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hp
     rw [map_mul, aeval_gen₂_rel, mul_zero])

@@ -30,20 +30,20 @@ variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) 
 scoped instance isDomain_chartAlg' (S : Set F) : IsDomain (CommRingCat.of (chartAlg R F S)) :=
   inferInstanceAs (IsDomain (chartAlg R F S))
 
-theorem range_ιFin_inter_range_ιInf_nonempty :
+private theorem range_ιFin_inter_range_ιInf_nonempty :
     (Set.range (ιFin R F j).base ∩ Set.range (ιInf R F j).base).Nonempty := by
   obtain ⟨z⟩ : Nonempty (XMid R F j) := inferInstance
   refine ⟨(fFin R F j ≫ ιFin R F j).base z, ⟨(fFin R F j).base z, ?_⟩, ⟨(fInf R F j).base z, ?_⟩⟩
   · rw [Scheme.Hom.comp_base, TopCat.comp_app]
   · rw [glue_condition, Scheme.Hom.comp_base, TopCat.comp_app]
 
-theorem isPreirreducible_range_of_irreducibleSpace {Y : Scheme.{u}} [IrreducibleSpace Y]
+private theorem isPreirreducible_range_of_irreducibleSpace {Y : Scheme.{u}} [IrreducibleSpace Y]
     (f : Y ⟶ AlgebraicCurve.TwoChartIntegralModel R F j) : IsPreirreducible (Set.range f.base) := by
   rw [← Set.image_univ]
   exact ((IrreducibleSpace.isIrreducible_univ Y).image f.base
     f.continuous.continuousOn).isPreirreducible
 
-theorem irreducibleSpace : IrreducibleSpace (AlgebraicCurve.TwoChartIntegralModel R F j) := by
+private theorem irreducibleSpace : IrreducibleSpace (AlgebraicCurve.TwoChartIntegralModel R F j) := by
   have hU₁o : IsOpen (Set.range (ιFin R F j).base) := (ιFin R F j).isOpenEmbedding.isOpen_range
   have hU₂o : IsOpen (Set.range (ιInf R F j).base) := (ιInf R F j).isOpenEmbedding.isOpen_range
   have hU₁i : IsPreirreducible (Set.range (ιFin R F j).base) :=
@@ -69,7 +69,7 @@ theorem irreducibleSpace : IrreducibleSpace (AlgebraicCurve.TwoChartIntegralMode
   obtain ⟨x, -⟩ := hmeet
   exact { isPreirreducible_univ := hpre, toNonempty := ⟨x⟩ }
 
-theorem isReduced : IsReduced (AlgebraicCurve.TwoChartIntegralModel R F j) := by
+private theorem isReduced : IsReduced (AlgebraicCurve.TwoChartIntegralModel R F j) := by
   have (x : AlgebraicCurve.TwoChartIntegralModel R F j) :
       _root_.IsReduced ((AlgebraicCurve.TwoChartIntegralModel R F j).presheaf.stalk x) := by
     rcases mem_range_ιFin_or_mem_range_ιInf R F j x with ⟨y, rfl⟩ | ⟨y, rfl⟩
@@ -79,7 +79,7 @@ theorem isReduced : IsReduced (AlgebraicCurve.TwoChartIntegralModel R F j) := by
         (asIso <| (ιInf R F j).stalkMap y).commRingCatIsoToRingEquiv.injective
   exact isReduced_of_isReduced_stalk _
 
-theorem isIntegral_impl : IsIntegral (AlgebraicCurve.TwoChartIntegralModel R F j) :=
+private theorem isIntegral_impl : IsIntegral (AlgebraicCurve.TwoChartIntegralModel R F j) :=
   haveI := isReduced R F j
   haveI := irreducibleSpace R F j
   isIntegral_of_irreducibleSpace_of_isReduced _

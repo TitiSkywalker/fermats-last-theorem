@@ -27,7 +27,7 @@ private theorem minpoly_jqN_eq_toAdjoin (data : ModularPolynomialData N) (h : Ph
     minpoly ℚ⟮jq⟯ (jqN N) = data.toAdjoin :=
   (minpoly.eq_of_irreducible_of_monic h (aeval_jqN_toAdjoin data) data.toAdjoin_monic).symm
 
-theorem finrank_adjoin_jqN_eq (data : ModularPolynomialData N) (h : PhiIrreducible data) :
+private theorem finrank_adjoin_jqN_eq (data : ModularPolynomialData N) (h : PhiIrreducible data) :
     Module.finrank ℚ⟮jq⟯ ℚ⟮jq⟯⟮jqN N⟯ = dedekindPsi N := by
   have hint : IsIntegral ℚ⟮jq⟯ (jqN N) := ⟨data.toAdjoin, data.toAdjoin_monic, by
     rw [← Polynomial.aeval_def]; exact aeval_jqN_toAdjoin data⟩

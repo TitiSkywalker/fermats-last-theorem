@@ -72,12 +72,12 @@ section Coordinates
 variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] {K : Type} [Field K] [Algebra 𝒪 K] [IsFractionRing 𝒪 K]
 
 omit [IsDomain 𝒪] [IsFractionRing 𝒪 K] in
-theorem isInteger_apply (v : ↥(stdFullLattice (𝒪 := 𝒪) K).1) (i : Fin 2) :
+private theorem isInteger_apply (v : ↥(stdFullLattice (𝒪 := 𝒪) K).1) (i : Fin 2) :
     IsLocalization.IsInteger 𝒪 ((v : Fin 2 → K) i) := v.2 i
 
 variable (𝒪 K) in
 
-noncomputable def coord (i : Fin 2) : ↥(stdFullLattice (𝒪 := 𝒪) K).1 →ₗ[𝒪] 𝒪 where
+private noncomputable def coord (i : Fin 2) : ↥(stdFullLattice (𝒪 := 𝒪) K).1 →ₗ[𝒪] 𝒪 where
   toFun v := (isInteger_apply v i).choose
   map_add' v w := by
     apply IsFractionRing.injective 𝒪 K
@@ -95,7 +95,7 @@ variable (B : Type) [CommRing B] [Algebra 𝒪 B]
 
 variable (𝒪 K) in
 
-noncomputable def κ (i : Fin 2) : latticeBaseChange 𝒪 K B (stdFullLattice K) →ₗ[B] B :=
+private noncomputable def κ (i : Fin 2) : latticeBaseChange 𝒪 K B (stdFullLattice K) →ₗ[B] B :=
   (TensorProduct.AlgebraTensorModule.rid 𝒪 B B).toLinearMap ∘ₗ (coord 𝒪 K i).baseChange B
 
 end Coordinates

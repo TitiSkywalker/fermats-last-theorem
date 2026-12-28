@@ -83,13 +83,13 @@ theorem qC_coe_one : qC (⇑(1 : ModularForm GL↑(Γ) 0)) = 1 := by
 
 variable [Γ.FiniteIndex]
 
-theorem hasSum_qC {a : ℤ} (f : ModularForm GL↑(Γ) a) (τ : ℍ) :
+private theorem hasSum_qC {a : ℤ} (f : ModularForm GL↑(Γ) a) (τ : ℍ) :
     HasSum (fun m : ℕ => (qExpansion 1 (⇑f)).coeff m • Periodic.qParam 1 τ ^ m) (f τ) :=
   hasSum_qExpansion one_pos
     (SlashInvariantFormClass.periodic_comp_ofComplex f one_mem_strictPeriods)
     f.holo' (ModularFormClass.bdd_at_infty f) τ
 
-theorem coe_eq_of_qC_eq {a b : ℤ} (f : ModularForm GL↑(Γ) a) (g : ModularForm GL↑(Γ) b)
+private theorem coe_eq_of_qC_eq {a b : ℤ} (f : ModularForm GL↑(Γ) a) (g : ModularForm GL↑(Γ) b)
     (h : qC ⇑f = qC ⇑g) : (⇑f : ℍ → ℂ) = ⇑g := by
   have h' : qExpansion 1 (⇑f) = qExpansion 1 (⇑g) := HahnSeries.ofPowerSeries_injective h
   funext τ
@@ -233,7 +233,7 @@ theorem qC_slash_ne_zero (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) {k : ℤ} {g : Modu
   rw [← coe_slashForm_SL γ hγ, Ne, qC_eq_zero_iff]
   exact slashForm_ne_zero hγ (fun h => hg ((qC_eq_zero_iff g).mpr h))
 
-theorem cross (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) {k k' : ℤ} (f g : ModularForm GL↑(Γ) k)
+private theorem cross (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) {k k' : ℤ} (f g : ModularForm GL↑(Γ) k)
     (f' g' : ModularForm GL↑(Γ) k') (hg : qC ⇑g ≠ 0) (hg' : qC ⇑g' ≠ 0)
     (h : qC ⇑f / qC ⇑g = qC ⇑f' / qC ⇑g') :
     qC ((⇑f : ℍ → ℂ) ∣[k] γ) / qC ((⇑g : ℍ → ℂ) ∣[k] γ)
@@ -259,24 +259,24 @@ def pull (γ : SL(2, ℤ)) (x : ratioField Γ) : LaurentSeries ℂ :=
   qC ((⇑(x.2.choose_spec.choose) : ℍ → ℂ) ∣[x.2.choose] γ)
     / qC ((⇑(x.2.choose_spec.choose_spec.choose) : ℍ → ℂ) ∣[x.2.choose] γ)
 
-theorem pull_eq (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x : ratioField Γ) {k : ℤ}
+private theorem pull_eq (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x : ratioField Γ) {k : ℤ}
     (f g : ModularForm GL↑(Γ) k) (hg : qC ⇑g ≠ 0)
     (hx : (x : LaurentSeries ℂ) = qC ⇑f / qC ⇑g) :
     pull γ x = qC ((⇑f : ℍ → ℂ) ∣[k] γ) / qC ((⇑g : ℍ → ℂ) ∣[k] γ) := by
   have hspec := x.2.choose_spec.choose_spec.choose_spec
   exact cross γ hγ _ _ f g hspec.1 hg (hspec.2.symm.trans hx)
 
-theorem pull_one (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : pull γ (1 : ratioField Γ) = 1 := by
+private theorem pull_one (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : pull γ (1 : ratioField Γ) = 1 := by
   rw [pull_eq γ hγ 1 (1 : ModularForm GL↑(Γ) 0) 1 qC_coe_one_ne_zero
     (by rw [qC_coe_one, div_one]; rfl)]
   exact div_self (qC_slash_ne_zero γ hγ qC_coe_one_ne_zero)
 
-theorem pull_zero (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : pull γ (0 : ratioField Γ) = 0 := by
+private theorem pull_zero (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : pull γ (0 : ratioField Γ) = 0 := by
   rw [pull_eq γ hγ 0 (0 : ModularForm GL↑(Γ) 0) 1 qC_coe_one_ne_zero
     (by rw [qC_coe_zero, zero_div]; rfl), ModularForm.coe_zero, SlashAction.zero_slash, qC_zero,
     zero_div]
 
-theorem pull_mul (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
+private theorem pull_mul (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
     pull γ (x * y) = pull γ x * pull γ y := by
   obtain ⟨k, f, g, hg, hx⟩ := x.2
   obtain ⟨k', f', g', hg', hy⟩ := y.2
@@ -288,7 +288,7 @@ theorem pull_mul (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
   rw [← coe_slashForm_SL γ hγ f, ← coe_slashForm_SL γ hγ f', ← coe_slashForm_SL γ hγ g,
     ← coe_slashForm_SL γ hγ g', qC_mul, qC_mul, div_mul_div_comm]
 
-theorem pull_add (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
+private theorem pull_add (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
     pull γ (x + y) = pull γ x + pull γ y := by
   obtain ⟨k, f, g, hg, hx⟩ := x.2
   obtain ⟨k', f', g', hg', hy⟩ := y.2
@@ -313,7 +313,7 @@ theorem pull_add (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x y : ratioField Γ) :
     rw [← coe_slashForm_SL γ hγ g, ← coe_slashForm_SL γ hγ g', qC_mul]
   rw [e1, e2, div_add_div _ _ (qC_slash_ne_zero γ hγ hg) (qC_slash_ne_zero γ hγ hg')]
 
-def pullHom (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : ratioField Γ →+* LaurentSeries ℂ where
+private def pullHom (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : ratioField Γ →+* LaurentSeries ℂ where
   toFun := pull γ
   map_one' := pull_one γ hγ
   map_mul' := pull_mul γ hγ
@@ -383,22 +383,22 @@ def iota : qExpFunctionFieldC ℚ Γ →+* ratioField Γ :=
     ((iota x : ratioField Γ) : LaurentSeries ℂ) = toC x :=
   rfl
 
-def jC : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
+private def jC : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
   toC.comp (algebraMap (qExpFunctionFieldC ℚ Γ) (LaurentSeries ℚ))
 
 variable (Γ Δ) in
 
-def RationalSlash : Prop :=
+private def RationalSlash : Prop :=
   ∀ (k : ℤ) (f : ModularForm GL↑(Γ) k) (p : PowerSeries ℤ), IsIntegralQExp f p → ∀ γ ∈ Δ,
     ∃ (D : ℤ) (f₁ : ModularForm GL↑(Γ) k) (p₁ : PowerSeries ℤ), D ≠ 0 ∧ IsIntegralQExp f₁ p₁ ∧
       (⇑f₁ : ℍ → ℂ) = (D : ℂ) • ((⇑f : ℍ → ℂ) ∣[k] γ)
 
 variable [Normalizes Δ Γ] (hR : RationalSlash Γ Δ) (γ : SL(2, ℤ)) (hγ : γ ∈ Δ)
 
-def psi : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
+private def psi : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
   (pullHom γ hγ).comp iota
 
-theorem psi_apply (x : qExpFunctionFieldC ℚ Γ) : psi γ hγ x = pull γ (iota x) := rfl
+private theorem psi_apply (x : qExpFunctionFieldC ℚ Γ) : psi γ hγ x = pull γ (iota x) := rfl
 
 end Rational
 

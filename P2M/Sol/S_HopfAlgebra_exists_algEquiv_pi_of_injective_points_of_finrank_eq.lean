@@ -119,7 +119,7 @@ variable {O H : Type*} [CommRing O] [IsLocalRing O] [CommRing H] [Algebra O H]
 def evalAlgHom {ι : Type*} (y : ι → (H →ₐ[O] O)) : H →ₐ[O] (ι → O) :=
   Pi.algHom O (fun _ => O) y
 
-theorem evalAlgHom_apply {ι : Type*} (y : ι → (H →ₐ[O] O)) (a : H) (i : ι) : evalAlgHom y a i = y i a := rfl
+private theorem evalAlgHom_apply {ι : Type*} (y : ι → (H →ₐ[O] O)) (a : H) (i : ι) : evalAlgHom y a i = y i a := rfl
 
 theorem surjective_of_surjective_residue {ι : Type*} [Finite ι] [Module.Finite O H]
     (φ : H →ₗ[O] (ι → O))

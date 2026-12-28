@@ -388,7 +388,7 @@ variable {K L : Type} [Field K] [Field L] [NumberField L] [Algebra K L]
   (hξc : Continuous fun z : (AdeleRing (𝓞 L) L)ˣ => ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ))
   (δ₀ : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφc : Continuous φ) (hφs : HasCompactSupport φ)
 
-theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=
+private theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=
   Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
 end Continuity
@@ -496,7 +496,7 @@ theorem val_mul_apply (x y : GL (Fin 2) L) (i j : Fin 2) :
         (x : Matrix (Fin 2) (Fin 2) L) i 1 * (y : Matrix (Fin 2) (Fin 2) L) 1 j := by
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem gl2Weyl_val : ((gl2Weyl : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![0, 1; 1, 0] := rfl
+private theorem gl2Weyl_val : ((gl2Weyl : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![0, 1; 1, 0] := rfl
 
 theorem gl2Weyl_mul_self : (gl2Weyl : GL (Fin 2) L) * gl2Weyl = 1 := by
   rw [mul_eq_one_iff_eq_inv, gl2Weyl_inv]

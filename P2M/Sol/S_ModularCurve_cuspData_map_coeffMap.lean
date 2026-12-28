@@ -99,7 +99,7 @@ theorem coeffMap_ofPowerSeries (x : PowerSeries R) :
       PowerSeries.coeff_map]
   · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
 
-theorem map_units_inv (c : Rˣ) : f ((c⁻¹ : Rˣ) : R) = (((Units.map (f : R →* S) c)⁻¹ : Sˣ) : S) :=
+private theorem map_units_inv (c : Rˣ) : f ((c⁻¹ : Rˣ) : R) = (((Units.map (f : R →* S) c)⁻¹ : Sˣ) : S) :=
   (Units.coe_map_inv (f : R →* S) c).symm
 
 theorem map_ring_inverse_of_isUnit_or_eq_zero {x : R} (hx : IsUnit x ∨ x = 0) :

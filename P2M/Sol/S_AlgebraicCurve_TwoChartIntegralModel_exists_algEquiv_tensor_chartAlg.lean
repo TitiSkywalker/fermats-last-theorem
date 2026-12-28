@@ -27,7 +27,7 @@ universe u
 variable (R : Type u) [CommRing R] (K : Type u) [CommRing K] [Algebra R K]
   (F : Type u) [Field F] [Algebra R F] [Algebra K F] [IsScalarTower R K F]
 
-theorem exists_mem_mul_mem_adjoin (M : Submonoid R) [IsLocalization M K] (S : Set F) {c : F} (hc : c ∈ Algebra.adjoin K S) :
+private theorem exists_mem_mul_mem_adjoin (M : Submonoid R) [IsLocalization M K] (S : Set F) {c : F} (hc : c ∈ Algebra.adjoin K S) :
     ∃ m : M, algebraMap R F m * c ∈ Algebra.adjoin R S := by
   induction hc using Algebra.adjoin_induction with
   | mem y hy => exact ⟨1, by rw [OneMemClass.coe_one, map_one, one_mul]; exact Algebra.subset_adjoin hy⟩
@@ -59,7 +59,7 @@ theorem exists_mem_mul_mem_adjoin (M : Submonoid R) [IsLocalization M K] (S : Se
     rw [this]
     exact Subalgebra.mul_mem _ hm hn
 
-theorem exists_mem_mul_mem_chartAlg (M : Submonoid R) [IsLocalization M K] (S : Set F) {x : F} (hx : x ∈ chartAlg K F S) :
+private theorem exists_mem_mul_mem_chartAlg (M : Submonoid R) [IsLocalization M K] (S : Set F) {x : F} (hx : x ∈ chartAlg K F S) :
     ∃ m : M, algebraMap R F m * x ∈ chartAlg R F S := by
   classical
   obtain ⟨p, hmonic, hroot⟩ := (mem_chartAlg_iff K F).mp hx
@@ -100,7 +100,7 @@ theorem exists_mem_mul_mem_chartAlg (M : Submonoid R) [IsLocalization M K] (S : 
   refine ⟨Mp, (mem_chartAlg_iff R F).mpr ⟨q', hq'monic, ?_⟩⟩
   rw [Polynomial.eval₂_eq_eval_map, hq'q, ← hc, hqroot]
 
-theorem exists_eq_mk'_one_tmul (M : Submonoid R) [IsLocalization M K] (S : Set F) (z : K ⊗[R] ↥(chartAlg R F S)) :
+private theorem exists_eq_mk'_one_tmul (M : Submonoid R) [IsLocalization M K] (S : Set F) (z : K ⊗[R] ↥(chartAlg R F S)) :
     ∃ (m : M) (a : chartAlg R F S), z = (IsLocalization.mk' K (1 : R) m) ⊗ₜ a := by
   have key : ∀ (m n : M) (a : chartAlg R F S),
       (IsLocalization.mk' K (1 : R) m) ⊗ₜ[R] a =
@@ -122,14 +122,14 @@ theorem exists_eq_mk'_one_tmul (M : Submonoid R) [IsLocalization M K] (S : Set F
     refine ⟨m * n, ((n : M) : R) • a + ((m : M) : R) • b, ?_⟩
     rw [TensorProduct.tmul_add, ← key m n a, mul_comm m n, ← key n m b]
 
-noncomputable def tensorToField (S : Set F) : K ⊗[R] ↥(chartAlg R F S) →ₐ[K] F :=
+private noncomputable def tensorToField (S : Set F) : K ⊗[R] ↥(chartAlg R F S) →ₐ[K] F :=
   Algebra.TensorProduct.lift (Algebra.ofId K F) ((chartAlg R F S).val) (fun _ _ => Commute.all _ _)
 
-theorem tensorToField_tmul (S : Set F) (q : K) (a : chartAlg R F S) :
+private theorem tensorToField_tmul (S : Set F) (q : K) (a : chartAlg R F S) :
     tensorToField R K F S (q ⊗ₜ a) = q • (a : F) := by
   simp [tensorToField, Algebra.smul_def]
 
-theorem tensorToField_injective (M : Submonoid R) [IsLocalization M K] (S : Set F) : Function.Injective (tensorToField R K F S) := by
+private theorem tensorToField_injective (M : Submonoid R) [IsLocalization M K] (S : Set F) : Function.Injective (tensorToField R K F S) := by
   rw [injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨m, a, rfl⟩ := exists_eq_mk'_one_tmul R K F M S z
@@ -142,7 +142,7 @@ theorem tensorToField_injective (M : Submonoid R) [IsLocalization M K] (S : Set 
     exact zero_ne_one h1
   · rw [show a = 0 from Subtype.ext h, TensorProduct.tmul_zero]
 
-theorem range_tensorToField (M : Submonoid R) [IsLocalization M K] (S : Set F) : (tensorToField R K F S).range = chartAlg K F S := by
+private theorem range_tensorToField (M : Submonoid R) [IsLocalization M K] (S : Set F) : (tensorToField R K F S).range = chartAlg K F S := by
   apply le_antisymm
   · rintro x ⟨z, rfl⟩
     obtain ⟨m, a, rfl⟩ := exists_eq_mk'_one_tmul R K F M S z
@@ -158,7 +158,7 @@ theorem range_tensorToField (M : Submonoid R) [IsLocalization M K] (S : Set F) :
     rw [Algebra.smul_def, IsScalarTower.algebraMap_apply R K F (m : R), ← mul_assoc, ← map_mul,
       IsLocalization.mk'_spec, map_one, map_one, one_mul]
 
-theorem exists_algEquiv_tensor_chartAlg_impl (M : Submonoid R) [IsLocalization M K] (S : Set F) :
+private theorem exists_algEquiv_tensor_chartAlg_impl (M : Submonoid R) [IsLocalization M K] (S : Set F) :
     ∃ e : K ⊗[R] ↥(chartAlg R F S) ≃ₐ[K] ↥(chartAlg K F S),
       ∀ (q : K) (b : ↥(chartAlg R F S)), ((e (q ⊗ₜ b) : ↥(chartAlg K F S)) : F) = q • (b : F) := by
   refine ⟨(AlgEquiv.ofInjective _ (tensorToField_injective R K F M S)).trans

@@ -99,7 +99,7 @@ def evalAlgHom {X : Type} (π : X → M) : G →ₐ[Rp p] (X → Qb) where
   map_add' h h' := funext fun x => E_add_left e h h' (π x)
   commutes' r := funext fun x => E_algebraMap e r (π x)
 
-theorem evalAlgHom_apply {X : Type} (π : X → M) (h : G) (x : X) :
+private theorem evalAlgHom_apply {X : Type} (π : X → M) (h : G) (x : X) :
     evalAlgHom e π h x = E e h (π x) := rfl
 
 variable (he_add : ∀ f g, e (f * g) = e f + e g)
@@ -126,7 +126,7 @@ def antipodeAlgHom : G →ₐ[Rp p] G :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode (Rp p)) HopfAlgebra.antipode_one
     fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm]
 
-theorem antipodeAlgHom_apply (h : G) : antipodeAlgHom (p := p) (G := G) h = HopfAlgebra.antipode (Rp p) h :=
+private theorem antipodeAlgHom_apply (h : G) : antipodeAlgHom (p := p) (G := G) h = HopfAlgebra.antipode (Rp p) h :=
   rfl
 
 theorem E_neg_right (h : G) (m : M) : E e h (-m) = E e (HopfAlgebra.antipode (Rp p) h) m := by

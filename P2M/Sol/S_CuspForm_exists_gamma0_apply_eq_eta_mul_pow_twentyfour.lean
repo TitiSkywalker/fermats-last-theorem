@@ -35,11 +35,11 @@ lemma mem_upperHalfPlaneSet_eleven_mul {z : ℂ} (hz : z ∈ ℍₒ) : (11 : ℂ
   rw [h11]
   positivity
 
-theorem etaProductEleven_ne_zero {z : ℂ} (hz : z ∈ ℍₒ) : etaProductEleven z ≠ 0 :=
+private theorem etaProductEleven_ne_zero {z : ℂ} (hz : z ∈ ℍₒ) : etaProductEleven z ≠ 0 :=
   mul_ne_zero (pow_ne_zero 2 (eta_ne_zero hz))
     (pow_ne_zero 2 (eta_ne_zero (mem_upperHalfPlaneSet_eleven_mul hz)))
 
-theorem differentiableAt_etaProductEleven {z : ℂ} (hz : z ∈ ℍₒ) :
+private theorem differentiableAt_etaProductEleven {z : ℂ} (hz : z ∈ ℍₒ) :
     DifferentiableAt ℂ etaProductEleven z := by
   refine DifferentiableAt.mul ?_ ?_
   · exact (differentiableAt_eta_of_mem_upperHalfPlaneSet hz).pow 2
@@ -200,7 +200,7 @@ private lemma continuous_etaRatio (γ : SL(2, ℤ)) : Continuous (etaRatio γ) :
         fun τ => τ.2
   · exact fun τ => etaRatio_den_ne_zero γ τ
 
-noncomputable def etaMultiplier (γ : SL(2, ℤ)) : ℂ := etaRatio γ UpperHalfPlane.I
+private noncomputable def etaMultiplier (γ : SL(2, ℤ)) : ℂ := etaRatio γ UpperHalfPlane.I
 
 private lemma etaRatio_eq_etaMultiplier {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     etaRatio γ τ = etaMultiplier γ := by
@@ -209,13 +209,13 @@ private lemma etaRatio_eq_etaMultiplier {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 1
     (fun u _ => ?_) (mem_univ τ) (mem_univ UpperHalfPlane.I)
   exact etaRatio_pow_twelve hγ u
 
-theorem etaProductEleven_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
+private theorem etaProductEleven_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     etaProductEleven ((γ • τ : ℍ) : ℂ)
       = etaMultiplier γ * (denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ)) := by
   rw [← etaRatio_eq_etaMultiplier hγ τ, etaRatio, div_mul_cancel₀]
   exact etaRatio_den_ne_zero γ τ
 
-theorem etaProduct_slash_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
+private theorem etaProduct_slash_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
     (fun τ : ℍ => etaProductEleven (τ : ℂ)) ∣[(2 : ℤ)] γ
       = etaMultiplier γ • fun τ : ℍ => etaProductEleven (τ : ℂ) := by
   ext τ
@@ -226,7 +226,7 @@ theorem etaProduct_slash_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
   rw [etaProductEleven_smul hγ τ, zpow_neg]
   linear_combination (etaMultiplier γ * etaProductEleven (τ : ℂ)) * hd
 
-theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11) (h₂ : γ₂ ∈ Gamma0 11) :
+private theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11) (h₂ : γ₂ ∈ Gamma0 11) :
     etaMultiplier (γ₁ * γ₂) = etaMultiplier γ₁ * etaMultiplier γ₂ := by
   have key : (etaMultiplier (γ₁ * γ₂)) • (fun τ : ℍ => etaProductEleven (τ : ℂ))
       = (etaMultiplier γ₁ * etaMultiplier γ₂) • (fun τ : ℍ => etaProductEleven (τ : ℂ)) := by
@@ -236,7 +236,7 @@ theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11
   simp only [Pi.smul_apply] at h
   exact mul_right_cancel₀ (etaProductEleven_ne_zero UpperHalfPlane.I.2) h
 
-lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
+private lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
   rw [Gamma0_mem]
   simp
 
@@ -272,14 +272,14 @@ def repOfLabel : Option (ZMod 11) → SL(2, ℤ)
 
 @[scoped simp] lemma one_apply_one_one : (1 : SL(2, ℤ)) 1 1 = 1 := rfl
 
-def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
+private def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
   if (g 1 0 : ZMod 11) = 0 then none
   else some ((g 1 1 : ZMod 11) / (g 1 0 : ZMod 11))
 
 private lemma intCast_val (k : ZMod 11) : (((k.val : ℕ) : ℤ) : ZMod 11) = k := by
   exact_mod_cast ZMod.natCast_rightInverse k
 
-def schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ)) : SL(2, ℤ) :=
+private def schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ)) : SL(2, ℤ) :=
   repOfLabel l * s * (repOfLabel (label (repOfLabel l * s)))⁻¹
 
 end Gamma0Eleven

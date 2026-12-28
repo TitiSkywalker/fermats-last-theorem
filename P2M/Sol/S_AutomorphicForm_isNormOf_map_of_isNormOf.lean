@@ -21,7 +21,7 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 noncomputable def coeffMap : GL (Fin 2) (L ⊗[K] A) →* GL (Fin 2) (L ⊗[K] B) :=
   Matrix.GeneralLinearGroup.map (Algebra.TensorProduct.map (AlgHom.id K L) g).toRingHom
 
-theorem coeffMap_apply (x : GL (Fin 2) (L ⊗[K] A)) :
+private theorem coeffMap_apply (x : GL (Fin 2) (L ⊗[K] A)) :
     coeffMap K L A B g x =
       Matrix.GeneralLinearGroup.map (Algebra.TensorProduct.map (AlgHom.id K L) g).toRingHom x := rfl
 

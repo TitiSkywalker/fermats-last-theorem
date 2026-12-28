@@ -99,7 +99,7 @@ def IsFinitePlace.centre {v : AlgebraicCurve.Place F W.FunctionField} (hv : IsFi
     Ideal W.CoordinateRing :=
   (IsLocalRing.maximalIdeal v.toValuationSubring).comap hv.ringHom
 
-theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
+private theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
     (hv : IsFinitePlace v) : hv.centre.IsPrime :=
   Ideal.IsPrime.comap _
 
@@ -1617,7 +1617,7 @@ variable (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
 
 local notation "E" => E₀.map (algebraMap K₀ K)
 
-def kw_iA_CoeffsHyp (D : IsogenyEndDatum (E).toAffine) : Prop :=
+private def kw_iA_CoeffsHyp (D : IsogenyEndDatum (E).toAffine) : Prop :=
   (kw_iA_crCoeffsIn E₀ (IsLocalization.sec (nonZeroDivisors (E).toAffine.CoordinateRing)
       (D.ι (polyToFunctionField (E).toAffine X))).1
     ∧ kw_iA_crCoeffsIn E₀ ((IsLocalization.sec (nonZeroDivisors

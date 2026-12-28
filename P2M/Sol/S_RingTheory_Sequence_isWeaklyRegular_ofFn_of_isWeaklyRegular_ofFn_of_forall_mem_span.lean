@@ -543,7 +543,7 @@ private theorem map_ofDual_map_toDual (T : Finset Iᵒᵈ) :
 
 omit [Fintype I] in
 
-theorem sgn_dual (i : I) (T : Finset I) (hi : i ∉ T) :
+private theorem sgn_dual (i : I) (T : Finset I) (hi : i ∉ T) :
     sgn P (OrderDual.toDual i) (T.map OrderDual.toDual.toEmbedding) = (-1) ^ T.card * sgn P i T := by
   have hgt : (T.filter fun j => ¬j < i) = T.filter fun j => i < j :=
     Finset.filter_congr fun j hj =>
@@ -565,7 +565,7 @@ private theorem sgn_ofDual {i : Iᵒᵈ} {T : Finset Iᵒᵈ} (hi : i ∉ T) :
     Function.Embedding.equiv_toEmbedding_trans_symm_toEmbedding, Finset.map_refl] at h
   exact h
 
-theorem d_reindexLin_dual (x : I → P) (m : Finset I → M) (T : Finset Iᵒᵈ) :
+private theorem d_reindexLin_dual (x : I → P) (m : Finset I → M) (T : Finset Iᵒᵈ) :
     d (x ∘ OrderDual.ofDual) M (reindexLin P M OrderDual.ofDual m) T =
       ((-1 : P) ^ T.card) • reindexLin P M OrderDual.ofDual (d x M m) T := by
   rw [d_apply, reindexLin_apply, d_apply, Finset.smul_sum]

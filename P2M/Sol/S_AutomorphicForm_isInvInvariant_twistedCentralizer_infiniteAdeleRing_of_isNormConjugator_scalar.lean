@@ -539,7 +539,7 @@ variable (K : Type) [Field K] [NumberField K] (L : Type) [Field L] [NumberField 
 attribute [local instance 10000] AutomorphicForm.glBorelOf
 attribute [local instance] FDTEF.borelSpace_gl FDTEF.locallyCompactSpace_gl FDTEF.secondCountableTopology_gl
   FDTEF.t2Space_gl FDTEF.secondCountableTopology_completion
-theorem locallyCompactSpace_tensorGL_completion'' (v : InfinitePlace K) :
+private theorem locallyCompactSpace_tensorGL_completion'' (v : InfinitePlace K) :
     LocallyCompactSpace (GL (Fin 2) (L ⊗[K] v.Completion)) :=
   AutomorphicForm.locallyCompactSpace_tensorGL K L _
 

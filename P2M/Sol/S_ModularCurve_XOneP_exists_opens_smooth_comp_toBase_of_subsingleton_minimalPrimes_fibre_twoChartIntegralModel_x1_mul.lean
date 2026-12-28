@@ -47,7 +47,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace LocOrd
 
-theorem levelData
+private theorem levelData
     (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M]
     (L : Type) [Field L] [CharZero L]
     (K : IntermediateField L (LaurentSeries L))
@@ -77,7 +77,7 @@ theorem stalkMap_algebraMap_eq_germ
   erw [Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial]
   rfl
 
-theorem asIdeal_base_eq_maximalIdeal
+private theorem asIdeal_base_eq_maximalIdeal
     {R : Type} [CommRing R] [IsLocalRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R)) (x : ↥X) (ϖ : R)
     (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
     (hx : (X.presheaf.germ ⊤ x trivial).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom ϖ)) ∈
@@ -98,7 +98,7 @@ theorem asIdeal_base_eq_maximalIdeal
   rw [hϖ, Ideal.span_le, Set.singleton_subset_iff]
   exact h2
 
-theorem map_maximalIdeal_stalkMap_eq_span
+private theorem map_maximalIdeal_stalkMap_eq_span
     {R : Type} [CommRing R] [IsLocalRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R)) (x : ↥X) (ϖ : R)
     (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
     (hfx : (f.base x).asIdeal = IsLocalRing.maximalIdeal R) :
@@ -111,7 +111,7 @@ theorem map_maximalIdeal_stalkMap_eq_span
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (f.base x).asIdeal ((Spec (CommRingCat.of R)).presheaf.stalk (f.base x)),
     hfx, hϖ, Ideal.map_span, Ideal.map_span, Set.image_singleton, Set.image_singleton, stalkMap_algebraMap_eq_germ]
 
-theorem ringKrullDim_le_of_isIntegral_ringHom
+private theorem ringKrullDim_le_of_isIntegral_ringHom
     {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.IsIntegral) :
     ringKrullDim S ≤ ringKrullDim R := by
   letI : Algebra R S := φ.toAlgebra
@@ -125,7 +125,7 @@ theorem ringKrullDim_le_of_isIntegral_ringHom
   change P.asIdeal.comap φ < Q.asIdeal.comap φ
   exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
 
-theorem ringKrullDim_chartAlg_singleton_le
+private theorem ringKrullDim_chartAlg_singleton_le
     (R : Type) [CommRing R] (F : Type) [Field F] [Algebra R F] (s : F) :
     ringKrullDim ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlg R F {s}) ≤ ringKrullDim (Polynomial R) := by
 
@@ -157,7 +157,7 @@ theorem ringKrullDim_chartAlg_singleton_le
     _ ≤ ringKrullDim (Polynomial R) :=
         ringKrullDim_le_of_isIntegral_ringHom ψ.toRingHom (RingHom.isIntegral_of_surjective _ hψ)
 
-theorem ringKrullDim_stalk_le_two
+private theorem ringKrullDim_stalk_le_two
     (R : Type) [CommRing R] [IsNoetherianRing R] (hR : ringKrullDim R ≤ 1)
     (F : Type) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
     (z : ↥(AlgebraicCurve.TwoChartIntegralModel R F j)) :
@@ -182,7 +182,7 @@ theorem ringKrullDim_stalk_le_two
   · rw [← AlgebraicGeometry.IsOpenImmersion.ringKrullDim_stalk_eq (AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) y]
     exact key j⁻¹ y
 
-theorem finite_residueField
+private theorem finite_residueField
     (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
     (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
     (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) :
@@ -193,7 +193,7 @@ theorem finite_residueField
   obtain ⟨n, rfl⟩ := hsurj x
   exact ⟨(n : ZMod p), by simp⟩
 
-theorem fibre_stalk_regular_and_dim
+private theorem fibre_stalk_regular_and_dim
     {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R))
     (s : ↥(Spec (CommRingCat.of R))) (q : ↥(f.fiber s))
     (t : X.presheaf.stalk ((f.fiberι s).base q))

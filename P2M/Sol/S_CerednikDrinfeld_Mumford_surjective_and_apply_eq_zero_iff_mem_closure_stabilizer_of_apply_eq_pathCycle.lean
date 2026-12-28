@@ -34,7 +34,7 @@ theorem mem_ribbonKernel_iff (D : DegeneracyData E V) (x : E → ℤ) :
     · exact h0
     · exact h1
 
-theorem pushforward_single [DecidableEq E] (f : E → V) (e₀ : E) (c : ℤ) :
+private theorem pushforward_single [DecidableEq E] (f : E → V) (e₀ : E) (c : ℤ) :
     pushforward f (fun e => if e = e₀ then c else 0) = fun v => if f e₀ = v then c else 0 := by
   funext v
   rw [pushforward_apply]

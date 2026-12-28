@@ -522,7 +522,7 @@ theorem norm_symm_ringEquivRealOfIsReal {w : InfinitePlace F} (hw : w.IsReal) (x
 variable {F}
 
 omit [NumberField F] in
-theorem rotAt_coe_apply {w : InfinitePlace F} (hw : w.IsReal)
+private theorem rotAt_coe_apply {w : InfinitePlace F} (hw : w.IsReal)
     (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ) (i j : Fin 2) :
     (((rotAt F hw he θ : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) :
       Matrix (Fin 2) (Fin 2) w.Completion) i j = (ringEquivRealOfIsReal hw).symm (rotMat θ i j) :=

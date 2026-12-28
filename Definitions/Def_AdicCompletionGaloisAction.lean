@@ -140,7 +140,7 @@ theorem evalₐ_map_smul [SMulCommClass G O C] (J : Ideal O) (g : G) (n : ℕ) (
     evalₐ (J.map (algebraMap O C)) n (g • x) = Ideal.Quotient.mk _ (g • c) :=
   evalₐ_smul' _ (smul_map_algebraMap_eq J) g n c x hx
 
-theorem instSMulCommClassStabilizer [SMulCommClass G O C] (𝔫 : Ideal C) :
+private theorem instSMulCommClassStabilizer [SMulCommClass G O C] (𝔫 : Ideal C) :
     SMulCommClass (MulAction.stabilizer G 𝔫) O (AdicCompletion 𝔫 C) where
   smul_comm d o x := by
     rw [Algebra.smul_def, Algebra.smul_def, smul_mul', algebraMap_apply, stabilizer_smul_of,
@@ -148,7 +148,7 @@ theorem instSMulCommClassStabilizer [SMulCommClass G O C] (𝔫 : Ideal C) :
 
 scoped[AdicCompletion.GaloisAction] attribute [instance] AdicCompletion.instSMulCommClassStabilizer
 
-theorem instSMulCommClassMap [SMulCommClass G O C] (J : Ideal O) :
+private theorem instSMulCommClassMap [SMulCommClass G O C] (J : Ideal O) :
     SMulCommClass G O (AdicCompletion (J.map (algebraMap O C)) C) where
   smul_comm g o x := by
     rw [Algebra.smul_def, Algebra.smul_def, smul_mul', algebraMap_apply, map_smul_of,

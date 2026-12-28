@@ -673,7 +673,7 @@ abbrev OK : AddSubgroup Kv := (v.adicCompletionIntegers K).toAddSubgroup
 
 variable (Λ : AddSubgroup (v.adicCompletion K)) (π : v.adicCompletion K)
 
-def Lam (s : ℕ) : AddSubgroup Kv := Λ ⊓ (OK K v).comap (AddMonoidHom.mulLeft (π ^ s))
+private def Lam (s : ℕ) : AddSubgroup Kv := Λ ⊓ (OK K v).comap (AddMonoidHom.mulLeft (π ^ s))
 
 def V (s : ℕ) : Set (GL (Fin 2) Kv) :=
   {x | ∃ (y : Kv) (k : GL (Fin 2) Kv), (y ∈ Λ ∧ π ^ s * y ∈ v.adicCompletionIntegers K) ∧
@@ -701,7 +701,7 @@ local notation "θU" => Units.map (MonoidHomClass.toMonoidHom (AlgHom.toRingHom 
 attribute [local instance] AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel
   AutomorphicForm.isHaarMeasure_localHaar AutomorphicForm.locallyCompactSpace_localGL secondCountableTopology_GL
 
-def LamC (c : Lw) : AddSubgroup Lw :=
+private def LamC (c : Lw) : AddSubgroup Lw :=
   (w.1.adicCompletionIntegers L).toAddSubgroup.comap
     ((AlgHom.toRingHom (AlgEquiv.toAlgHom θ)).toAddMonoidHom - AddMonoidHom.mulLeft c)
 

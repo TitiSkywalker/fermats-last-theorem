@@ -180,7 +180,7 @@ theorem continuous_centralScalar :
       Matrix.diagonal fun _ : Fin 2 => ((u⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)
     exact (continuous_pi fun _ => Units.continuous_coe_inv).matrix_diagonal
 
-def wt (p : ((AdeleRing (𝓞 F) F × (AdeleRing (𝓞 F) F)ˣ) × (AdeleRing (𝓞 F) F)ˣ) × adelicMaximalCompact F) : ℝ≥0∞ :=
+private def wt (p : ((AdeleRing (𝓞 F) F × (AdeleRing (𝓞 F) F)ˣ) × (AdeleRing (𝓞 F) F)ˣ) × adelicMaximalCompact F) : ℝ≥0∞ :=
   ENNReal.ofReal ((ideleNorm F p.1.2)⁻¹)
 
 end Prelim

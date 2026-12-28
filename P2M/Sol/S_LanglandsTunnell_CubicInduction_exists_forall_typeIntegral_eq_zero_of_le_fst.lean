@@ -143,11 +143,11 @@ attribute [local instance] LanglandsTunnell.TateLocal.localBorel AutomorphicForm
 
 variable (v)
 
-theorem borelSpace_loc : BorelSpace (v.adicCompletion ℚ) := borelSpace_localBorel ℚ v
+private theorem borelSpace_loc : BorelSpace (v.adicCompletion ℚ) := borelSpace_localBorel ℚ v
 
 attribute [local instance] borelSpace_loc
 
-theorem borelSpace_locUnits : BorelSpace (v.adicCompletion ℚ)ˣ := by
+private theorem borelSpace_locUnits : BorelSpace (v.adicCompletion ℚ)ˣ := by
   refine ⟨?_⟩
   have h : (inferInstance : TopologicalSpace (v.adicCompletion ℚ)ˣ) =
       TopologicalSpace.induced (Units.val : (v.adicCompletion ℚ)ˣ → v.adicCompletion ℚ) inferInstance :=
@@ -157,7 +157,7 @@ theorem borelSpace_locUnits : BorelSpace (v.adicCompletion ℚ)ˣ := by
 
 attribute [local instance] borelSpace_locUnits
 
-theorem isAddHaarMeasure_selfDualHaarAt : (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
+private theorem isAddHaarMeasure_selfDualHaarAt : (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
   have hq : (Ideal.absNorm v.asIdeal : ℝ≥0) ≠ 0 := by
     have h : 1 < Ideal.absNorm v.asIdeal := NumberField.HeightOneSpectrum.one_lt_absNorm v
     exact_mod_cast (show Ideal.absNorm v.asIdeal ≠ 0 by omega)
@@ -171,7 +171,7 @@ theorem isAddHaarMeasure_selfDualHaarAt : (selfDualHaarAt ℚ v).IsAddHaarMeasur
 
 attribute [local instance] isAddHaarMeasure_selfDualHaarAt
 
-theorem borelSpace_locGL : BorelSpace (GL (Fin 2) (v.adicCompletion ℚ)) := borelSpace_localGLBorel ℚ v
+private theorem borelSpace_locGL : BorelSpace (GL (Fin 2) (v.adicCompletion ℚ)) := borelSpace_localGLBorel ℚ v
 
 attribute [local instance] borelSpace_locGL
 

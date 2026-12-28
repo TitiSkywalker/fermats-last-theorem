@@ -20,7 +20,7 @@ open Matrix Finset
 
 variable {A : Type*} [Ring A]
 
-def admRel (e : Fin 3 → Fin 3 → A) : Prop :=
+private def admRel (e : Fin 3 → Fin 3 → A) : Prop :=
   ∀ i j k l : Fin 3, e i j * e k l - e k l * e i j = (if j = k then e i l else 0) - (if l = i then e k j else 0)
 
 private def _root_.CasimirCentral.admder (e : Fin 3 → Fin 3 → A) (a b : Fin 3) (x : A) : A := x * e a b - e a b * x
@@ -147,7 +147,7 @@ def ρ : admQ →ₐ[ℂ] MvPolynomial (Fin 3) ℂ :=
 
 end Distinct₂
 
-def wt : admIdx → ℕ := fun v => if v.1.1 = v.1.2 then 0 else 1
+private def wt : admIdx → ℕ := fun v => if v.1.1 = v.1.2 then 0 else 1
 
 section Distinct
 
@@ -183,7 +183,7 @@ abbrev Letter : Type := admIdx ⊕ (Fin 3 × Fin 3)
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-def letters (e : Fin 3 → Fin 3 → Module.End ℂ V) : Letter → Module.End ℂ V
+private def letters (e : Fin 3 → Fin 3 → Module.End ℂ V) : Letter → Module.End ℂ V
   | Sum.inl v => (2⁻¹ : ℂ) • (e v.1.1 v.1.2 + e v.1.2 v.1.1)
   | Sum.inr ij => e ij.1 ij.2 - e ij.2 ij.1
 
@@ -214,7 +214,7 @@ open SymbolLemma CasimirCentral SymRestriction MvPolynomial
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-def LS (e : Fin 3 → Fin 3 → Module.End ℂ V) : Submodule ℂ (Module.End ℂ V) :=
+private def LS (e : Fin 3 → Fin 3 → Module.End ℂ V) : Submodule ℂ (Module.End ℂ V) :=
   Submodule.span ℂ (Set.range (letters e))
 
 section Table

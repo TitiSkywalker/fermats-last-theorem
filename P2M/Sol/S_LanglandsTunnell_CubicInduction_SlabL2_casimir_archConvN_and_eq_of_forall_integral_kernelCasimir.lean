@@ -258,7 +258,7 @@ theorem ginfBorelSpace : BorelSpace (GL (Fin 3) (InfiniteAdeleRing ℚ)) :=
 
 attribute [local instance] ginfBorelSpace
 
-theorem locallyCompactSpace_ginf : LocallyCompactSpace (GL (Fin 3) (InfiniteAdeleRing ℚ)) :=
+private theorem locallyCompactSpace_ginf : LocallyCompactSpace (GL (Fin 3) (InfiniteAdeleRing ℚ)) :=
   AutomorphicForm.locallyCompactSpace_archGLN (Fin 3) ℚ
 
 attribute [local instance] locallyCompactSpace_ginf

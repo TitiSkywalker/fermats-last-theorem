@@ -1302,7 +1302,7 @@ private noncomputable def _root_.RepPi.proj (i : ι) : piObj F ⟶ F i :=
   Rep.ofHom ⟨LinearMap.proj i, fun _ => rfl⟩
 
 p2m_export "RepPi" "proj"
-lemma proj_hom_apply (i : ι) (f : ∀ i, F i) : (proj F i).hom f = f i := rfl
+private lemma proj_hom_apply (i : ι) (f : ∀ i, F i) : (proj F i).hom f = f i := rfl
 
 noncomputable def cmp : piObj F ⟶ ∏ᶜ F := Pi.lift (proj F)
 

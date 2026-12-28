@@ -22,7 +22,7 @@ open Classical
 
 abbrev Gc : Type := ↥archimedeanDecomposition
 
-theorem gen_mul_gen : (archimedeanGen * archimedeanGen : Gc) = 1 := Subtype.ext complexConjugation_mul_self
+private theorem gen_mul_gen : (archimedeanGen * archimedeanGen : Gc) = 1 := Subtype.ext complexConjugation_mul_self
 
 theorem eq_one_or_eq_gen (g : Gc) : g = 1 ∨ g = archimedeanGen := by
   obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1 g.2
@@ -46,7 +46,7 @@ scoped instance : Finite Gc :=
     · exact ⟨true, rfl⟩
     · exact ⟨false, rfl⟩)
 
-theorem exists_level_not_fixed :
+private theorem exists_level_not_fixed :
     ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ complexConjugation ∉ F.fixingSubgroup := by
   obtain ⟨i, hi⟩ := IsAlgClosed.exists_eq_mul_self (-1 : AlgebraicClosure ℚ)
   have hint : IsIntegral ℚ i := by
@@ -68,7 +68,7 @@ theorem exists_level_not_fixed :
   simp only [Complex.neg_re, Complex.one_re] at hre
   linarith [mul_self_nonneg z.re]
 
-theorem gen_ne_one : (archimedeanGen : Gc) ≠ 1 := by
+private theorem gen_ne_one : (archimedeanGen : Gc) ≠ 1 := by
   intro h
   obtain ⟨F, -, hF⟩ := exists_level_not_fixed
   apply hF
@@ -76,14 +76,14 @@ theorem gen_ne_one : (archimedeanGen : Gc) ≠ 1 := by
   rw [this]
   exact one_mem _
 
-theorem isLevelConstant₁_arch {X : Type*} (f : Gc → X) : IsLevelConstant₁ archimedeanLoc f := by
+private theorem isLevelConstant₁_arch {X : Type*} (f : Gc → X) : IsLevelConstant₁ archimedeanLoc f := by
   obtain ⟨F, hF, hc⟩ := exists_level_not_fixed
   refine ⟨F, hF, fun g s hs => ?_⟩
   rcases eq_one_or_eq_gen s with rfl | rfl
   · rw [mul_one]
   · exact absurd hs hc
 
-theorem isLevelConstant₂_arch {X : Type*} (f : Gc × Gc → X) : IsLevelConstant₂ archimedeanLoc f := by
+private theorem isLevelConstant₂_arch {X : Type*} (f : Gc × Gc → X) : IsLevelConstant₂ archimedeanLoc f := by
   obtain ⟨F, hF, hc⟩ := exists_level_not_fixed
   refine ⟨F, hF, fun g g' s s' hs hs' => ?_⟩
   rcases eq_one_or_eq_gen s with rfl | rfl
@@ -98,20 +98,20 @@ noncomputable abbrev ρc : M →ₗ[ZMod p] M := M.ρ complexConjugation
 noncomputable abbrev Nm : M →ₗ[ZMod p] M := ρc M - LinearMap.id
 noncomputable abbrev Np : M →ₗ[ZMod p] M := ρc M + LinearMap.id
 
-theorem ρc_ρc (m : M) : ρc M (ρc M m) = m := by
+private theorem ρc_ρc (m : M) : ρc M (ρc M m) = m := by
   change (M.ρ complexConjugation * M.ρ complexConjugation) m = m
   rw [← map_mul, complexConjugation_mul_self, map_one]; rfl
 
-theorem Nm_Np (m : M) : Nm M (Np M m) = 0 := by
+private theorem Nm_Np (m : M) : Nm M (Np M m) = 0 := by
   simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.id_apply, map_add, ρc_ρc]; abel
 
-theorem range_Np_le_ker_Nm : LinearMap.range (Np M) ≤ LinearMap.ker (Nm M) := by
+private theorem range_Np_le_ker_Nm : LinearMap.range (Np M) ≤ LinearMap.ker (Nm M) := by
   rintro _ ⟨m, rfl⟩; exact Nm_Np M m
 
-theorem res_ρ_one (m : M) : (Rep.res archimedeanLoc M).ρ (1 : Gc) m = m := by rw [map_one]; rfl
-theorem res_ρ_gen (m : M) : (Rep.res archimedeanLoc M).ρ (archimedeanGen : Gc) m = ρc M m := rfl
+private theorem res_ρ_one (m : M) : (Rep.res archimedeanLoc M).ρ (1 : Gc) m = m := by rw [map_one]; rfl
+private theorem res_ρ_gen (m : M) : (Rep.res archimedeanLoc M).ρ (archimedeanGen : Gc) m = ρc M m := rfl
 
-theorem invariants_eq_ker : ((Rep.res archimedeanLoc M).ρ.invariants : Submodule (ZMod p) M) = LinearMap.ker (Nm M) := by
+private theorem invariants_eq_ker : ((Rep.res archimedeanLoc M).ρ.invariants : Submodule (ZMod p) M) = LinearMap.ker (Nm M) := by
   ext m
   rw [Representation.mem_invariants, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero]
   constructor
@@ -121,14 +121,14 @@ theorem invariants_eq_ker : ((Rep.res archimedeanLoc M).ρ.invariants : Submodul
     · exact res_ρ_one M m
     · exact h
 
-noncomputable def ev₁ : (Gc → M) →ₗ[ZMod p] M where
+private noncomputable def ev₁ : (Gc → M) →ₗ[ZMod p] M where
   toFun f := f archimedeanGen
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem ev₁_apply (f : Gc → M) : ev₁ M f = f archimedeanGen := rfl
+private theorem ev₁_apply (f : Gc → M) : ev₁ M f = f archimedeanGen := rfl
 
-theorem cocycle₁_values (f : ↥(cocycles₁ (Rep.res archimedeanLoc M))) :
+private theorem cocycle₁_values (f : ↥(cocycles₁ (Rep.res archimedeanLoc M))) :
     (f : Gc → M) 1 = 0 ∧ Np M ((f : Gc → M) archimedeanGen) = 0 := by
   have h1 : (f : Gc → M) 1 = 0 := cocycles₁_map_one f
   refine ⟨h1, ?_⟩
@@ -137,13 +137,13 @@ theorem cocycle₁_values (f : ↥(cocycles₁ (Rep.res archimedeanLoc M))) :
   rw [LinearMap.add_apply, LinearMap.id_apply]
   exact hf.symm
 
-theorem cochain₁_ext {f g : Gc → M} (hf : f 1 = 0) (hg : g 1 = 0) (h : f archimedeanGen = g archimedeanGen) : f = g := by
+private theorem cochain₁_ext {f g : Gc → M} (hf : f 1 = 0) (hg : g 1 = 0) (h : f archimedeanGen = g archimedeanGen) : f = g := by
   funext x
   rcases eq_one_or_eq_gen x with rfl | rfl
   · rw [hf, hg]
   · exact h
 
-theorem mem_cocycles₁_of (m : M) (hm : Np M m = 0) :
+private theorem mem_cocycles₁_of (m : M) (hm : Np M m = 0) :
     (fun g : Gc => if g = 1 then (0 : M) else m) ∈ cocycles₁ (Rep.res archimedeanLoc M) := by
   rw [mem_cocycles₁_iff]
   have hρm : ρc M m = -m := by
@@ -156,7 +156,7 @@ theorem mem_cocycles₁_of (m : M) (hm : Np M m = 0) :
   · rw [mul_one, if_pos rfl, if_neg gen_ne_one, map_zero, zero_add]
   · rw [gen_mul_gen, if_pos rfl, if_neg gen_ne_one, res_ρ_gen, hρm, neg_add_cancel]
 
-theorem finrank_cocycles₁ [FiniteDimensional (ZMod p) M] :
+private theorem finrank_cocycles₁ [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) ↥(cocycles₁ (Rep.res archimedeanLoc M)) = finrank (ZMod p) ↥(LinearMap.ker (Np M)) := by
   classical
 
@@ -173,7 +173,7 @@ theorem finrank_cocycles₁ [FiniteDimensional (ZMod p) M] :
       exact ⟨⟨_, mem_cocycles₁_of M m hm⟩, if_neg gen_ne_one⟩
   rw [← hrange, LinearMap.finrank_range_of_inj hinj]
 
-theorem coboundaries₁_eq : (coboundaries₁ (Rep.res archimedeanLoc M) : Submodule (ZMod p) (Gc → M))
+private theorem coboundaries₁_eq : (coboundaries₁ (Rep.res archimedeanLoc M) : Submodule (ZMod p) (Gc → M))
     = (LinearMap.range (Nm M)).comap (ev₁ M) ⊓ cocycles₁ (Rep.res archimedeanLoc M) := by
   ext f
   constructor
@@ -191,7 +191,7 @@ theorem coboundaries₁_eq : (coboundaries₁ (Rep.res archimedeanLoc M) : Submo
     rw [ev₁_apply] at hm
     rw [← hm, LinearMap.sub_apply, LinearMap.id_apply]
 
-theorem finrank_coboundaries₁ [FiniteDimensional (ZMod p) M] :
+private theorem finrank_coboundaries₁ [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) ↥(coboundaries₁ (Rep.res archimedeanLoc M)) = finrank (ZMod p) ↥(LinearMap.range (Nm M)) := by
   classical
   let e : ↥(coboundaries₁ (Rep.res archimedeanLoc M)) →ₗ[ZMod p] M := (ev₁ M).comp (Submodule.subtype _)
@@ -212,7 +212,7 @@ theorem finrank_coboundaries₁ [FiniteDimensional (ZMod p) M] :
       rw [d₀₁_hom_apply, res_ρ_gen, LinearMap.sub_apply, LinearMap.id_apply]
   rw [← hrange, LinearMap.finrank_range_of_inj hinj]
 
-theorem finrank_H1 [FiniteDimensional (ZMod p) M] :
+private theorem finrank_H1 [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) (H1 (Rep.res archimedeanLoc M)) + finrank (ZMod p) ↥(LinearMap.range (Nm M))
       = finrank (ZMod p) ↥(LinearMap.ker (Np M)) := by
   let π : ↥(cocycles₁ (Rep.res archimedeanLoc M)) →ₗ[ZMod p] H1 (Rep.res archimedeanLoc M) := (H1π (Rep.res archimedeanLoc M)).hom
@@ -230,18 +230,18 @@ theorem finrank_H1 [FiniteDimensional (ZMod p) M] :
     finrank_coboundaries₁, finrank_cocycles₁] at hrn
   exact hrn
 
-noncomputable def ev₂ : (Gc × Gc → M) →ₗ[ZMod p] M where
+private noncomputable def ev₂ : (Gc × Gc → M) →ₗ[ZMod p] M where
   toFun f := f (archimedeanGen, archimedeanGen) + f (1, 1)
   map_add' f g := by simp only [Pi.add_apply]; abel
   map_smul' a f := by simp only [Pi.smul_apply, smul_add, RingHom.id_apply]
 
-theorem ev₂_apply (f : Gc × Gc → M) : ev₂ M f = f (archimedeanGen, archimedeanGen) + f (1, 1) := rfl
+private theorem ev₂_apply (f : Gc × Gc → M) : ev₂ M f = f (archimedeanGen, archimedeanGen) + f (1, 1) := rfl
 
-theorem d₁₂_apply (u : Gc → M) (g h : Gc) :
+private theorem d₁₂_apply (u : Gc → M) (g h : Gc) :
     (d₁₂ (Rep.res archimedeanLoc M)).hom u (g, h) = (Rep.res archimedeanLoc M).ρ g (u h) - u (g * h) + u g := by
   rw [d₁₂_hom_apply]
 
-theorem cocycle₂_values (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res archimedeanLoc M)) :
+private theorem cocycle₂_values (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res archimedeanLoc M)) :
     f (1, archimedeanGen) = f (1, 1) ∧ f (archimedeanGen, 1) = ρc M (f (1, 1)) ∧ Nm M (ev₂ M f) = 0 := by
   rw [mem_cocycles₂_iff] at hf
   have hb : f (1, archimedeanGen) = f (1, 1) := by
@@ -260,7 +260,7 @@ theorem cocycle₂_values (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res 
   calc ρc M (f (archimedeanGen, archimedeanGen)) + ρc M (f (1, 1)) = f (1, 1) + f (archimedeanGen, archimedeanGen) := h.symm
     _ = _ := add_comm _ _
 
-theorem mem_levelCocycles₂_of (m : M) (hm : Nm M m = 0) :
+private theorem mem_levelCocycles₂_of (m : M) (hm : Nm M m = 0) :
     (fun gh : Gc × Gc => if gh.1 = 1 then (0 : M) else if gh.2 = 1 then 0 else m)
       ∈ levelCocycles₂ archimedeanLoc (Rep.res archimedeanLoc M) := by
   have hρm : ρc M m = m := by
@@ -272,7 +272,7 @@ theorem mem_levelCocycles₂_of (m : M) (hm : Nm M m = 0) :
     rcases eq_one_or_eq_gen j with rfl | rfl
   all_goals simp [res_ρ_gen, gen_ne_one, gen_mul_gen, hρm]
 
-theorem mem_levelCoboundaries₂_of (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res archimedeanLoc M))
+private theorem mem_levelCoboundaries₂_of (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res archimedeanLoc M))
     (y : M) (hy : ev₂ M f = Np M y) : f ∈ levelCoboundaries₂ archimedeanLoc (Rep.res archimedeanLoc M) := by
   classical
   obtain ⟨hb, hd, -⟩ := cocycle₂_values M f hf
@@ -292,7 +292,7 @@ theorem mem_levelCoboundaries₂_of (f : Gc × Gc → M) (hf : f ∈ cocycles₂
   · rw [mul_one, res_ρ_gen, hu1, huc, hd]; change ρc M a - y + y = ρc M a; abel
   · rw [gen_mul_gen, res_ρ_gen, huc, hu1, he, LinearMap.add_apply, LinearMap.id_apply]; abel
 
-theorem finrank_continuousH2 [FiniteDimensional (ZMod p) M] :
+private theorem finrank_continuousH2 [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) (continuousH2 archimedeanLoc (Rep.res archimedeanLoc M)) + finrank (ZMod p) ↥(LinearMap.range (Np M))
       = finrank (ZMod p) ↥(LinearMap.ker (Nm M)) := by
   classical
@@ -347,7 +347,7 @@ theorem finrank_continuousH2 [FiniteDimensional (ZMod p) M] :
   rw [← h3, ← add_assoc, ← h2] at h1
   exact Nat.add_right_cancel h1
 
-theorem invariants_dualTwist_eq [FiniteDimensional (ZMod p) M] :
+private theorem invariants_dualTwist_eq [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) ↥((Rep.res archimedeanLoc (M.dualTwist (cycloChar p))).ρ.invariants) + finrank (ZMod p) ↥(LinearMap.range (Np M))
       = finrank (ZMod p) M := by
   have hχ : ((cycloChar p complexConjugation : (ZMod p)ˣ) : ZMod p) = -1 := by
@@ -392,7 +392,7 @@ p2m_reactivate "P2MW.S_groupCohomology_finrank_invariants_archimedean_add_dualTw
 namespace groupCohomology p2m_export "groupCohomology" "d₁₂ coboundaries₁ H1π mem_cocycles₁_iff H1_induction_on cocycles₂ H1π_eq_zero_iff cocycles₁_map_one d₁₂_hom_apply coboundaries₁_le_cocycles₁ cocycles mem_cocycles₂_iff π d₀₁_hom_apply cocycles₁ d₀₁ H1 IsLevelConstant₁ IsLevelConstant₂ levelCocycles₂ mem_levelCocycles₂_iff levelCoboundaries₂ mem_levelCoboundaries₂_iff continuousH2" end groupCohomology
 p2m_open_scoped "groupCohomology" in
 open ArchEigProof in
-theorem groupCohomology.finrank_invariants_archimedean_add_dualTwist_add_H1_eq_core
+private theorem groupCohomology.finrank_invariants_archimedean_add_dualTwist_add_H1_eq_core
     {p : ℕ} [Fact p.Prime]
     (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) [FiniteDimensional (ZMod p) M] :
     finrank (ZMod p) (Rep.res archimedeanLoc M).ρ.invariants

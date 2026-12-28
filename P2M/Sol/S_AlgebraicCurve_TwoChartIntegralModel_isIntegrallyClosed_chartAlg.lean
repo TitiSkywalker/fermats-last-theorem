@@ -29,7 +29,7 @@ variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) 
 
 omit [Fact (j ≠ 0)] in
 
-theorem isIntegrallyClosed_chartAlg_impl (S : Set F) : IsIntegrallyClosed (chartAlg R F S) := by
+private theorem isIntegrallyClosed_chartAlg_impl (S : Set F) : IsIntegrallyClosed (chartAlg R F S) := by
   let R₀ : Subalgebra R F := Algebra.adjoin R S
   let A : Subalgebra R F := chartAlg R F S
   have hRA : R₀ ≤ A := adjoin_le_chartAlg R F S

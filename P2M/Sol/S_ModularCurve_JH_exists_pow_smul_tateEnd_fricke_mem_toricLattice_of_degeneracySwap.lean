@@ -75,7 +75,7 @@ theorem tateEnd_w_coe (w : xHFunctionFieldBar M H ≃ₐ[AlgebraicClosure ℚ] x
         TateModule p (JH M H)) : ℕ → JH M H) n =
       SemilinearAut.ofAlgAut w • (x : ℕ → JH M H) n := rfl
 
-theorem tateGaloisRep_coe (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+private theorem tateGaloisRep_coe (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (x : TateModule p (JH M H)) (n : ℕ) :
     ((JH.tateGaloisRep M H p σ x : TateModule p (JH M H)) : ℕ → JH M H) n =
       σ • (x : ℕ → JH M H) n := rfl

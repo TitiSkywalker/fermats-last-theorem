@@ -432,11 +432,11 @@ noncomputable def glueData : Scheme.GlueData.{0} where
   t_fac i j k := t'O_snd 𝒰 τ hτpt i j k
   cocycle i j k := cocycle_aux 𝒰 τ hτpt hcoc i j k
 
-theorem glueData_J : (glueData 𝒰 τ hτpt hcoc).J = 𝒰.ι := rfl
-theorem glueData_U (i : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).U i = ↑(𝒰.U i) := rfl
-theorem glueData_V (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).V (i, j) = ↑(O 𝒰 i j) := rfl
-theorem glueData_f (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).f i j = X₀.homOfLE (O_le_left 𝒰 i j) := rfl
-theorem glueData_t (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).t i j = tO 𝒰 τ i j := rfl
+private theorem glueData_J : (glueData 𝒰 τ hτpt hcoc).J = 𝒰.ι := rfl
+private theorem glueData_U (i : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).U i = ↑(𝒰.U i) := rfl
+private theorem glueData_V (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).V (i, j) = ↑(O 𝒰 i j) := rfl
+private theorem glueData_f (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).f i j = X₀.homOfLE (O_le_left 𝒰 i j) := rfl
+private theorem glueData_t (i j : 𝒰.ι) : (glueData 𝒰 τ hτpt hcoc).t i j = tO 𝒰 τ i j := rfl
 
 theorem T_over {S : Scheme.{0}} (p : X₀ ⟶ S)
     (hτS : ∀ s : 𝒰.Idx 1, (τ s).hom ≫ (𝒰.inter s).ι ≫ p = (𝒰.inter s).ι ≫ p) (i j : 𝒰.ι) :

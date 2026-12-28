@@ -143,7 +143,7 @@ def HasArchType₀ (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup₀ w.Compl
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ w : InfinitePlace F, HasArchCharacterAt₀ F w (χ w) φ
 
-theorem hasArchType₀_const_of_trivial (c : ℂ) :
+private theorem hasArchType₀_const_of_trivial (c : ℂ) :
     HasArchType₀ F (fun _ => 1) (fun _ => c) := fun _ _ _ => (one_mul c).symm
 
 end PredicateZero

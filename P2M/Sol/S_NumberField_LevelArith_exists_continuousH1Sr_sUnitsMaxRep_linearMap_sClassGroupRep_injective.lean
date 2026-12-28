@@ -815,7 +815,7 @@ variable (S : Finset Nat.Primes) (L : IntermediateField ℚ (AlgebraicClosure �
 abbrev liftUnit {F F'' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ F'') (α : (↥F)ˣ) : (↥F'')ˣ :=
   Units.map (IntermediateField.inclusion h : ↥F →* ↥F'') α
 
-lemma coe_liftUnit {F F'' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ F'') (α : (↥F)ˣ) :
+private lemma coe_liftUnit {F F'' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ F'') (α : (↥F)ˣ) :
     (((liftUnit h α : (↥F'')ˣ) : ↥F'') : AlgebraicClosure ℚ) = ((α : ↥F) : AlgebraicClosure ℚ) := rfl
 
 lemma hα_liftUnit {F F'' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ F'') (α : (↥F)ˣ)
@@ -1152,7 +1152,7 @@ lemma exists_datum_zero (hL : L.IsUnramifiedOutside S) :
 
 set_option maxHeartbeats 6400000 in
 
-lemma exists_datum_add (hL : L.IsUnramifiedOutside S) {c₁ c₂ : ↥(levelCocyclesSr₁ L.fixingSubgroup.subtype S (sUnitsMaxRep S L))}
+private lemma exists_datum_add (hL : L.IsUnramifiedOutside S) {c₁ c₂ : ↥(levelCocyclesSr₁ L.fixingSubgroup.subtype S (sUnitsMaxRep S L))}
     (d₁ : Datum c₁) (d₂ : Datum c₂) :
     ∃ (d : Datum (c₁ + c₂)) (h₁ : d₁.F ≤ d.F) (h₂ : d₂.F ≤ d.F), d.α = liftUnit h₁ d₁.α * liftUnit h₂ d₂.α := by
   obtain ⟨F'', hle, hF'', hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S (d₁.F ⊔ d₂.F) (d₁.hF.sup d₂.hF)

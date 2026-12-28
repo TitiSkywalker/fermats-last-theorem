@@ -974,7 +974,7 @@ p2m_open "ModularCurve~coeffMap_qExpand ModularCurve.CharPModel ModularCurve.Cha
 variable (N : ℕ) [NeZero N] (A : ValuationSubring (AlgebraicClosure ℚ)) {k : Type*} [Field k]
   (red : A →+* k)
 
-theorem valuationRing_toSubring (A' : ValuationSubring (AlgebraicClosure ℚ)) :
+private theorem valuationRing_toSubring (A' : ValuationSubring (AlgebraicClosure ℚ)) :
     ValuationRing A'.toSubring := by
   change ValuationRing A'
   infer_instance

@@ -460,7 +460,7 @@ section Gates
 
 open HerbrandPair
 
-def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
+private def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
   toFun := Neg.neg
   invFun := Neg.neg
   left_inv := neg_neg
@@ -963,7 +963,7 @@ section Gates
 
 open HerbrandPair in
 
-noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
+private noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
     (P : HerbrandPair A) (R : HerbrandPair C) : HerbrandTriple A (A × C) C where
   P := P
   Q := P.prod R
@@ -1109,27 +1109,27 @@ private theorem _root_.M4aLocalCFT.InducedModule.cast_succ (m : ℕ) : (((m + 1 
   rw [Nat.cast_add, Nat.cast_one]
 
 p2m_export "M4aLocalCFT.InducedModule" "cast_succ"
-theorem shiftAut_pow_apply (k : ℕ) (f : ZMod n → M) (i : ZMod n) :
+private theorem shiftAut_pow_apply (k : ℕ) (f : ZMod n → M) (i : ZMod n) :
     ((shiftAut n M) ^ k) f i = f (i + (k : ZMod n)) := by
   induction k generalizing f with
   | zero => simp
   | succ j ih =>
       rw [pow_succ, AddAut.mul_apply', ih, shiftAut_apply, cast_succ n j, ← add_assoc]
 
-theorem shiftAut_pow_n : (shiftAut n M) ^ n = 1 := by
+private theorem shiftAut_pow_n : (shiftAut n M) ^ n = 1 := by
   refine AddEquiv.ext fun f => funext fun i => ?_
   rw [shiftAut_pow_apply, AddAut.one_apply', ZMod.natCast_self, add_zero]
 
-noncomputable def inducedPair : HerbrandPair (ZMod n → M) :=
+private noncomputable def inducedPair : HerbrandPair (ZMod n → M) :=
   HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)
 
-theorem inducedPair_derive_apply (f : ZMod n → M) (i : ZMod n) :
+private theorem inducedPair_derive_apply (f : ZMod n → M) (i : ZMod n) :
     (inducedPair n M).derive f i = f (i + 1) - f i := by
   show (HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)).derive f i = _
   rw [HerbrandPair.ofAddAut_derive_apply]
   rfl
 
-theorem inducedPair_norm_apply (f : ZMod n → M) (i : ZMod n) :
+private theorem inducedPair_norm_apply (f : ZMod n → M) (i : ZMod n) :
     (inducedPair n M).norm f i = ∑ k ∈ Finset.range n, f (i + (k : ZMod n)) := by
   show (HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)).norm f i = _
   rw [HerbrandPair.ofAddAut_norm_apply, Finset.sum_apply]
@@ -1147,7 +1147,7 @@ private theorem apply_natCast_eq_apply_zero (f : ZMod n → M)
 
 variable [NeZero n]
 
-theorem eq_const_of_derive_eq_zero {f : ZMod n → M}
+private theorem eq_const_of_derive_eq_zero {f : ZMod n → M}
     (hf : (inducedPair n M).derive f = 0) (i : ZMod n) : f i = f 0 := by
   have step : ∀ j : ZMod n, f (j + 1) = f j := by
     intro j

@@ -210,10 +210,10 @@ private noncomputable def _root_.KummerClass44.twist (z : Fin 2 → W) (hz : z 0
 p2m_export "KummerClass44" "twist"
 variable (z : Fin 2 → W) (hz : z 0 * z 1 = 1) (c : W)
 
-theorem twist_mk (f : MvPowerSeries (Fin 2) W) :
+private theorem twist_mk (f : MvPowerSeries (Fin 2) W) :
     twist z hz c (UVCrossingModel.mk c f) = UVCrossingModel.mk c (MvPowerSeries.rescale z f) := rfl
 
-theorem twist_one (h : (1 : Fin 2 → W) 0 * (1 : Fin 2 → W) 1 = 1) (r : UVCrossingModel W c) :
+private theorem twist_one (h : (1 : Fin 2 → W) 0 * (1 : Fin 2 → W) 1 = 1) (r : UVCrossingModel W c) :
     twist 1 h c r = r := by
   obtain ⟨f, rfl⟩ := UVCrossingModel.mk_surjective c r
   rw [twist_mk, MvPowerSeries.rescale_one]; rfl

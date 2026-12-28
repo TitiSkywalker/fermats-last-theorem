@@ -865,14 +865,14 @@ theorem unitsMap_genuineBaseChange_unitsMap_algebraMap (k : Kˣ) :
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem secondCountableTopology_ideles : SecondCountableTopology (AdeleRing (𝓞 L) L)ˣ := by
+private theorem secondCountableTopology_ideles : SecondCountableTopology (AdeleRing (𝓞 L) L)ˣ := by
   haveI : SecondCountableTopology (AdeleRing (𝓞 L) L) := NumberField.AdeleRing.secondCountableTopology L
   haveI : SecondCountableTopology (AdeleRing (𝓞 L) L)ᵐᵒᵖ :=
     (MulOpposite.opHomeomorph (M := AdeleRing (𝓞 L) L)).symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 omit [FiniteDimensional K L] [IsGalois K L] in
-theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=
+private theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=
   Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
 end H1c2

@@ -70,7 +70,7 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   rw [selfDualHaarAt_eq p]
   infer_instance
 
-theorem regular_selfDualHaarAt :
+private theorem regular_selfDualHaarAt :
     letI := localBorel ℚ p
     Measure.Regular (selfDualHaarAt ℚ p) := by
   letI := localBorel ℚ p

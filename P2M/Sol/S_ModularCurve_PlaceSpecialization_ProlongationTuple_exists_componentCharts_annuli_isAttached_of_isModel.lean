@@ -298,9 +298,9 @@ noncomputable def chartFst (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFun
 section Unfold
 variable (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFunctionFieldBar (1 * q))]
 
-theorem chartFst_residue : letI := algebraResidueField R; (chartFst R hR).residue = R.residue₁ := rfl
-theorem chartFst_dom : letI := algebraResidueField R; (chartFst R hR).dom = {V | P.IsStrictFst V} := rfl
-theorem chartFst_nodes : letI := algebraResidueField R; (chartFst R hR).nodes = (fixedPlaces P).image (rc R) := rfl
+private theorem chartFst_residue : letI := algebraResidueField R; (chartFst R hR).residue = R.residue₁ := rfl
+private theorem chartFst_dom : letI := algebraResidueField R; (chartFst R hR).dom = {V | P.IsStrictFst V} := rfl
+private theorem chartFst_nodes : letI := algebraResidueField R; (chartFst R hR).nodes = (fixedPlaces P).image (rc R) := rfl
 theorem rc_mem_nodes_of_fixed (v : Place k (modularFunctionFieldC k 1))
     (hv : frobOnPlacesGeomLevel k 1 data hKr (frobOnPlacesGeomLevel k 1 data hKr v) = v) :
     letI := algebraResidueField R; rc R v ∈ (chartFst R hR).nodes :=

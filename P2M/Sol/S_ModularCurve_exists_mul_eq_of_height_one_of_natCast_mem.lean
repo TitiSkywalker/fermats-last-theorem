@@ -403,7 +403,7 @@ def resHom : gaussRing A N →+* LaurentSeries kk where
     rw [resL, resL, div_add_div _ _ hf hg, map_add, map_mul, map_mul, map_mul]
     ring
 
-theorem resHom_apply (f : gaussRing A N) : resHom A N f = resL A N f := rfl
+private theorem resHom_apply (f : gaussRing A N) : resHom A N f = resL A N f := rfl
 
 theorem resHom_eq {f : gaussRing A N} {x y : LaurentSeries A} (hy : ϖ A y ≠ 0)
     (h : ((f : FF) : LaurentSeries L) * ι A y = ι A x) : resHom A N f = ϖ A x / ϖ A y :=
@@ -877,7 +877,7 @@ local notation "kk" => IsLocalRing.ResidueField A
 
 def cA : A →+* FF := (algebraMap L FF : L →+* FF).comp A.subtype
 
-theorem cA_apply (a : A) : cA A N a = algebraMap L FF (a : L) := rfl
+private theorem cA_apply (a : A) : cA A N a = algebraMap L FF (a : L) := rfl
 
 def bF (P : Polynomial (Polynomial A)) : FF := bev (cA A N) (jF N) (jNF A N) P
 

@@ -746,7 +746,7 @@ theorem level_snd_snd_act {T : Type} [CommRing T] [Algebra A T] (C : Weierstrass
     (x : (rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).Raw T) :
     ((rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).act C x).level.2.2 = 𝒯.act C x.level.2.2 := rfl
 
-theorem level_snd_snd_mapRing {T T' : Type} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
+private theorem level_snd_snd_mapRing {T T' : Type} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
     (x : (rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).Raw T) :
     ((rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).mapRing f x).level.2.2 = 𝒯.map f x.level.2.2 := rfl
 

@@ -237,7 +237,7 @@ theorem mem_integralUnits_iff_aux (K L : Type) [Field K] [NumberField K] [Field 
         ((t⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v :=
           Iff.rfl
 
-theorem secondCountableTopology_completion (F : Type) [Field F] [NumberField F] (u : InfinitePlace F) :
+private theorem secondCountableTopology_completion (F : Type) [Field F] [NumberField F] (u : InfinitePlace F) :
     SecondCountableTopology u.Completion := by
   letI := M4aHerbrand.ArchSemilocal.nontriviallyNormedCompletion u
   haveI : ProperSpace u.Completion :=
@@ -403,7 +403,7 @@ private scoped instance _root_.Transversal.Product.borelSpace_archUnits (K L : T
   ⟨rfl⟩
 
 p2m_export "Transversal.Product" "borelSpace_archUnits"
-theorem secondCountableTopology_ideles (F : Type) [Field F] [NumberField F] :
+private theorem secondCountableTopology_ideles (F : Type) [Field F] [NumberField F] :
     SecondCountableTopology (AdeleRing (𝓞 F) F)ˣ := by
   haveI : SecondCountableTopology (AdeleRing (𝓞 F) F) := NumberField.AdeleRing.secondCountableTopology F
   haveI : SecondCountableTopology (AdeleRing (𝓞 F) F)ᵐᵒᵖ := MulOpposite.opHomeomorph.symm.secondCountableTopology
@@ -542,7 +542,7 @@ theorem borelSpace_units (K L : Type) [Field K] [NumberField K] [Field L] [Numbe
     (v : HeightOneSpectrum (𝓞 K)) : BorelSpace (L ⊗[K] v.adicCompletion K)ˣ :=
   ⟨rfl⟩
 
-theorem secondCountableTopology_ideles (F : Type) [Field F] [NumberField F] :
+private theorem secondCountableTopology_ideles (F : Type) [Field F] [NumberField F] :
     SecondCountableTopology (AdeleRing (𝓞 F) F)ˣ := by
   haveI := NumberField.AdeleRing.secondCountableTopology F
   haveI : SecondCountableTopology (AdeleRing (𝓞 F) F)ᵐᵒᵖ := MulOpposite.opHomeomorph.symm.secondCountableTopology

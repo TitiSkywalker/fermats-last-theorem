@@ -86,7 +86,7 @@ local notation "G2" => GL (Fin 2) (p.adicCompletion ℚ)
 private def _root_.E3ReduceSupply.X (g : G2) : LocalGL3 p := longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3
 
 p2m_export "E3ReduceSupply" "X"
-theorem diagonal3_coe (a : Fin 3 → Qpˣ) :
+private theorem diagonal3_coe (a : Fin 3 → Qpˣ) :
     ((diagonal3 p a : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp) = Matrix.diagonal fun i => (a i : Qp) := rfl
 
 theorem continuous_modulus_det :

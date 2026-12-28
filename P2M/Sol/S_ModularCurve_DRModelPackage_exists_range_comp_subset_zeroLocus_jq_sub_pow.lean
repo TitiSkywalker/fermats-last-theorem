@@ -35,13 +35,13 @@ p2m_export "ModularCurve.DRModelPackage" "e₀ comp_jointly_surjective compZero 
 namespace HorPkg
 p2m_open "ModularCurve.DRModelPackage ModularCurve"
 
-theorem germ_app_mem_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (x : X) (hx : f.base x ∈ V) (s : Γ(Y, V)) :
+private theorem germ_app_mem_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (x : X) (hx : f.base x ∈ V) (s : Γ(Y, V)) :
     (X.presheaf.germ (f ⁻¹ᵁ V) x hx).hom ((f.app V).hom s) ∈ maximalIdeal (X.presheaf.stalk x) ↔
       (Y.presheaf.germ V (f.base x) hx).hom s ∈ maximalIdeal (Y.presheaf.stalk (f.base x)) := by
   rw [← Scheme.Hom.germ_stalkMap_apply f V x hx s, IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal,
     mem_nonunits_iff, mem_nonunits_iff, isUnit_map_iff]
 
-theorem germ_ΓSpecIso_inv_mem_iff (R : CommRingCat.{u}) (q : PrimeSpectrum R) (t : R) :
+private theorem germ_ΓSpecIso_inv_mem_iff (R : CommRingCat.{u}) (q : PrimeSpectrum R) (t : R) :
     ((Spec R).presheaf.germ ⊤ q trivial).hom ((Scheme.ΓSpecIso R).inv t) ∈ maximalIdeal ((Spec R).presheaf.stalk q) ↔
       t ∈ q.asIdeal := by
   have h1 : ((Spec R).presheaf.germ ⊤ q trivial).hom ((Scheme.ΓSpecIso R).inv t) =
@@ -53,7 +53,7 @@ theorem germ_ΓSpecIso_inv_mem_iff (R : CommRingCat.{u}) (q : PrimeSpectrum R) (
   rw [h1, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   exact (not_congr h2).trans ((not_congr h3).trans not_not)
 
-theorem germ_appIso_inv_mem_iff {Y : Scheme.{u}} (R : CommRingCat.{u}) (ι : Spec R ⟶ Y) [IsOpenImmersion ι]
+private theorem germ_appIso_inv_mem_iff {Y : Scheme.{u}} (R : CommRingCat.{u}) (ι : Spec R ⟶ Y) [IsOpenImmersion ι]
     (q : PrimeSpectrum R) (hq : ι.base q ∈ ι ''ᵁ ⊤) (t : R) :
     (Y.presheaf.germ (ι ''ᵁ ⊤) (ι.base q) hq).hom ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso R).inv t)) ∈
         maximalIdeal (Y.presheaf.stalk (ι.base q)) ↔ t ∈ q.asIdeal := by
@@ -68,7 +68,7 @@ theorem germ_appIso_inv_mem_iff {Y : Scheme.{u}} (R : CommRingCat.{u}) (ι : Spe
     congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso R).inv t)) hmor
   rw [this, germ_ΓSpecIso_inv_mem_iff]
 
-theorem isPreirreducible_range {C X : Scheme.{u}} [IrreducibleSpace C] (g : C ⟶ X) :
+private theorem isPreirreducible_range {C X : Scheme.{u}} [IrreducibleSpace C] (g : C ⟶ X) :
     IsPreirreducible (Set.range g.base) := by
   rw [← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ C).isPreirreducible.image _ g.continuous.continuousOn
@@ -85,7 +85,7 @@ theorem comap_eq_span_of_natCast_mem {B : Type*} [CommRing B] (p : ℕ) (hp : p.
   rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_natCast]
   exact h
 
-theorem exists_const_of_frobenius_pair {A B κ : Type*} [CommRing A] [CommRing B] [IsLocalRing B] [Field κ]
+private theorem exists_const_of_frobenius_pair {A B κ : Type*} [CommRing A] [CommRing B] [IsLocalRing B] [Field κ]
     [IsAlgClosed κ] (p : ℕ) (hp : p.Prime) (φ : A →+* B) (ψ : κ →+* B) (j jp : A)
     (h1 : φ (j - jp ^ p) ∈ maximalIdeal B) (h2 : φ (jp - j ^ p) ∈ maximalIdeal B) :
     ∃ c : κ, c ^ (p ^ 2) = c ∧ φ j - ψ c ∈ maximalIdeal B := by
@@ -145,7 +145,7 @@ local notation "Xκ" => pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom
 set_option quotPrecheck false in
 local notation "πκ" => pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))
 
-theorem natCast_mem_of_base_eq (x : ↥(Xκ)) (q : PrimeSpectrum AA) (hq : (ιF).base q = (πκ).base x) :
+private theorem natCast_mem_of_base_eq (x : ↥(Xκ)) (q : PrimeSpectrum AA) (hq : (ιF).base q = (πκ).base x) :
     ((p : ℕ) : AA) ∈ q.asIdeal := by
   have h1 : (DRModel.toBase p).base ((ιF).base q) =
       (gκ).base ((pullback.snd (DRModel.toBase p) gκ).base x) := by
@@ -162,7 +162,7 @@ theorem natCast_mem_of_base_eq (x : ↥(Xκ)) (q : PrimeSpectrum AA) (hq : (ιF)
   rw [Ideal.mem_comap] at h4
   exact h4
 
-theorem exists_base_eq (q : PrimeSpectrum AA) (hq : ((p : ℕ) : AA) ∈ q.asIdeal) :
+private theorem exists_base_eq (q : PrimeSpectrum AA) (hq : ((p : ℕ) : AA) ∈ q.asIdeal) :
     ∃ x : ↥(Xκ), (πκ).base x = (ιF).base q := by
   have hp : (p : ℕ).Prime := Fact.out
   have : (ιF).base q ∈ Set.range (πκ).base := by
@@ -180,7 +180,7 @@ theorem exists_base_eq (q : PrimeSpectrum AA) (hq : ((p : ℕ) : AA) ∈ q.asIde
 def sheet (I : Ideal AA) : Set ↥(Xκ) :=
   ((πκ).base ⁻¹' ((ιF).base '' (PrimeSpectrum.zeroLocus (I : Set AA))ᶜ))ᶜ
 
-theorem isClosed_sheet (I : Ideal AA) : IsClosed (sheet p κ I) := by
+private theorem isClosed_sheet (I : Ideal AA) : IsClosed (sheet p κ I) := by
   rw [sheet, isClosed_compl_iff]
   exact ((ιF).isOpenEmbedding.isOpenMap _ (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl).preimage
     (πκ).continuous
@@ -197,13 +197,13 @@ theorem mem_sheet_iff (I : Ideal AA) (x : ↥(Xκ)) (q : PrimeSpectrum AA) (hq :
     obtain rfl : q = q' := (ιF).isOpenEmbedding.injective (hq.trans e.symm)
     exact (PrimeSpectrum.mem_zeroLocus q _).mpr (SetLike.coe_subset_coe.mpr hI)
 
-theorem mem_sheet_of_not_mem_range (I : Ideal AA) (x : ↥(Xκ)) (hx : (πκ).base x ∉ Set.range (ιF).base) :
+private theorem mem_sheet_of_not_mem_range (I : Ideal AA) (x : ↥(Xκ)) (hx : (πκ).base x ∉ Set.range (ιF).base) :
     x ∈ sheet p κ I := by
   simp only [sheet, Set.mem_compl_iff, Set.mem_preimage, Set.mem_image, not_exists, not_and]
   intro q _ e
   exact hx ⟨q, e⟩
 
-theorem mem_sheet_or (𝔭₀ 𝔭₁ : Ideal AA) (hmin : (Ideal.span {((p : ℕ) : AA)}).minimalPrimes = {𝔭₀, 𝔭₁})
+private theorem mem_sheet_or (𝔭₀ 𝔭₁ : Ideal AA) (hmin : (Ideal.span {((p : ℕ) : AA)}).minimalPrimes = {𝔭₀, 𝔭₁})
     (x : ↥(Xκ)) : x ∈ sheet p κ 𝔭₀ ∨ x ∈ sheet p κ 𝔭₁ := by
   by_cases hx : (πκ).base x ∈ Set.range (ιF).base
   · obtain ⟨q, hq⟩ := hx
@@ -216,7 +216,7 @@ theorem mem_sheet_or (𝔭₀ 𝔭₁ : Ideal AA) (hmin : (Ideal.span {((p : ℕ
     · exact Or.inr ((mem_sheet_iff p κ _ x q hq).mpr hPq)
   · exact Or.inl (mem_sheet_of_not_mem_range p κ _ x hx)
 
-theorem exists_comp_subset_sheet (𝔛 : DRModelPackage p) [IsAlgClosed κ] (𝔭₀ 𝔭₁ : Ideal AA) [h₀ : 𝔭₀.IsPrime]
+private theorem exists_comp_subset_sheet (𝔛 : DRModelPackage p) [IsAlgClosed κ] (𝔭₀ 𝔭₁ : Ideal AA) [h₀ : 𝔭₀.IsPrime]
     [h₁ : 𝔭₁.IsPrime] (hmin : (Ideal.span {((p : ℕ) : AA)}).minimalPrimes = {𝔭₀, 𝔭₁}) (hne : 𝔭₀ ≠ 𝔭₁) :
     ∃ C D : (𝔛.ratModel κ).C ⟶ Xκ,
       ((C = 𝔛.compInf κ ∧ D = 𝔛.compZero κ) ∨ (C = 𝔛.compZero κ ∧ D = 𝔛.compInf κ)) ∧
@@ -250,7 +250,7 @@ theorem exists_comp_subset_sheet (𝔛 : DRModelPackage p) [IsAlgClosed κ] (�
     have hD : Set.range (𝔛.compInf κ).base ⊆ sheet p κ 𝔭₁ := (key _).resolve_left fun h => hx₁' (h hx₁'')
     exact ⟨_, _, Or.inr ⟨rfl, rfl⟩, hC, hD⟩
 
-theorem germ_chartSection_mem_iff (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) ''ᵁ ⊤) (q : PrimeSpectrum AA)
+private theorem germ_chartSection_mem_iff (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) ''ᵁ ⊤) (q : PrimeSpectrum AA)
     (hq : (ιF).base q = (πκ).base x) (t : AA) :
     ((Xκ).presheaf.germ (πκ ⁻¹ᵁ ((ιF) ''ᵁ ⊤)) x hx).hom
         (((πκ).app ((ιF) ''ᵁ ⊤)).hom (((ιF).appIso ⊤).inv
@@ -263,7 +263,7 @@ theorem germ_chartSection_mem_iff (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) '
     exact germ_appIso_inv_mem_iff (CommRingCat.of AA) (ιF) q hz t
   exact key _ hx hq
 
-theorem jCoordBC_eq_res :
+private theorem jCoordBC_eq_res :
     TwoChartIntegralModel.jCoordBC ℤ FF jF κ =
       ((TwoChartIntegralModel.baseChange ℤ FF jF κ).presheaf.map (homOfLE
         (show TwoChartIntegralModel.chartFinOpenBC ℤ FF jF κ ≤ πκ ⁻¹ᵁ ((ιF) ''ᵁ ⊤) from
@@ -275,7 +275,7 @@ theorem jCoordBC_eq_res :
   rw [← CommRingCat.comp_apply, Scheme.Hom.naturality, CommRingCat.comp_apply]
   rfl
 
-theorem germ_jCoordBC_eq (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) ''ᵁ ⊤)
+private theorem germ_jCoordBC_eq (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) ''ᵁ ⊤)
     (hx' : x ∈ TwoChartIntegralModel.chartFinOpenBC ℤ FF jF κ) :
     ((TwoChartIntegralModel.baseChange ℤ FF jF κ).presheaf.germ (TwoChartIntegralModel.chartFinOpenBC ℤ FF jF κ) x hx').hom
         (TwoChartIntegralModel.jCoordBC ℤ FF jF κ) =
@@ -285,7 +285,7 @@ theorem germ_jCoordBC_eq (x : ↥(Xκ)) (hx : (πκ).base x ∈ (ιF) ''ᵁ ⊤)
   rw [jCoordBC_eq_res p κ]
   exact TopCat.Presheaf.germ_res_apply _ _ _ _ _
 
-theorem germ_res_constSection_eq (x : ↥(Xκ)) (V : (TwoChartIntegralModel.baseChange ℤ FF jF κ).Opens) (hx : x ∈ V) (c : κ) :
+private theorem germ_res_constSection_eq (x : ↥(Xκ)) (V : (TwoChartIntegralModel.baseChange ℤ FF jF κ).Opens) (hx : x ∈ V) (c : κ) :
     ((TwoChartIntegralModel.baseChange ℤ FF jF κ).presheaf.germ V x hx).hom
         ((TwoChartIntegralModel.baseChange ℤ FF jF κ).presheaf.map (homOfLE le_top).op
           (TwoChartIntegralModel.constSection ℤ FF jF κ c)) =
@@ -295,7 +295,7 @@ theorem germ_res_constSection_eq (x : ↥(Xκ)) (V : (TwoChartIntegralModel.base
 
 open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 
-theorem jp_sub_jChartFin_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
+private theorem jp_sub_jChartFin_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
     (jp : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (𝔭₀ : Ideal ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (e₀ : (↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ⧸ 𝔭₀) ≃+*
@@ -310,7 +310,7 @@ theorem jp_sub_jChartFin_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
 
 open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 
-theorem jChartFin_sub_jp_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
+private theorem jChartFin_sub_jp_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
     (jp : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (𝔭₁ : Ideal ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (e₁ : (↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ⧸ 𝔭₁) ≃+*
@@ -323,7 +323,7 @@ theorem jChartFin_sub_jp_pow_mem (p : ℕ) [Fact p.Prime] [NeZero p]
   apply e₁.injective
   rw [RingEquiv.map_sub, RingEquiv.map_pow, he₁jp, he₁j, sub_self, RingEquiv.map_zero]
 
-theorem carrier_eq_jp_sub_jChartFin_pow (p : ℕ) [Fact p.Prime] [NeZero p]
+private theorem carrier_eq_jp_sub_jChartFin_pow (p : ℕ) [Fact p.Prime] [NeZero p]
     (jp : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (hjp : ((jp : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) = qExpand ℚ p jq)
     (a : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
@@ -339,7 +339,7 @@ theorem carrier_eq_jp_sub_jChartFin_pow (p : ℕ) [Fact p.Prime] [NeZero p]
     rfl
   rw [h1, ha, hjp, IgusaScheme.coe_jFull]
 
-theorem carrier_mem (p : ℕ) [Fact p.Prime] [NeZero p]
+private theorem carrier_mem (p : ℕ) [Fact p.Prime] [NeZero p]
     (jp : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
     (hjp : ((jp : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) = qExpand ℚ p jq)
     (a : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))
@@ -353,7 +353,7 @@ theorem carrier_mem (p : ℕ) [Fact p.Prime] [NeZero p]
   rw [carrier_eq_jp_sub_jChartFin_pow p jp hjp a ha]
   exact jp_sub_jChartFin_pow_mem p jp 𝔭₀ e₀ he₀j he₀jp
 
-theorem exists_minimalPrimes_carrier (a : AA) (ha : ((a : FF) : LaurentSeries ℚ) = qExpand ℚ p jq - jq ^ p) :
+private theorem exists_minimalPrimes_carrier (a : AA) (ha : ((a : FF) : LaurentSeries ℚ) = qExpand ℚ p jq - jq ^ p) :
     ∃ 𝔭₀ 𝔭₁ : Ideal AA, 𝔭₀.IsPrime ∧ 𝔭₁.IsPrime ∧
       (Ideal.span {((p : ℕ) : AA)}).minimalPrimes = {𝔭₀, 𝔭₁} ∧ 𝔭₀ ≠ 𝔭₁ ∧ a ∈ 𝔭₀ ∧
       ∃ jp : AA, a = jp - TwoChartIntegralModel.jChartFin ℤ FF jF ^ p ∧
@@ -370,7 +370,7 @@ theorem exists_minimalPrimes_carrier (a : AA) (ha : ((a : FF) : LaurentSeries �
     carrier_mem p jp hjp a ha 𝔭₀ e₀ he₀j he₀jp, jp, carrier_eq_jp_sub_jChartFin_pow p jp hjp a ha,
     jChartFin_sub_jp_pow_mem p jp 𝔭₁ e₁ he₁jp he₁j⟩
 
-theorem clause_i (a : AA) (𝔭₀ : Ideal AA) (ha : a ∈ 𝔭₀) {Y : Scheme.{0}} (C : Y ⟶ Xκ)
+private theorem clause_i (a : AA) (𝔭₀ : Ideal AA) (ha : a ∈ 𝔭₀) {Y : Scheme.{0}} (C : Y ⟶ Xκ)
     (hC : Set.range C.base ⊆ sheet p κ 𝔭₀) :
     (∀ y : ↥Y, ∀ hy : C.base y ∈ ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)),
         ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))).presheaf.germ ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)) (C.base y) hy).hom
@@ -382,7 +382,7 @@ theorem clause_i (a : AA) (𝔭₀ : Ideal AA) (ha : a ∈ 𝔭₀) {Y : Scheme.
   obtain ⟨q, -, hq⟩ := id hy
   exact (germ_chartSection_mem_iff p κ (C.base y) hy q hq a).mpr (((mem_sheet_iff p κ 𝔭₀ (C.base y) q hq).mp (hC ⟨y, rfl⟩)) ha)
 
-theorem clause_ii [IsAlgClosed κ] (jp a : AA)
+private theorem clause_ii [IsAlgClosed κ] (jp a : AA)
     (haA : a = jp - TwoChartIntegralModel.jChartFin ℤ FF jF ^ p) (𝔭₁ : Ideal AA)
     (hj : TwoChartIntegralModel.jChartFin ℤ FF jF - jp ^ p ∈ 𝔭₁) {Y : Scheme.{0}} (D : Y ⟶ Xκ)
     (hD : Set.range D.base ⊆ sheet p κ 𝔭₁) :

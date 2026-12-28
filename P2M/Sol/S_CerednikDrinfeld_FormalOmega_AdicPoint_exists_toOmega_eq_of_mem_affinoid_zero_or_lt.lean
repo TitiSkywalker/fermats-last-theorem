@@ -28,11 +28,11 @@ variable {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Alg
 
 variable {R : Type} [CommRing R] [Algebra 𝒪 R]
 
-theorem span_pow_le_span_one (π : 𝒪) (n : ℕ) :
+private theorem span_pow_le_span_one (π : 𝒪) (n : ℕ) :
     Ideal.span {algebraMap 𝒪 R π ^ (n + 1)} ≤ Ideal.span {algebraMap 𝒪 R π ^ (0 + 1)} :=
   Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow _ (Nat.succ_le_succ (Nat.zero_le n)))
 
-def red (π : 𝒪) (n : ℕ) : modPow π R n →ₐ[𝒪] modPow π R 0 :=
+private def red (π : 𝒪) (n : ℕ) : modPow π R n →ₐ[𝒪] modPow π R 0 :=
   Ideal.Quotient.factorₐ 𝒪 (span_pow_le_span_one π n)
 
 end CerednikDrinfeld.FormalOmega.LevelAux
@@ -74,17 +74,17 @@ theorem isUnit_iff_v_eq_one (hF : IsAdicFrame π ϖ R) (r : R) : IsUnit r ↔ Va
     · rw [map_mul, hs, mul_inv_cancel₀ hne, map_one]
     · rw [map_mul, hs, inv_mul_cancel₀ hne, map_one]
 
-theorem mem_nonunits_iff' (hF : IsAdicFrame π ϖ R) (r : R) : r ∈ nonunits R ↔ Valued.v (algebraMap R C r) < 1 := by
+private theorem mem_nonunits_iff' (hF : IsAdicFrame π ϖ R) (r : R) : r ∈ nonunits R ↔ Valued.v (algebraMap R C r) < 1 := by
   rw [mem_nonunits_iff, isUnit_iff_v_eq_one hF]
   exact ⟨fun h => lt_of_le_of_ne (hF.v_algebraMap_le_one r) h, fun h => h.ne⟩
 
-theorem nontrivial (hF : IsAdicFrame π ϖ R) : Nontrivial R :=
+private theorem nontrivial (hF : IsAdicFrame π ϖ R) : Nontrivial R :=
   ⟨⟨0, 1, fun h => by
     have := congrArg (algebraMap R C) h
     rw [map_zero, map_one] at this
     exact zero_ne_one this⟩⟩
 
-theorem isLocalRing (hF : IsAdicFrame π ϖ R) : IsLocalRing R := by
+private theorem isLocalRing (hF : IsAdicFrame π ϖ R) : IsLocalRing R := by
   haveI := nontrivial hF
   refine IsLocalRing.of_nonunits_add fun a b ha hb => ?_
   rw [mem_nonunits_iff' hF] at ha hb ⊢

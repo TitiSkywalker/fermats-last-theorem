@@ -23,7 +23,7 @@ open scoped NumberField.PlaceDecomp
 
 namespace INFE2TK
 
-lemma isUnramifiedOutside_iSup (S : Finset Nat.Primes) {ι : Type} [Finite ι] (F : ι → IntermediateField ℚ (AlgebraicClosure ℚ))
+private lemma isUnramifiedOutside_iSup (S : Finset Nat.Primes) {ι : Type} [Finite ι] (F : ι → IntermediateField ℚ (AlgebraicClosure ℚ))
     (hF : ∀ i, (F i).IsUnramifiedOutside S) : (⨆ i, F i).IsUnramifiedOutside S := by
   haveI := Fintype.ofFinite ι
   rw [← Finset.sup_univ_eq_iSup]
@@ -38,8 +38,8 @@ variable {k : Type} [CommRing k] {H : Type} [Group H] {D : Type} [Group D] (π :
 
 def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom (show P →ₗ[k] A from ψ)
 
-lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
-lemma ρ_ρ_inv {V : Rep.{0} k D} (d : D) (v : V) : V.ρ d (V.ρ d⁻¹ v) = v := by
+private lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
+private lemma ρ_ρ_inv {V : Rep.{0} k D} (d : D) (v : V) : V.ρ d (V.ρ d⁻¹ v) = v := by
   rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
 
 section hyps
@@ -51,12 +51,12 @@ variable (hfg : Function.Exact f.hom g.hom) (hg : Function.Surjective g.hom)
 
 include hκ in
 
-lemma κ_inj {m m' : M} (h : ∀ b, κ b m = κ b m') : m = m' :=
+private lemma κ_inj {m m' : M} (h : ∀ b, κ b m = κ b m') : m = m' :=
   (hκ (κ.flip m')).unique h (fun _ => rfl)
 
 include hfg hg hκ in
 
-lemma exists_forall_κ_eq (c : P →+ A) (hc : ∀ x : R, c (f.hom x) = 0) : ∃ m : M, ∀ x : P, κ (g.hom x) m = c x := by
+private lemma exists_forall_κ_eq (c : P →+ A) (hc : ∀ x : R, c (f.hom x) = 0) : ∃ m : M, ∀ x : P, κ (g.hom x) m = c x := by
   classical
 
   have hker : ∀ y y' : P, g.hom y = g.hom y' → c y = c y' := by
@@ -77,19 +77,19 @@ lemma exists_forall_κ_eq (c : P →+ A) (hc : ∀ x : R, c (f.hom x) = 0) : ∃
 
 include hκeq in
 
-lemma κ_ρ (h : H) (b : B) (m : M) : κ b (M.ρ h m) = A.ρ h (κ (B.ρ (π h⁻¹) b) m) := by
+private lemma κ_ρ (h : H) (b : B) (m : M) : κ b (M.ρ h m) = A.ρ h (κ (B.ρ (π h⁻¹) b) m) := by
   rw [← hκeq, map_inv, ρ_ρ_inv]
 
-lemma ev_ρ (h : H) (t : (ihom (Rep.res π P)).obj A) (x : P) :
+private lemma ev_ρ (h : H) (t : (ihom (Rep.res π P)).obj A) (x : P) :
     ev π (((ihom (Rep.res π P)).obj A).ρ h t) x = A.ρ h (ev π t (P.ρ (π h⁻¹) x)) := rfl
 
-def evD {V W : Rep.{0} k D} (t : (ihom V).obj W) : V →+ W := LinearMap.toAddMonoidHom (show V →ₗ[k] W from t)
+private def evD {V W : Rep.{0} k D} (t : (ihom V).obj W) : V →+ W := LinearMap.toAddMonoidHom (show V →ₗ[k] W from t)
 
-lemma evD_add {V W : Rep.{0} k D} (s t : (ihom V).obj W) (x : V) : evD (s + t) x = evD s x + evD t x := rfl
-lemma evD_ρ {V W : Rep.{0} k D} (d : D) (t : (ihom V).obj W) (x : V) :
+private lemma evD_add {V W : Rep.{0} k D} (s t : (ihom V).obj W) (x : V) : evD (s + t) x = evD s x + evD t x := rfl
+private lemma evD_ρ {V W : Rep.{0} k D} (d : D) (t : (ihom V).obj W) (x : V) :
     evD (((ihom V).obj W).ρ d t) x = W.ρ d (evD t (V.ρ d⁻¹ x)) := rfl
 
-lemma cocycle_evD (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (d₁ d₂ : D) (x : R) :
+private lemma cocycle_evD (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (d₁ d₂ : D) (x : R) :
     X.ρ d₁ (evD (a d₂) (R.ρ d₁⁻¹ x)) - evD (a (d₁ * d₂)) x + evD (a d₁) x = 0 := by
   have h := (mem_cocycles₁_iff a).1 ha d₁ d₂
   have := congrArg (fun t => evD t x) h
@@ -97,27 +97,27 @@ lemma cocycle_evD (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).o
   rw [this]
   abel
 
-noncomputable def cob₂ (Φ : H → (ihom (Rep.res π P)).obj A) (g₁ g₂ : H) : P →+ A := ev π ((d₁₂ ((ihom (Rep.res π P)).obj A)).hom Φ (g₁, g₂))
+private noncomputable def cob₂ (Φ : H → (ihom (Rep.res π P)).obj A) (g₁ g₂ : H) : P →+ A := ev π ((d₁₂ ((ihom (Rep.res π P)).obj A)).hom Φ (g₁, g₂))
 
-lemma cob₂_apply (Φ : H → (ihom (Rep.res π P)).obj A) (g₁ g₂ : H) (x : P) :
+private lemma cob₂_apply (Φ : H → (ihom (Rep.res π P)).obj A) (g₁ g₂ : H) (x : P) :
     cob₂ π Φ g₁ g₂ x = A.ρ g₁ (ev π (Φ g₂) (P.ρ (π g₁⁻¹) x)) - ev π (Φ (g₁ * g₂)) x + ev π (Φ g₁) x := by
   change ev π (((ihom (Rep.res π P)).obj A).ρ g₁ (Φ g₂) - Φ (g₁ * g₂) + Φ g₁) x = _
   rfl
 
 include hιeq in
 
-lemma cob₂_apply_f (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (ψ : D → (ihom (Rep.res π P)).obj A)
+private lemma cob₂_apply_f (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (ψ : D → (ihom (Rep.res π P)).obj A)
     (hψ : ∀ (d : D) (x : R), ev π (ψ d) (f.hom x) = ι (evD (a d) x)) (g₁ g₂ : H) (x : R) :
     cob₂ π (ψ ∘ π) g₁ g₂ (f.hom x) = 0 := by
   simp only [cob₂_apply, Function.comp_apply]
   rw [← Rep.hom_comm_apply f, hψ, hψ, hψ, ← hιeq, ← map_sub ι, ← map_add ι, map_mul, map_inv, cocycle_evD a ha, map_zero]
 
-noncomputable def mOf₂ (Φ : H → (ihom (Rep.res π P)).obj A) (gg : H × H) : M := by
+private noncomputable def mOf₂ (Φ : H → (ihom (Rep.res π P)).obj A) (gg : H × H) : M := by
   classical
   exact if hex : ∃ m : M, ∀ x : P, κ (g.hom x) m = cob₂ π Φ gg.1 gg.2 x then hex.choose else 0
 
 include hfg hg hκ hιeq in
-lemma κ_mOf₂ (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (ψ : D → (ihom (Rep.res π P)).obj A)
+private lemma κ_mOf₂ (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj X)) (ψ : D → (ihom (Rep.res π P)).obj A)
     (hψ : ∀ (d : D) (x : R), ev π (ψ d) (f.hom x) = ι (evD (a d) x)) (g₁ g₂ : H) (x : P) :
     κ (g.hom x) (mOf₂ π g κ (ψ ∘ π) (g₁, g₂)) = cob₂ π (ψ ∘ π) g₁ g₂ x := by
   classical
@@ -128,7 +128,7 @@ lemma κ_mOf₂ (a : D → (ihom R).obj X) (ha : a ∈ cocycles₁ ((ihom R).obj
 
 include hg hκ hκeq in
 
-lemma mem_cocycles₂_of_forall_κ (Φ : H → (ihom (Rep.res π P)).obj A) (m : H × H → M)
+private lemma mem_cocycles₂_of_forall_κ (Φ : H → (ihom (Rep.res π P)).obj A) (m : H × H → M)
     (hm : ∀ (g₁ g₂ : H) (x : P), κ (g.hom x) (m (g₁, g₂)) = cob₂ π Φ g₁ g₂ x) : m ∈ cocycles₂ M := by
   rw [mem_cocycles₂_iff]
   intro g₁ g₂ g₃
@@ -143,7 +143,7 @@ lemma mem_cocycles₂_of_forall_κ (Φ : H → (ihom (Rep.res π P)).obj A) (m :
 
 include hg hκ in
 
-lemma isLevelConstantS₂_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (S : Finset Nat.Primes)
+private lemma isLevelConstantS₂_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (S : Finset Nat.Primes)
     (hπlev : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧ ∀ s : H, r s ∈ F.fixingSubgroup → π s = 1)
     (ψ : D → (ihom (Rep.res π P)).obj A)
     (hψlev : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧
@@ -174,16 +174,16 @@ variable {H D D' : Type} [Group H] [Group D] [Group D'] (πF : H →* D) (πF' :
 def infl (t : (ihom (Rep.res πF P)).obj A) : (ihom (Rep.res πF' P')).obj A :=
   show P' →ₗ[k] A from (show P →ₗ[k] A from t) ∘ₗ ρP.hom.toLinearMap
 
-lemma ev_infl (t : (ihom (Rep.res πF P)).obj A) (y : P') : ev πF' (infl πF πF' π ρP t) y = ev πF t (ρP.hom y) := rfl
+private lemma ev_infl (t : (ihom (Rep.res πF P)).obj A) (y : P') : ev πF' (infl πF πF' π ρP t) y = ev πF t (ρP.hom y) := rfl
 
-lemma cob₂_infl (hπ : ∀ h : H, π (πF' h) = πF h) (ψ : D → (ihom (Rep.res πF P)).obj A) (g₁ g₂ : H) (x' : P') :
+private lemma cob₂_infl (hπ : ∀ h : H, π (πF' h) = πF h) (ψ : D → (ihom (Rep.res πF P)).obj A) (g₁ g₂ : H) (x' : P') :
     cob₂ πF' ((fun d' => infl πF πF' π ρP (ψ (π d'))) ∘ πF') g₁ g₂ x' = cob₂ πF (ψ ∘ πF) g₁ g₂ (ρP.hom x') := by
   rw [cob₂_apply, cob₂_apply]
   simp only [Function.comp_apply, ev_infl, hπ, Rep.hom_comm_apply ρP, Rep.res_obj_ρ, MonoidHom.comp_apply, map_mul]
 
 end infl
 
-theorem core (S : Finset Nat.Primes)
+private theorem core (S : Finset Nat.Primes)
     {D D' : Type} [Group D] [Finite D] [Group D']
     (πF : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* D) (πF' : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* D')
     (π : D' →* D) (hπ : ∀ σ, π (πF' σ) = πF σ)

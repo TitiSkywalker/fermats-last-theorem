@@ -57,7 +57,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) {N 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
 local notation "ℙ" => Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
 
-def algR (V : X.Opens) : R →+* Γ(X, V) :=
+private def algR (V : X.Opens) : R →+* Γ(X, V) :=
   ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom
 
 section ChartDefs

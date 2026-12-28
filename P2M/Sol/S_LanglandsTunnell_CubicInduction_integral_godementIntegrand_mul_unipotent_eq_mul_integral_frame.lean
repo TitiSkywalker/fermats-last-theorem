@@ -236,7 +236,7 @@ theorem coe_mul_unipotent_apply_zero (h : G) (a : F) (i : Fin 2) :
   rw [Units.val_mul, unipotentGL2_coe]
   simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem coe_mul_unipotent_apply_one (h : G) (a : F) (i : Fin 2) :
+private theorem coe_mul_unipotent_apply_one (h : G) (a : F) (i : Fin 2) :
     ((h * unipotentGL2 a : G) : Mat) i 1 = a * (h : Mat) i 0 + (h : Mat) i 1 := by
   rw [Units.val_mul, unipotentGL2_coe]
   simp [Matrix.mul_apply]

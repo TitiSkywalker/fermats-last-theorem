@@ -531,7 +531,7 @@ private theorem toricPoint_fst_coeff_mul (hp : 0 < p) (c : K) {M : ℕ} (hM : M 
     ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun e _ => by ring
 
-theorem toricPoint_snd_coeff_mul (hp : 0 < p) (c : K) {M : ℕ} (hM : M ≠ 0) :
+private theorem toricPoint_snd_coeff_mul (hp : 0 < p) (c : K) {M : ℕ} (hM : M ≠ 0) :
     (toricPoint K p c).2.coeff ((p * M : ℕ) : ℤ) =
       ∑ e ∈ M.divisors, (((e.choose 2 : ℕ) : K) * c ^ e - (((e + 1).choose 2 : ℕ) : K) * c⁻¹ ^ e + (e : K)) := by
   have hpM : p * M ≠ 0 := mul_ne_zero hp.ne' hM

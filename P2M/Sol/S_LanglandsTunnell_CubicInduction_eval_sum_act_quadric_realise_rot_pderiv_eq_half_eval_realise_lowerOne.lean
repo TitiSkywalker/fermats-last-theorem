@@ -65,7 +65,7 @@ theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;>
 
 theorem rho0 : (![1, 0, -1] : Fin 3 → ℂ) 0 = 1 := rfl
 theorem rho1 : (![1, 0, -1] : Fin 3 → ℂ) 1 = 0 := rfl
-theorem rho2 : (![1, 0, -1] : Fin 3 → ℂ) 2 = -1 := rfl
+private theorem rho2 : (![1, 0, -1] : Fin 3 → ℂ) 2 = -1 := rfl
 
 def Xi (ν : Fin 3 → ℂ) (p : R3) : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ) :=
   Matrix.of fun c d =>

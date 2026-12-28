@@ -474,7 +474,7 @@ theorem one_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) : (L.one t
   rw [← h]
   rfl
 
-theorem inv_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x : SchemeHomOver t (fb f b)) :
+private theorem inv_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x : SchemeHomOver t (fb f b)) :
     (L.inv t x).1 = x.1 ≫ (ofLaw L).ι := by
   letI := L.pointGroup t
   have hx : schemeHomOverComp x.1 x.2 (Pid f b) = x := Subtype.ext (Category.comp_id _)

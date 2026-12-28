@@ -31,7 +31,7 @@ variable (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 theorem borelSpace_GL : BorelSpace (GL (Fin 2) A) := ⟨rfl⟩
 
-theorem t2Space_GL [T2Space A] : T2Space (GL (Fin 2) A) := by
+private theorem t2Space_GL [T2Space A] : T2Space (GL (Fin 2) A) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
   exact Units.isEmbedding_embedProduct.t2Space
 

@@ -168,7 +168,7 @@ abbrev bα : FXt K N H' →ₐ[K] FUt K N H' ℓ := heckeAlphaModLH K N H' ℓ
 
 attribute [local instance] algAlongBeta algBetaE
 
-theorem isScalarTower_beta : IsScalarTower K (FXt K N H') (FUt K N H' ℓ) :=
+private theorem isScalarTower_beta : IsScalarTower K (FXt K N H') (FUt K N H' ℓ) :=
   isScalarTower_along (bβ K N H' ℓ)
 
 attribute [local instance] isScalarTower_beta

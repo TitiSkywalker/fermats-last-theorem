@@ -83,7 +83,7 @@ variable (A : ValuationSubring (AlgebraicClosure ℚ)) (t m : ℕ)
 abbrev proj : (Fin t → ℤ) →+ (Fin t → ZMod m) :=
   AddMonoidHom.pi fun i => (Int.castAddHom (ZMod m)).comp (Pi.evalAddMonoidHom (fun _ : Fin t => ℤ) i)
 
-theorem proj_apply (v : Fin t → ℤ) : proj t m v = fun i => (v i : ZMod m) := rfl
+private theorem proj_apply (v : Fin t → ℤ) : proj t m v = fun i => (v i : ZMod m) := rfl
 
 variable {t m}
 

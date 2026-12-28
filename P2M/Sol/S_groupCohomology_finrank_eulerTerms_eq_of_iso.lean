@@ -23,26 +23,26 @@ variable {S : Finset Nat.Primes}
 
 variable {k : Type} [CommRing k] {A B : Rep.{0} k Γ} (φ : A ⟶ B)
 
-lemma d₁₂_comp (e : Γ → A) : (d₁₂ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₁₂ A).hom e := by
+private lemma d₁₂_comp (e : Γ → A) : (d₁₂ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₁₂ A).hom e := by
   funext ⟨g, h⟩
   simp only [d₁₂_hom_apply, Function.comp_apply, map_add, map_sub, Rep.hom_comm_apply]
 
-lemma d₂₃_comp (e : Γ × Γ → A) : (d₂₃ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₂₃ A).hom e := by
+private lemma d₂₃_comp (e : Γ × Γ → A) : (d₂₃ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₂₃ A).hom e := by
   funext ⟨g, h, j⟩
   simp only [d₂₃_hom_apply, Function.comp_apply, map_add, map_sub, Rep.hom_comm_apply]
 
-lemma d₂₃_of_mem_cocycles₂ {b : Γ × Γ → B} (hb : b ∈ cocycles₂ B) : (d₂₃ B).hom b = 0 := LinearMap.mem_ker.1 hb
+private lemma d₂₃_of_mem_cocycles₂ {b : Γ × Γ → B} (hb : b ∈ cocycles₂ B) : (d₂₃ B).hom b = 0 := LinearMap.mem_ker.1 hb
 
 end generic
 
 section H1api
 variable {k : Type} [CommRing k] {A B : Rep.{0} k Γ}
 
-lemma map_hom_H1π_hom (φ : A ⟶ B) (x : cocycles₁ A) :
+private lemma map_hom_H1π_hom (φ : A ⟶ B) (x : cocycles₁ A) :
     (map (MonoidHom.id Γ) φ 1).hom ((H1π A).hom x) = (H1π B).hom (mapCocycles₁ (MonoidHom.id Γ) φ x) :=
   H1π_comp_map_apply (MonoidHom.id Γ) φ x
 
-lemma coe_mapCocycles₁_id (φ : A ⟶ B) (x : cocycles₁ A) :
+private lemma coe_mapCocycles₁_id (φ : A ⟶ B) (x : cocycles₁ A) :
     (mapCocycles₁ (MonoidHom.id Γ) φ x : Γ → B) = φ.hom ∘ (x : Γ → A) := rfl
 
 end H1api
@@ -50,16 +50,16 @@ end H1api
 section functorial
 variable (S : Finset Nat.Primes) {k : Type} [CommRing k] {A B : Rep.{0} k Γ} (φ : A ⟶ B)
 
-noncomputable def mapH1S : continuousH1S S A →ₗ[k] continuousH1S S B :=
+private noncomputable def mapH1S : continuousH1S S A →ₗ[k] continuousH1S S B :=
   ((map (MonoidHom.id Γ) φ 1).hom ∘ₗ (continuousH1S S A).subtype).codRestrict _ fun x => by
     obtain ⟨c, hc, hx⟩ := (mem_continuousH1S_iff S A _).1 x.2
     show (map (MonoidHom.id Γ) φ 1).hom (x : H1 A) ∈ continuousH1S S B
     rw [← hx, map_hom_H1π_hom]
     exact (mem_continuousH1S_iff S B _).2 ⟨_, by rw [coe_mapCocycles₁_id]; exact hc.comp _, rfl⟩
 
-lemma coe_mapH1S (x : continuousH1S S A) : (mapH1S S φ x : H1 B) = (map (MonoidHom.id Γ) φ 1).hom x := rfl
+private lemma coe_mapH1S (x : continuousH1S S A) : (mapH1S S φ x : H1 B) = (map (MonoidHom.id Γ) φ 1).hom x := rfl
 
-noncomputable def mapZ2S : levelCocyclesS₂ S A →ₗ[k] levelCocyclesS₂ S B :=
+private noncomputable def mapZ2S : levelCocyclesS₂ S A →ₗ[k] levelCocyclesS₂ S B :=
   (φ.hom.toLinearMap.compLeft (Γ × Γ)).restrict fun z hz => by
     refine ⟨?_, hz.2.comp φ.hom⟩
     show (d₂₃ B).hom (φ.hom ∘ z) = 0
@@ -67,15 +67,15 @@ noncomputable def mapZ2S : levelCocyclesS₂ S A →ₗ[k] levelCocyclesS₂ S B
     funext x
     exact map_zero φ.hom
 
-lemma coe_mapZ2S (z : levelCocyclesS₂ S A) : (mapZ2S S φ z : Γ × Γ → B) = φ.hom ∘ (z : Γ × Γ → A) := rfl
+private lemma coe_mapZ2S (z : levelCocyclesS₂ S A) : (mapZ2S S φ z : Γ × Γ → B) = φ.hom ∘ (z : Γ × Γ → A) := rfl
 
-noncomputable def mapH2S : continuousH2S S A →ₗ[k] continuousH2S S B :=
+private noncomputable def mapH2S : continuousH2S S A →ₗ[k] continuousH2S S B :=
   Submodule.mapQ _ _ (mapZ2S S φ) fun z hz => by
     simp only [Submodule.mem_comap, Submodule.subtype_apply] at hz ⊢
     obtain ⟨x, hx, hxz⟩ := (mem_levelCoboundariesS₂_iff S A _).1 hz
     exact (mem_levelCoboundariesS₂_iff S B _).2 ⟨φ.hom ∘ x, hx.comp _, by rw [d₁₂_comp, hxz]; rfl⟩
 
-lemma mapH2S_π (z : levelCocyclesS₂ S A) : mapH2S S φ (continuousH2Sπ S A z) = continuousH2Sπ S B (mapZ2S S φ z) :=
+private lemma mapH2S_π (z : levelCocyclesS₂ S A) : mapH2S S φ (continuousH2Sπ S A z) = continuousH2Sπ S B (mapZ2S S φ z) :=
   rfl
 
 end functorial
@@ -83,12 +83,12 @@ end functorial
 section inv
 variable {k : Type} [CommRing k] {H : Type} [Group H]
 
-def invMap {A B : Rep.{0} k H} (φ : A ⟶ B) : A.ρ.invariants →ₗ[k] B.ρ.invariants where
+private def invMap {A B : Rep.{0} k H} (φ : A ⟶ B) : A.ρ.invariants →ₗ[k] B.ρ.invariants where
   toFun x := ⟨φ.hom x, fun g => by rw [← Rep.hom_comm_apply, x.2 g]⟩
   map_add' _ _ := Subtype.ext (map_add _ _ _)
   map_smul' _ _ := Subtype.ext (map_smul _ _ _)
 
-noncomputable def invEquiv {A B : Rep.{0} k H} (e : A ≅ B) : A.ρ.invariants ≃ₗ[k] B.ρ.invariants :=
+private noncomputable def invEquiv {A B : Rep.{0} k H} (e : A ≅ B) : A.ρ.invariants ≃ₗ[k] B.ρ.invariants :=
   { invMap e.hom with
     invFun := invMap e.inv
     left_inv := fun x => Subtype.ext (by

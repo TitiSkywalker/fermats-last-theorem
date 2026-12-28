@@ -36,7 +36,7 @@ universe u
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 variable (F : Type u) [Field F] [Algebra R F]
 
-theorem kwLRAffinePtSetEquiv_axiomAnchor : True :=
+private theorem kwLRAffinePtSetEquiv_axiomAnchor : True :=
   have _h₁ : True = True := propext Iff.rfl
   have _h₂ : ℕ := Classical.choice ⟨0⟩
   have _h₃ : Quot.mk (fun (_ _ : ℕ) => True) 0 = Quot.mk (fun (_ _ : ℕ) => True) 1 :=
@@ -68,7 +68,7 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
+private theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
 
@@ -78,7 +78,7 @@ section PointDictionary
 
 variable {R : Type*} [CommRing R]
 
-theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
+private theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
     {V : WeierstrassCurve.Projective R} {P : Fin 3 → R}
     (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) (hP0 : P ≠ 0) :
     P 0 = 0 ∧ P 1 ≠ 0 := by
@@ -90,7 +90,7 @@ theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
   · exact hy
   · exact hPz
 
-theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
+private theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
     {V : WeierstrassCurve.Projective R} {P : Fin 3 → R}
     (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) :
     P = P 1 • ![0, 1, 0] := by
@@ -106,39 +106,39 @@ end ProjWeierstrassDehomog
 
 section ChartClassification
 
-theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
+private theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
   have _ := kwLRAffinePtSetEquiv_axiomAnchor
   refine HomogeneousLocalization.val_injective _ ?_
   rw [kw_lrChart_gen_val, HomogeneousLocalization.val_one]
   exact Localization.mk_self
     (⟨mk₃ (X i : MvPolynomial (Fin 3) R), 1, pow_one _⟩ : Submonoid.powers _)
 
-theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ i = 1 := by
   have _ := kwLRAffinePtSetEquiv_axiomAnchor
   unfold kw_lrApt_chartEval
   rw [kw_lrApt_gen_self W i, map_one]
 
-theorem kw_lrApt_chartEval_ne_zero (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_ne_zero (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ ≠ 0 := by
   intro h
   exact one_ne_zero ((kw_lrApt_chartEval_self W F i ψ).symm.trans (congr_fun h i))
 
-theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     (aeval (kw_lrApt_chartEval W F i ψ) : MvPolynomial (Fin 3) R →ₐ[R] F)
       = ψ.comp (dehom i) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   show aeval _ (X m) = ψ (aeval _ (X m))
   rw [aeval_X, aeval_X]; rfl
 
-theorem kw_lrApt_eval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F)
+private theorem kw_lrApt_eval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F)
     (p : MvPolynomial (Fin 3) R) :
     eval (kw_lrApt_chartEval W F i ψ) (MvPolynomial.map (algebraMap R F) p) = ψ (dehom i p) := by
   have h := congr_fun (congr_arg DFunLike.coe (kw_lrApt_aeval_chartEval W F i ψ)) p
   rw [AlgHom.comp_apply] at h
   rw [MvPolynomial.eval_map, ← aeval_def, h]
 
-theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     (W_F).Equation (kw_lrApt_chartEval W F i ψ) := by
   have _ := kwLRAffinePtSetEquiv_axiomAnchor
 
@@ -151,7 +151,7 @@ end ChartClassification
 
 section ChartFactorization
 
-theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (hrange : Set.range φ.1 ⊆ Set.range (awayι₃ i)) :
     ∃ ψ : (𝒜 i) →ₐ[R] F,
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
@@ -174,7 +174,7 @@ theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     by rw [show (⟨ρ.hom, RingHom.congr_fun hcomm⟩ : (𝒜 i) →ₐ[R] F).toRingHom = ρ.hom from rfl,
         CommRingCat.ofHom_hom, hρ, hgfac]⟩
 
-theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     ∃ (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F),
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
 
@@ -186,26 +186,26 @@ theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     exact (coverE).covers (φ.1.base pt)
   exact ⟨i, kw_lrApt_factor_of_range W F φ i hrange⟩
 
-noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
+private noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
   (kw_lrApt_schemeHom_factor W F φ).choose
 
-noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
     (𝒜 (kw_lrApt_chartIdx W F φ)) →ₐ[R] F :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose
 
-theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
 
-theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
+private theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
       (kw_lrChart_mkX_mem_one W i) 1 (mk₃ (X m : MvPolynomial (Fin 3) R))
       (kw_lrChart_mk_mem_of_isHomogeneous W 1 (X m) (isHomogeneous_X R m)) := by
   have h := kw_lrChart_dehom_isHomogeneous W i 1 (X m) (isHomogeneous_X R m)
   rw [kw_lrChart_dehom, aeval_X] at h; exact h
 
-theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
+private theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     HomogeneousLocalization.awayMap (projModelGradingCR W.toProjective)
         (kw_lrChart_mkX_mem_one W i)
         (mul_comm (mk₃ (X i : MvPolynomial (Fin 3) R)) (mk₃ (X j : _))) (gen j m)
@@ -223,7 +223,7 @@ theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by push_cast; ring⟩
 
-theorem kw_lrApt_chartEval_compat {i j : Fin 3}
+private theorem kw_lrApt_chartEval_compat {i j : Fin 3}
     {ψᵢ : (𝒜 i) →ₐ[R] F} {ψⱼ : (𝒜 j) →ₐ[R] F}
     (hfac_i : ∃ φ : SchemeHomOver (t_F) π,
       φ.1 = Spec.map (CommRingCat.ofHom ψᵢ.toRingHom) ≫ (coverE).f i ∧
@@ -296,14 +296,14 @@ end ChartFactorization
 
 section Forward
 
-noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
+private noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
   kw_lrApt_chartEval W F (kw_lrApt_chartIdx W F φ) (kw_lrApt_chartHom W F φ)
 
-noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
     Projective.PointClass F :=
   ⟦kw_lrApt_toVec W F φ⟧
 
-theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (ψ : (𝒜 i) →ₐ[R] F)
     (hfac : φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i) :
     kw_lrApt_toPointClass W F φ = ⟦kw_lrApt_chartEval W F i ψ⟧ := by
@@ -314,11 +314,11 @@ end Forward
 
 section Nonsingular
 
-theorem kw_lrApt_WF_Δ : (W.baseChange F).Δ = algebraMap R F W.Δ := W.map_Δ _
+private theorem kw_lrApt_WF_Δ : (W.baseChange F).Δ = algebraMap R F W.Δ := W.map_Δ _
 
 variable {F}
 
-theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ ≠ 0)
+private theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ ≠ 0)
     {P : Fin 3 → F} (hP : (W_F).Equation P) (hne : P ≠ 0) : (W_F).Nonsingular P := by
   have _ := kwLRAffinePtSetEquiv_axiomAnchor
   have hP' : eval P (W_F).polynomial = 0 := hP
@@ -341,7 +341,7 @@ end Nonsingular
 
 section Inverse
 
-theorem kw_lrApt_ne_zero_of_nonsingular {P : Fin 3 → F} (hP : (W_F).Nonsingular P) : P ≠ 0 := by
+private theorem kw_lrApt_ne_zero_of_nonsingular {P : Fin 3 → F} (hP : (W_F).Nonsingular P) : P ≠ 0 := by
   have _ := kwLRAffinePtSetEquiv_axiomAnchor
   rintro rfl
   rcases hP with ⟨_, hX | hY | hZ⟩
@@ -361,7 +361,7 @@ set_option quotPrecheck false in
 local notation "mk₆" => Ideal.Quotient.mk (kw_lrComul_biIdeal W).toIdeal
 local notation "ℬ" => ProjModelRingCR W.toProjective
 
-theorem kw_lrThirdChart_away_val (k : Fin 3) (z : 𝒜 k) :
+private theorem kw_lrThirdChart_away_val (k : Fin 3) (z : 𝒜 k) :
     (kw_lrThirdChart_away W k z).val = kw_lrThirdChart_aux W k z := by
   let e := RingEquiv.ofLeftInverse
     (f := algebraMap (HomogeneousLocalization.Away (kw_lrComul_biGrading W)
@@ -375,7 +375,7 @@ theorem kw_lrChart_ev'_mk (i j : Fin 3) (a : MvPolynomial (Fin 3 ⊕ Fin 3) R) :
     kw_lrChart_ev' W i j (mk₆ a) = kw_lrChart_ev W i j a := by
   rfl
 
-theorem kw_lrThirdChart_tensor_mk (n : ℕ) (a : ℬ)
+private theorem kw_lrThirdChart_tensor_mk (n : ℕ) (a : ℬ)
     (ha : a ∈ projModelGradingCR W.toProjective (n • 1)) :
     kw_lrThirdChart_tensor W i j k
         (HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -393,7 +393,7 @@ theorem kw_lrThirdChart_tensor_mk (n : ℕ) (a : ℬ)
   simp only [map_pow]
   rfl
 
-theorem kw_lrThirdChart_tensor_comp_algebraMap :
+private theorem kw_lrThirdChart_tensor_comp_algebraMap :
     (kw_lrThirdChart_tensor W i j k).comp (algebraMap R (𝒜 k))
       = (algebraMap ((𝒜 i) ⊗[R] (𝒜 j))
             (Localization.Away (kw_lrThirdChart_u W i j k))).comp
@@ -417,19 +417,19 @@ theorem kw_lrThirdChart_tensor_comp_algebraMap :
       : Submonoid.powers (kw_lrThirdChart_u W i j k)) = 1 := Subtype.ext (pow_zero _)
   rw [h2, hden, Localization.mk_one_eq_algebraMap, RingHom.comp_apply]
 
-theorem kw_lrAddMorphismOver_awayι_comp :
+private theorem kw_lrAddMorphismOver_awayι_comp :
     Proj.awayι (projModelGradingCR W.toProjective) _ (kw_lrChart_mkX_mem_one W k) one_pos
         ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 k))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective k
 
-theorem kw_lrThird_toE₃_def :
+private theorem kw_lrThird_toE₃_def :
     kw_lrThird_toE₃ W i j k
       = Spec.map (CommRingCat.ofHom (kw_lrThirdChart_tensor W i j k))
           ≫ Proj.awayι (projModelGradingCR W.toProjective) _
               (kw_lrChart_mkX_mem_one W k) one_pos := rfl
 
-theorem kw_lrThird_toE₃_over :
+private theorem kw_lrThird_toE₃_over :
     kw_lrThird_toE₃ W i j k ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom
             (algebraMap ((𝒜 i) ⊗[R] (𝒜 j)) (Localization.Away (kw_lrThird_u₃ W i j k))))
@@ -472,13 +472,13 @@ local macro "peel_bihom_R" : tactic =>
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xl_pow _ _)
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xr_pow _ _))
 
-theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_X; peel_bihom_R
 
-theorem kw_lrThirdBihom_Y_wR : (kw_lrThird_Y W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_Y_wR : (kw_lrThird_Y W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_Y; peel_bihom_R
 
-theorem kw_lrThirdBihom_Z_wR : (kw_lrThird_Z W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_Z_wR : (kw_lrThird_Z W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_Z; peel_bihom_R
 
 section Coeff
@@ -503,11 +503,11 @@ local macro "simp_N1" : tactic =>
       Sum.elim_inl, Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_fin_one])
 
-theorem kw_lrNineCov_aeval_lrAdd_X (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_X (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_X W) = -(W_F).addX P Q := by
   simp_N1; ring
 
-theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Y W) = -(W_F).addY P Q := by
   rw [show (W_F).addY P Q
       = -(W_F).negAddY P Q - (W_F).a₁ * (W_F).addX P Q - (W_F).a₃ * (W_F).addZ P Q from
@@ -520,7 +520,7 @@ theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     Sum.elim_inl, Sum.elim_inr]
   ring
 
-theorem kw_lrNineCov_aeval_lrAdd_Z (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_Z (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Z W) = -(W_F).addZ P Q := by
   simp_N1; ring
 
@@ -535,7 +535,7 @@ local macro "simp_N3" : tactic =>
       kw_lrNineCov_WF_a₆,
       map_add, map_sub, map_neg, map_mul, map_pow, map_ofNat, map_one, aeval_X, aeval_C])
 
-theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblZ W) = (W_F).dblZ P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
@@ -544,7 +544,7 @@ theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     (-(3:F) * P 0 * (algebraMap R F W.a₁) - (6:F) * P 1
       - (3:F) * P 2 * (algebraMap R F W.a₃)) * heq
 
-theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblX W) = (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
@@ -555,7 +555,7 @@ theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
       + (8:F) * P 1 * (algebraMap R F W.a₂) + P 2 * (algebraMap R F W.a₁)^2 * (algebraMap R F W.a₃)
       + (4:F) * P 2 * (algebraMap R F W.a₂) * (algebraMap R F W.a₃))) * heq
 
-theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblY W) = (W_F).dblY P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
@@ -576,7 +576,7 @@ theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
       - (4:F) * P 2 * (algebraMap R F W.a₂) * (algebraMap R F W.a₄)
       + (6:F) * P 2 * (algebraMap R F W.a₃)^2 + (9:F) * P 2 * (algebraMap R F W.a₆)) * heq
 
-theorem kw_lrNineCov_aeval_sym_dbl_vec {P : Fin 3 → F} (hP : (W_F).Equation P) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_sym_dbl_vec {P : Fin 3 → F} (hP : (W_F).Equation P) (k : Fin 3) :
     aeval P (![kw_lrSym_dblX W, kw_lrSym_dblY W, kw_lrSym_dblZ W] k)
       = (W_F).dblXYZ P k := by
   fin_cases k
@@ -588,7 +588,7 @@ end N3
 
 section S
 
-theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Algebra R S]
+private theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Algebra R S]
     (w : σ → ℕ) {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsWeightedHomogeneous w n)
     (t : S) (x : σ → S) :
     aeval (fun i => t ^ w i * x i) φ = t ^ n * aeval x φ := by
@@ -607,7 +607,7 @@ theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Alg
     exact Finset.prod_congr rfl fun i _ => by rw [mul_pow, ← pow_mul, Nat.mul_comm (w i) (d i)]
   rw [hprod]; exact mul_left_comm _ _ _
 
-theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
     aeval (Sum.elim P (u • P)) (kw_lrThird_vec W k)
       = u ^ 2 * aeval (Sum.elim P P) (kw_lrThird_vec W k) := by
   have hwR : (kw_lrThird_vec W k).IsWeightedHomogeneous kw_lrBihom_wR 2 := by
@@ -623,13 +623,13 @@ end S
 
 section Five
 
-theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
     (aeval (Sum.elim P P) : MvPolynomial (Fin 3 ⊕ Fin 3) R →ₐ[R] F)
       = (aeval P).comp (aeval (Sum.elim X X)) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   cases m <;> simp [aeval_X, Sum.elim_inl, Sum.elim_inr]
 
-theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
     aeval (Sum.elim P P) (kw_lrThird_vec W k)
       = aeval P (![kw_lrSym_dblX W, kw_lrSym_dblY W, kw_lrSym_dblZ W] k) := by
   have h0 := DFunLike.congr_fun (kw_lrNineCov_aeval_diag (R := R) F P) (kw_lrThird_vec W k)
@@ -680,21 +680,21 @@ open scoped TensorProduct WeierstrassCurve.Projective
 
 variable (hΔ : algebraMap R F W.Δ ≠ 0)
 
-theorem kw_lrApt_aeval_WP₁ {P Q : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrApt_aeval_WP₁ {P Q : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval (Sum.elim P Q) (kw_lrAdd_WP₁ W) = 0 := by
   rw [kw_lrAdd_WP₁, aeval_rename,
     show Sum.elim P Q ∘ Sum.inl = P from funext fun _ => rfl,
     aeval_def, ← MvPolynomial.eval_map, ← Projective.map_polynomial]
   exact hP
 
-theorem kw_lrApt_aeval_WP₂ {P Q : Fin 3 → F} (hQ : (W_F).Equation Q) :
+private theorem kw_lrApt_aeval_WP₂ {P Q : Fin 3 → F} (hQ : (W_F).Equation Q) :
     aeval (Sum.elim P Q) (kw_lrAdd_WP₂ W) = 0 := by
   rw [kw_lrAdd_WP₂, aeval_rename,
     show Sum.elim P Q ∘ Sum.inr = Q from funext fun _ => rfl,
     aeval_def, ← MvPolynomial.eval_map, ← Projective.map_polynomial]
   exact hQ
 
-theorem kw_lrApt_aeval_third_minor_XZ {P Q : Fin 3 → F}
+private theorem kw_lrApt_aeval_third_minor_XZ {P Q : Fin 3 → F}
     (hP : (W_F).Equation P) (hQ : (W_F).Equation Q) :
     aeval (Sum.elim P Q) (kw_lrThird_vec W 0) * (W_F).addXYZ P Q 2
       = aeval (Sum.elim P Q) (kw_lrThird_vec W 2) * (W_F).addXYZ P Q 0 := by
@@ -706,7 +706,7 @@ theorem kw_lrApt_aeval_third_minor_XZ {P Q : Fin 3 → F}
   simpa only [kw_lrThird_vec, Matrix.cons_val_zero, Matrix.cons_val_two, Matrix.tail_cons,
     Matrix.head_cons, Projective.addXYZ_Z, Projective.addXYZ_X] using hminor
 
-theorem kw_lrApt_aeval_third_minor_YZ {P Q : Fin 3 → F}
+private theorem kw_lrApt_aeval_third_minor_YZ {P Q : Fin 3 → F}
     (hP : (W_F).Equation P) (hQ : (W_F).Equation Q) :
     aeval (Sum.elim P Q) (kw_lrThird_vec W 1) * (W_F).addXYZ P Q 2
       = aeval (Sum.elim P Q) (kw_lrThird_vec W 2) * (W_F).addXYZ P Q 1 := by
@@ -718,7 +718,7 @@ theorem kw_lrApt_aeval_third_minor_YZ {P Q : Fin 3 → F}
   simpa only [kw_lrThird_vec, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
     Matrix.head_cons, Projective.addXYZ_Z, Projective.addXYZ_Y] using hminor
 
-theorem kw_lrApt_chartEval_third (i j : Fin 3)
+private theorem kw_lrApt_chartEval_third (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) (k : Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k))) :
     ∃ ψres : (𝒜 k) →ₐ[R] F,
@@ -778,7 +778,7 @@ theorem kw_lrApt_chartEval_third (i j : Fin 3)
       exact isUnit_iff_ne_zero.mp (hthis ▸ hu)
     field_simp
 
-theorem kw_lrApt_prop_of_cross_zero {v w : Fin 3 → F}
+private theorem kw_lrApt_prop_of_cross_zero {v w : Fin 3 → F}
     (hXZ : v 0 * w 2 = v 2 * w 0) (hYZ : v 1 * w 2 = v 2 * w 1)
     (hvE : (W_F).Equation v) (hwE : (W_F).Equation w)
     (hvnz : v ≠ 0) (hwnz : w ≠ 0) :
@@ -826,7 +826,7 @@ theorem kw_lrApt_prop_of_cross_zero {v w : Fin 3 → F}
         · show v 2 = v 2 / w 2 * w 2; rw [div_mul_cancel₀ _ hw2]]
       exact Projective.smul_eq _ (isUnit_iff_ne_zero.mpr (div_ne_zero hv2 hw2))
 
-theorem kw_lrApt_thirdClass_liftToE_over (i j : Fin 3)
+private theorem kw_lrApt_thirdClass_liftToE_over (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) (k : Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k))) :
     (Spec.map (CommRingCat.ofHom
@@ -850,7 +850,7 @@ theorem kw_lrApt_thirdClass_liftToE_over (i j : Fin 3)
 
 include hΔ in
 
-theorem kw_lrApt_third_class_eq_addMap (i j : Fin 3)
+private theorem kw_lrApt_third_class_eq_addMap (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) (k : Fin 3)
     (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k))) :
     kw_lrApt_toPointClass W F

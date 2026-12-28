@@ -34,7 +34,7 @@ p2m_export "GoodReductionJacobian" "AbelianSchemePropertyBundle RelativeGroupLaw
 namespace LLocalReduce
 p2m_open "GoodReductionJacobian"
 
-theorem exists_geomPoint {T : Type u} [CommRing T] (t : Spec (CommRingCat.of T)) :
+private theorem exists_geomPoint {T : Type u} [CommRing T] (t : Spec (CommRingCat.of T)) :
     ∃ (k : Type u) (_ : Field k) (_ : IsAlgClosed k) (g₀ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of T)),
       Set.range g₀.base = {t} := by
   let K : Type u := (Spec (CommRingCat.of T)).residueField t
@@ -55,7 +55,7 @@ theorem exists_geomPoint {T : Type u} [CommRing T] (t : Spec (CommRingCat.of T))
     have := Scheme.range_fromSpecResidueField (X := Spec (CommRingCat.of T)) t
     exact (this ▸ Set.mem_range_self _ : _ ∈ ({t} : Set _))
 
-theorem isConnected_preimage_of_geomPoint {R T k : Type u} [CommRing R] [CommRing T] [Field k] {A : Scheme.{u}}
+private theorem isConnected_preimage_of_geomPoint {R T k : Type u} [CommRing R] [CommRing T] [Field k] {A : Scheme.{u}}
     (f : A ⟶ Spec (CommRingCat.of R)) (ι : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of R))
     (t : Spec (CommRingCat.of T)) (g₀ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of T))
     (hg₀ : Set.range g₀.base = {t})
@@ -93,7 +93,7 @@ theorem isConnected_preimage_of_geomPoint {R T k : Type u} [CommRing R] [CommRin
   rw [hfib, hrange]
   exact huniv.image _ (e.inv ≫ pullback.fst (pullback.snd f ι) g₀).base.hom.continuous.continuousOn
 
-theorem abelianSchemePropertyBundle_baseChange {R T : Type u} [CommRing R] [CommRing T] {A : Scheme.{u}}
+private theorem abelianSchemePropertyBundle_baseChange {R T : Type u} [CommRing R] [CommRing T] {A : Scheme.{u}}
     (f : A ⟶ Spec (CommRingCat.of R)) (hs : Smooth f) (hp : IsProper f)
     (W : Set ↥(Spec (CommRingCat.of R)))
     (hfib : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),
@@ -124,7 +124,7 @@ theorem specMap_localizationAtPrime_mem {R : Type u} [CommRing R] (W : Set ↥(S
     exact Set.disjoint_left.mp hy h hx
   exact ((PrimeSpectrum.le_iff_specializes _ _).mp hle).mem_open hW hsW
 
-theorem descend {R : Type u} [CommRing R] (S T : Type u) [CommRing S] [CommRing T] [Algebra S T]
+private theorem descend {R : Type u} [CommRing R] (S T : Type u) [CommRing S] [CommRing T] [Algebra S T]
     [Module.FaithfullyFlat S T] (φ : R →+* S) {A : Scheme.{u}}
     (f : A ⟶ Spec (CommRingCat.of R)) (hs : Smooth f) (hp : IsProper f)
     (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f)

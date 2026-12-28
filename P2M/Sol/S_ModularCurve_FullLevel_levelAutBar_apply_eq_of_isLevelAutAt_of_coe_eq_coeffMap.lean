@@ -609,7 +609,7 @@ omit [NeZero m] in
 
 variable (m) in
 
-def twist (p : ℕ → PowerSeries ℤ) : LaurentSeries L :=
+private def twist (p : ℕ → PowerSeries ℤ) : LaurentSeries L :=
   ∑ j ∈ Finset.range m, HahnSeries.C (ξ ^ j) * coeffEmb L (intSeriesC ℚ (p j))
 
 end Gen

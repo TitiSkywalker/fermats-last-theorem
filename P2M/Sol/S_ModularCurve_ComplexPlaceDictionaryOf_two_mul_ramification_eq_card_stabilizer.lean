@@ -420,7 +420,7 @@ theorem jqModC_eq : jqModC ℂ = qL Γ (A4 Γ) ^ 3 / qL Γ (B12 Γ) := by
 
 end Forms
 
-theorem coe_algebraMap (c : ℂ) :
+private theorem coe_algebraMap (c : ℂ) :
     ((algebraMap ℂ (CF F₀) c : CF F₀) : LaurentSeries ℂ) = algebraMap ℂ (LaurentSeries ℂ) c := rfl
 
 theorem realizeOf_sub (hT : ModularGroup.T ∈ Γ) (x : CF F₀) (hx : (x : LaurentSeries ℂ) = jqModC ℂ)

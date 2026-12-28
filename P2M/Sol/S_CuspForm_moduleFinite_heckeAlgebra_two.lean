@@ -481,7 +481,7 @@ namespace HeckeAnalytic
 
 variable {ℓ : ℕ} [NeZero ℓ]
 
-lemma repGL_entry (i : Option (Fin ℓ)) (a b : Fin 2) :
+private lemma repGL_entry (i : Option (Fin ℓ)) (a b : Fin 2) :
     (repGL ℓ i) a b = algebraMap ℤ ℝ ((repMat ℓ i) a b) := by
   show ((repGL ℓ i : Matrix (Fin 2) (Fin 2) ℝ)) a b = _
   rw [repGL_coe, Matrix.map_apply]

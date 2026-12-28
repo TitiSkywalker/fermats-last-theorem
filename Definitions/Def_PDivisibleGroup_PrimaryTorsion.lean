@@ -125,7 +125,7 @@ noncomputable def map (f : M →+ N) : PrimaryTorsion p M →ₗ[ℤ_[p]] Primar
 @[simp] theorem coe_map (f : M →+ N) (x : PrimaryTorsion p M) : ((map f x : PrimaryTorsion p N) : N) = f x :=
   rfl
 
-theorem map_id : map (AddMonoidHom.id M) = (LinearMap.id : PrimaryTorsion p M →ₗ[ℤ_[p]] PrimaryTorsion p M) :=
+private theorem map_id : map (AddMonoidHom.id M) = (LinearMap.id : PrimaryTorsion p M →ₗ[ℤ_[p]] PrimaryTorsion p M) :=
   LinearMap.ext fun _ => rfl
 
 end Map

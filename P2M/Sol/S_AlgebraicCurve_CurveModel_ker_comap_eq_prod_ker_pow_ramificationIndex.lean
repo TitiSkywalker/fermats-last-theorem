@@ -299,7 +299,7 @@ theorem comap_germ_maximalIdeal {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpe
   haveI := hU.isLocalization_stalk z
   exact IsLocalization.AtPrime.comap_maximalIdeal (X.presheaf.stalk z.1) (hU.primeIdealOf z).asIdeal
 
-theorem maximalIdeal_stalk_eq_bot_of_isField {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (z : U)
+private theorem maximalIdeal_stalk_eq_bot_of_isField {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (z : U)
     (hF : IsField Γ(X, U)) : IsLocalRing.maximalIdeal (X.presheaf.stalk z.1) = ⊥ := by
   haveI := hU.isLocalization_stalk z
   letI : Field Γ(X, U) := hF.toField

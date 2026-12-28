@@ -144,7 +144,7 @@ def EndR.mk (β : SchemeHomOver f f) (hβ : IsHom L β) : EndR L hc := Additive.
 p2m_reactivate "P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.EndR"
 theorem EndR.val_add (x y : EndR L hc) : EndR.val L hc (x + y) = L.mul f (EndR.val L hc x) (EndR.val L hc y) := rfl
 
-theorem EndR.val_zero : EndR.val L hc (0 : EndR L hc) = L.one f := rfl
+private theorem EndR.val_zero : EndR.val L hc (0 : EndR L hc) = L.one f := rfl
 
 scoped instance : Ring (EndR L hc) :=
   { (inferInstance : AddCommGroup (EndR L hc)) with

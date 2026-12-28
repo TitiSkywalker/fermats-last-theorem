@@ -886,7 +886,7 @@ abbrev KbIn : Subgroup (kzero K v) := Kb.subgroupOf (kzero K v)
 
 abbrev Q : Type := (kzero K v) ⧸ KbIn K v Kb
 
-def rq (q : Q K v Kb) : G₂ := ((Quotient.out q : kzero K v) : G₂)
+private def rq (q : Q K v Kb) : G₂ := ((Quotient.out q : kzero K v) : G₂)
 
 variable (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
   (hπ : algebraMap (HeightOneSpectrum.adicCompletionIntegers K v) (HeightOneSpectrum.adicCompletion K v) ϖ ≠ 0)

@@ -277,7 +277,7 @@ private theorem ord_jBar_sub_1728_dvd_two_of_pos_of_forall_isRoot_hasRamBound (N
     v (by rwa [halg])
   rwa [halg] at h0
 
-theorem ord_jBar_dvd_three_of_pos_of_odd_of_data (N : ℕ) [NeZero N] (hN : Odd N)
+private theorem ord_jBar_dvd_three_of_pos_of_odd_of_data (N : ℕ) [NeZero N] (hN : Odd N)
     (data : ModularPolynomialData N)
     (v : AlgebraicCurve.Place (AlgebraicClosure ℚ)
       ↥(laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)))
@@ -290,7 +290,7 @@ theorem ord_jBar_dvd_three_of_pos_of_odd_of_data (N : ℕ) [NeZero N] (hN : Odd 
   ord_jBar_dvd_three_of_pos_of_forall_isRoot_hasRamBound N data
     (fun r hr => data.hasRamBound_three_of_isRoot_at_zero_of_odd hN r hr) v hv
 
-theorem ord_jBar_sub_1728_dvd_two_of_pos_of_odd_of_data (N : ℕ) [NeZero N] (hN : Odd N)
+private theorem ord_jBar_sub_1728_dvd_two_of_pos_of_odd_of_data (N : ℕ) [NeZero N] (hN : Odd N)
     (data : ModularPolynomialData N)
     (v : AlgebraicCurve.Place (AlgebraicClosure ℚ)
       ↥(laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)))

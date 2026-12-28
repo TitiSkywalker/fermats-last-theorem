@@ -24,7 +24,7 @@ private lemma density_eq_ofReal_rpow {y : ℝ} (hy : 0 < y) :
     show (-2 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg hy.le, Real.rpow_natCast,
     one_div, inv_pow]
 
-theorem setLIntegral_Ici_density {c : ℝ} (hc : 0 < c) :
+private theorem setLIntegral_Ici_density {c : ℝ} (hc : 0 < c) :
     ∫⁻ y in Set.Ici c, (((1 / ‖y‖₊) ^ 2 : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal c⁻¹ := by
 
   rw [← MeasureTheory.setLIntegral_congr
@@ -58,9 +58,9 @@ private lemma continuousOn_inv_sqrt :
     have hpos : (0 : ℝ) < 1 - x ^ 2 := by linarith
     exact ne_of_gt (Real.sqrt_pos.mpr hpos)
 
-def lowerArc (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
+private def lowerArc (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
 
-lemma lowerArc_pos {x : ℝ} (hx : x ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2)) : 0 < lowerArc x := by
+private lemma lowerArc_pos {x : ℝ} (hx : x ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2)) : 0 < lowerArc x := by
   have hx2 : x ^ 2 ≤ (1 / 2 : ℝ) ^ 2 := by
     apply sq_le_sq'
     · linarith [hx.1]
@@ -68,7 +68,7 @@ lemma lowerArc_pos {x : ℝ} (hx : x ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2)) : 0 <
   have hpos : (0 : ℝ) < 1 - x ^ 2 := by linarith
   exact Real.sqrt_pos.mpr hpos
 
-def regionD : Set (ℝ × ℝ) :=
+private def regionD : Set (ℝ × ℝ) :=
   {p : ℝ × ℝ | p.1 ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2) ∧ lowerArc p.1 ≤ p.2}
 
 private def densityP (p : ℝ × ℝ) : ℝ≥0∞ := (((1 / ‖p.2‖₊) ^ 2 : ℝ≥0) : ℝ≥0∞)

@@ -26,7 +26,7 @@ variable (Kw : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_
 
 noncomputable abbrev resHom : Rw q Kw →+* kbar q := (IsLocalRing.residue (OO q)).comp (algebraMap (Rw q Kw) (OO q))
 
-theorem resHom_apply (x : Rw q Kw) : resHom q Kw x = resw q Kw x := rfl
+private theorem resHom_apply (x : Rw q Kw) : resHom q Kw x = resw q Kw x := rfl
 
 theorem finite_range_resHom : (Set.range (resHom q Kw)).Finite := by
   haveI := finite_kM q (Module.finrank ℚ_[q] Kw).factorial (Nat.factorial_pos _)
