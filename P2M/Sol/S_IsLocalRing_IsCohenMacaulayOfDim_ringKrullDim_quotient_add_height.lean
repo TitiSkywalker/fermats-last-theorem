@@ -4,7 +4,7 @@ public import Definitions.Def_Patching_CohenMacaulayOfDim
 public import Theorems.Thm_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
 public import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
 public import Theorems.Thm_Module_depth_quotient_eq_depth
-public import Theorems.Thm_Ideal_height_map_quotientMk_span_singleton_add_one
+public import P2M.Sol.S_Ideal_height_map_quotientMk_span_singleton_add_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

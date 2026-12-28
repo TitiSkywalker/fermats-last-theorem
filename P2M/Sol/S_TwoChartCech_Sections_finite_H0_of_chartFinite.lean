@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoChartCech
 public import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
-public import Theorems.Thm_TwoChartCech_kerMap_injective_of_H0_eq_zero
+public import P2M.Sol.S_TwoChartCech_kerMap_injective_of_H0_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,14 +1,17 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
 public import Definitions.Def_ExtEndgame_ProductionDatum
-public import Theorems.Thm_Subgroup_exists_wild_tame_cyclic_unramified_chain_of_le
+public import P2M.Sol.S_Subgroup_exists_wild_tame_cyclic_unramified_chain_of_le
 public import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
 public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
 public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
 public import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
 public import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
 public import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -200,3 +203,26 @@ theorem solution
   haveI := hIb
   haveI := hQI
   exact solvable_of_ker_le_range Ib.subtype (QuotientGroup.mk' Ib) (by rw [QuotientGroup.ker_mk', Subgroup.range_subtype])
+
+end S_IntermediateField_isSolvable_algEquiv_of_padic
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_isSolvable_algEquiv_of_padic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
+attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
+
+set_option autoImplicit false
+theorem IntermediateField.isSolvable_algEquiv_of_padic
+    (q : ℕ) [Fact q.Prime]
+    (K : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] K]
+    (E : IntermediateField K (PadicAlgCl q)) [FiniteDimensional K E] [Normal K E] :
+    Group.IsSolvable (E ≃ₐ[K] E) := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_isSolvable_algEquiv_of_padic.solution
+
+end

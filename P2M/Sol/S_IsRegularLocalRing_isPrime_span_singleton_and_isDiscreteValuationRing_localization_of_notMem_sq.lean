@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+public import P2M.Sol.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -52,3 +55,28 @@ theorem solution
     have hprinc : (maximalIdeal (Localization.AtPrime (Ideal.span {x}))).IsPrincipal := by
       rw [hmax]; exact ⟨⟨_, rfl⟩⟩
     exact ((IsDiscreteValuationRing.TFAE (Localization.AtPrime (Ideal.span {x})) hnf).out 0 4).mpr hprinc
+
+end S_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
+    (R : Type) [CommRing R] [IsDomain R] [IsRegularLocalRing R] [IsRegularRing R]
+    (x : R) (hx : x ∈ maximalIdeal R) (hx2 : x ∉ maximalIdeal R ^ 2) (hx0 : x ≠ 0) :
+    ∃ hP : (Ideal.span {x}).IsPrime, (Ideal.span {x}).height = 1 ∧
+      @IsDiscreteValuationRing (Localization.AtPrime (Ideal.span {x}) (hp := hP)) _ _ := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq.solution
+
+end

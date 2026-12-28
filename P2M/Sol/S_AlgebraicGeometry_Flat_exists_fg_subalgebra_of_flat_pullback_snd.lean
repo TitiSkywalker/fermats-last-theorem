@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+public import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -107,3 +110,30 @@ theorem solution
   show Flat (pullback.snd (𝒰.f i ≫ f) gT)
   rw [hchart]
   exact key
+
+end S_AlgebraicGeometry_Flat_exists_fg_subalgebra_of_flat_pullback_snd
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Flat_exists_fg_subalgebra_of_flat_pullback_snd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Flat.exists_fg_subalgebra_of_flat_pullback_snd
+    {A₀ : Type u} [CommRing A₀] {A : Type u} [CommRing A] [Algebra A₀ A]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A₀)) [QuasiCompact f] [LocallyOfFinitePresentation f]
+    [Flat (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A₀ A))))] (s : Finset A) :
+    ∃ (T : Subalgebra A₀ A), T.FG ∧ (↑s : Set A) ⊆ T ∧
+      Flat (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A₀ ↥T)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Flat_exists_fg_subalgebra_of_flat_pullback_snd.solution
+
+end

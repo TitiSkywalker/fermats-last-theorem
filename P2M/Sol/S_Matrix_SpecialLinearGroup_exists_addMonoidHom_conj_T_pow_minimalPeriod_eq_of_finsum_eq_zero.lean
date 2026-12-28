@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-public import Theorems.Thm_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+public import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import P2M.Sol.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -192,3 +195,32 @@ theorem solution (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.Fin
   show a ((Θ Γ hneg).symm (Θ Γ hneg (Quotient.mk _ (g : SL(2, ℤ) ⧸ Γ)))) = _
   rw [Equiv.symm_apply_apply]
 
+end
+end S_Matrix_SpecialLinearGroup_exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem Matrix.SpecialLinearGroup.exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero
+    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.FiniteIndex]
+    (hneg : (-1 : Matrix.SpecialLinearGroup (Fin 2) ℤ) ∈ Γ) (R : Type) [AddCommGroup R]
+    (a : MulAction.orbitRel.Quotient (Subgroup.zpowers ModularGroup.T)
+          (Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ Γ) → R)
+    (ha : ∑ᶠ c, a c = 0) :
+    ∃ φ : Additive Γ →+ R,
+      ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℤ)
+        (hg : g⁻¹ * ModularGroup.T ^ Function.minimalPeriod (fun x => ModularGroup.T • x)
+                (g : Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ Γ) * g ∈ Γ),
+        φ (Additive.ofMul ⟨_, hg⟩)
+          = a (Quotient.mk (MulAction.orbitRel (Subgroup.zpowers ModularGroup.T) _)
+              (g : Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ Γ)) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero.solution
+
+end

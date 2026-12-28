@@ -4,8 +4,8 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.GroupTheory.Schreier
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.GroupTheory.CoprodI
-public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-public import Theorems.Thm_ModularCurve_PDPairing_index_Gamma_four
+public import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import P2M.Sol.S_ModularCurve_PDPairing_index_Gamma_four
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

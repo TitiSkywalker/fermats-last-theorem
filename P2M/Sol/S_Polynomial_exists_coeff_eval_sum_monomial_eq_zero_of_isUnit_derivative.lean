@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -105,3 +107,25 @@ theorem solution
     ∃ w : Fin (m + 1) → A, w 0 = w₀ ∧
       ∀ r : Fin (m + 1), (F.eval (∑ r' : Fin (m + 1), Polynomial.monomial (r' : ℕ) (w r'))).coeff r = 0 :=
   NewtonJet.exists_jet_vec F w₀ h0 hder m
+
+end S_Polynomial_exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem Polynomial.exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative
+    {A : Type*} [CommRing A] (F : Polynomial (Polynomial A)) (w₀ : A)
+    (h0 : (F.eval (Polynomial.C w₀)).coeff 0 = 0)
+    (hder : IsUnit ((F.derivative.eval (Polynomial.C w₀)).coeff 0)) (m : ℕ) :
+    ∃ w : Fin (m + 1) → A, w 0 = w₀ ∧
+      ∀ r : Fin (m + 1), (F.eval (∑ r' : Fin (m + 1), Polynomial.monomial (r' : ℕ) (w r'))).coeff r = 0 := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
-public import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj
+public import P2M.Sol.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj
 public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
 set_option backward.proofsInPublic true
 set_option Elab.async true

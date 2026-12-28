@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
+public import P2M.Sol.S_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

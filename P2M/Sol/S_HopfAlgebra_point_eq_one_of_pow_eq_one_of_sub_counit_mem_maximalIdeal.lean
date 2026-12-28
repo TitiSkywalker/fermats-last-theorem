@@ -1,8 +1,11 @@
 module
+
 public import Definitions.Def_GaloisRep_Flat
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Filtration
-public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import P2M.Sol.S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -175,3 +178,27 @@ theorem solution
     · rw [← pow_mul]; exact F2BDN.conv_pow_eq_one x _ hxn
   exact HopfAlgebra.point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal O ℓ hℓ2
     hunif H x hx1 k hk
+
+end S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem HopfAlgebra.point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+    (O : Type*) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    (ℓ : ℕ) [Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (hunif : Irreducible (ℓ : O))
+    (H : Type*) [CommRing H] [HopfAlgebra O H] [Module.Finite O H] [Module.Flat O H]
+    [Coalgebra.IsCocomm O H]
+    (x : WithConv (H →ₐ[O] O))
+    (hx1 : ∀ h : H, x h - algebraMap O O (Coalgebra.counit h) ∈ IsLocalRing.maximalIdeal O)
+    (n : ℕ) (hn : 0 < n) (hxn : x ^ n = 1) :
+    x = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal.solution
+
+end

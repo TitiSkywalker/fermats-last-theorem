@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
+public import P2M.Sol.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -111,3 +114,27 @@ theorem solution
       (A1ChartFin.isAffineOpen_ι_preimage_of_le (Proj.isAffineOpen_basicOpen 𝒜 F hFn hn) hle).preimage g
     rwa [hg] at H
   · exact A1ChartFin.isClosedImmersion_morphismRestrict_of_le_coborderRange ι _ hle
+
+end S_AlgebraicGeometry_exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+
+theorem AlgebraicGeometry.exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj
+    {A σ : Type} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+    {X : Scheme.{0}} (ι : X ⟶ Proj 𝒜) [IsImmersion ι] (S : Finset X) :
+    ∃ (d : ℕ) (F : A) (_ : F ∈ 𝒜 d), 0 < d ∧ (∀ x ∈ S, x ∈ ι ⁻¹ᵁ Proj.basicOpen 𝒜 F) ∧
+      IsAffineOpen (ι ⁻¹ᵁ Proj.basicOpen 𝒜 F) ∧ IsClosedImmersion (ι ∣_ Proj.basicOpen 𝒜 F) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -45,3 +48,19 @@ theorem solution {F : Type*} [Field F] {W : WeierstrassCurve F} (f : W.toAffine.
     rfl
   · rintro ⟨c, hc, rfl⟩
     exact (IsUnit.mk0 c hc).map _
+
+end S_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.Affine.CoordinateRing.isUnit_iff_eq_algebraMap {F : Type*} [Field F] {W : WeierstrassCurve F} (f : W.toAffine.CoordinateRing) : IsUnit f ↔ ∃ c : F, c ≠ 0 ∧ f = algebraMap F W.toAffine.CoordinateRing c := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap.solution
+
+end

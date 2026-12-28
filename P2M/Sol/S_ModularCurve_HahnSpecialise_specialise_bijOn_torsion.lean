@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_HahnSpecialise
-public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import P2M.Sol.S_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import P2M.Sol.S_HahnSeries_isAlgClosed_rat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 public import Definitions.Def_AutomorphicForm_TransversalMeasure
-public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import P2M.Sol.S_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

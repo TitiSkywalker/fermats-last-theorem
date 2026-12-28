@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -64,3 +67,26 @@ theorem solution
     rfl
   rw [← eM, ← eM₀, ← hR]
   exact hS
+
+end S_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem HopfAlgebra.natCard_algHom_dvd_natCard_algHom_of_surjective
+    (R : Type) [CommRing R] (K : Type) [CommRing K] [Algebra R K]
+    (H : Type) [CommRing H] [HopfAlgebra R H]
+    (H₀ : Type) [CommRing H₀] [HopfAlgebra R H₀]
+    (π : H →ₐc[R] H₀) (hπ : Function.Surjective π) [Finite (H →ₐ[R] K)] :
+    Nat.card (H₀ →ₐ[R] K) ∣ Nat.card (H →ₐ[R] K) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective.solution
+
+end

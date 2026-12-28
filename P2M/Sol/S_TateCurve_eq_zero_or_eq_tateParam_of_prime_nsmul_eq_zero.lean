@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_TateCurve_XMultDistinctRouteB
 public import Definitions.Def_TateCurve_TateFiltrationPrep
-public import Theorems.Thm_WeierstrassCurve_card_p_torsion_le_of_natCast_ne_zero
-public import Theorems.Thm_WeierstrassCurve_finite_p_torsion_of_natCast_ne_zero
+public import P2M.Sol.S_WeierstrassCurve_card_p_torsion_le_of_natCast_ne_zero
+public import P2M.Sol.S_WeierstrassCurve_finite_p_torsion_of_natCast_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

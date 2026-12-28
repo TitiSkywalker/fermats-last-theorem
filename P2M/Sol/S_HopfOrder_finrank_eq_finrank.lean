@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,26 @@ theorem solution
     exact Submodule.span_le_restrictScalars R K (Set.range v) hxR
   let bK : Module.Basis (Module.Free.ChooseBasisIndex R ↥S) K A := Module.Basis.mk hvK hsp
   rw [Module.finrank_eq_card_chooseBasisIndex, Module.finrank_eq_card_basis bK]
+
+end S_HopfOrder_finrank_eq_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfOrder_finrank_eq_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct
+theorem HopfOrder.finrank_eq_finrank
+    {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    {A : Type*} [CommRing A] [HopfAlgebra K A] [Algebra R A] [IsScalarTower R K A]
+    (S : Subalgebra R A)
+    (hfin : Module.Finite R ↥S) (hspan : Submodule.span K (S : Set A) = ⊤) :
+    Module.finrank R ↥S = Module.finrank K A := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_finrank_eq_finrank.solution
+
+end

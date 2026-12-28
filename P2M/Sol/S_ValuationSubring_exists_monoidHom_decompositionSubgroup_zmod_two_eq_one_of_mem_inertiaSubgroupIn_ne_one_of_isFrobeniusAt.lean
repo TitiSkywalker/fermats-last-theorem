@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
 set_option backward.proofsInPublic true
 set_option Elab.async true

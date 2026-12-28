@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_IharaLemma_IdempotentSplitting
-public import Theorems.Thm_IharaLemma_isPrecomplete_of_finite
+public import P2M.Sol.S_IharaLemma_isPrecomplete_of_finite
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.AdicCompletion.Noetherian

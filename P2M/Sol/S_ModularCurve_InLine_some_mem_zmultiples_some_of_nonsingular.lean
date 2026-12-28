@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

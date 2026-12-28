@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -322,3 +324,28 @@ theorem solution
     Function.Bijective fun a : ι → WittVector p k =>
       ∑ i, WittVector.map (algebraMap k l) (a i) * WittVector.teichmuller p (b i) :=
   ⟨P2mKcWittTeichBasis.L_injective (p := p) b, P2mKcWittTeichBasis.L_surjective (p := p) b⟩
+
+end S_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+theorem WittVector.bijective_sum_map_mul_teichmuller_basis_of_perfectRing
+    (p : ℕ) [Fact p.Prime] {k : Type u} {l : Type v} [CommRing k] [CommRing l]
+    [CharP k p] [CharP l p] [PerfectRing k p] [PerfectRing l p] [Algebra k l]
+    {ι : Type w} [Fintype ι] (b : Module.Basis ι k l) :
+    Function.Bijective fun a : ι → WittVector p k =>
+      ∑ i, WittVector.map (algebraMap k l) (a i) * WittVector.teichmuller p (b i) := by p2m_exact_reverting @_root_.P2MW.S_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing.solution
+
+end

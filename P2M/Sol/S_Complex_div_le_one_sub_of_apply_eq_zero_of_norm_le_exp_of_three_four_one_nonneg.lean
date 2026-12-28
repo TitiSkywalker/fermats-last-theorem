@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Complex_neg_re_deriv_div_le_sub_sum_re_inv_sub_of_norm_le_exp_of_ne_zero_of_lt_re
+public import P2M.Sol.S_Complex_neg_re_deriv_div_le_sub_sum_re_inv_sub_of_norm_le_exp_of_ne_zero_of_lt_re
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

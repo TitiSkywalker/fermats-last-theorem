@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_TateCohomology
 public import Theorems.Thm_Rep_isZero_tateCohomology_of_forall_sylow
 public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_of_isPGroup
-public import Theorems.Thm_Rep_nonempty_splitting_of_isZero_H1_ihom
+public import P2M.Sol.S_Rep_nonempty_splitting_of_isZero_H1_ihom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

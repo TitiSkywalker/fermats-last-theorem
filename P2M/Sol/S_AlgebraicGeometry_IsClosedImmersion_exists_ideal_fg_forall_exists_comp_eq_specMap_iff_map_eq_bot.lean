@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -52,3 +54,29 @@ theorem solution
     refine ⟨Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I φ fun a ha => hle ha)) ≫ e.inv, ?_⟩
     rw [hι, Category.assoc, Iso.inv_hom_id_assoc, ← Spec.map_comp]
     congr 1
+
+end S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsClosedImmersion_exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.IsClosedImmersion.exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot
+    {S : Type u} [CommRing S] {Z : Scheme.{u}} (ι : Z ⟶ Spec (CommRingCat.of S))
+    [IsClosedImmersion ι] [LocallyOfFinitePresentation ι] :
+    ∃ J : Ideal S, J.FG ∧ ∀ (R : Type u) [CommRing R] (φ : S →+* R),
+      (∃ y : Spec (CommRingCat.of R) ⟶ Z, y ≫ ι = Spec.map (CommRingCat.ofHom φ)) ↔ J.map φ = ⊥ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot.solution
+
+end

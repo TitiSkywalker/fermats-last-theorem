@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.GroupTheory.Transfer
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -20,3 +22,24 @@ theorem solution
     MonoidHom.transfer_def (f.comp ϕ) (default : H.LeftTransversal) g]
   unfold Subgroup.leftTransversals.diff
   simp only [map_prod, MonoidHom.comp_apply]
+
+end S_MonoidHom_map_transfer_eq_transfer_comp
+end P2MW
+end
+
+-- merged from Theorems/Thm_MonoidHom_map_transfer_eq_transfer_comp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem MonoidHom.map_transfer_eq_transfer_comp
+    {G : Type*} [Group G] {H : Subgroup G} [H.FiniteIndex]
+    {A B : Type*} [CommGroup A] [CommGroup B] (ϕ : ↥H →* A) (f : A →* B) (g : G) :
+    f (MonoidHom.transfer ϕ g) = MonoidHom.transfer (f.comp ϕ) g := by p2m_exact_reverting @_root_.P2MW.S_MonoidHom_map_transfer_eq_transfer_comp.solution
+
+end

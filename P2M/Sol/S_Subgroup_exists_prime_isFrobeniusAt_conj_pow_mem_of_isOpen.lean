@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
-public import Theorems.Thm_IsOpen_exists_numberField_ker_restrictNormalHom_le
+public import P2M.Sol.S_IsOpen_exists_numberField_ker_restrictNormalHom_le
 public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
 set_option backward.proofsInPublic true
 set_option Elab.async true

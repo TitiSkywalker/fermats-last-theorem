@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -133,3 +135,19 @@ theorem solution {k : Type*} [Field k] [IsAlgClosed k] (W₁ W₂ W₃ : Weierst
     obtain ⟨x'', y'', h'', hβP, hx''⟩ := hβ x' y' h' hx'B'
     refine ⟨x'', y'', h'', by rw [hαP, hβP], ?_⟩
     rw [eval_hom hts.le hx', eval_hom le_rfl hx', mul_left_comm, hx'']
+
+end S_WeierstrassCurve_exists_xCoord_rep_comp
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_xCoord_rep_comp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.exists_xCoord_rep_comp {k : Type*} [Field k] [IsAlgClosed k] (W₁ W₂ W₃ : WeierstrassCurve k) (α : W₁.toAffine.Point → W₂.toAffine.Point) (β : W₂.toAffine.Point → W₃.toAffine.Point) {u v s t : Polynomial k} {B B' : Set k} (huv : IsCoprime u v) (hvu : v.natDegree < u.natDegree) (hB : B.Finite) (hα : ∀ (x y : k) (h : W₁.toAffine.Nonsingular x y), x ∉ B → ∃ (x' y' : k) (h' : W₂.toAffine.Nonsingular x' y'), α (WeierstrassCurve.Affine.Point.some x y h) = WeierstrassCurve.Affine.Point.some x' y' h' ∧ x' * v.eval x = u.eval x) (hst : IsCoprime s t) (hts : t.natDegree < s.natDegree) (hB' : B'.Finite) (hβ : ∀ (x y : k) (h : W₂.toAffine.Nonsingular x y), x ∉ B' → ∃ (x' y' : k) (h' : W₃.toAffine.Nonsingular x' y'), β (WeierstrassCurve.Affine.Point.some x y h) = WeierstrassCurve.Affine.Point.some x' y' h' ∧ x' * t.eval x = s.eval x) : ∃ (U V : Polynomial k) (B'' : Set k), IsCoprime U V ∧ V.natDegree < U.natDegree ∧ U.natDegree = u.natDegree * s.natDegree ∧ B''.Finite ∧ ∀ (x y : k) (h : W₁.toAffine.Nonsingular x y), x ∉ B'' → ∃ (x' y' : k) (h' : W₃.toAffine.Nonsingular x' y'), β (α (WeierstrassCurve.Affine.Point.some x y h)) = WeierstrassCurve.Affine.Point.some x' y' h' ∧ x' * V.eval x = U.eval x := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_xCoord_rep_comp.solution
+
+end

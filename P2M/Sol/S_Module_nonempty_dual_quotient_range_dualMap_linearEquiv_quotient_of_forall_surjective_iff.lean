@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
+public import P2M.Sol.S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

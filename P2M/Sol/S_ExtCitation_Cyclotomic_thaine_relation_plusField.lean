@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_ClassGroup_ModP
 public import Definitions.Def_Stickelberger_Basic
 public import Definitions.Def_ExtCitation_CyclotomicUnits
 public import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two

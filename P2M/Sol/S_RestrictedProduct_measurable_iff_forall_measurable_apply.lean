@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -115,3 +117,31 @@ theorem solution
     {X : Type*} [MeasurableSpace X] (f : X → Πʳ i, [R i, A i]) :
     Measurable f ↔ ∀ i, Measurable fun x => f x i :=
   ⟨fun hf i => (measurable_apply i).comp hf, fun hf => main hA hf⟩
+
+end S_RestrictedProduct_measurable_iff_forall_measurable_apply
+end P2MW
+end
+
+-- merged from Theorems/Thm_RestrictedProduct_measurable_iff_forall_measurable_apply.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped RestrictedProduct
+
+theorem RestrictedProduct.measurable_iff_forall_measurable_apply
+    {ι : Type*} [Countable ι] {R : ι → Type*}
+    [∀ i, TopologicalSpace (R i)] [∀ i, SecondCountableTopology (R i)]
+    [∀ i, MeasurableSpace (R i)] [∀ i, BorelSpace (R i)]
+    {A : (i : ι) → Set (R i)} (hA : ∀ i, MeasurableSet (A i))
+    [MeasurableSpace (Πʳ i, [R i, A i])] [BorelSpace (Πʳ i, [R i, A i])]
+    {X : Type*} [MeasurableSpace X] (f : X → Πʳ i, [R i, A i]) :
+    Measurable f ↔ ∀ i, Measurable fun x => f x i := by p2m_exact_reverting @_root_.P2MW.S_RestrictedProduct_measurable_iff_forall_measurable_apply.solution
+
+end

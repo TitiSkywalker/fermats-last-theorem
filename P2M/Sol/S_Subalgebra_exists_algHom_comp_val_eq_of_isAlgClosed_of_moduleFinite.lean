@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -100,3 +102,26 @@ theorem solution
     (C : Subalgebra R A) (Ω : Type w) [Field Ω] [Algebra R Ω] [IsAlgClosed Ω]
     (h : ↥C →ₐ[R] Ω) : ∃ ν : A →ₐ[R] Ω, ν.comp C.val = h :=
   E89C6.extend C Ω h
+
+end S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+theorem Subalgebra.exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
+    {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] [Module.Finite R A]
+    (C : Subalgebra R A) (Ω : Type w) [Field Ω] [Algebra R Ω] [IsAlgClosed Ω]
+    (h : ↥C →ₐ[R] Ω) : ∃ ν : A →ₐ[R] Ω, ν.comp C.val = h := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite.solution
+
+end

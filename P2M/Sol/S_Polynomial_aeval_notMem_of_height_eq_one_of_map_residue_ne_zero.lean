@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -61,3 +63,29 @@ theorem solution
   have h1 : Q.height ≤ ((1 : ℕ) : ℕ∞) := by rw [hQ]; exact_mod_cast le_rfl
   have hlt' := (Ideal.height_le_iff.mp h1) Q₀ hQ₀p hQ₀Q
   exact hQ₀ne (ENat.lt_one_iff_eq_zero.mp (by exact_mod_cast hlt'))
+
+end S_Polynomial_aeval_notMem_of_height_eq_one_of_map_residue_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_aeval_notMem_of_height_eq_one_of_map_residue_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Polynomial.aeval_notMem_of_height_eq_one_of_map_residue_ne_zero
+    {A C : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    [CommRing C] [IsDomain C] [Algebra A C]
+    (x : C) (hx : Function.Injective (Polynomial.aeval (R := A) x))
+    (hint : (Polynomial.aeval (R := A) x).toRingHom.IsIntegral)
+    (Q : Ideal C) [Q.IsPrime] (hQ : Q.height = 1)
+    (hQm : (IsLocalRing.maximalIdeal A).map (algebraMap A C) ≤ Q)
+    (P : Polynomial A) (hP : P.map (IsLocalRing.residue A) ≠ 0) :
+    Polynomial.aeval x P ∉ Q := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_aeval_notMem_of_height_eq_one_of_map_residue_ne_zero.solution
+
+end

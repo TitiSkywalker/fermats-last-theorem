@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -199,3 +201,20 @@ theorem solution {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ]
     (φ ψ : MvPowerSeries σ 𝒪 →ₐ[𝒪] A) (hφ : ∀ i, φ (MvPowerSeries.X i) ∈ I)
     (h : ∀ i, φ (MvPowerSeries.X i) = ψ (MvPowerSeries.X i)) : φ = ψ :=
   M4cP4PS.algHom_ext_of_X_mem I φ ψ hφ h
+
+end S_MvPowerSeries_algHom_ext_of_apply_X_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_algHom_ext_of_apply_X_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem MvPowerSeries.algHom_ext_of_apply_X_mem {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ] [CommRing 𝒪] [CommRing A] [Algebra 𝒪 A] (I : Ideal A) [IsHausdorff I A] (φ ψ : MvPowerSeries σ 𝒪 →ₐ[𝒪] A) (hφ : ∀ i, φ (MvPowerSeries.X i) ∈ I) (h : ∀ i, φ (MvPowerSeries.X i) = ψ (MvPowerSeries.X i)) : φ = ψ := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_algHom_ext_of_apply_X_mem.solution
+
+end

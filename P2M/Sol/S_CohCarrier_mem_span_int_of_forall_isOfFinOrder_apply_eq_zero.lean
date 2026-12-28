@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
-public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

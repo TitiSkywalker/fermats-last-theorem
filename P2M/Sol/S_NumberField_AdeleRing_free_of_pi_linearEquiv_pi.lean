@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -386,3 +388,27 @@ theorem solution
     (f : (Fin n → P) ≃ₗ[AdeleRing (𝓞 F) F] (Fin (m * n) → AdeleRing (𝓞 F) F)) :
     Module.Free (AdeleRing (𝓞 F) F) P :=
   R4H2F.free_of_splitsIdem (R4H2F.splitsIdem_adeleRing F) hn f
+
+end S_NumberField_AdeleRing_free_of_pi_linearEquiv_pi
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_free_of_pi_linearEquiv_pi.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.AdeleRing.free_of_pi_linearEquiv_pi
+    (F : Type) [Field F] [NumberField F] (m n : ℕ) (hn : 0 < n)
+    (P : Type) [AddCommGroup P] [Module (AdeleRing (𝓞 F) F) P]
+    (f : (Fin n → P) ≃ₗ[AdeleRing (𝓞 F) F] (Fin (m * n) → AdeleRing (𝓞 F) F)) :
+    Module.Free (AdeleRing (𝓞 F) F) P := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_free_of_pi_linearEquiv_pi.solution
+
+end

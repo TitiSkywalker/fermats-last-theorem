@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

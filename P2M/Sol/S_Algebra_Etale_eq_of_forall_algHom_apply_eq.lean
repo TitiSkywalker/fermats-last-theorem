@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -115,3 +120,22 @@ theorem solution
     {B : Type*} [CommRing B] [Algebra K B] [Algebra.Etale K B]
     {x y : B} (h : ∀ χ : B →ₐ[K] Ω, χ x = χ y) : x = y :=
   W2G9.points_separate_of_etale h
+
+end S_Algebra_Etale_eq_of_forall_algHom_apply_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Algebra.Etale.eq_of_forall_algHom_apply_eq
+    {K : Type*} [Field K] {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
+    {B : Type*} [CommRing B] [Algebra K B] [Algebra.Etale K B]
+    {x y : B} (h : ∀ χ : B →ₐ[K] Ω, χ x = χ y) : x = y := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_eq_of_forall_algHom_apply_eq.solution
+
+end

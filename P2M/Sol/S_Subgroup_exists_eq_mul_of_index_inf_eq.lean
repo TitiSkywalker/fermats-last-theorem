@@ -1,8 +1,10 @@
 module
+
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Tactic.Group
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +53,19 @@ end S11Orbit2
 theorem solution {G : Type*} [Group G] [Finite G] (H₁ H₂ : Subgroup G) (h : (H₁ ⊓ H₂).index = H₁.index * H₂.index) (g : G) :
     ∃ h₁ ∈ H₁, ∃ h₂ ∈ H₂, g = h₁ * h₂ :=
   S11Orbit2.exists_eq_mul_of_index_inf_eq H₁ H₂ h g
+
+end S_Subgroup_exists_eq_mul_of_index_inf_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subgroup_exists_eq_mul_of_index_inf_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Subgroup.exists_eq_mul_of_index_inf_eq {G : Type*} [Group G] [Finite G] (H₁ H₂ : Subgroup G) (h : (H₁ ⊓ H₂).index = H₁.index * H₂.index) (g : G) : ∃ h₁ ∈ H₁, ∃ h₂ ∈ H₂, g = h₁ * h₂ := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_exists_eq_mul_of_index_inf_eq.solution
+
+end

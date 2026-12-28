@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Theorems.Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+public import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +47,22 @@ theorem solution
   first
     | exact M4aP3B.Rows.SliceLocConst.isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport_impl hf hsupp n
     | (apply M4aP3B.Rows.SliceLocConst.isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport_impl <;> assumption)
+
+end S_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsLocallyConstant.isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Y : Type*} [Zero Y]
+    {f : G → Y} (hf : IsLocallyConstant f) (hsupp : HasCompactSupport f) {S : Type*} (n : S → G) :
+    IsLocallyConstant (fun kk : G × G => fun s => f (kk.1 * n s * kk.2)) := by p2m_exact_reverting @_root_.P2MW.S_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport.solution
+
+end

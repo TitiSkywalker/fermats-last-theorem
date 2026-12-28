@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
-public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_comp_eq
-public import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
+public import P2M.Sol.S_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
+public import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
+public import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -165,3 +168,36 @@ theorem solution
     apply eB.injective
     rw [Equiv.apply_symm_apply, heB_add, Equiv.apply_symm_apply, Equiv.apply_symm_apply, heA_add]
   rw [key]
+
+end S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct in
+theorem HopfAlgebra.exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+    (K : Type*) [Field K] (Ω : Type*) [Field Ω] [Algebra K Ω]
+    [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [IsGalois K Ω]
+    {M : Type*} [AddCommGroup M] [DistribMulAction (Ω ≃ₐ[K] Ω) M]
+    (A : Type*) [CommRing A] [HopfAlgebra K A] [Algebra.Etale K A]
+    (eA : WithConv (A →ₐ[K] Ω) ≃ M)
+    (heA_add : ∀ f g, eA (f * g) = eA f + eA g)
+    (heA_act : ∀ (σ : Ω ≃ₐ[K] Ω) (f g : WithConv (A →ₐ[K] Ω)),
+      (∀ a : A, g a = σ (f a)) → eA g = σ • (eA f))
+    (B : Type*) [CommRing B] [HopfAlgebra K B] [Algebra.Etale K B]
+    (eB : WithConv (B →ₐ[K] Ω) ≃ M)
+    (heB_add : ∀ f g, eB (f * g) = eB f + eB g)
+    (heB_act : ∀ (σ : Ω ≃ₐ[K] Ω) (f g : WithConv (B →ₐ[K] Ω)),
+      (∀ b : B, g b = σ (f b)) → eB g = σ • (eB f)) :
+    ∃ φ : B ≃ₐ[K] A,
+      ∀ x, Coalgebra.comul (R := K) (φ x) =
+        (TensorProduct.map φ.toLinearMap φ.toLinearMap) (Coalgebra.comul (R := K) x) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure.solution
+
+end

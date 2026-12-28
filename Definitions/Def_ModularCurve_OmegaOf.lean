@@ -2,7 +2,7 @@ module
 public import Definitions.Def_ModularCurve_QAdicPlace
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_ModularCurve_QExpansionDiff
-public import Theorems.Thm_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_coeff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

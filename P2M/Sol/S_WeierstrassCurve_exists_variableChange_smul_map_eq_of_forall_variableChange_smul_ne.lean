@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
+public import P2M.Sol.S_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -346,3 +349,29 @@ theorem solution
   obtain ⟨hvec, hmap⟩ := vec_smul hmap₁ (chg_map m)
   rw [par_chg, hvec₁, ← hcm] at hvec
   exact eq_of_vec_eq hmap hE hvec
+
+end S_WeierstrassCurve_exists_variableChange_smul_map_eq_of_forall_variableChange_smul_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_variableChange_smul_map_eq_of_forall_variableChange_smul_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem WeierstrassCurve.exists_variableChange_smul_map_eq_of_forall_variableChange_smul_ne
+    (k : Type) [Field k] (E₀ : WeierstrassCurve k) [E₀.IsElliptic]
+    (E₁ : WeierstrassCurve (DualNumber k)) (hE₁ : E₁.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀)
+    (hE₁' : ∀ C : WeierstrassCurve.VariableChange (DualNumber k),
+      C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1 → C • (E₀.map (algebraMap k (DualNumber k))) ≠ E₁)
+    (E : WeierstrassCurve (DualNumber k)) (hE : E.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) :
+    ∃ (c : k) (C : WeierstrassCurve.VariableChange (DualNumber k)),
+      C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1 ∧
+      C • (E₁.map (TrivSqZeroExt.map (c • LinearMap.id : k →ₗ[k] k)).toRingHom) = E := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_variableChange_smul_map_eq_of_forall_variableChange_smul_ne.solution
+
+end

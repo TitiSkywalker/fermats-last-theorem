@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -79,3 +81,24 @@ theorem solution
       show (eI I).symm (Ideal.Quotient.mk I.asIdeal s) = 0 ↔ s ∈ I.asIdeal
       rw [map_eq_zero_iff _ (eI I).symm.injective, Ideal.Quotient.eq_zero_iff_mem]
   rw [hrank, ← Nat.card_eq_fintype_card, Nat.card_eq_of_bijective F hF]
+
+end S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq
+    (Ω : Type*) [Field Ω] [IsAlgClosed Ω] (S : Type*) [CommRing S] [Algebra Ω S] [Module.Finite Ω S]
+    (h : ∀ 𝔪 : Ideal S, 𝔪.IsMaximal → 𝔪 ^ 2 = 𝔪) :
+    IsReduced S ∧ Module.finrank Ω S = Nat.card (S →ₐ[Ω] Ω) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq.solution
+
+end

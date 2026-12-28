@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X1
-public import Theorems.Thm_ModularForm_exists_linearIndependent_gamma1_dimFormula_le_card
+public import P2M.Sol.S_ModularForm_exists_linearIndependent_gamma1_dimFormula_le_card
 public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
 set_option backward.proofsInPublic true
 set_option Elab.async true

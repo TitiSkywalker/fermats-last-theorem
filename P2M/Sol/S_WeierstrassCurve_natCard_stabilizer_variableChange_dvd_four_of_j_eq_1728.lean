@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_four_of_j_eq_1728
+public import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_four_of_j_eq_1728
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -29,3 +32,22 @@ theorem solution
   rw [WeierstrassCurve.natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_four_of_j_eq_1728
     h2 h3 E hj]
   exact WeierstrassCurve.natCard_rootsOfUnity_dvd' F 4
+
+end S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728
+    {F : Type*} [Field F] (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
+    (E : WeierstrassCurve F) [E.IsElliptic] (hj : E.j = 1728) :
+    Nat.card (MulAction.stabilizer (WeierstrassCurve.VariableChange F) E) ∣ 4 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728.solution
+
+end

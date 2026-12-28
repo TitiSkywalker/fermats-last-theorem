@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -84,3 +87,28 @@ theorem solution
     exact isReduced_of_injective _ (asIso <| (pullback.fst f hU.fromSpec).stalkMap x').commRingCatIsoToRingEquiv.injective
   haveI := hst
   exact isReduced_of_isReduced_stalk X
+
+end S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_fiber_genericPoint
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_flat_of_isReduced_fiber_genericPoint.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+p2m_open "CategoryTheory AlgebraicGeometry~isReduced_of_flat_of_isReduced_pullback_of_isFractionRing"
+
+universe u
+
+theorem AlgebraicGeometry.isReduced_of_flat_of_isReduced_fiber_genericPoint
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [Flat f]
+    [IsReduced (f.fiber (genericPoint Y))] :
+    IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_fiber_genericPoint.solution
+
+end

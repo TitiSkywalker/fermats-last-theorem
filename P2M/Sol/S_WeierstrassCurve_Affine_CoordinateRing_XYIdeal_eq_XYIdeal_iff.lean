@@ -1,6 +1,9 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,21 @@ theorem solution {F : Type*} [Field F] {W : Affine F} {x₁ y₁ : F} (h : W.Equ
   simp only [evalEval_C, eval_sub, eval_X, eval_C] at hx
   simp only [evalEval_sub, evalEval_X, evalEval_CC] at hy
   exact ⟨sub_eq_zero.mp hx, sub_eq_zero.mp hy⟩
+
+end S_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_eq_XYIdeal_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_eq_XYIdeal_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing
+open scoped Polynomial.Bivariate
+theorem WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_XYIdeal_iff {F : Type*} [Field F] {W : Affine F} {x₁ y₁ : F} (h : W.Equation x₁ y₁) (x₂ y₂ : F) : XYIdeal W x₁ (C y₁) = XYIdeal W x₂ (C y₂) ↔ x₁ = x₂ ∧ y₁ = y₂ := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_eq_XYIdeal_iff.solution
+
+end

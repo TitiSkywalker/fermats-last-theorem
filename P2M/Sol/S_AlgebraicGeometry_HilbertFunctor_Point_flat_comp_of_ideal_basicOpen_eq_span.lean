@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-public import Theorems.Thm_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
+public import P2M.Sol.S_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

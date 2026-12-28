@@ -2,7 +2,7 @@ module
 public import Definitions.Def_HeckeGalois_EichlerShimura
 public import Definitions.Def_GaloisRep_Residual
 public import Theorems.Thm_GaloisRep_det_eq_cycloChar_pow_of_det_frobenius_eq_pow
-public import Theorems.Thm_AlgebraicClosure_exists_cycloChar_family
+public import P2M.Sol.S_AlgebraicClosure_exists_cycloChar_family
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

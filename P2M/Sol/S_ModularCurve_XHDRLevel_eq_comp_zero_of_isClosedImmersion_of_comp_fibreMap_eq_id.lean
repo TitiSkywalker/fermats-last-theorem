@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtP
-public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
+public import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

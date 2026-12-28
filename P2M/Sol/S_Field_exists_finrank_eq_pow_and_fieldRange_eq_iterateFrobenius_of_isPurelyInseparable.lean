@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -156,3 +158,24 @@ theorem solution
     ∃ r : ℕ, Module.finrank M E = p ^ r ∧
       (algebraMap M E).fieldRange = (iterateFrobenius E p r).fieldRange :=
   W8OChildA.main p hp
+
+end S_Field_exists_finrank_eq_pow_and_fieldRange_eq_iterateFrobenius_of_isPurelyInseparable
+end P2MW
+end
+
+-- merged from Theorems/Thm_Field_exists_finrank_eq_pow_and_fieldRange_eq_iterateFrobenius_of_isPurelyInseparable.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Field.exists_finrank_eq_pow_and_fieldRange_eq_iterateFrobenius_of_isPurelyInseparable
+    {M E : Type*} [Field M] [Field E] [Algebra M E] [FiniteDimensional M E]
+    [IsPurelyInseparable M E] (p : ℕ) [Fact p.Prime] [CharP E p]
+    (hp : Module.finrank (frobenius E p).fieldRange E = p) :
+    ∃ r : ℕ, Module.finrank M E = p ^ r ∧
+      (algebraMap M E).fieldRange = (iterateFrobenius E p r).fieldRange := by p2m_exact_reverting @_root_.P2MW.S_Field_exists_finrank_eq_pow_and_fieldRange_eq_iterateFrobenius_of_isPurelyInseparable.solution
+
+end

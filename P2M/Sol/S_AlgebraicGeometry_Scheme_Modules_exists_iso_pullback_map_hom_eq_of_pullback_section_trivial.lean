@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -195,5 +197,33 @@ theorem solution
 
   have hμ : μ.hom = t.hom ≫ ψ ≫ t.inv := by simp [ψ]
   rw [hμ, hψ, ← Category.assoc, smulHom_comm t.hom lam, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+
+end
+
+end S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.exists_iso_pullback_map_hom_eq_of_pullback_section_trivial
+    {S : Type u} [CommRing S] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of S))
+    (e : Spec (CommRingCat.of S) ⟶ A) (he : e ≫ f = 𝟙 _)
+    (N : A.Modules)
+    (hNe : Nonempty ((Scheme.Modules.pullback e).obj N ≅ SheafOfModules.unit (Spec (CommRingCat.of S)).ringCatSheaf))
+    (μ : (Scheme.Modules.pullback e).obj N ≅ (Scheme.Modules.pullback e).obj N) :
+    ∃ θ : N ≅ N, (Scheme.Modules.pullback e).map θ.hom = μ.hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial.solution
 
 end

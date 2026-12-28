@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_PDivisibleGroup_CartierDuality
-public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-public import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

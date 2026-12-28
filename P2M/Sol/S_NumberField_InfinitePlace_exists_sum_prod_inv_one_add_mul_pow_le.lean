@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import Mathlib.Algebra.Module.ZLattice.Summable
-public import Theorems.Thm_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
+public import P2M.Sol.S_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -203,3 +206,26 @@ theorem solution
   first
     | exact M4aP3B.Rows.LatticeSum.exists_sum_prod_inv_one_add_mul_pow_le_impl F hs N
     | (apply M4aP3B.Rows.LatticeSum.exists_sum_prod_inv_one_add_mul_pow_le_impl <;> assumption)
+
+end S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem NumberField.InfinitePlace.exists_sum_prod_inv_one_add_mul_pow_le
+    (F : Type) [Field F] [NumberField F] {s : NumberField.RingOfIntegers F} (hs : s ≠ 0) (N : ℕ) :
+    ∃ M : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ y : NumberField.InfinitePlace F → ℝ, (∀ w, 0 < y w) →
+      1 ≤ ∏ w, y w ^ w.mult →
+      ∀ T : Finset F,
+        (∀ ξ ∈ T, ξ ≠ 0 ∧ ∃ a : NumberField.RingOfIntegers F, (a : F) = (s : F) * ξ) →
+        ∑ ξ ∈ T, ∏ w : NumberField.InfinitePlace F, ((1 + y w * w ξ) ^ M)⁻¹
+          ≤ C * ((∏ w : NumberField.InfinitePlace F, y w ^ w.mult) ^ N)⁻¹ := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le.solution
+
+end

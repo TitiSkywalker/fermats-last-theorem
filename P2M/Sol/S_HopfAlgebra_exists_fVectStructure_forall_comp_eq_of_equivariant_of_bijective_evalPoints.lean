@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_FVectStructure
-public import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_comp_eq_of_bijective_evalPoints
+public import P2M.Sol.S_HopfAlgebra_algHom_eq_of_forall_comp_eq_of_bijective_evalPoints
 public import Theorems.Thm_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_bijective_evalPoints
 set_option backward.proofsInPublic true
 set_option Elab.async true

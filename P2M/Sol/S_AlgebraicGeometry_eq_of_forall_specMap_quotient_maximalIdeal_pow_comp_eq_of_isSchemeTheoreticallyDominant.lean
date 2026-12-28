@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

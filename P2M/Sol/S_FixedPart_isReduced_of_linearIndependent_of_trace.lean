@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -115,3 +117,29 @@ theorem solution
     rw [Algebra.trace_apply]
     exact LinearMap.isNilpotent_trace_of_isNilpotent (hxy.map (Algebra.lmul ℚ_[q] T))
   exact htr.eq_zero
+
+end S_FixedPart_isReduced_of_linearIndependent_of_trace
+end P2MW
+end
+
+-- merged from Theorems/Thm_FixedPart_isReduced_of_linearIndependent_of_trace.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Submodule
+
+theorem FixedPart.isReduced_of_linearIndependent_of_trace
+    (R : Type) [CommRing R] [Module.Free ℤ R] [Module.Finite ℤ R]
+    (hsep : ∀ r : R, r ≠ 0 → ∃ s : R, Algebra.trace ℤ R (r * s) ≠ 0)
+    (q : ℕ) [Fact q.Prime] (T : Type) [CommRing T] [Algebra ℚ_[q] T] (f : R →+* T)
+    (hspan : Algebra.adjoin ℚ_[q] (Set.range f) = ⊤)
+    (hli : LinearIndependent ℚ_[q] fun i => f (Module.Free.chooseBasis ℤ R i)) :
+    IsReduced T ∧ IsArtinianRing T := by p2m_exact_reverting @_root_.P2MW.S_FixedPart_isReduced_of_linearIndependent_of_trace.solution
+
+end

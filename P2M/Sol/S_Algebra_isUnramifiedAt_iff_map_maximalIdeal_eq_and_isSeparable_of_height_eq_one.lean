@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import P2M.Sol.S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,34 @@ theorem solution
     Localization.AtPrime.isDiscreteValuationRing_of_height_eq_one P hP, ?_⟩
   rw [Algebra.isUnramifiedAt_iff_map_eq O (P.under O) P]
   exact and_comm
+
+end S_Algebra_isUnramifiedAt_iff_map_maximalIdeal_eq_and_isSeparable_of_height_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_isUnramifiedAt_iff_map_maximalIdeal_eq_and_isSeparable_of_height_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.isUnramifiedAt_iff_map_maximalIdeal_eq_and_isSeparable_of_height_eq_one
+    {O C : Type*} [CommRing O] [IsDomain O] [IsNoetherianRing O] [IsIntegrallyClosed O]
+    [CommRing C] [IsDomain C] [IsNoetherianRing C] [IsIntegrallyClosed C]
+    [Algebra O C] [Module.Finite O C] [NoZeroSMulDivisors O C]
+    (P : Ideal C) [P.IsPrime] (hP : P.height = 1)
+    [Algebra (Localization.AtPrime (P.under O)) (Localization.AtPrime P)]
+    [Localization.AtPrime.IsLiesOverAlgebra (P.under O) P] :
+    (P.under O).height = 1 ∧
+    IsDiscreteValuationRing (Localization.AtPrime (P.under O)) ∧
+    IsDiscreteValuationRing (Localization.AtPrime P) ∧
+    (Algebra.IsUnramifiedAt O P ↔
+      Ideal.map (algebraMap O (Localization.AtPrime P)) (P.under O) =
+          IsLocalRing.maximalIdeal (Localization.AtPrime P) ∧
+      Algebra.IsSeparable (P.under O).ResidueField P.ResidueField) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isUnramifiedAt_iff_map_maximalIdeal_eq_and_isSeparable_of_height_eq_one.solution
+
+end

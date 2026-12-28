@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
@@ -7,6 +8,9 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.MvPolynomial.Localization
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -152,5 +156,24 @@ theorem solution
   have hsurj : Function.Surjective (Bialgebra.counitAlgHom ℤ R) := fun n =>
     ⟨algebraMap ℤ R n, (Bialgebra.counitAlgHom ℤ R).commutes n⟩
   exact ⟨AlgEquiv.ofBijective (Bialgebra.counitAlgHom ℤ R) ⟨hinj, hsurj⟩⟩
+
+end
+
+end S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem HopfAlgebra.nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
+    (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Module.Flat ℤ R] [Algebra.FiniteType ℤ R]
+    (huniq : ∀ f g : R →+* AlgebraicClosure ℚ, f = g) :
+    Nonempty (R ≃ₐ[ℤ] ℤ) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat.solution
 
 end

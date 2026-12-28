@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -76,3 +78,23 @@ theorem solution {k : Type u} [Field k]
 
 end SchemeLevel
 
+end S_AlgebraicGeometry_isReduced_of_smooth_over_field
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_smooth_over_field.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open AlgebraicGeometry
+
+theorem AlgebraicGeometry.isReduced_of_smooth_over_field {k : Type u} [Field k]
+    {Z : Scheme.{u}} {g : Z ⟶ Spec (.of k)} (hg : Smooth g) : IsReduced Z := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_smooth_over_field.solution
+
+end

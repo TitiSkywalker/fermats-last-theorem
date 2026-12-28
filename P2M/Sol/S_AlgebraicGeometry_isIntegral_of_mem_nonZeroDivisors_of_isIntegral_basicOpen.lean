@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_mem_nonZeroDivisors_of_isReduced_basicOpen
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_mem_nonZeroDivisors_of_isReduced_basicOpen
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

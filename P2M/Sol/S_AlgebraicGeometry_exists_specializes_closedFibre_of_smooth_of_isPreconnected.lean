@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +58,33 @@ theorem solution
   · intro y hy hys
     obtain ⟨y', rfl⟩ : y ∈ Set.range (g.fiberι s).base := by rw [hrange]; exact hys
     exact ((hη₀ y').map (g.fiberι s).continuous).antisymm hy |>.eq.symm
+
+end S_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.exists_specializes_closedFibre_of_smooth_of_isPreconnected
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {G : Scheme.{u}} (g : G ⟶ Spec (CommRingCat.of R)) [Smooth g] [QuasiCompact g]
+    (hne : ∃ x : G, g.base x = IsLocalRing.closedPoint R)
+    (hconn : _root_.IsPreconnected {x : G | g.base x = IsLocalRing.closedPoint R}) :
+    ∃ η : G, g.base η = IsLocalRing.closedPoint R ∧
+      (∀ x : G, g.base x = IsLocalRing.closedPoint R → η ⤳ x) ∧
+      (∀ y : G, y ⤳ η → g.base y = IsLocalRing.closedPoint R → y = η) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected.solution
+
+end

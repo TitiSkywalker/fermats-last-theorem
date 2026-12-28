@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +49,26 @@ theorem solution
   rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)] at hg
   exact RingHom.FinitePresentation.of_comp_finiteType _ h hg
 
+end S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory
+
+theorem AlgebraicGeometry.locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
+    {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (h : LocallyOfFinitePresentation (f ≫ g))
+    (hg : LocallyOfFiniteType g) : LocallyOfFinitePresentation f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType.solution
+
+end

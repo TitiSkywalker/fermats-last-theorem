@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.Analysis.Convolution
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -129,3 +131,28 @@ theorem solution
       {xy | (⟪T xy.1, xy.2⟫_ℂ : ℂ) = ⟪xy.1, T xy.2⟫_ℂ} := by
     rintro xy ⟨⟨p,q⟩,heq⟩; rw [← heq]; exact hCG p q
   exact (hcl.closure_subset_iff.mpr hsub) (hdense2 (φ,ψ))
+
+end S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped Convolution
+theorem MeasureTheory.L2.convolutionCLM_isSymmetric_of_conj_neg
+    (G : Type*) [MeasurableSpace G] [AddCommGroup G] [TopologicalSpace G]
+    [IsTopologicalAddGroup G] [CompactSpace G] [T2Space G] [BorelSpace G]
+    (μ : MeasureTheory.Measure G) [μ.IsAddHaarMeasure] [MeasureTheory.IsFiniteMeasure μ]
+    (f : C(G, ℂ)) (hf : ∀ x, f (-x) = star (f x))
+    (T : MeasureTheory.Lp ℂ 2 μ →L[ℂ] MeasureTheory.Lp ℂ 2 μ)
+    (hT : ∀ φ : MeasureTheory.Lp ℂ 2 μ, (T φ : G → ℂ) =ᵐ[μ]
+      ((f : G → ℂ) ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] (φ : G → ℂ))) :
+    LinearMap.IsSymmetric (T : MeasureTheory.Lp ℂ 2 μ →ₗ[ℂ] MeasureTheory.Lp ℂ 2 μ) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +53,24 @@ theorem solution
   rw [map_prod]
   exact Finset.prod_eq_zero (Finset.mem_univ i) hgi
 
+end S_Algebra_exists_algHom_forall_apply_ne_zero_of_finiteType_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_algHom_forall_apply_ne_zero_of_finiteType_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.exists_algHom_forall_apply_ne_zero_of_finiteType_of_isAlgClosed
+    {k : Type*} [Field k] [IsAlgClosed k]
+    {B : Type*} [CommRing B] [IsDomain B] [Algebra k B] [Algebra.FiniteType k B]
+    {ι : Type*} [Finite ι] (g : ι → B) (hg : ∀ i, g i ≠ 0) :
+    ∃ χ : B →ₐ[k] k, ∀ i, χ (g i) ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_algHom_forall_apply_ne_zero_of_finiteType_of_isAlgClosed.solution
+
+end

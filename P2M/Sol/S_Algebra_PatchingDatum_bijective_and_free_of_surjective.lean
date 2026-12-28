@@ -4,8 +4,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
 public import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
-public import Theorems.Thm_RingHom_bijective_of_surjective_of_smul_eq
-public import Theorems.Thm_Module_Free_of_surjective_of_smul_eq
+public import P2M.Sol.S_RingHom_bijective_of_surjective_of_smul_eq
+public import P2M.Sol.S_Module_Free_of_surjective_of_smul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

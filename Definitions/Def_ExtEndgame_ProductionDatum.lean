@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ExtEndgame_ChainAdm
 public import Definitions.Def_GaloisRep_ComplexConjugation
 public import Definitions.Def_GaloisRep_CompletionBridge
-public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_ClassGroup_ModP
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

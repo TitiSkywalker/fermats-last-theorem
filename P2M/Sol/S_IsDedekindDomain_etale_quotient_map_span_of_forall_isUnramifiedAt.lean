@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -114,3 +116,31 @@ theorem solution
         IsScalarTower.algebraMap_apply k[X] (k[X] ⧸ 𝔪) (B ⧸ I)])
     haveI : Algebra.FormallyUnramified k (B ⧸ I) := Algebra.FormallyUnramified.comp k (k[X] ⧸ 𝔪) (B ⧸ I)
     exact ⟨Algebra.FormallyEtale.of_formallyUnramified_of_field k (B ⧸ I), inferInstance⟩
+
+end S_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial TensorProduct
+
+universe u
+
+theorem IsDedekindDomain.etale_quotient_map_span_of_forall_isUnramifiedAt
+    {k : Type u} [Field k] (B : Type u) [CommRing B] [IsDedekindDomain B]
+    [Algebra k[X] B] [Algebra k B] [IsScalarTower k k[X] B] [Module.Finite k[X] B] [NoZeroSMulDivisors k[X] B]
+    (h : k[X]) (hirr : Irreducible h) (hsep : h.Separable)
+    (hunr : ∀ (P : Ideal B) [P.IsPrime], P ≠ ⊥ → Ideal.span {h} ≤ P.comap (algebraMap k[X] B) →
+      Algebra.IsUnramifiedAt k[X] P) :
+    Algebra.Etale k (B ⧸ Ideal.map (algebraMap k[X] B) (Ideal.span {h})) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt.solution
+
+end

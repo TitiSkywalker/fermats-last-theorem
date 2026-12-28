@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
-public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import P2M.Sol.S_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
 public import Theorems.Thm_QuaternionAlgebra_nonempty_tensorProduct_adicCompletion_ringEquiv
 set_option backward.proofsInPublic true
 set_option Elab.async true

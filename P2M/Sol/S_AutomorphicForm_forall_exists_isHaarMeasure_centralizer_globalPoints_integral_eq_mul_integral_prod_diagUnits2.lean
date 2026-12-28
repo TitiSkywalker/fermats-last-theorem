@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_AutomorphicForm_FormalBaseChange
 public import Definitions.Def_NumberField_PrincipalLevel

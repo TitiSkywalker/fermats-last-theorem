@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +53,23 @@ theorem solution
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at ho ⊢
   rw [← map_sub, ← map_maximalIdeal_mk_of_ne_top hI]
   exact Ideal.mem_map_of_mem _ ho
+
+end S_IsLocalRing_ResidueField_algebraMap_surjective_quotient
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_ResidueField_algebraMap_surjective_quotient.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsLocalRing.ResidueField.algebraMap_surjective_quotient
+    {𝒪 A : Type} [CommRing 𝒪] [CommRing A] [IsLocalRing A] [Algebra 𝒪 A]
+    (I : Ideal A) [IsLocalRing (A ⧸ I)]
+    (h : Function.Surjective (algebraMap 𝒪 (IsLocalRing.ResidueField A))) :
+    Function.Surjective (algebraMap 𝒪 (IsLocalRing.ResidueField (A ⧸ I))) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_ResidueField_algebraMap_surjective_quotient.solution
+
+end

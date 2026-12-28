@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,3 +33,25 @@ theorem solution
   have h2 : V.ofPrime (V.idealOfLE W hVW) = W := ValuationSubring.ofPrime_idealOfLE V W hVW
   rw [key _ _ heq] at h2
   exact h2
+
+end S_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
+    {K : Type*} [Field K] (V W : ValuationSubring K) (hVW : V ≤ W)
+    (x : ↥V) (hxW : (x : K) ∈ W.nonunits)
+    (hrad : IsLocalRing.maximalIdeal ↥V ≤ (Ideal.span {x}).radical) :
+    V = W := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical.solution
+
+end

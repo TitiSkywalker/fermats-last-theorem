@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isIso_of_isIso_of_isPullback_of_flat_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_isIso_of_isIso_of_isPullback_of_flat_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

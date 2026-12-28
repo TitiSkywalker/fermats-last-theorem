@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+public import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 public import Theorems.Thm_MvFormalGroup_counit_apply_eq_zero_of_comul_eq_adicEval
 public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 public import Definitions.Def_HopfAlgebra_CartierDual

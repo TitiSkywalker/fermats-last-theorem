@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_ModularCurve_X1
-public import Theorems.Thm_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
+public import P2M.Sol.S_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
 public import Theorems.Thm_ModularForm_exists_gammaH_apply_mul_apply_ne_of_forall_smul_ne_of_gamma0_smul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

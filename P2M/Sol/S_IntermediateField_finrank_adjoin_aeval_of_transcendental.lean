@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,26 @@ theorem solution
     show IntermediateField.adjoin K ({e (algebraMap K[X] (RatFunc K) p)} : Set L) = _
     rw [GaussPencil.Mu.algEquiv_algebraMap, heX]
   rw [← hmap, GaussPencil.Mu.finrank_map_algEquiv, GaussPencil.Mu.finrank_adjoin_algebraMap_ratFunc K p hp]
+
+end S_IntermediateField_finrank_adjoin_aeval_of_transcendental
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_finrank_adjoin_aeval_of_transcendental.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+theorem IntermediateField.finrank_adjoin_aeval_of_transcendental
+    {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (s : L) (hs : Transcendental K s) (hgen : IntermediateField.adjoin K ({s} : Set L) = ⊤)
+    (p : K[X]) (hp : 0 < p.natDegree) :
+    Module.finrank ↥(IntermediateField.adjoin K ({Polynomial.aeval s p} : Set L)) L = p.natDegree := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_finrank_adjoin_aeval_of_transcendental.solution
+
+end

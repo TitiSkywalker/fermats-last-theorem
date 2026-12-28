@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -56,3 +58,25 @@ theorem solution
   calc x ^ p ^ (m + 1) = (c + n) ^ p ^ (m + 1) := by rw [hn, add_sub_cancel]
     _ = c ^ p ^ (m + 1) + n ^ p ^ (m + 1) := add_pow_char_pow c n p (m + 1)
     _ = c := by rw [hcq, hn0, add_zero]
+
+end S_HopfAlgebra_exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem HopfAlgebra.exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp
+    (p : ℕ) [Fact p.Prime]
+    (B : Type) [CommRing B] [HopfAlgebra (ZMod p) B] [Module.Finite (ZMod p) B]
+    (hB : IsLocalRing B) :
+    ∃ N : ℕ, 0 < N ∧ ∀ x : B, x ^ p ^ N = algebraMap (ZMod p) B (Coalgebra.counit (R := ZMod p) x) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp.solution
+
+end

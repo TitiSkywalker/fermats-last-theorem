@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -137,3 +139,30 @@ theorem solution
   · rw [MonoidHom.mem_ker, map_mul, map_mul, map_mul]
     calc θ a⁻¹ * θ b⁻¹ * θ a * θ b = (θ a⁻¹ * θ a) * (θ b⁻¹ * θ b) := by ring
       _ = 1 := by rw [← map_mul, ← map_mul, inv_mul_cancel, inv_mul_cancel, map_one, one_mul]
+
+end S_ValuationSubring_exists_normal_commutator_mem_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_normal_commutator_mem_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem ValuationSubring.exists_normal_commutator_mem_of_isDiscreteValuationRing
+    (K : Type u) [Field K] {L : Type v} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
+    (A : ValuationSubring L) [IsDiscreteValuationRing ↥A] :
+    ∃ Pw : Subgroup ↥(A.inertiaSubgroup K),
+      (∀ σ : ↥(A.inertiaSubgroup K), σ ∈ Pw ↔
+        ∀ ϖ : ↥A, Irreducible ϖ →
+          ((σ : ↥(A.decompositionSubgroup K)) • ϖ - ϖ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A ^ 2) ∧
+      Pw.Normal ∧ ∀ a b : ↥(A.inertiaSubgroup K), a⁻¹ * b⁻¹ * a * b ∈ Pw := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_normal_commutator_mem_of_isDiscreteValuationRing.solution
+
+end

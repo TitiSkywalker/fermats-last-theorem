@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GroupCohomology_TateCohomology
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -111,3 +113,24 @@ theorem solution {X Y : Type} [AddCommGroup X] [Finite X] [AddCommGroup Y] [Fini
   have e3 : (DirectSum ι fun i => ZMod (p i ^ e i)) ≃ ((i : ι) → ZMod (p i ^ e i)) := DFinsupp.equivFunOnFintype
   rw [Nat.card_congr eX.toEquiv, Nat.card_congr e3, Nat.card_pi]
   simp [Nat.card_zmod]
+
+end S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory
+theorem AddCommGroup.natCard_addMonoidHom_eq_of_isAddCyclic {X Y : Type} [AddCommGroup X] [Finite X] [AddCommGroup Y] [Finite Y]
+    [IsAddCyclic Y] (hX : ∀ x : X, Nat.card Y • x = 0) :
+    Nat.card (X →+ Y) = Nat.card X := by p2m_exact_reverting @_root_.P2MW.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic.solution
+
+end

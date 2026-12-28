@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.LinearAlgebra.Semisimple
 public import Definitions.Def_CuspForm_HeckeLocal
 public import Definitions.Def_GaloisRep_LocalConditions
-public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+public import P2M.Sol.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
 public import Theorems.Thm_CuspForm_heckeLocal_isReduced_of_charpoly_frobenius_eq_of_isAbsolutelyIrreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true

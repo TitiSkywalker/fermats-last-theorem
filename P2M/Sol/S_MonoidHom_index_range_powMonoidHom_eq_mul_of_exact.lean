@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,24 @@ theorem solution {G U F : Type*} [CommGroup G] [CommGroup U]
     _ = ((powMonoidHom n : G →* G).range ⊓ φ.ker).relIndex φ.ker * ((powMonoidHom n : F →* F).range).index := by
           rw [h3, h1, Subgroup.index_comap_of_surjective _ hφ]
     _ = _ := by rw [h4, h5, mul_comm]
+
+end S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
+end P2MW
+end
+
+-- merged from Theorems/Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem MonoidHom.index_range_powMonoidHom_eq_mul_of_exact {G U F : Type*} [CommGroup G] [CommGroup U]
+    [CommGroup F] (ι : U →* G) (φ : G →* F) (hι : Function.Injective ι) (hφ : Function.Surjective φ)
+    (hexact : ι.range = φ.ker) {n : ℕ} (hF : ∀ x : F, x ^ n = 1 → x = 1) :
+    (powMonoidHom n : G →* G).range.index
+      = (powMonoidHom n : F →* F).range.index * (powMonoidHom n : U →* U).range.index := by p2m_exact_reverting @_root_.P2MW.S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +53,22 @@ theorem solution (A B : Type*) [CommRing A] [IsDomain A] [CommRing B] [IsDomain 
   rw [map_mul, eq_div_iff hbK, mul_comm]
 
 namespace COMP
+
+end COMP
+end S_IsIntegrallyClosed_of_faithfullyFlat
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_of_faithfullyFlat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.of_faithfullyFlat (A B : Type*) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
+    [Algebra A B] [Module.FaithfullyFlat A B] [IsIntegrallyClosed B] : IsIntegrallyClosed A := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_of_faithfullyFlat.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +49,24 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
       LocallyOfFiniteType.stalkMap f x
     exact Algebra.FormallyUnramified.isReduced_of_isDomain_of_flat (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x)
   exact isReduced_of_isReduced_stalk X
+
+end S_AlgebraicGeometry_isReduced_of_flat_of_formallyUnramified_of_isIntegral
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_flat_of_formallyUnramified_of_isIntegral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isReduced_of_flat_of_formallyUnramified_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [Flat f] [FormallyUnramified f] [LocallyOfFiniteType f] [IsIntegral Y] : IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_formallyUnramified_of_isIntegral.solution
+
+end

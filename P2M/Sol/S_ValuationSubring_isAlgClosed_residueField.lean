@@ -1,7 +1,11 @@
 module
+
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Valuation.LocalSubring
-public import Theorems.Thm_ValuationSubring_exists_root_mem_of_monic
+public import P2M.Sol.S_ValuationSubring_exists_root_mem_of_monic
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +36,20 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K] (A : ValuationSubring K) 
       exact (Polynomial.eval₂_at_apply (algebraMap A K) x).symm
     exact Subtype.coe_injective (h1)
   rw [← hmap, Polynomial.eval_map, Polynomial.eval₂_at_apply, hx0, map_zero]
+
+end S_ValuationSubring_isAlgClosed_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_isAlgClosed_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.isAlgClosed_residueField {K : Type*} [Field K] [IsAlgClosed K]
+    (A : ValuationSubring K) : IsAlgClosed (IsLocalRing.ResidueField A) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isAlgClosed_residueField.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -188,3 +190,28 @@ theorem solution
   refine ⟨Module.Basis.mk hli hsp, p, fun i n => ?_, fun i j => ?_⟩
   · rw [Module.Basis.mk_apply]; exact hbint i n
   · rw [Module.Basis.mk_apply]; exact hbδ i j
+
+end S_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite
+end P2MW
+end
+
+-- merged from Theorems/Thm_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LaurentSeries.exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite
+    {F : Type*} [Field F] (O : ValuationSubring F) [IsDiscreteValuationRing O]
+    (V : Submodule F (LaurentSeries F)) [FiniteDimensional F V]
+    (hbdd : ∀ f ∈ V, ∃ c : F, c ≠ 0 ∧ ∀ n : ℤ, c * (f : LaurentSeries F).coeff n ∈ O) :
+    ∃ (b : Module.Basis (Fin (Module.finrank F V)) F V) (p : Fin (Module.finrank F V) → ℤ),
+      (∀ (i : Fin (Module.finrank F V)) (n : ℤ), ((b i : V) : LaurentSeries F).coeff n ∈ O) ∧
+      ∀ i j : Fin (Module.finrank F V),
+        ((b j : V) : LaurentSeries F).coeff (p i) = if i = j then 1 else 0 := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite.solution
+
+end

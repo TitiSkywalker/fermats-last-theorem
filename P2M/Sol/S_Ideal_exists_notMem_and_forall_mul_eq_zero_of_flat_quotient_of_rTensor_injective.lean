@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
+public import P2M.Sol.S_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -148,3 +151,30 @@ theorem solution
     rw [mul_add, hx, hy, add_zero]
   · intro a x _ hx
     rw [smul_eq_mul, mul_left_comm, hx, mul_zero]
+
+end S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open TensorProduct
+
+theorem Ideal.exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
+    {R A K : Type u} [CommRing R] [CommRing A] [Algebra R A] [Field K] [Algebra R K]
+    (J : Ideal A) (hJ : J.FG) [Module.Flat R (A ⧸ J)]
+    (𝔭 : Ideal A) [𝔭.IsPrime] (hK : RingHom.ker (algebraMap R K) = 𝔭.comap (algebraMap R A))
+    (hinj : Function.Injective ((Ideal.Quotient.mkₐ R J).toLinearMap.rTensor K)) :
+    ∃ s : A, s ∉ 𝔭 ∧ ∀ j ∈ J, s * j = 0 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective.solution
+
+end

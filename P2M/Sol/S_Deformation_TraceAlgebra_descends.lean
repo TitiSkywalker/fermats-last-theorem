@@ -5,7 +5,7 @@ public import Definitions.Def_Deformations_ClosedSubalgebra
 public import Definitions.Def_Deformations_MatrixRepresentation
 public import Definitions.Def_Representation_AbsolutelyIrreducible
 public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
-public import Theorems.Thm_Matrix_span_eq_top_of_map_span_eq_top
+public import P2M.Sol.S_Matrix_span_eq_top_of_map_span_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

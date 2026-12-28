@@ -1,6 +1,6 @@
 module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

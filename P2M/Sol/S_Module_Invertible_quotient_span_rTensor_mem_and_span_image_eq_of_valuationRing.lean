@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -178,3 +180,35 @@ theorem solution
       have : n = (algebraMap V L s)⁻¹ • φ p := by rw [← h1, smul_smul, inv_mul_cancel₀ hs0, one_smul]
       rw [this]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨p, hpS, rfl⟩)
+
+end S_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+open scoped TensorProduct
+
+theorem Module.Invertible.quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing
+    {𝒪 : Type u} [CommRing 𝒪]
+    (V : Type v) [CommRing V] [IsDomain V] [ValuationRing V] [Algebra 𝒪 V]
+    (L : Type v) [Field L] [Algebra 𝒪 L] [Algebra V L] [IsScalarTower 𝒪 V L] [IsFractionRing V L]
+    (M : Type w) [AddCommGroup M] [Module 𝒪 M] [Module.Finite 𝒪 M]
+    (N : Submodule L (L ⊗[𝒪] M)) (hN : Module.Invertible L ((L ⊗[𝒪] M) ⧸ N)) :
+    Module.Invertible V ((V ⊗[𝒪] M) ⧸ Submodule.span V
+        {x : V ⊗[𝒪] M | LinearMap.rTensor M (IsScalarTower.toAlgHom 𝒪 V L).toLinearMap x ∈ N}) ∧
+      Submodule.span L (LinearMap.rTensor M (IsScalarTower.toAlgHom 𝒪 V L).toLinearMap ''
+        (Submodule.span V {x : V ⊗[𝒪] M | LinearMap.rTensor M (IsScalarTower.toAlgHom 𝒪 V L).toLinearMap x ∈ N} :
+          Set (V ⊗[𝒪] M))) = N := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing.solution
+
+end

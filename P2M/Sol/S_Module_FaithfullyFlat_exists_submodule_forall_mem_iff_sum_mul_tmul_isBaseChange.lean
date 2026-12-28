@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Algebra_DescentCofaces
-public import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+public import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

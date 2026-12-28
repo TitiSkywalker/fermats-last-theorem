@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-public import Theorems.Thm_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
+public import P2M.Sol.S_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
 public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_mem_nonZeroDivisors_of_isIntegral_basicOpen
 set_option backward.proofsInPublic true
 set_option Elab.async true

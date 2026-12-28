@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-public import Theorems.Thm_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+public import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import P2M.Sol.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

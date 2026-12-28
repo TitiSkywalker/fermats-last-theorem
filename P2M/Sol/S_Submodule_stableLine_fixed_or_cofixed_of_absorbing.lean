@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.FieldTheory.Finiteness
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -49,3 +52,19 @@ theorem solution {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (
     have hmem : g • x - x ∈ N ⊓ M := ⟨N.sub_mem (hN g hg x hx) hx, habs g hg x⟩
     rw [hinf, Submodule.mem_bot] at hmem
     exact sub_eq_zero.mp hmem
+
+end S_Submodule_stableLine_fixed_or_cofixed_of_absorbing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_stableLine_fixed_or_cofixed_of_absorbing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.stableLine_fixed_or_cofixed_of_absorbing {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (ZMod p) V] (hV : Nat.card V = p ^ 2) {G : Type*} [SMul G V] (S : Set G) (N : Submodule (ZMod p) V) (hN : ∀ g ∈ S, ∀ x ∈ N, g • x ∈ N) (hbot : N ≠ ⊥) (htop : N ≠ ⊤) (M : Submodule (ZMod p) V) (hM : M ≠ ⊤) (habs : ∀ g ∈ S, ∀ y : V, g • y - y ∈ M) : (∀ g ∈ S, ∀ x ∈ N, g • x = x) ∨ (∀ g ∈ S, ∀ y : V, g • y - y ∈ N) := by p2m_exact_reverting @_root_.P2MW.S_Submodule_stableLine_fixed_or_cofixed_of_absorbing.solution
+
+end

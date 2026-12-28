@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_BaseChangePlaces
-public import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
+public import P2M.Sol.S_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

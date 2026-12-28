@@ -1,8 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GroupCohomology_RelationModule
 public import Definitions.Def_GroupCohomology_RelationModuleRes
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -136,3 +138,27 @@ theorem solution {G G' : Type} [Group G] [Group G'] [Fintype G] [Fintype G']
   apply hj
   change j.hom (C.ρ (π a) (v (π b)) - v (π a * π b) + v (π a)) = j.hom (f (π a, π b))
   rw [← map_mul, hv, hv, hv, map_add, map_sub, j_comm, hv', hv', hv', hu₂]
+
+end S_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory
+
+theorem groupCohomology.map_two_injective_of_injective_of_isZero_H1_ker {G G' : Type} [Group G] [Group G'] [Fintype G] [Fintype G']
+    (π : G' →* G) (hπ : Function.Surjective π)
+    (C : Rep ℤ G) (C' : Rep ℤ G') (j : Rep.res π C ⟶ C') (hj : Function.Injective j.hom)
+    (hjN : ∀ c' : C', (∀ g' : G', g' ∈ π.ker → C'.ρ g' c' = c') → c' ∈ Set.range j.hom)
+    (h1 : CategoryTheory.Limits.IsZero (groupCohomology (Rep.res π.ker.subtype C') 1)) :
+    Function.Injective (groupCohomology.map π j 2).hom := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker.solution
+
+end

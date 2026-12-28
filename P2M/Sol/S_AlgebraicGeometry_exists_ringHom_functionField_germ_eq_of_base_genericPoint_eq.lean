@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -34,3 +36,32 @@ theorem solution
   change (X.presheaf.germ U (genericPoint X) hU ≫ X.presheaf.stalkSpecializes hspec ≫
       f.stalkMap (genericPoint Y)).hom sec = (f.app U ≫ Y.presheaf.germ (f ⁻¹ᵁ U) (genericPoint Y) hU').hom sec
   rw [h3]
+
+end S_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq
+    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X)
+    (hf : f.base (genericPoint Y) = genericPoint X) :
+    ∃ δ : ↑X.functionField →+* ↑Y.functionField,
+      ∀ (U : X.Opens) (hU : genericPoint X ∈ U) (hU' : genericPoint Y ∈ f ⁻¹ᵁ U)
+        (sec : X.presheaf.obj (Opposite.op U)),
+        δ ((X.presheaf.germ U (genericPoint X) hU).hom sec) =
+          (Y.presheaf.germ (f ⁻¹ᵁ U) (genericPoint Y) hU').hom ((f.app U).hom sec) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq.solution
+
+end

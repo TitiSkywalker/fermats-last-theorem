@@ -3,7 +3,7 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Algebra.Module.Rat
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_Submodule_mem_of_forall_prime_exists_smul_mem
+public import P2M.Sol.S_Submodule_mem_of_forall_prime_exists_smul_mem
 public import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true

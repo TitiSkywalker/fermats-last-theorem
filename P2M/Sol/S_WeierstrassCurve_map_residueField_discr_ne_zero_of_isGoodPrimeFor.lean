@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
+public import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

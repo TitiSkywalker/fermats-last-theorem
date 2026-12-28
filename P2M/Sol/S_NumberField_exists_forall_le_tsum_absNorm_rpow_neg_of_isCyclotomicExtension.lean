@@ -1,4 +1,5 @@
 module
+
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_NormClass
 public import Definitions.Def_NumberField_CompletedRayL
@@ -8,11 +9,13 @@ public import Definitions.Def_NumberField_PrimeNormSums
 public import Definitions.Def_NumberField_NormResidueCharacter
 public import Theorems.Thm_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
 public import Theorems.Thm_NumberField_exists_differentiable_eq_rayClassLSeries_of_ne_one
-public import Theorems.Thm_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
-public import Theorems.Thm_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
-public import Theorems.Thm_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
+public import P2M.Sol.S_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
+public import P2M.Sol.S_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
+public import P2M.Sol.S_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
 public import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
 public import Theorems.Thm_FrobeniusDensity_tailSum_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -846,3 +849,32 @@ theorem solution
         (if (Ideal.absNorm v.asIdeal : ZMod m) = ((hζ.autToPow K τ : (ZMod m)ˣ) : ZMod m)
           then (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) else 0) :=
   P2mHeckeDirichlet.main hζ τ C
+
+end S_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] Deep.NTSupply.instNormalRayClassSubgroup FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
+attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension
+    (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    (m : ℕ) [NeZero m] [IsCyclotomicExtension {m} K L] {ζ : L} (hζ : IsPrimitiveRoot ζ m)
+    (τ : L ≃ₐ[K] L) (C : ℝ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ s : ℝ, 1 < s → s < 1 + δ →
+      C ≤ ∑' v : IsDedekindDomain.HeightOneSpectrum (𝓞 K),
+        (if (Ideal.absNorm v.asIdeal : ZMod m) = ((hζ.autToPow K τ : (ZMod m)ˣ) : ZMod m)
+          then (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) else 0) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension.solution
+
+end

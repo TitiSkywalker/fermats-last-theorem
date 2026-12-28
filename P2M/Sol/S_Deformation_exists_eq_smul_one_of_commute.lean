@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Deformations_MatrixRepresentation
 public import Definitions.Def_Representation_AbsolutelyIrreducible
-public import Theorems.Thm_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
+public import P2M.Sol.S_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
 public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
 set_option backward.proofsInPublic true
 set_option Elab.async true

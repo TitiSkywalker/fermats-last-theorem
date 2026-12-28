@@ -17,8 +17,8 @@ public import Theorems.Thm_ModularCurve_dedekindPsi_pos
 public import Theorems.Thm_ModularCurve_isQExpansionDiffAlong_qExpansionDiffAlong
 public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_smul
 public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_D
-public import Theorems.Thm_ModularCurve_theta_coeff
-public import Theorems.Thm_ModularCurve_theta_mul
+public import P2M.Sol.S_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_mul
 public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_traceDiff_pullbackDiff_heckeBetaC_self
 set_option backward.proofsInPublic true
 set_option Elab.async true

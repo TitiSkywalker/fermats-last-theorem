@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -107,3 +109,22 @@ theorem solution {e : ℕ} (he : 0 < e) {ω : ℂ} (hω : IsPrimitiveRoot ω e)
       rw [← hroot w, norm_pow] at hw
       exact lt_of_pow_lt_pow_left₀ e hδ.le hw
   · exact hAt w₀ hw₀ hw₀0
+
+end S_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.exists_analyticOnNhd_comp_pow_of_forall_mul_eq {e : ℕ} (he : 0 < e) {ω : ℂ} (hω : IsPrimitiveRoot ω e)
+    {f : ℂ → ℂ} {r : ℝ} (hr : 0 < r) (hf : AnalyticOnNhd ℂ f (Metric.ball 0 r))
+    (hinv : ∀ z ∈ Metric.ball 0 r, f (ω * z) = f z) :
+    ∃ F : ℂ → ℂ, AnalyticOnNhd ℂ F (Metric.ball 0 (r ^ e)) ∧ ∀ z ∈ Metric.ball 0 r, f z = F (z ^ e) := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq.solution
+
+end

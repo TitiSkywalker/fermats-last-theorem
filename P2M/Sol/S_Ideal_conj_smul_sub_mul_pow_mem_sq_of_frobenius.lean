@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -112,3 +114,25 @@ theorem solution {B : Type u} [CommRing B] {G : Type v} [Group G]
     (hφP : ∀ x ∈ 𝔓, φ • x ∈ 𝔓) (hφP' : ∀ x ∈ 𝔓, φ⁻¹ • x ∈ 𝔓) :
     (φ * σ * φ⁻¹) • ϖ - ϖ * t ^ q ∈ 𝔓 ^ 2 :=
   GaloisRep.TameKernel.conj_smul_sub_mul_pow_mem_sq 𝔓 hϖP hgen hσ ht hφ hφP hφP'
+
+end S_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+theorem Ideal.conj_smul_sub_mul_pow_mem_sq_of_frobenius {B : Type u} [CommRing B] {G : Type v} [Group G]
+    [MulSemiringAction G B] (𝔓 : Ideal B) {ϖ : B} (hϖP : ϖ ∈ 𝔓)
+    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) {t : B}
+    (ht : σ • ϖ - ϖ * t ∈ 𝔓 ^ 2) {q : ℕ} {φ : G} (hφ : ∀ x : B, φ • x - x ^ q ∈ 𝔓)
+    (hφP : ∀ x ∈ 𝔓, φ • x ∈ 𝔓) (hφP' : ∀ x ∈ 𝔓, φ⁻¹ • x ∈ 𝔓) :
+    (φ * σ * φ⁻¹) • ϖ - ϖ * t ^ q ∈ 𝔓 ^ 2 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-public import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
+public import P2M.Sol.S_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

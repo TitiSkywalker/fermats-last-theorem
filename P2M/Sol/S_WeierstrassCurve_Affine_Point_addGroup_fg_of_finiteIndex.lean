@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.NumberTheory.Height.NumberField
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.Algebra.Polynomial.Homogenize
@@ -6,6 +7,8 @@ public import Mathlib.GroupTheory.Descent
 public import Mathlib.NumberTheory.Height.MvPolynomial
 public import Mathlib.Algebra.Lie.OfAssociative
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -758,3 +761,19 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.WeierstrassCurve.Affine"
 
 theorem solution (W : WeierstrassCurve.Affine ℚ) (hΔ : W.Δ ≠ 0) (hweak : (nsmulAddMonoidHom 2 : W.Point →+ W.Point).range.FiniteIndex) : AddGroup.FG W.Point := WeierstrassCurve.Affine.Point.addGroup_fg_of_Δ_ne_zero hΔ hweak
+
+end S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.Affine.Point.addGroup_fg_of_finiteIndex (W : WeierstrassCurve.Affine ℚ) (hΔ : W.Δ ≠ 0) (hweak : (nsmulAddMonoidHom 2 : W.Point →+ W.Point).range.FiniteIndex) : AddGroup.FG W.Point := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.solution
+
+end

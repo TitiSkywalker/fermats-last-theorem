@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +82,24 @@ theorem solution
     intro x hx
     exact hle hx
 
+end S_IntermediateField_exists_finiteDimensional_le_forall_mem_of_algEquiv
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_exists_finiteDimensional_le_forall_mem_of_algEquiv.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IntermediateField.exists_finiteDimensional_le_forall_mem_of_algEquiv
+    {F E : Type} [Field F] [Field E] [Algebra F E] (halg : Algebra.IsAlgebraic F E)
+    (k₀ : IntermediateField F E) (τ : E ≃ₐ[F] E) (hk₀ : ∀ x : E, x ∈ k₀ → τ x ∈ k₀)
+    (K : IntermediateField ↥k₀ E) (hK : FiniteDimensional ↥k₀ ↥K) :
+    ∃ K' : IntermediateField ↥k₀ E, FiniteDimensional ↥k₀ ↥K' ∧ K ≤ K' ∧ ∀ x : E, x ∈ K' → τ x ∈ K' := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_exists_finiteDimensional_le_forall_mem_of_algEquiv.solution
+
+end

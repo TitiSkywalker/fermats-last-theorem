@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.MellinTransform
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-public import Theorems.Thm_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+public import P2M.Sol.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

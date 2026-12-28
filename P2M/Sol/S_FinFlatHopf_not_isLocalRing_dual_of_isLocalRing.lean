@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.LinearAlgebra.Dimension.Free
-public import Theorems.Thm_FinFlatHopf_exists_left_integral_frobenius
+public import P2M.Sol.S_FinFlatHopf_exists_left_integral_frobenius
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

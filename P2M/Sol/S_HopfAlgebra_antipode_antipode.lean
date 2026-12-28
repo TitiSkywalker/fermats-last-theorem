@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -76,3 +78,21 @@ theorem solution {R : Type*} [CommSemiring R]
     HopfAlgebra.antipode R (HopfAlgebra.antipode R a) = a := by
   simpa only [LinearMap.comp_apply, LinearMap.id_apply] using
     LinearMap.congr_fun (HopfAlgebra.antipode_comp_antipode' (R := R) (A := A)) a
+
+end S_HopfAlgebra_antipode_antipode
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_antipode_antipode.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem HopfAlgebra.antipode_antipode {R : Type*} [CommSemiring R]
+    {A : Type*} [CommSemiring A] [HopfAlgebra R A] (a : A) :
+    HopfAlgebra.antipode R (HopfAlgebra.antipode R a) = a := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_antipode_antipode.solution
+
+end

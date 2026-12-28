@@ -8,7 +8,7 @@ public import Theorems.Thm_TateCurve_pointY_qExpansion
 public import Theorems.Thm_TateCurve_pointY_q_mul
 public import Theorems.Thm_TateCurve_pointY_inv
 public import Theorems.Thm_TateCurve_pointY_zpow_mul
-public import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
+public import P2M.Sol.S_TateCurve_exists_zpow_mul_mem_annulus
 public import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_UVCrossingModel
 public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot
-public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

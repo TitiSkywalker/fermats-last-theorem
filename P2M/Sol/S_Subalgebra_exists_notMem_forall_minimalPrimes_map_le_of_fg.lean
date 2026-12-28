@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -195,3 +197,29 @@ theorem solution
   rcases Ideal.IsPrime.mem_or_mem h𝔭ᵢp hbmem with hb𝔭 | hh
   · exact h𝔭ᵢ𝔪 hb𝔭
   · exact absurd (Ideal.IsPrime.mem_of_pow_mem h𝔭ᵢp n hh) hB𝔭ᵢ
+
+end S_Subalgebra_exists_notMem_forall_minimalPrimes_map_le_of_fg
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_exists_notMem_forall_minimalPrimes_map_le_of_fg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Subalgebra.exists_notMem_forall_minimalPrimes_map_le_of_fg
+    {R F : Type*} [CommRing R] [IsNoetherianRing R] [Field F] [Algebra R F]
+    (B : Subalgebra R F) (hfg : B.FG) (I : Ideal R)
+    (𝔪 : Ideal ↥B) [𝔪.IsPrime] (hI : I.map (algebraMap R ↥B) ≤ 𝔪) :
+    ∃ (h : F) (hhB : h ∈ B), (⟨h, hhB⟩ : ↥B) ∉ 𝔪 ∧
+      ∀ 𝔮 : Ideal ↥(Algebra.adjoin R ((B : Set F) ∪ {h⁻¹})),
+        𝔮 ∈ (I.map (algebraMap R ↥(Algebra.adjoin R ((B : Set F) ∪ {h⁻¹})))).minimalPrimes →
+        ∀ (b : F) (hb : b ∈ B), (⟨b, Algebra.subset_adjoin (Set.mem_union_left _ hb)⟩ :
+            ↥(Algebra.adjoin R ((B : Set F) ∪ {h⁻¹}))) ∈ 𝔮 → (⟨b, hb⟩ : ↥B) ∈ 𝔪 := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_exists_notMem_forall_minimalPrimes_map_le_of_fg.solution
+
+end

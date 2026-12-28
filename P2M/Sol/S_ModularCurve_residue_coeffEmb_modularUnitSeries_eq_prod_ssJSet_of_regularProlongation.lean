@@ -10,7 +10,7 @@ public import Definitions.Def_EllipticCurve_FrobeniusTrace
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
 public import Theorems.Thm_ModularCurve_delta_pow_mul_prod_jqModC_sub_pow_eq_one
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

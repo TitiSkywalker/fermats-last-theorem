@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_iso_pullback_equivariant_of_isLevelTwistAction
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_iso_quotient_pullback_of_flat
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_iso_quotient_pullback_of_flat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

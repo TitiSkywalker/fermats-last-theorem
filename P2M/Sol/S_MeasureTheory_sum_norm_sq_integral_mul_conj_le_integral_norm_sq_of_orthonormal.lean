@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -107,3 +109,30 @@ theorem solution
     exact_mod_cast this
   have : ∑ j, ‖a j‖ ^ 2 ≤ ∫ x, ‖w x‖ ^ 2 ∂μ := by linarith
   simpa only using this
+
+end S_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped ComplexConjugate
+
+theorem MeasureTheory.sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) {n : ℕ} (e : Fin n → X → ℂ)
+    (hint : ∀ i j, Integrable (fun x => e i x * conj (e j x)) μ)
+    (hon : ∀ i j, ∫ x, e i x * conj (e j x) ∂μ = if i = j then 1 else 0)
+    (w : X → ℂ) (hw : Integrable (fun x => ‖w x‖ ^ 2) μ)
+    (hwe : ∀ j, Integrable (fun x => w x * conj (e j x)) μ) :
+    ∑ j, ‖∫ x, w x * conj (e j x) ∂μ‖ ^ 2 ≤ ∫ x, ‖w x‖ ^ 2 ∂μ := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal.solution
+
+end

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
-public import Theorems.Thm_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_transcendental_of_adjoin_eq_top
+public import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
+public import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_transcendental_of_adjoin_eq_top
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -155,3 +158,31 @@ theorem solution
       (∀ x : K, x ∈ W → algebraMap K L x ∈ V) ∧
       (∀ x : ↥W, x ∈ maximalIdeal ↥W → algebraMap K L (x : K) ∈ V.nonunits) :=
   ExtDvrFg.main s hs W hW
+
+end S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+
+theorem ValuationSubring.exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top
+    {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
+    (s : Finset L) (hs : IntermediateField.adjoin K (s : Set L) = ⊤)
+    (W : ValuationSubring K) (hW : IsDiscreteValuationRing ↥W) :
+    ∃ V : ValuationSubring L, IsDiscreteValuationRing ↥V ∧
+      (∀ x : K, x ∈ W → algebraMap K L x ∈ V) ∧
+      (∀ x : ↥W, x ∈ maximalIdeal ↥W → algebraMap K L (x : K) ∈ V.nonunits) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top.solution
+
+end

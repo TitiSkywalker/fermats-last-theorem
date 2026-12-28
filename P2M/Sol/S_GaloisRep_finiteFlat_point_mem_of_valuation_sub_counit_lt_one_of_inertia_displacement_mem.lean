@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_GaloisRep_exists_finiteFlat_inertia_displacement_quotient_of_finiteFlatHopf
-public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import P2M.Sol.S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

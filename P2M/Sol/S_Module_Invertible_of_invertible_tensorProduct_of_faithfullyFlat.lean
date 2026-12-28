@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -186,3 +188,24 @@ theorem solution
     [Module.Invertible S (TensorProduct R S M)] :
     Module.Invertible R M :=
   S17FF.invertible_of_faithfullyFlat S
+
+end S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem Module.Invertible.of_invertible_tensorProduct_of_faithfullyFlat
+    {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
+    {M : Type w} [AddCommGroup M] [Module R M]
+    [Module.Invertible S (TensorProduct R S M)] :
+    Module.Invertible R M := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-public import Theorems.Thm_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral
+public import P2M.Sol.S_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-public import Theorems.Thm_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
+public import P2M.Sol.S_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

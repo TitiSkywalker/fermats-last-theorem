@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +42,21 @@ theorem solution {L : Type*} [Field L] (A : ValuationSubring L) (h : ringKrullDi
     rw [← Order.krullDim_eq_of_orderIso e, Order.krullDim_orderDual]; exact h
   have hfin : Finite {S // A ≤ S} := finite_of_krullDim_lt_top _ hdim
   exact Finite.of_equiv _ e.toEquiv.symm
+
+end S_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.finite_primeSpectrum_of_ringKrullDim_lt_top
+    {L : Type*} [Field L] (A : ValuationSubring L) (h : ringKrullDim A < ⊤) :
+    Finite (PrimeSpectrum A) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top.solution
+
+end

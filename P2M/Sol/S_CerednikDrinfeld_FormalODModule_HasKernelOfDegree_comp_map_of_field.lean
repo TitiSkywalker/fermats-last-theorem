@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
 set_option backward.proofsInPublic true
 set_option Elab.async true

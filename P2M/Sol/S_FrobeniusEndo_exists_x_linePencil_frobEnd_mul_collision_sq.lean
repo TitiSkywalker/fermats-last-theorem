@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_EllipticCurve_FrobeniusEndo
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AdicCompletionLocalRing
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -287,3 +289,30 @@ theorem solution
   refine ⟨e.symm, fun a => ?_⟩
   rw [RingEquiv.symm_apply_eq]
   exact (B16CR.σhat_algebraMap ϖ hϖ σ hσ a).symm
+
+end S_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsDiscreteValuationRing.exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem
+    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
+    (W : Type) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (IsLocalRing.maximalIdeal W) W]
+    (σ : A →+* W) (hσ : IsLocalRing.maximalIdeal W = Ideal.span {σ ϖ})
+    (hres : ∀ w : W, ∃ a : A, w - σ a ∈ IsLocalRing.maximalIdeal W) :
+    ∃ ρ : W ≃+* AdicCompletion (IsLocalRing.maximalIdeal A) A,
+      ∀ a : A, ρ (σ a) = algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) a := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem.solution
+
+end

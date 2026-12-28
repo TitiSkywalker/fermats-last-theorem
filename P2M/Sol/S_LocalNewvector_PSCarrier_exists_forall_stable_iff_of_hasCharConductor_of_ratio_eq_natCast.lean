@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_LocalNewvector_CharConductor
 public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-public import Theorems.Thm_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
+public import P2M.Sol.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

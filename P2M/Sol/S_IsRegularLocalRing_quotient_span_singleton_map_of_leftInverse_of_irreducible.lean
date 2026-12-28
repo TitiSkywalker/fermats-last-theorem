@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -83,3 +86,29 @@ theorem solution
     ← hfin]
   push_cast
   rfl
+
+end S_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.quotient_span_singleton_map_of_leftInverse_of_irreducible
+    {R A : Type*} [CommRing R] [IsRegularLocalRing R] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (i : A →+* R) (s : R →+* A) (hs : Function.Surjective s) (hsi : s.comp i = RingHom.id A)
+    {ϖ : A} (hϖ : Irreducible ϖ) :
+    ∃ _ : IsRegularLocalRing (R ⧸ Ideal.span {i ϖ}),
+      (maximalIdeal (R ⧸ Ideal.span {i ϖ})).spanFinrank + 1 = (maximalIdeal R).spanFinrank ∧
+        ringKrullDim (R ⧸ Ideal.span {i ϖ}) + 1 = ringKrullDim R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible.solution
+
+end

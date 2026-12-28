@@ -6,7 +6,7 @@ public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 public import Definitions.Def_CerednikDrinfeld_HeckeTower
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-public import Theorems.Thm_CerednikDrinfeld_dvd_of_forall_frobenius_zpow_apply_eq_of_fixed
+public import P2M.Sol.S_CerednikDrinfeld_dvd_of_forall_frobenius_zpow_apply_eq_of_fixed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

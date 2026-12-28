@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.TypeTags.Hom
@@ -23,6 +24,8 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Mathlib.Algebra.CharP.Pi
 public import P2M.Util
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -12025,3 +12028,24 @@ theorem solution {a : ℕ} (E : Type) [Group E]
     · exact IharaPort.ModularCurve.srlf1_rd116t3_gate_bound_floor_one E π hπ hcen hcomm
   · exact IharaPort.ModularCurve.habel_hcs_stemKernelBound_of_cardBound (2 ^ a)
       (IharaPort.ModularCurve.srlf1_ihp4t2_cardBound_two_pow a h) E π hπ hcen hcomm
+
+end S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped MatrixGroups
+
+theorem Ihara.card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow {a : ℕ} (E : Type) [Group E]
+    (π : E →* SL(2, ZMod (2 ^ a))) (hπ : Function.Surjective π)
+    (hcen : MonoidHom.ker π ≤ Subgroup.center E) (hcomm : MonoidHom.ker π ≤ commutator E) :
+    Nat.card (MonoidHom.ker π) ∣ 2 := by p2m_exact_reverting @_root_.P2MW.S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow.solution
+
+end

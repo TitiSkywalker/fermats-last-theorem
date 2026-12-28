@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_of_forall_nonempty_adicCompletion_stalk_ringEquiv_powerSeries
-public import Theorems.Thm_AdicCompletion_exists_ringEquiv_quotient_map_adicCompletion_quotient
-public import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
-public import Theorems.Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
+public import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_one_of_forall_nonempty_adicCompletion_stalk_ringEquiv_powerSeries
+public import P2M.Sol.S_AdicCompletion_exists_ringEquiv_quotient_map_adicCompletion_quotient
+public import P2M.Sol.S_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
+public import P2M.Sol.S_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -139,3 +142,33 @@ theorem solution
   obtain ⟨e₈, -⟩ := IsLocalization.AtPrime.exists_ringEquiv_adicCompletion_maximalIdeal y.asIdeal
     ((Spec (CommRingCat.of (S ⊗[W] k))).presheaf.stalk y)
   exact ⟨e₈.symm.trans E₇⟩
+
+end S_AlgebraicGeometry_smoothOfRelativeDimension_one_pullback_snd_residueField_of_forall_adicCompletion_atPrime_ringEquiv_powerSeries
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_pullback_snd_residueField_of_forall_adicCompletion_atPrime_ringEquiv_powerSeries.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.smoothOfRelativeDimension_one_pullback_snd_residueField_of_forall_adicCompletion_atPrime_ringEquiv_powerSeries
+    (W : Type) [CommRing W] [IsLocalRing W] [IsNoetherianRing W] [IsAlgClosed (ResidueField W)]
+    {S : Type} [CommRing S] [Algebra W S] [Algebra.FiniteType W S]
+    (hloc : ∀ (𝔮 : Ideal S) [𝔮.IsMaximal] [𝔮.LiesOver (maximalIdeal W)],
+      ∃ e : AdicCompletion (maximalIdeal (Localization.AtPrime 𝔮)) (Localization.AtPrime 𝔮) ≃+* PowerSeries W,
+        ∀ a : W, e (algebraMap (Localization.AtPrime 𝔮) _
+            (algebraMap S (Localization.AtPrime 𝔮) (algebraMap W S a))) = PowerSeries.C a) :
+    SmoothOfRelativeDimension 1
+      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap W S)))
+        (Spec.map (CommRingCat.ofHom (algebraMap W (ResidueField W))))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_one_pullback_snd_residueField_of_forall_adicCompletion_atPrime_ringEquiv_powerSeries.solution
+
+end

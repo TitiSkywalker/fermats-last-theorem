@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -76,3 +78,26 @@ theorem solution
     have : 1 - c ^ i = (c - 1) * (-(∑ j ∈ range i, c ^ j)) := by
       rw [mul_neg, mul_geom_sum, neg_sub]
     exact ⟨_, this⟩
+
+end S_IsPrimitiveRoot_exists_isIdempotentElem_span_sub_pow_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsPrimitiveRoot_exists_isIdempotentElem_span_sub_pow_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u
+
+theorem IsPrimitiveRoot.exists_isIdempotentElem_span_sub_pow_eq
+    {R : Type u} [CommRing R] {ℓ : ℕ} (hℓ : 1 < ℓ) (ω : R) (hω : IsPrimitiveRoot ω ℓ)
+    (hunit : IsUnit ((ℓ : ℕ) : R)) (hdiff : ∀ i j : ℕ, i < ℓ → j < ℓ → i ≠ j → IsUnit (ω ^ i - ω ^ j))
+    (b : R) (hb : b ^ ℓ = 1) (k : ℕ) :
+    ∃ e : R, IsIdempotentElem e ∧ Ideal.span {b - ω ^ k} = Ideal.span {e} := by p2m_exact_reverting @_root_.P2MW.S_IsPrimitiveRoot_exists_isIdempotentElem_span_sub_pow_eq.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
+public import P2M.Sol.S_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -65,3 +68,23 @@ theorem solution
       have h1 := ht1 _ (hSK k hxk)
       have := congrArg Subtype.val h1
       exact this
+
+end S_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Module.exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
+    {T : Type*} [CommRing T] {M : Type*} [AddCommGroup M] [Module T M]
+    (N : Submodule T M) [Finite ↥N] (𝔓 : Ideal T) :
+    ∃ t : T, (∀ x ∈ N, t • (t • x) = t • x) ∧
+      ∀ x ∈ N, (t • x = x ↔ x ∈ ⨆ k : ℕ, Submodule.torsionBySet T M (↑(𝔓 ^ k) : Set T)) := by p2m_exact_reverting @_root_.P2MW.S_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite.solution
+
+end

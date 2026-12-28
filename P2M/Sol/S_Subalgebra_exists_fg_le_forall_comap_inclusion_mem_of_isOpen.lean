@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -72,3 +74,28 @@ theorem solution
   apply hxU i
   rw [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen]
   exact hi
+
+end S_Subalgebra_exists_fg_le_forall_comap_inclusion_mem_of_isOpen
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_exists_fg_le_forall_comap_inclusion_mem_of_isOpen.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Subalgebra.exists_fg_le_forall_comap_inclusion_mem_of_isOpen
+    {S : Type u} [CommRing S] (S₀ : Subalgebra ℤ S) (h₀ : S₀.FG)
+    (U : Set (PrimeSpectrum ↥S₀)) (hU : IsOpen U)
+    (hUS : ∀ p : PrimeSpectrum S, PrimeSpectrum.comap (algebraMap ↥S₀ S) p ∈ U) :
+    ∃ (S₁ : Subalgebra ℤ S) (h : S₀ ≤ S₁), S₁.FG ∧
+      ∀ q : PrimeSpectrum ↥S₁, PrimeSpectrum.comap (Subalgebra.inclusion h).toRingHom q ∈ U := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_exists_fg_le_forall_comap_inclusion_mem_of_isOpen.solution
+
+end

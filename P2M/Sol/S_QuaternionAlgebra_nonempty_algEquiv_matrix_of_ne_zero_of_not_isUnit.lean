@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
+public import P2M.Sol.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

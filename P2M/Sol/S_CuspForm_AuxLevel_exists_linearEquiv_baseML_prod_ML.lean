@@ -4,10 +4,10 @@ public import Definitions.Def_CohCarrier_Tower
 public import Definitions.Def_GaloisRep_Residual
 public import Theorems.Thm_CuspForm_AuxLevel_isEis_of_iDeg_one_add_iDeg_eq_zero
 public import Theorems.Thm_CuspForm_AuxLevel_finrank_ML_le_two_mul_finrank_baseML
-public import Theorems.Thm_IharaLemma_injective_of_ker_le_torsion
-public import Theorems.Thm_IharaLemma_resInj_of_reduction
-public import Theorems.Thm_IharaLemma_resKer_localized
-public import Theorems.Thm_IharaLemma_square_localized
+public import P2M.Sol.S_IharaLemma_injective_of_ker_le_torsion
+public import P2M.Sol.S_IharaLemma_resInj_of_reduction
+public import P2M.Sol.S_IharaLemma_resKer_localized
+public import P2M.Sol.S_IharaLemma_square_localized
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

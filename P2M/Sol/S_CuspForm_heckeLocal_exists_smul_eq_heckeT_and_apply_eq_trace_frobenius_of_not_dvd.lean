@@ -16,7 +16,7 @@ public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
 public import Theorems.Thm_CohCarrier_H1_moduleFinite
 public import Theorems.Thm_CuspForm_isReduced_of_adjoin_range_heckeAlgebra_eq_top
-public import Theorems.Thm_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

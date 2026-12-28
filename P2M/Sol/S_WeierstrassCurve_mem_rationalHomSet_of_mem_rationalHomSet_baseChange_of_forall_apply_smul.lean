@@ -4,7 +4,7 @@ public import Definitions.Def_WeierstrassCurve_RationalEnd
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_WeierstrassCurve_FrobeniusCardHom
 public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-public import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
+public import P2M.Sol.S_WeierstrassCurve_natDegree_lt_of_xCoord_rep
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

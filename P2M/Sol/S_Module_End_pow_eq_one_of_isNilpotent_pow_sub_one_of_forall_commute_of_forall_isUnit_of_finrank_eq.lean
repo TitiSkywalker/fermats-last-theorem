@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Module_End_eq_zero_of_isNilpotent_of_forall_commute_of_forall_isUnit_of_finrank_eq
+public import P2M.Sol.S_Module_End_eq_zero_of_isNilpotent_of_forall_commute_of_forall_isUnit_of_finrank_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -142,3 +145,30 @@ theorem solution
   · exact topologicalKrullDim_le_of_surjective p p.continuous p.isClosedMap p.surjective
   · exact topologicalKrullDim_le_of_isDiscrete_fibre p p.continuous p.isClosedMap
       (fun y => p.isDiscrete_preimage_singleton y)
+
+end S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
+    {k : Type u} [Field k] {X Y : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of k)) (g : Y ⟶ Spec (CommRingCat.of k))
+    (p : X ⟶ Y) (hp : p ≫ g = f) [IsFinite p] [Surjective p]
+    (s : ↥(Spec (CommRingCat.of k))) :
+    topologicalKrullDim ↥(g.base ⁻¹' {s}) = topologicalKrullDim ↥(f.base ⁻¹' {s}) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective.solution
+
+end

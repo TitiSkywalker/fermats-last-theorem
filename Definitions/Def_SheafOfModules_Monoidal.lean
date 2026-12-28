@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PresheafOfModules_InternalHom
-public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

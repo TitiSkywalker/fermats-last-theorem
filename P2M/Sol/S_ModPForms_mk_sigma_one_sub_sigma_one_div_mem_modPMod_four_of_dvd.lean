@@ -2,7 +2,7 @@ module
 public import Definitions.Def_CuspForm_ModPForms
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.FieldTheory.Finite.Basic
-public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import P2M.Sol.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 set_option backward.proofsInPublic true
 set_option Elab.async true

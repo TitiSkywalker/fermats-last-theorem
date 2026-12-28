@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_GenusNumerics
 public import Theorems.Thm_CuspForm_finrank_gamma0_weight_two_le_genusFormula
-public import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
+public import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

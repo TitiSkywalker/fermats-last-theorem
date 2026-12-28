@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 public import Theorems.Thm_AlgebraicCurve_Pic0_exists_addEquiv_quotient_submodule_complex
-public import Theorems.Thm_Submodule_natCard_torsionBy_quotient_eq_pow_finrank
+public import P2M.Sol.S_Submodule_natCard_torsionBy_quotient_eq_pow_finrank
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
 public import Definitions.Def_ModularCurve_KatzLevelPUniversal
-public import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
+public import P2M.Sol.S_WeierstrassCurve_separable_prePsi_of_isUnit
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -158,3 +160,27 @@ theorem solution
     (ι : WittVector p F →+* WittVector p k) (x : WittVector p F) :
     ι (WittVector.frobenius x) = WittVector.frobenius (ι x) :=
   R4WittRigid.main ι x
+
+end S_WittVector_ringHom_map_frobenius_of_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_ringHom_map_frobenius_of_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem WittVector.ringHom_map_frobenius_of_finite
+    (p : ℕ) [Fact p.Prime] {F : Type u} [Field F] [Finite F] [CharP F p]
+    {k : Type v} [CommRing k] [CharP k p] [PerfectRing k p]
+    (ι : WittVector p F →+* WittVector p k) (x : WittVector p F) :
+    ι (WittVector.frobenius x) = WittVector.frobenius (ι x) := by p2m_exact_reverting @_root_.P2MW.S_WittVector_ringHom_map_frobenius_of_finite.solution
+
+end

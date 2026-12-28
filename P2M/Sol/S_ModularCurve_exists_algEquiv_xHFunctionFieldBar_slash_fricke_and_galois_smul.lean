@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHOperators
 public import Definitions.Def_CohCarrier_Fricke
-public import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
+public import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
 public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
 set_option backward.proofsInPublic true
 set_option Elab.async true

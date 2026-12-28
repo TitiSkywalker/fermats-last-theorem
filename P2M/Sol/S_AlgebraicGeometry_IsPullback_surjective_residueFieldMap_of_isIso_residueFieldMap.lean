@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -77,3 +79,28 @@ theorem solution
   refine ⟨ψ.hom (((pullback f g).residueFieldCongr e').inv.hom z), ?_⟩
   show ρ.hom (ψ.hom _) = z
   rw [hfun, ← RingHom.comp_apply, ← CommRingCat.hom_comp, Iso.inv_hom_id, CommRingCat.hom_id, RingHom.id_apply]
+
+end S_AlgebraicGeometry_IsPullback_surjective_residueFieldMap_of_isIso_residueFieldMap
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsPullback_surjective_residueFieldMap_of_isIso_residueFieldMap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.IsPullback.surjective_residueFieldMap_of_isIso_residueFieldMap
+    {P X T S : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ T} {f : X ⟶ S} {g : T ⟶ S}
+    (H : IsPullback fst snd f g) (t : ↥P) [IsIso (f.residueFieldMap (fst.base t))] :
+    Function.Surjective (snd.residueFieldMap t).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsPullback_surjective_residueFieldMap_of_isIso_residueFieldMap.solution
+
+end

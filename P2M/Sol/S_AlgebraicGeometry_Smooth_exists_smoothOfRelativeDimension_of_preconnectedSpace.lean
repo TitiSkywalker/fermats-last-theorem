@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -134,3 +136,25 @@ theorem solution
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [PreconnectedSpace X] :
     ∃ n : ℕ, SmoothOfRelativeDimension n f :=
   R1NeronObjE7.exists_smoothOfRelativeDimension_of_preconnectedSpace f
+
+end S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+theorem AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_of_preconnectedSpace
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [PreconnectedSpace X] :
+    ∃ n : ℕ, SmoothOfRelativeDimension n f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.solution
+
+end

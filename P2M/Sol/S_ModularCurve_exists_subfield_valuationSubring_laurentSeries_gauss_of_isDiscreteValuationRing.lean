@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -288,3 +290,32 @@ theorem solution
           HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) :=
   ⟨L₂ A₀, W₂ A₀ hdvr, fun _ => Iff.rfl, fun f => mem_W₂_iff A₀ hdvr f, fun f => mem_nonunits_iff A₀ hdvr f⟩
 
+end S_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularCurve.exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing
+    (L : Type) [Field L] (A₀ : ValuationSubring L) (hdvr : IsDiscreteValuationRing ↥A₀) :
+    ∃ (L₂ : Subfield (LaurentSeries L)) (W₂ : ValuationSubring ↥L₂),
+
+      (∀ f : LaurentSeries L, f ∈ L₂ ↔ ∃ x y : PowerSeries ↥A₀, y ≠ 0 ∧
+        f * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) ∧
+
+      (∀ f : ↥L₂, f ∈ W₂ ↔ ∃ x y : PowerSeries ↥A₀, y.map (IsLocalRing.residue ↥A₀) ≠ 0 ∧
+        ((f : ↥L₂) : LaurentSeries L) * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) =
+          HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) ∧
+
+      (∀ f : ↥L₂, f ∈ W₂.nonunits ↔ ∃ x y : PowerSeries ↥A₀, y.map (IsLocalRing.residue ↥A₀) ≠ 0 ∧
+        x.map (IsLocalRing.residue ↥A₀) = 0 ∧
+        ((f : ↥L₂) : LaurentSeries L) * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) =
+          HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing.solution
+
+end

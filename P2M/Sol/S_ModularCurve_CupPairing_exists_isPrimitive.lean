@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_CupPairing
-public import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+public import P2M.Sol.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

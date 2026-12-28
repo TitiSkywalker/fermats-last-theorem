@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
+public import P2M.Sol.S_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +102,28 @@ theorem solution
     ∃ e : (G → Fin (N + 1)) → R, CompleteOrthogonalIdempotents e ∧
       ∀ k : G → Fin (N + 1), ∃ c : G →+ ZMod (N + 1), ∀ g : G, χ g * e k = ζ ^ (c g).val * e k :=
   CharDecomp.main N hd ζ hζ hζu hG χ
+
+end S_AddChar_exists_completeOrthogonalIdempotents_forall_mul_eq_pow_mul_of_forall_isUnit_one_sub_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddChar_exists_completeOrthogonalIdempotents_forall_mul_eq_pow_mul_of_forall_isUnit_one_sub_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem AddChar.exists_completeOrthogonalIdempotents_forall_mul_eq_pow_mul_of_forall_isUnit_one_sub_pow
+    (R : Type u) [CommRing R] (N : ℕ) (hd : IsUnit ((N + 1 : ℕ) : R))
+    (ζ : R) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
+    {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] (hG : ∀ g : G, (N + 1) • g = 0) (χ : AddChar G R) :
+    ∃ e : (G → Fin (N + 1)) → R, CompleteOrthogonalIdempotents e ∧
+      ∀ k : G → Fin (N + 1), ∃ c : G →+ ZMod (N + 1), ∀ g : G, χ g * e k = ζ ^ (c g).val * e k := by p2m_exact_reverting @_root_.P2MW.S_AddChar_exists_completeOrthogonalIdempotents_forall_mul_eq_pow_mul_of_forall_isUnit_one_sub_pow.solution
+
+end

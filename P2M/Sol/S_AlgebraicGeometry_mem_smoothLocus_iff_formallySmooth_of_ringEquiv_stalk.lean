@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +59,28 @@ theorem solution
     haveI := h
     haveI : Algebra.FormallySmooth R (X.presheaf.stalk x) := Algebra.FormallySmooth.of_equiv eA.symm
     exact Algebra.FormallySmooth.localization_base p.asIdeal.primeCompl
+
+end S_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
+    {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFinitePresentation f]
+    (x : X) {S : Type} [CommRing S] [Algebra R S] (e : X.presheaf.stalk x ≃+* S)
+    (he : ∀ r : R, e ((X.presheaf.germ ⊤ x trivial).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) =
+      algebraMap R S r) :
+    x ∈ f.smoothLocus ↔ Algebra.FormallySmooth R S := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk.solution
+
+end

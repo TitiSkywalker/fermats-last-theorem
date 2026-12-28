@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_JqCoeff
-public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import P2M.Sol.S_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
 public import Theorems.Thm_omegaRow_T2
 set_option backward.proofsInPublic true
 set_option Elab.async true

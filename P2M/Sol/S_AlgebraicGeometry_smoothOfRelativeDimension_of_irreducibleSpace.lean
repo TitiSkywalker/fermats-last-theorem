@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,5 +100,28 @@ theorem solution (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
   have hmn : m = n := by
     simpa using eq_of_isStandardSmoothOfRelativeDimension _ hψm hψn
   exact ⟨U₁, hU₁, V₁, hV₁, hxV₁, e₁, hmn ▸ hm⟩
+
+end
+
+end S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.smoothOfRelativeDimension_of_irreducibleSpace
+    (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X] [Smooth f]
+    (V : X.Opens) (hV : (V : Set X).Nonempty) [SmoothOfRelativeDimension n (V.ι ≫ f)] :
+    SmoothOfRelativeDimension n f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace.solution
 
 end

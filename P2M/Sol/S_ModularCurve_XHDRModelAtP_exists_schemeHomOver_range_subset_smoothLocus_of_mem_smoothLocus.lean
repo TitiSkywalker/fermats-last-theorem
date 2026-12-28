@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtP
-public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
-public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+public import P2M.Sol.S_ValuationSubring_henselianLocalRing_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
+public import P2M.Sol.S_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

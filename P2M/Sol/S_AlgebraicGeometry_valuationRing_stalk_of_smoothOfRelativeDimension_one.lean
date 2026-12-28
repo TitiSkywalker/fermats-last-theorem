@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -85,5 +87,28 @@ theorem solution {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRi
   let eqv := IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q)
     (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
   exact valuationRing_of_surjective eqv.toRingEquiv.toRingHom eqv.surjective
+
+end
+
+end S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.valuationRing_stalk_of_smoothOfRelativeDimension_one
+    {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of K))
+    [IsIntegral C] [SmoothOfRelativeDimension 1 c] (x : C) :
+    ValuationRing (C.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.solution
 
 end

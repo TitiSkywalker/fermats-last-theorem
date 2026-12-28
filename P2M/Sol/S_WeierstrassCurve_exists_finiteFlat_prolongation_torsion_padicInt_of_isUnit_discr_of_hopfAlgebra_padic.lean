@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_WeierstrassCurve_exists_finiteFree_hopfOrder_padicInt_rank_psq_of_isUnit_discr_of_hopfAlgebra_padic
-public import Theorems.Thm_HopfAlgebra_exists_withConv_equiv_padicInt_of_algEquiv_baseChange_padic
+public import P2M.Sol.S_HopfAlgebra_exists_withConv_equiv_padicInt_of_algEquiv_baseChange_padic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

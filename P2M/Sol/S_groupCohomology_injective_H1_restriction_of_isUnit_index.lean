@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_groupCohomology_H1_subsingleton_of_isUnit_card
+public import P2M.Sol.S_groupCohomology_H1_subsingleton_of_isUnit_card
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

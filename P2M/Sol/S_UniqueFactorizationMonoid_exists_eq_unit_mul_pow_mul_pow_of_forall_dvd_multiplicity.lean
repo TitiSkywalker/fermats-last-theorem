@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -56,3 +58,27 @@ theorem solution
   refine ⟨u * v ^ M.count s₀, M.count s₀, g, ?_⟩
   rw [← hu, ← hM, hprod, hs₀, ← hv, Units.val_mul, Units.val_pow_eq_pow_val, mul_pow]
   ring
+
+end S_UniqueFactorizationMonoid_exists_eq_unit_mul_pow_mul_pow_of_forall_dvd_multiplicity
+end P2MW
+end
+
+-- merged from Theorems/Thm_UniqueFactorizationMonoid_exists_eq_unit_mul_pow_mul_pow_of_forall_dvd_multiplicity.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+theorem UniqueFactorizationMonoid.exists_eq_unit_mul_pow_mul_pow_of_forall_dvd_multiplicity
+    {R : Type*} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
+    (s : R) (hs : Prime s) (e : ℕ) (he : 0 < e) (f : R) (hf : f ≠ 0)
+    (hdiv : ∀ p : R, Prime p → ¬ Associated p s → e ∣ multiplicity p f) :
+    ∃ (w : Rˣ) (k : ℕ) (g : R), f = (w : R) * s ^ k * g ^ e := by p2m_exact_reverting @_root_.P2MW.S_UniqueFactorizationMonoid_exists_eq_unit_mul_pow_mul_pow_of_forall_dvd_multiplicity.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+public import P2M.Sol.S_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -82,3 +85,26 @@ theorem solution
     (h : ∀ (χ : ι → K) (v : V), v ≠ 0 → (∀ i, t i v = χ i • v) → a v = 0) :
     IsNilpotent a :=
   C3ESNil.main t ht a ha h
+
+end S_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.End.isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
+    {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] {ι : Type*} (t : ι → Module.End K V) (ht : ∀ i j, Commute (t i) (t j))
+    (a : Module.End K V) (ha : a ∈ Algebra.adjoin K (Set.range t))
+    (h : ∀ (χ : ι → K) (v : V), v ≠ 0 → (∀ i, t i v = χ i • v) → a v = 0) :
+    IsNilpotent a := by p2m_exact_reverting @_root_.P2MW.S_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero.solution
+
+end

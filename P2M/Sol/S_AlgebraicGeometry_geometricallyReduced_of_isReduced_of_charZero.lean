@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
+public import P2M.Sol.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -30,3 +33,25 @@ theorem solution
   rw [← hcond] at h1
   rw [GeometricallyReduced.eq_geometrically] at h1 ⊢
   exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).1 h1
+
+end S_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero"
+
+theorem AlgebraicGeometry.geometricallyReduced_of_isReduced_of_charZero
+    (k : Type) [Field k] [CharZero k] {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType g] [IsReduced X] :
+    GeometricallyReduced g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero.solution
+
+end

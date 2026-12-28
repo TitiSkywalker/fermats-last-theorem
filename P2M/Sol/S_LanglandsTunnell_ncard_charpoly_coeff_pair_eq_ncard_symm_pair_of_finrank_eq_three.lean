@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Tactic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -790,3 +792,26 @@ theorem solution
   convert CubicLift.card_elemTriple_pair_eq_card_sigma3_pair (F := F) (F' := F') h3 t s using 2
   rfl
   rfl
+
+end S_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LanglandsTunnell.ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
+    (F : Type) [Field F] [Fintype F] (F' : Type) [Field F'] [Algebra F F'] [Fintype F']
+    (h3 : Module.finrank F F' = 3) (t s : F) :
+    {y : F' | -(LinearMap.charpoly (Algebra.lmul F F' y)).coeff 2 = t ∧
+        (LinearMap.charpoly (Algebra.lmul F F' y)).coeff 1 = s}.ncard
+      = {r : F × F × F | r.1 + r.2.1 + r.2.2 = t ∧ r.1 * r.2.1 + r.2.1 * r.2.2 + r.2.2 * r.1 = s}.ncard := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three.solution
+
+end

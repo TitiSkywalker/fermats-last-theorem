@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +62,26 @@ theorem solution
     rw [PrimeSpectrum.iInf_localization_eq_bot, Algebra.mem_bot] at key
     obtain ⟨a, rfl⟩ := key
     exact ⟨a, rfl⟩
+
+end S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.IsAffineOpen.range_algebraMap_functionField_eq_iInf
+    {X : Scheme.{u}} [IsIntegral X] {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U] :
+    (algebraMap Γ(X, U) X.functionField).range =
+      ⨅ (x : X) (_ : x ∈ U), (algebraMap (X.presheaf.stalk x) X.functionField).range := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf.solution
+
+end

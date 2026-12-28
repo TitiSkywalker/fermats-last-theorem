@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
+public import P2M.Sol.S_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -108,3 +111,27 @@ theorem solution
     ∃ s : A, s ∉ 𝔮.under A ∧ ∀ (𝔔 : Ideal B) [𝔔.IsPrime], 𝔮 ≤ 𝔔 → s ∉ 𝔔.under A →
       Algebra.trdeg (A ⧸ 𝔔.under A) (B ⧸ 𝔔) ≤ Algebra.trdeg (A ⧸ 𝔮.under A) (B ⧸ 𝔮) :=
   P2mGenericTrdegBound.main 𝔮
+
+end S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Algebra.FiniteType.exists_notMem_under_forall_trdeg_quotient_le
+    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
+    (𝔮 : Ideal B) [𝔮.IsPrime] :
+    ∃ s : A, s ∉ 𝔮.under A ∧ ∀ (𝔔 : Ideal B) [𝔔.IsPrime], 𝔮 ≤ 𝔔 → s ∉ 𝔔.under A →
+      Algebra.trdeg (A ⧸ 𝔔.under A) (B ⧸ 𝔔) ≤ Algebra.trdeg (A ⧸ 𝔮.under A) (B ⧸ 𝔮) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_M4aLocalCFT_VocabDefs
-public import Theorems.Thm_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+public import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
 public import Mathlib.RingTheory.Ideal.Quotient.Index
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -176,3 +178,29 @@ theorem solution
     show CommRingCat.ofHom (ιk.hom.hom.comp zbar.appTop.hom) ≫ ιk.inv = zbar.appTop
     rw [show CommRingCat.ofHom (ιk.hom.hom.comp zbar.appTop.hom) = zbar.appTop ≫ ιk.hom from rfl, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
+
+end S_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_section_comp_eq_of_finite_flat_valuationSubring
+    {L : Type} [Field L] [IsAlgClosed L] (O : ValuationSubring L)
+    {Z : Scheme.{0}} (f : Z ⟶ Spec (CommRingCat.of ↥O)) [IsFinite f] [Flat f]
+    (zbar : Spec (CommRingCat.of (IsLocalRing.ResidueField ↥O)) ⟶ Z)
+    (hzbar : zbar ≫ f = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥O))) :
+    ∃ z : Spec (CommRingCat.of ↥O) ⟶ Z, z ≫ f = 𝟙 _ ∧
+      Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥O)) ≫ z = zbar := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring.solution
+
+end

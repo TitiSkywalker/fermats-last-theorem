@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -186,3 +188,31 @@ theorem solution
     ∃! y : Spec (CommRingCat.of S) ⟶ X,
       ∀ n : ℕ, Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1)))) ≫ y = x n :=
   existsUnique_truncHom_comp_eq x hx
+
+end S_AlgebraicGeometry_existsUnique_specMap_mk_pow_comp_eq_of_isAdicComplete_of_isLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_existsUnique_specMap_mk_pow_comp_eq_of_isAdicComplete_of_isLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.existsUnique_specMap_mk_pow_comp_eq_of_isAdicComplete_of_isLocalRing
+    {S : Type u} [CommRing S] [IsLocalRing S] (I : Ideal S) [IsAdicComplete I S] {X : Scheme.{u}}
+    (x : ∀ n : ℕ, Spec (CommRingCat.of (S ⧸ I ^ (n + 1))) ⟶ X)
+    (hx : ∀ n : ℕ,
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factorPowSucc I (n + 1))) ≫ x (n + 1) = x n) :
+    ∃! y : Spec (CommRingCat.of S) ⟶ X,
+      ∀ n : ℕ, Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1)))) ≫ y = x n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_existsUnique_specMap_mk_pow_comp_eq_of_isAdicComplete_of_isLocalRing.solution
+
+end

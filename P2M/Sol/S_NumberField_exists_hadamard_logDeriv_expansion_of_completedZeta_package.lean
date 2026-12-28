@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -5925,3 +5927,39 @@ theorem solution
         logDeriv (fun z => z * (z - 1) * Λ z) s = B + ∑' j, ((s - ρ j)⁻¹ + (ρ j)⁻¹) := by
   letI : S18.HADPkg K := ⟨Λ, hΛdiff, hΛFE, hΛeq, hB1, hEnd, hSL⟩
   exact gapsw80_t62_D1_closed K
+
+end S_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem NumberField.exists_hadamard_logDeriv_expansion_of_completedZeta_package
+    (K : Type) [Field K] [NumberField K] (Λ : ℂ → ℂ)
+    (hΛdiff : DifferentiableOn ℂ Λ ({(0 : ℂ), 1}ᶜ))
+    (hΛFE : ∀ s : ℂ, s ≠ 0 → s ≠ 1 → Λ (1 - s) = Λ s)
+    (hΛeq : ∀ s : ℂ, 1 < s.re → Λ s =
+        (((|NumberField.discr K| : ℤ) : ℂ)) ^ (s / 2)
+          * Complex.Gammaℝ s ^ NumberField.InfinitePlace.nrRealPlaces K
+          * Complex.Gammaℂ s ^ NumberField.InfinitePlace.nrComplexPlaces K
+          * NumberField.dedekindZeta K s)
+    (hB1 : ∃ ξ : ℂ → ℂ, Differentiable ℂ ξ ∧
+        (∀ s : ℂ, s ≠ 0 → s ≠ 1 → ξ s = s * (s - 1) * Λ s) ∧
+        ∃ C : ℝ, ∀ s : ℂ, 2 ≤ ‖s‖ → Real.log ‖ξ s‖ ≤ C * ‖s‖ * Real.log ‖s‖)
+    (hEnd : ∀ ξ : ℂ → ℂ, Differentiable ℂ ξ →
+        (∀ s : ℂ, s ≠ 0 → s ≠ 1 → ξ s = s * (s - 1) * Λ s) → ξ 0 ≠ 0 ∧ ξ 1 ≠ 0)
+    (hSL : ∀ C : ℝ, ∃ s : ℂ, 2 ≤ ‖s‖ ∧ s ≠ 0 ∧ s ≠ 1 ∧
+        C * ‖s‖ < Real.log ‖s * (s - 1) * Λ s‖) :
+    ∃ (B : ℂ) (ρ : ℕ → ℂ),
+      (∀ j, 0 < (ρ j).re ∧ (ρ j).re < 1) ∧
+      Summable (fun j => (Complex.normSq (ρ j))⁻¹) ∧
+      ∀ s : ℂ, s ≠ 0 → s ≠ 1 → (∀ j, s ≠ ρ j) →
+        logDeriv (fun z => z * (z - 1) * Λ z) s = B + ∑' j, ((s - ρ j)⁻¹ + (ρ j)⁻¹) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package.solution
+
+end

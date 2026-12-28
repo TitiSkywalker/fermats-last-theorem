@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -89,3 +91,25 @@ theorem solution
     rintro rfl
     exact hp₁not hp₂m
   exact ⟨p₁, p₂, 𝔪₁, 𝔫.under A, hp₁, hp₂, hne, h𝔪₁, h𝔪₂, hp₁m, hp₂m⟩
+
+end S_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+theorem Algebra.FiniteType.exists_isMaximal_natCast_mem_of_ne_of_charZero
+    (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A] :
+    ∃ (p₁ p₂ : ℕ) (𝔪₁ 𝔪₂ : Ideal A), p₁.Prime ∧ p₂.Prime ∧ p₁ ≠ p₂ ∧ 𝔪₁.IsMaximal ∧ 𝔪₂.IsMaximal ∧
+      (p₁ : A) ∈ 𝔪₁ ∧ (p₂ : A) ∈ 𝔪₂ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero.solution
+
+end

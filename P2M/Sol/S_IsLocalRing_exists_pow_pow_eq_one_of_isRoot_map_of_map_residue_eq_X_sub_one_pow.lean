@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -8,6 +9,7 @@ public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 public import Mathlib.Algebra.CharP.Algebra
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -162,3 +164,27 @@ theorem solution
   have hc : ((ζT : T) : S) = ζ := rfl
   simpa [η, hc] using h
 
+end S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+
+theorem IsLocalRing.exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
+    {R : Type} [CommRing R] [IsLocalRing R] (p : ℕ) [Fact p.Prime] [CharP (IsLocalRing.ResidueField R) p]
+    (P : R[X]) (hP : P.map (IsLocalRing.residue R) = (X - 1) ^ P.natDegree)
+    {S : Type} [CommRing S] (j : R →+* S) (ζ : S) (hζ : (P.map j).IsRoot ζ)
+    {d : ℕ} (hd : 0 < d) (hζd : ζ ^ d = 1) :
+    ∃ n : ℕ, ζ ^ p ^ n = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow.solution
+
+end

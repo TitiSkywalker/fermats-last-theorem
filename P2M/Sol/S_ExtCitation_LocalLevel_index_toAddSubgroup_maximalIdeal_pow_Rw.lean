@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-public import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+public import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

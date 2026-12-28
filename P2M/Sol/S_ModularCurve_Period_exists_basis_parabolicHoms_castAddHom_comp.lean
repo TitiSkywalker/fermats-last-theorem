@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
+public import P2M.Sol.S_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

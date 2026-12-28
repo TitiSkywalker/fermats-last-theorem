@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -54,3 +56,24 @@ theorem solution
     rw [this]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
   exact (P.primeCompl.mul_mem t.2 s.2) hmem
+
+end S_Ideal_isReduced_quotient_span_singleton_of_forall_mem_associatedPrimes
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_isReduced_quotient_span_singleton_of_forall_mem_associatedPrimes.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Ideal.isReduced_quotient_span_singleton_of_forall_mem_associatedPrimes
+    {A : Type*} [CommRing A] [IsNoetherianRing A] (x : A)
+    (h : ∀ (P : Ideal A) [P.IsPrime], P ∈ associatedPrimes A (A ⧸ Ideal.span {x}) →
+      Ideal.map (algebraMap A (Localization.AtPrime P)) (Ideal.span {x}) =
+        IsLocalRing.maximalIdeal (Localization.AtPrime P)) :
+    IsReduced (A ⧸ Ideal.span {x}) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_isReduced_quotient_span_singleton_of_forall_mem_associatedPrimes.solution
+
+end

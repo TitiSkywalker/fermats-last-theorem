@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -112,3 +114,27 @@ theorem solution {C : Type*} [CommGroup C] [Fintype C] {K : Type*} [Field K] [Ch
       have := Nat.eq_of_mul_eq_mul_left hpos this
       omega
   · rw [Finsupp.notMem_support_iff.1 hμ]; exact zero_le_one
+
+end S_Finsupp_forall_apply_le_one_and_apply_one_eq_one_of_sum_eq_card_of_sum_mul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Finsupp_forall_apply_le_one_and_apply_one_eq_one_of_sum_eq_card_of_sum_mul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial CuspidalType
+
+theorem Finsupp.forall_apply_le_one_and_apply_one_eq_one_of_sum_eq_card_of_sum_mul_eq {C : Type*} [CommGroup C] [Fintype C] {K : Type*} [Field K] [CharZero K]
+    (m : (C →* Kˣ) →₀ ℕ) (f : C → K) (hf : ∀ c, f c = m.sum fun μ n => (n : K) * ((μ c : Kˣ) : K))
+    (h1 : ∑ c, f c = Fintype.card C)
+    (h2 : ∑ c, f c * f c⁻¹ = (m.sum fun _ n => (n : K)) * Fintype.card C) :
+    (∀ μ, m μ ≤ 1) ∧ m 1 = 1 := by p2m_exact_reverting @_root_.P2MW.S_Finsupp_forall_apply_le_one_and_apply_one_eq_one_of_sum_eq_card_of_sum_mul_eq.solution
+
+end

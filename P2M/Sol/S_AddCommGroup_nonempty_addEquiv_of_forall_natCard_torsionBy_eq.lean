@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -272,3 +274,26 @@ theorem solution
     rwa [card_torsionBy_eq_tors, card_torsionBy_eq_tors] at this
   obtain ⟨E⟩ := nonempty_addEquiv_of_prod_gcd_eq p e q f hp hq hprof
   exact ⟨fA.trans (E.trans fB.symm)⟩
+
+end S_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem AddCommGroup.nonempty_addEquiv_of_forall_natCard_torsionBy_eq
+    (A : Type u) (B : Type v) [AddCommGroup A] [AddCommGroup B] [Finite A] [Finite B]
+    (h : ∀ N : ℕ, Nat.card (Submodule.torsionBy ℤ A (N : ℤ)) = Nat.card (Submodule.torsionBy ℤ B (N : ℤ))) :
+    Nonempty (A ≃+ B) := by p2m_exact_reverting @_root_.P2MW.S_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq.solution
+
+end

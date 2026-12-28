@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_M4aHerbrand_GenuineDescent
-public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
 public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
 set_option backward.proofsInPublic true
 set_option Elab.async true

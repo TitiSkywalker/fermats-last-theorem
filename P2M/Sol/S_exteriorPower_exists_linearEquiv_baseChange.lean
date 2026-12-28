@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -179,3 +181,27 @@ theorem solution
           a • exteriorPower.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] m i) :=
   ⟨LinearEquiv.ofBijective _ (ExteriorPowerBaseChange.toBC_bijective R A M n),
     fun a m => ExteriorPowerBaseChange.toBC_tmul_ιMulti R A M n a m⟩
+
+end S_exteriorPower_exists_linearEquiv_baseChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_exteriorPower_exists_linearEquiv_baseChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct
+
+theorem exteriorPower.exists_linearEquiv_baseChange
+    (R : Type*) [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
+    (M : Type*) [AddCommGroup M] [Module R M] (n : ℕ) :
+    ∃ e : A ⊗[R] (⋀[R]^n M) ≃ₗ[A] ⋀[A]^n (A ⊗[R] M),
+      ∀ (a : A) (m : Fin n → M),
+        e (a ⊗ₜ exteriorPower.ιMulti R n m) =
+          a • exteriorPower.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] m i) := by p2m_exact_reverting @_root_.P2MW.S_exteriorPower_exists_linearEquiv_baseChange.solution
+
+end

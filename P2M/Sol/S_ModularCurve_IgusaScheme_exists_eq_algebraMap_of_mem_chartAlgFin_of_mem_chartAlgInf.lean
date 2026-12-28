@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_IgusaScheme
-public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import P2M.Sol.S_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
 public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
 public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 set_option backward.proofsInPublic true

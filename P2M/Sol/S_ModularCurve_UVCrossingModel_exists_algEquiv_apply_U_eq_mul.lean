@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_UVCrossingModel
-public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

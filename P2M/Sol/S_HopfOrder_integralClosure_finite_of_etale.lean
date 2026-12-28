@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -67,3 +69,24 @@ theorem solution
     have := congrArg (fun f => ((f i : ↥(integralClosure R (F i))) : F i)) hxy
     simpa [Φ, π] using this
   exact Module.Finite.of_injective Φ hΦ
+
+end S_HopfOrder_integralClosure_finite_of_etale
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfOrder_integralClosure_finite_of_etale.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem HopfOrder.integralClosure_finite_of_etale
+    {R : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [IsNoetherianRing R]
+    {K : Type v} [Field K] [Algebra R K] [IsFractionRing R K]
+    {A : Type w} [CommRing A] [Algebra K A] [Algebra R A] [IsScalarTower R K A]
+    [Algebra.Etale K A] : Module.Finite R ↥(integralClosure R A) := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_integralClosure_finite_of_etale.solution
+
+end

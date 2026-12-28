@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AdicCompletionGaloisAction
 public import Definitions.Def_AdicCompletionLocalRing
-public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -148,3 +151,28 @@ theorem solution {O : Type} [CommRing O] [IsNoetherianRing O] [IsLocalRing O] (h
   have h2 : ((maximalIdeal O).height : WithBot ℕ∞) ≤ ((2 : ℕ∞) : WithBot ℕ∞) := by rw [hO]; exact le_rfl
   have h3 : (maximalIdeal O).height ≤ 2 := WithBot.coe_le_coe.mp h2
   exact (WithBot.coe_le_coe.mpr (hle.trans h3) : ((𝔫.height : ℕ∞) : WithBot ℕ∞) ≤ ((2 : ℕ∞) : WithBot ℕ∞))
+
+end S_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver
+end P2MW
+end
+
+-- merged from Theorems/Thm_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped AdicCompletion.GaloisAction
+
+theorem AdicCompletion.isLocalRing_and_ringKrullDim_le_two_of_liesOver {O : Type} [CommRing O] [IsNoetherianRing O] [IsLocalRing O] (hdimO : ringKrullDim O = 2)
+    {C : Type} [CommRing C] [Algebra O C] [Module.Finite O C]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)] :
+    IsLocalRing (AdicCompletion 𝔫 C) ∧ ringKrullDim (AdicCompletion 𝔫 C) ≤ (2 : WithBot ℕ∞) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver.solution
+
+end

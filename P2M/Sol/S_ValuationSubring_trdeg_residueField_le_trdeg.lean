@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -151,3 +153,29 @@ theorem solution
     Algebra.trdeg (IsLocalRing.ResidueField (A.comap (algebraMap K L)))
         (IsLocalRing.ResidueField A) ≤ Algebra.trdeg K L :=
   ValuationSubring.ResidueTrdeg.main K A hcompat
+
+end S_ValuationSubring_trdeg_residueField_le_trdeg
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_trdeg_residueField_le_trdeg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.trdeg_residueField_le_trdeg
+    {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationSubring L)
+    [Algebra (IsLocalRing.ResidueField (A.comap (algebraMap K L))) (IsLocalRing.ResidueField A)]
+    (hcompat : ∀ b : A.comap (algebraMap K L),
+      algebraMap (IsLocalRing.ResidueField (A.comap (algebraMap K L))) (IsLocalRing.ResidueField A)
+        (IsLocalRing.residue _ b) =
+          IsLocalRing.residue A ⟨algebraMap K L (b : K), ValuationSubring.mem_comap.mp b.2⟩) :
+    Algebra.trdeg (IsLocalRing.ResidueField (A.comap (algebraMap K L)))
+        (IsLocalRing.ResidueField A) ≤ Algebra.trdeg K L := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_trdeg_residueField_le_trdeg.solution
+
+end

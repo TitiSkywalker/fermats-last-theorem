@@ -3,7 +3,7 @@ public import Definitions.Def_FLTPrelim_Modularity
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_line_one
 public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_line_one_ne_zero
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

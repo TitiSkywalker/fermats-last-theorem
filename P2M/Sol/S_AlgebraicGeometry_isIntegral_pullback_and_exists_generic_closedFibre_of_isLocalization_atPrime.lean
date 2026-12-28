@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
-public import Theorems.Thm_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
+public import P2M.Sol.S_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -102,3 +105,38 @@ theorem solution
   obtain ⟨_, hdvr⟩ :=
     Smooth.isDiscreteValuationRing_stalk_of_forall_specializes R (pullback.snd g ιR) η hη hgen
   exact ⟨hint, η, hη, hirr, hgen, hdvr⟩
+
+end S_AlgebraicGeometry_isIntegral_pullback_and_exists_generic_closedFibre_of_isLocalization_atPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_pullback_and_exists_generic_closedFibre_of_isLocalization_atPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+set_option autoImplicit false
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+theorem AlgebraicGeometry.isIntegral_pullback_and_exists_generic_closedFibre_of_isLocalization_atPrime
+    (p : ℕ) [Fact p.Prime]
+    (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Algebra R ℚ] [IsFractionRing R ℚ]
+    [(Ideal.span {(p : ℤ)}).IsPrime] [IsLocalization.AtPrime R (Ideal.span {(p : ℤ)})]
+    {G : Scheme.{0}} (g : G ⟶ Spec (CommRingCat.of ℤ)) [Smooth g] [QuasiCompact g]
+    (hpre : ∀ s : Spec (CommRingCat.of ℤ), _root_.IsPreconnected (g.base ⁻¹' {s}))
+
+    (e : Spec (CommRingCat.of ℤ) ⟶ G) (he : e ≫ g = 𝟙 (Spec (CommRingCat.of ℤ))) :
+    ∃ (_ : IsIntegral (pullback g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))))
+      (η : ↥(pullback g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R))))),
+      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))).base η = IsLocalRing.closedPoint R ∧
+      (∀ x : ↥(pullback g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))),
+        (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))).base x = IsLocalRing.closedPoint R →
+          η ⤳ x) ∧
+      (∀ y : ↥(pullback g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))), y ⤳ η →
+        (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))).base y = IsLocalRing.closedPoint R →
+          y = η) ∧
+      IsDiscreteValuationRing ((pullback g (Spec.map (CommRingCat.ofHom (algebraMap ℤ R)))).presheaf.stalk η) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_pullback_and_exists_generic_closedFibre_of_isLocalization_atPrime.solution
+
+end

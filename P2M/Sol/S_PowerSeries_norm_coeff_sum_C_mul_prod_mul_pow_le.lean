@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
+public import P2M.Sol.S_PowerSeries_norm_coeff_mul_mul_pow_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,26 @@ theorem solution
         (fun j _ => hF b (Finset.mem_insert_self b s) j) m).trans (hc b (Finset.mem_insert_self b s)))
       (ih (fun i hi => hF i (Finset.mem_insert_of_mem hi)) (fun i hi => hc i (Finset.mem_insert_of_mem hi))) n
 
+end S_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.norm_coeff_sum_C_mul_prod_mul_pow_le
+    {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    {ι : Type*} (s : Finset ι) (c : ι → L) {κ : Type*} [Fintype κ] (F : ι → κ → PowerSeries L)
+    {ρ B : ℝ} (hρ : 0 ≤ ρ) (hB : 0 ≤ B)
+    (hF : ∀ i ∈ s, ∀ j n, ‖PowerSeries.coeff n (F i j)‖ * ρ ^ n ≤ 1) (hc : ∀ i ∈ s, ‖c i‖ ≤ B)
+    (n : ℕ) :
+    ‖PowerSeries.coeff n (∑ i ∈ s, PowerSeries.C (c i) * ∏ j, F i j)‖ * ρ ^ n ≤ B := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le.solution
+
+end

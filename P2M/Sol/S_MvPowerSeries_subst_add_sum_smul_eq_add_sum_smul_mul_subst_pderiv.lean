@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_FormalGroup_NSeries
-public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-public import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
+public import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+public import P2M.Sol.S_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

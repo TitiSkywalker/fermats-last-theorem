@@ -2,10 +2,10 @@ module
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_PeriodPair_Uniformization
-public import Theorems.Thm_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
+public import P2M.Sol.S_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
 public import Theorems.Thm_PeriodPair_weierstrassP_scale
 public import Theorems.Thm_PeriodPair_scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero
-public import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
+public import P2M.Sol.S_Polynomial_eq_of_forall_sum_roots_pow_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

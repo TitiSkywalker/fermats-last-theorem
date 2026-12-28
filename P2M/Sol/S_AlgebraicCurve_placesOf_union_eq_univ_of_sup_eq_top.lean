@@ -5,7 +5,7 @@ public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+public import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

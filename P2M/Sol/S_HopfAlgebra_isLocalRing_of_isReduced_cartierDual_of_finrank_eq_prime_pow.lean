@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_CartierDual
 public import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
-public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+public import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

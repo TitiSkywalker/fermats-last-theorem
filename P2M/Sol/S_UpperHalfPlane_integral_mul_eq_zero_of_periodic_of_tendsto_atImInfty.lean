@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
+public import P2M.Sol.S_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -116,3 +119,32 @@ theorem solution
         integral_prod_symm _ hint''
     _ = 0 := integral_eq_zero_of_ae (hint''.prod_left_ae.mono fun y hy =>
         section_eq_zero ω Y hY hper hcusp hhol p ρ hp hp1 hρ y hy)
+
+end S_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty
+end P2MW
+end
+
+-- merged from Theorems/Thm_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open UpperHalfPlane Complex Filter MeasureTheory Set
+open scoped Topology
+
+theorem UpperHalfPlane.integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty
+    (ω : ℍ → ℂ) (Y : ℝ) (hY : 0 ≤ Y)
+    (hper : ∀ τ : ℍ, ω ((1 : ℝ) +ᵥ τ) = ω τ)
+    (hcusp : Tendsto ω atImInfty (𝓝 0))
+    (hhol : ∀ τ : ℍ, Y < τ.im → ∃ g : ℂ → ℂ, AnalyticAt ℂ g (τ : ℂ) ∧
+      ∀ᶠ z in 𝓝[≠] (τ : ℂ), ω (ofComplex z) = g z)
+    (p ρ : ℝ → ℝ) (hp : Function.support p ⊆ Ioo (-1) 1)
+    (hp1 : ∀ x ∈ Icc (0 : ℝ) 1, p (x - 1) + p x = 1)
+    (hρ : Function.support ρ ⊆ Ioi Y)
+    (hint : Integrable fun z : ℂ => ω (ofComplex z) * (p z.re * ρ z.im : ℝ)) :
+    ∫ z : ℂ, ω (ofComplex z) * (p z.re * ρ z.im : ℝ) = 0 := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty.solution
+
+end

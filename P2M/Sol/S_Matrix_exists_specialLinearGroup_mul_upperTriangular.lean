@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Tactic.LinearCombination
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,19 @@ end Matrix
 
 theorem solution (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : M.det ≠ 0) : ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b d : ℤ), 0 < a ∧ 0 ≤ b ∧ b < |d| ∧ a * d = M.det ∧ M = (B : Matrix (Fin 2) (Fin 2) ℤ) * !![a, b; 0, d] :=
   Matrix.S06W2.exists_specialLinearGroup_mul_upperTriangular M hM
+
+end S_Matrix_exists_specialLinearGroup_mul_upperTriangular
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Matrix.exists_specialLinearGroup_mul_upperTriangular (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : M.det ≠ 0) : ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b d : ℤ), 0 < a ∧ 0 ≤ b ∧ b < |d| ∧ a * d = M.det ∧ M = (B : Matrix (Fin 2) (Fin 2) ℤ) * !![a, b; 0, d] := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_specialLinearGroup_mul_upperTriangular.solution
+
+end

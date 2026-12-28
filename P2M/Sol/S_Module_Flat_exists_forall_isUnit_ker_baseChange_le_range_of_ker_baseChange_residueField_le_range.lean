@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoChartCech
-public import Theorems.Thm_Module_Flat_ker_baseChange_le_range_of_forall_ker_baseChange_residueField_le_range
+public import P2M.Sol.S_Module_Flat_ker_baseChange_le_range_of_forall_ker_baseChange_residueField_le_range
 public import Theorems.Thm_Module_Flat_bijective_kerBaseChangeHom_and_nonempty_homology_baseChange_linearEquiv
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -121,3 +124,38 @@ theorem solution
       haveI : Subsingleton (C (i + 1)) := hbd (i + 1) (by omega)
       obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ m
       rw [one_smul, show x = 0 from Subtype.ext (Subsingleton.elim _ _), Submodule.Quotient.mk_zero]
+
+end S_Module_Flat_exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Flat_exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open TensorProduct
+
+theorem Module.Flat.exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range
+    {R : Type u} [CommRing R] [IsNoetherianRing R]
+    (C : ℕ → Type u) [∀ i, AddCommGroup (C i)] [∀ i, Module R (C i)] [∀ i, Module.Flat R (C i)]
+    (d : ∀ i, C i →ₗ[R] C (i + 1)) (hdd : ∀ i, d (i + 1) ∘ₗ d i = 0)
+    (n : ℕ) (hbd : ∀ i, n ≤ i → Subsingleton (C i))
+    (hfin : ∀ i, Module.Finite R
+      (LinearMap.ker (d (i + 1)) ⧸ (LinearMap.range (d i)).comap (LinearMap.ker (d (i + 1))).subtype))
+    (𝔭 : PrimeSpectrum R)
+    (hfib : ∀ i : ℕ,
+      LinearMap.ker ((d (i + 1)).baseChange 𝔭.asIdeal.ResidueField) ≤
+        LinearMap.range ((d i).baseChange 𝔭.asIdeal.ResidueField)) :
+    ∃ g : R, g ∉ 𝔭.asIdeal ∧
+      ∀ (S : Type u) [CommRing S] [Algebra R S] [IsLocalization.Away g S],
+        ∀ i : ℕ, LinearMap.ker ((d (i + 1)).baseChange S) ≤ LinearMap.range ((d i).baseChange S) := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range.solution
+
+end

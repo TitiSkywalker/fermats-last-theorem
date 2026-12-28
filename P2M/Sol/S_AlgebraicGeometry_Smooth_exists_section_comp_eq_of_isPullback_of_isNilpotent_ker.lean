@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_JacJ1Iface
-public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isNilpotent_of_isAffine
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isNilpotent_of_isAffine
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

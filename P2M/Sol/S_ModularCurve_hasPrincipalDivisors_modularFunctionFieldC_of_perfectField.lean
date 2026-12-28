@@ -2,8 +2,8 @@ module
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental_of_isSeparable
-public import Theorems.Thm_ModularCurve_theta_mul
-public import Theorems.Thm_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_mul
+public import P2M.Sol.S_ModularCurve_theta_coeff
 public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
 public import Theorems.Thm_ModularCurve_transcendental_jqModC
 public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all

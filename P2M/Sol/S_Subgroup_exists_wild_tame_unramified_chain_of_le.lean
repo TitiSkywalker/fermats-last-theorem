@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -279,3 +281,31 @@ theorem solution
     have hmemI₀ : (g₀ ^ (k % (orderOf (π g₀) : ℤ)).toNat)⁻¹ * s ∈ I₀ := by
       rw [← hπ, map_mul, map_inv, map_pow, hk'', inv_mul_cancel]
     exact Subgroup.mem_sup_right ⟨hmemI₀, Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.pow_mem _ hg₀S _)) hs⟩
+
+end S_Subgroup_exists_wild_tame_unramified_chain_of_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subgroup_exists_wild_tame_unramified_chain_of_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u
+open Module
+theorem Subgroup.exists_wild_tame_unramified_chain_of_le
+    {G : Type*} [Group G] {q : ℕ} [Fact q.Prime]
+    (U W : Subgroup G) [U.Normal] [U.FiniteIndex] [W.Normal] (hUW : U ≤ W)
+    (hWq : ∀ w ∈ W, ∃ a : ℕ, w ^ (q ^ a) ∈ U)
+    (t φ : G) (hφt : (t ^ q)⁻¹ * (φ * t * φ⁻¹) ∈ W)
+    (hgen : ∀ g : G, ∃ n : ℕ, (φ ^ n)⁻¹ * g ∈ Subgroup.closure {t} ⊔ W)
+    (S H : Subgroup G) (hUH : U ≤ H) (hHS : H ≤ S) (hHn : (H.subgroupOf S).Normal) :
+    ∃ P I : Subgroup G, H ≤ P ∧ P ≤ I ∧ I ≤ S ∧ (P.subgroupOf S).Normal ∧ (I.subgroupOf S).Normal ∧
+      (∃ n : ℕ, (H.subgroupOf P).index = q ^ n) ∧ ¬ q ∣ (P.subgroupOf I).index ∧
+      (∃ g ∈ S, ∀ s ∈ S, ∃ n : ℕ, (g ^ n)⁻¹ * s ∈ I) := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_exists_wild_tame_unramified_chain_of_le.solution
+
+end

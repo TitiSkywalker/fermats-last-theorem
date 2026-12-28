@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
+public import P2M.Sol.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

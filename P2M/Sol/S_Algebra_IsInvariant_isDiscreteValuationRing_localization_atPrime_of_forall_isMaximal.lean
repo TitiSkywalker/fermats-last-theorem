@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -338,3 +340,28 @@ theorem solution
   have hVR : ValuationRing Sq := inferInstance
   have hdvr : IsDiscreteValuationRing Sq := ((IsDiscreteValuationRing.TFAE Sq hnf).out 0 1).mpr hVR
   exact ⟨‹IsDomain Sq›, hdvr⟩
+
+end S_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.IsInvariant.isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
+    {S A : Type*} [CommRing S] [CommRing A] [Algebra S A] [FaithfulSMul S A]
+    [IsNoetherianRing S] [IsNoetherianRing A]
+    (G : Type*) [Group G] [Finite G] [MulSemiringAction G A] [SMulCommClass G S A] [Algebra.IsInvariant S A G]
+    (hA : ∀ (P : Ideal A) (_ : P.IsMaximal),
+      ∃ _ : IsDomain (Localization.AtPrime P), IsDiscreteValuationRing (Localization.AtPrime P))
+    (q : Ideal S) [q.IsMaximal] :
+    ∃ _ : IsDomain (Localization.AtPrime q), IsDiscreteValuationRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal.solution
+
+end

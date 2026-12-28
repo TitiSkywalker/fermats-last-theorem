@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -93,3 +95,28 @@ theorem solution
     (M := S ⧸ Ideal.span {algebraMap R S ϖ}) (Set.finite_singleton (Ideal.Quotient.mk (Ideal.span {algebraMap R S ϖ}) (algebraMap R S t)))
   rw [Set.ncard_singleton] at this
   exact_mod_cast this
+
+end S_Algebra_FormallyUnramified_isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallyUnramified_isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.FormallyUnramified.isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one
+    {R S : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing R] [IsNoetherianRing S]
+    [Algebra R S] [IsLocalHom (algebraMap R S)] [Algebra.EssFiniteType R S] [Algebra.FormallyUnramified R S]
+    (ϖ : R) (hR : IsRegularLocalRing (R ⧸ Ideal.span {ϖ})) (hR1 : ringKrullDim (R ⧸ Ideal.span {ϖ}) = 1)
+    (hS1 : ringKrullDim (S ⧸ Ideal.span {algebraMap R S ϖ}) = 1) :
+    IsRegularLocalRing (S ⧸ Ideal.span {algebraMap R S ϖ}) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallyUnramified_isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_NumberField_AdelicHaar
 public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

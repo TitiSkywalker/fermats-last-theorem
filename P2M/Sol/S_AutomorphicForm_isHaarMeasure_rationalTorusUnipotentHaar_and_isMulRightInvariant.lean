@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
 public import Definitions.Def_AutomorphicForm_BorelSubgroup
-public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
 set_option backward.proofsInPublic true
 set_option Elab.async true

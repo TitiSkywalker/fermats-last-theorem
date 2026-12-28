@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,28 @@ theorem solution
   have hx := LinearMap.congr_fun h ((1 : K) ⊗ₜ[R] x)
   simp only [LinearMap.baseChange_tmul] at hx
   exact tmul_one_injective K H' hx
+
+end S_HopfAlgebra_eq_of_baseChange_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_eq_of_baseChange_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem HopfAlgebra.eq_of_baseChange_eq
+    {R : Type u} [CommRing R] [IsDomain R]
+    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    {H : Type v} [CommRing H] [HopfAlgebra R H]
+    {H' : Type v} [CommRing H'] [HopfAlgebra R H'] [Module.Flat R H']
+    (φ ψ : H →ₐc[R] H')
+    (h : (φ : H →ₐ[R] H').toLinearMap.baseChange K = (ψ : H →ₐ[R] H').toLinearMap.baseChange K) :
+    φ = ψ := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_eq_of_baseChange_eq.solution
+
+end

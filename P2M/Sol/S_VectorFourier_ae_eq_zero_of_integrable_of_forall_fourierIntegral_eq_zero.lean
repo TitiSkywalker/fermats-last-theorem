@@ -1,10 +1,13 @@
 module
+
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.Algebra.Module.ZLattice.Basic
-public import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
-public import Theorems.Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+public import P2M.Sol.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+public import P2M.Sol.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -90,3 +93,31 @@ theorem solution
     show (g x : ℂ) • f x = f x * (g x : ℂ)
     rw [smul_eq_mul, mul_comm]
   exact hae
+
+end S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped FourierTransform
+
+theorem VectorFourier.ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (μ : Measure V) [μ.IsAddHaarMeasure]
+    (B : LinearMap.BilinForm ℝ V) (_hB : B.Nondegenerate)
+    (f : V → ℂ) (_hf : Integrable f μ)
+    (_h : ∀ w : V, VectorFourier.fourierIntegral 𝐞 μ B f w = 0) :
+    f =ᵐ[μ] 0 := by p2m_exact_reverting @_root_.P2MW.S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero.solution
+
+end

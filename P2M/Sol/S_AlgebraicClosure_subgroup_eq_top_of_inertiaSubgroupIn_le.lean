@@ -2,8 +2,8 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.NumberTheory.NumberField.Basic
-public import Theorems.Thm_NumberField_subgroup_eq_top_of_forall_inertia_le
-public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import P2M.Sol.S_NumberField_subgroup_eq_top_of_forall_inertia_le
+public import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 set_option backward.proofsInPublic true
 set_option Elab.async true

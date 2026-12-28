@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +42,25 @@ theorem solution
   refine IsRegularLocalRing.of_spanFinrank_maximalIdeal_le B ?_
   rw [hdim]
   exact_mod_cast hspan
+
+end S_IsRegularLocalRing_of_maximalIdeal_eq_span_of_mem_sq_of_ringKrullDim_eq_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_of_maximalIdeal_eq_span_of_mem_sq_of_ringKrullDim_eq_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsRegularLocalRing.of_maximalIdeal_eq_span_of_mem_sq_of_ringKrullDim_eq_two
+    {B : Type*} [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
+    (π u v : B) (hgen : IsLocalRing.maximalIdeal B = Ideal.span {π, u, v})
+    (hπ : π ∈ IsLocalRing.maximalIdeal B ^ 2) (hdim : ringKrullDim B = 2) :
+    IsRegularLocalRing B := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_of_maximalIdeal_eq_span_of_mem_sq_of_ringKrullDim_eq_two.solution
+
+end

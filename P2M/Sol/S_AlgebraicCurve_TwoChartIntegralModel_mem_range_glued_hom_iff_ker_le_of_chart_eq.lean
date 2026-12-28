@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-public import Theorems.Thm_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral
+public import P2M.Sol.S_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

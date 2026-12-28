@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,30 @@ theorem solution
     exact (hsec m).symm
   rw [hm']
   exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
+
+end S_Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem Submodule.mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton
+    {A : Type*} [CommRing A] {M N : Type*} [AddCommGroup M] [Module A M] [Module.Projective A M]
+    [AddCommGroup N] [Module A N]
+    (ϖ : A) (hϖ : (Ideal.span {ϖ} : Ideal A).IsPrime)
+    (𝔭 : Ideal A) [𝔭.IsPrime] (h𝔭 : ϖ ∈ 𝔭)
+    (f : M →ₗ[A] N) [IsLocalizedModule 𝔭.primeCompl f]
+    (m : M) (hm : f m ∈ ϖ • (⊤ : Submodule A N)) :
+    m ∈ ϖ • (⊤ : Submodule A M) := by p2m_exact_reverting @_root_.P2MW.S_Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton.solution
+
+end

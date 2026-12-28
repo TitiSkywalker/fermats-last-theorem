@@ -1,7 +1,7 @@
 module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Instances.Complex
-public import Theorems.Thm_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
+public import P2M.Sol.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

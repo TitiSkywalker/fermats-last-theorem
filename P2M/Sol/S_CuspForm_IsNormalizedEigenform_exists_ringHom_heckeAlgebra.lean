@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CuspForm_HeckeAlgebra
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
 set_option backward.proofsInPublic true
 set_option Elab.async true

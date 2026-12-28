@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_AdelicIndex
-public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import P2M.Sol.S_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
 public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
 set_option backward.proofsInPublic true
 set_option Elab.async true

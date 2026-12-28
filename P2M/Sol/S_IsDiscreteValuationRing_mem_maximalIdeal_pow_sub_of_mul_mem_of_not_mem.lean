@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +42,25 @@ theorem solution
       exact (Units.isUnit (u * u')).dvd_mul_left.mp h
     exact (pow_dvd_pow_iff hϖ.ne_zero hϖ.not_isUnit).mp h'
   exact dvd_mul_of_dvd_right (pow_dvd_pow ϖ (by omega)) _
+
+end S_IsDiscreteValuationRing_mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem IsDiscreteValuationRing.mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    (a v : 𝒪) (k M : ℕ)
+    (hk : a ∉ IsLocalRing.maximalIdeal 𝒪 ^ (k + 1))
+    (h : a * v ∈ IsLocalRing.maximalIdeal 𝒪 ^ M) :
+    v ∈ IsLocalRing.maximalIdeal 𝒪 ^ (M - k) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem.solution
+
+end

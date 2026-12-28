@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -43,3 +45,25 @@ theorem solution
     exact Ideal.mem_map_of_mem _ (hcn n)
   rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal _).ne_top] at hmem
   exact (Submodule.mem_bot _).mp hmem
+
+end S_mem_nonZeroDivisors_of_forall_isMaximal_algebraMap_adicCompletion_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_mem_nonZeroDivisors_of_forall_isMaximal_algebraMap_adicCompletion_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem mem_nonZeroDivisors_of_forall_isMaximal_algebraMap_adicCompletion_mem
+    (B : Type) [CommRing B] [IsNoetherianRing B] (b : B)
+    (h : ∀ (𝔪 : Ideal B), 𝔪.IsMaximal →
+      algebraMap B (AdicCompletion 𝔪 B) b ∈ nonZeroDivisors (AdicCompletion 𝔪 B)) :
+    b ∈ nonZeroDivisors B := by p2m_exact_reverting @_root_.P2MW.S_mem_nonZeroDivisors_of_forall_isMaximal_algebraMap_adicCompletion_mem.solution
+
+end

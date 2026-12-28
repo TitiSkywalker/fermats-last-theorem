@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_FLTPrelim_GaloisRep
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

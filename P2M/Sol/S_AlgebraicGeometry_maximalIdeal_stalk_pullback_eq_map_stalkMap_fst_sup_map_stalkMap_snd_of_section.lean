@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -410,3 +412,39 @@ theorem solution
         ((Limits.pullback.snd fX fY).stalkMap
           (Limits.pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))).hom :=
   ProdCotangentGeneral.main fX fY x hx y hy
+
+end S_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
+    {k : Type u} [Field k] {X Y : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of k)) (fY : Y ⟶ Spec (CommRingCat.of k))
+    (x : Spec (CommRingCat.of k) ⟶ X) (hx : x ≫ fX = 𝟙 _)
+    (y : Spec (CommRingCat.of k) ⟶ Y) (hy : y ≫ fY = 𝟙 _) :
+    IsLocalRing.maximalIdeal ((pullback fX fY).presheaf.stalk
+        (pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))) =
+      (IsLocalRing.maximalIdeal (X.presheaf.stalk
+          (pullback.fst fX fY (pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))))).map
+        ((pullback.fst fX fY).stalkMap
+          (pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))).hom ⊔
+      (IsLocalRing.maximalIdeal (Y.presheaf.stalk
+          (pullback.snd fX fY (pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))))).map
+        ((pullback.snd fX fY).stalkMap
+          (pullback.lift x y (hx.trans hy.symm) (IsLocalRing.closedPoint k))).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section.solution
+
+end

@@ -7,7 +7,7 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Theorems.Thm_ModularCurve_coeffMap_qExpand
 public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
 public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
 set_option backward.proofsInPublic true

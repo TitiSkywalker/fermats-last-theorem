@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -211,3 +213,33 @@ theorem solution
     (hflat : Flat πM) (hlft : LocallyOfFiniteType πM) :
     Flat πX ∧ LocallyOfFiniteType πX :=
   P2M.InvFlatFT.main πM πX π hπX ρ hπ haff hsec hinv hflat hlft
+
+end S_AlgebraicGeometry_Scheme_flat_and_locallyOfFiniteType_of_isAffineHom_of_invariants
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_flat_and_locallyOfFiniteType_of_isAffineHom_of_invariants.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.flat_and_locallyOfFiniteType_of_isAffineHom_of_invariants
+    {B₀ : Type} [CommRing B₀] [IsDedekindDomain B₀]
+    {M X : Scheme.{0}} (πM : M ⟶ Spec (CommRingCat.of B₀)) (πX : X ⟶ Spec (CommRingCat.of B₀))
+    (π : M ⟶ X) (hπX : π ≫ πX = πM)
+    {H : Type} [Group H] [Finite H] (ρ : H →* Aut M) (hover : ∀ h : H, (ρ h).hom ≫ πM = πM)
+    (hπ : ∀ h : H, (ρ h).hom ≫ π = π) (haff : IsAffineHom π)
+    (hsec : ∀ V : X.Opens, Function.Injective (π.app V))
+    (hinv : ∀ V : X.Opens, Set.range (π.app V) =
+      {s | ∀ h : H, (ρ h).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ h]) s = s})
+    (hflat : Flat πM) (hlft : LocallyOfFiniteType πM) :
+    Flat πX ∧ LocallyOfFiniteType πX := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_flat_and_locallyOfFiniteType_of_isAffineHom_of_invariants.solution
+
+end

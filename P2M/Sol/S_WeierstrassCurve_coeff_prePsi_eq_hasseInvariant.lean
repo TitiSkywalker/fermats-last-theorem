@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_HasseInvariant
-public import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
-public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-public import Theorems.Thm_WeierstrassCurve_prePsi_ne_zero_of_isElliptic
+public import P2M.Sol.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
+public import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import P2M.Sol.S_WeierstrassCurve_prePsi_ne_zero_of_isElliptic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

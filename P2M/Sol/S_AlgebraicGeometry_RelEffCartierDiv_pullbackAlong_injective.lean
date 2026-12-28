@@ -1,7 +1,7 @@
 module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

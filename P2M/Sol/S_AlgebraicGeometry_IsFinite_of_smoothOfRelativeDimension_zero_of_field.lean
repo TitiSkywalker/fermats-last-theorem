@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,27 @@ theorem solution
     [SmoothOfRelativeDimension 0 f] [QuasiCompact f] : IsFinite f := by
   have hEt : Etale f := (Etale.iff_smoothOfRelativeDimension_zero (f := f)).mpr inferInstance
   exact isFinite_of_etale f
+
+end S_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.IsFinite.of_smoothOfRelativeDimension_zero_of_field
+    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+    [SmoothOfRelativeDimension 0 f] [QuasiCompact f] : IsFinite f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field.solution
+
+end

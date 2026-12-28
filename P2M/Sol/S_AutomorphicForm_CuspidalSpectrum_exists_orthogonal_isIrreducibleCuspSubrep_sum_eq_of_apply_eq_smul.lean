@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
 public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_isClosedCuspSubrep_orthogonal
-public import Theorems.Thm_Submodule_finiteDimensional_of_isCompactOperator_of_forall_apply_eq
+public import P2M.Sol.S_Submodule_finiteDimensional_of_isCompactOperator_of_forall_apply_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

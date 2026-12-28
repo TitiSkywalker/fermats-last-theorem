@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_MvPolynomial_LogMahlerMeasure
-public import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
+public import P2M.Sol.S_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
 public import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true

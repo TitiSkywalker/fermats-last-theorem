@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +40,22 @@ theorem solution
       ((IsArtinianRing.equivPi A).restrictScalars K).symm
   ·
     exact Algebra.FinitePresentation.of_finiteType.mp inferInstance
+
+end S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem HopfAlgebra.algebra_etale_of_module_finite_of_charZero
+    (K : Type*) [Field K] [CharZero K]
+    (A : Type*) [CommRing A] [HopfAlgebra K A] [Module.Finite K A] :
+    Algebra.Etale K A := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero.solution
+
+end

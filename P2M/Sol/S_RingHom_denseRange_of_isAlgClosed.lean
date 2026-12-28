@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -25,3 +27,20 @@ theorem solution {F : Type*} [Field F] [IsAlgClosed F] [CharZero F] (σ : F →+
   refine ⟨p + q * ζ', ?_⟩
   simp only [f, Prod.map_apply, Complex.equivRealProdCLM_symm_apply, Complex.ofReal_ratCast, map_add, map_mul,
     map_ratCast, hζ']
+
+end S_RingHom_denseRange_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_denseRange_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem RingHom.denseRange_of_isAlgClosed {F : Type*} [Field F] [IsAlgClosed F] [CharZero F] (σ : F →+* ℂ) :
+    DenseRange σ := by p2m_exact_reverting @_root_.P2MW.S_RingHom_denseRange_of_isAlgClosed.solution
+
+end

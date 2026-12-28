@@ -1,6 +1,11 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import P2M.Util
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -103,5 +108,21 @@ end ModularCurve
 
 theorem solution (h : ℝ) (hh : 0 < h) (F : UpperHalfPlane → ℂ) (c : ℕ → ℂ) (hc : ∀ τ : UpperHalfPlane, HasSum (fun m : ℕ => c m * Function.Periodic.qParam h (τ : ℂ) ^ m) (F τ)) : Filter.Tendsto F UpperHalfPlane.atImInfty (nhds (c 0)) :=
   ModularCurve.Realized.tendsto_atImInfty hh hc
+
+end
+
+end S_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularCurve.tendsto_atImInfty_of_hasSum_qParam (h : ℝ) (hh : 0 < h) (F : UpperHalfPlane → ℂ) (c : ℕ → ℂ) (hc : ∀ τ : UpperHalfPlane, HasSum (fun m : ℕ => c m * Function.Periodic.qParam h (τ : ℂ) ^ m) (F τ)) : Filter.Tendsto F UpperHalfPlane.atImInfty (nhds (c 0)) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_tendsto_atImInfty_of_hasSum_qParam.solution
 
 end

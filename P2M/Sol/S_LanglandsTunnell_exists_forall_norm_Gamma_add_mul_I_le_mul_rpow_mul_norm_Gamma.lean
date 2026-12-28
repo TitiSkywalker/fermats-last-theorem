@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-public import Theorems.Thm_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
+public import P2M.Sol.S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

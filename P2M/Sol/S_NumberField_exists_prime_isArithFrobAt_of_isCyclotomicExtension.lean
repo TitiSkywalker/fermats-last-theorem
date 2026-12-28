@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_NumberField_exists_prime_absNorm_eq_and_apply_eq_pow_of_isCyclotomicExtension
+public import P2M.Sol.S_NumberField_exists_prime_absNorm_eq_and_apply_eq_pow_of_isCyclotomicExtension
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

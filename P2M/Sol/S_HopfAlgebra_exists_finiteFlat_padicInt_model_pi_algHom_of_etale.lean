@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_exists_weilRestriction_of_etale
-public import Theorems.Thm_Bialgebra_bijective_convMul_comp_includeRight_baseChange
-public import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
+public import P2M.Sol.S_HopfAlgebra_exists_weilRestriction_of_etale
+public import P2M.Sol.S_Bialgebra_bijective_convMul_comp_includeRight_baseChange
+public import P2M.Sol.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -243,3 +246,41 @@ theorem solution
     have h3 : WithConv.toConv φ = eW (PadicAlgCl p) f := WithConv.toConv_ofConv _
     rw [h3]
     exact he_act σ (ps (bc (eW (PadicAlgCl p) f)) τ) _ (fun x => rfl)
+
+end S_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem HopfAlgebra.exists_finiteFlat_padicInt_model_pi_algHom_of_etale
+    (p : ℕ) [Fact p.Prime]
+    (G : Type) [CommRing G] [HopfAlgebra ℤ_[p] G] [Module.Finite ℤ_[p] G] [Module.Flat ℤ_[p] G]
+    [Coalgebra.IsCocomm ℤ_[p] G]
+    {M : Type} [AddCommGroup M] [DistribMulAction (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) M]
+    (e : WithConv (G →ₐ[ℤ_[p]] PadicAlgCl p) ≃ M)
+    (he_add : ∀ f g, e (f * g) = e f + e g)
+    (he_act : ∀ (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (f g : WithConv (G →ₐ[ℤ_[p]] PadicAlgCl p)),
+      (∀ x : G, g x = σ (f x)) → e g = σ • (e f))
+    (B : Type) [CommRing B] [Algebra ℤ_[p] B] [Module.Finite ℤ_[p] B] [Module.Free ℤ_[p] B]
+    [Algebra.Etale ℤ_[p] B] :
+    ∃ (H : Type) (_ : CommRing H) (_ : HopfAlgebra ℤ_[p] H),
+      Module.Finite ℤ_[p] H ∧ Module.Flat ℤ_[p] H ∧ Coalgebra.IsCocomm ℤ_[p] H ∧
+      ∃ e' : WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p) ≃ ((B →ₐ[ℤ_[p]] PadicAlgCl p) → M),
+        (∀ f g, e' (f * g) = e' f + e' g) ∧
+        ∀ (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (f g : WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p)),
+          (∀ x : H, g x = σ (f x)) →
+            ∀ τ : B →ₐ[ℤ_[p]] PadicAlgCl p,
+              e' g (((σ : PadicAlgCl p →ₐ[ℚ_[p]] PadicAlgCl p).restrictScalars ℤ_[p]).comp τ) = σ • (e' f τ) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale.solution
+
+end

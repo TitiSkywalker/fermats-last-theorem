@@ -3,7 +3,7 @@ public import Mathlib.Data.Int.GCD
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Definitions.Def_CerednikDrinfeld_QMModuliProps
 public import Definitions.Def_CerednikDrinfeld_QMIsogeny
-public import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

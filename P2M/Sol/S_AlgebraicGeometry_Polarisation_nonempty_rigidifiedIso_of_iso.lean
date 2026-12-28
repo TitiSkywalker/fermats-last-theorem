@@ -1,7 +1,9 @@
 module
+
 public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -34,3 +36,34 @@ theorem solution
   ext
   simp only [Iso.trans_hom, Functor.mapIso_hom, Functor.map_comp, Category.assoc, hθ]
   simp [μ]
+
+end S_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Polarisation
+open scoped TensorProduct
+
+universe u
+
+theorem AlgebraicGeometry.Polarisation.nonempty_rigidifiedIso_of_iso
+    {T : Type u} [CommRing T] {B : Scheme.{u}} (h : B ⟶ Spec (CommRingCat.of T))
+    (hΓ : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ h.appTop).hom)
+    (e : Spec (CommRingCat.of T) ⟶ B) (he : e ≫ h = 𝟙 _)
+    (M M' : B.Modules)
+    (α : (Scheme.Modules.pullback e).obj M ≅ SheafOfModules.unit (Spec (CommRingCat.of T)).ringCatSheaf)
+    (α' : (Scheme.Modules.pullback e).obj M' ≅ SheafOfModules.unit (Spec (CommRingCat.of T)).ringCatSheaf)
+    (φ₀ : M ≅ M') :
+    Nonempty {φ : M ≅ M' // (Scheme.Modules.pullback e).mapIso φ ≪≫ α' = α} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso.solution
+
+end

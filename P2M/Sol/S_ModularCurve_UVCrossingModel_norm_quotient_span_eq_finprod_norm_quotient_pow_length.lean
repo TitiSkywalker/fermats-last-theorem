@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_UVCrossingModel
-public import Theorems.Thm_Algebra_norm_eq_finprod_norm_quotient_pow_length
+public import P2M.Sol.S_Algebra_norm_eq_finprod_norm_quotient_pow_length
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

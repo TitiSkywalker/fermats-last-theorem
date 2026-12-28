@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_FrobeniusModL
 public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import P2M.Sol.S_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

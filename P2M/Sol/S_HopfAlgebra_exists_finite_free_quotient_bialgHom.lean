@@ -1,10 +1,13 @@
 module
+
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.Flat.Basic
 public import P2M.Util
+public import Mathlib.RingTheory.Bialgebra.Hom
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -248,3 +251,28 @@ theorem solution
     fun h => by haveI := h; exact A3F.isCocomm R A,
     A3F.mkBialgHom_surjective R A,
     fun L _ _ _ => A3F.bijective_comp_mk R A⟩
+
+end S_HopfAlgebra_exists_finite_free_quotient_bialgHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_finite_free_quotient_bialgHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem HopfAlgebra.exists_finite_free_quotient_bialgHom
+    (R : Type u) (A : Type v) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    [CommRing A] [HopfAlgebra R A] [Module.Finite R A] :
+    ∃ (B : Type v) (_ : CommRing B) (_ : HopfAlgebra R B) (π : A →ₐc[R] B),
+      Module.Finite R B ∧ Module.Free R B ∧ Module.Flat R B ∧
+      (Coalgebra.IsCocomm R A → Coalgebra.IsCocomm R B) ∧
+      Function.Surjective ⇑π ∧
+      ∀ (L : Type w) [CommRing L] [Algebra R L] [Module.IsTorsionFree R L],
+        Function.Bijective (fun f : B →ₐ[R] L => f.comp (π : A →ₐ[R] B)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_finite_free_quotient_bialgHom.solution
+
+end

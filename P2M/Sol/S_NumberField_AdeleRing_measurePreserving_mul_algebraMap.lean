@@ -1,6 +1,9 @@
 module
+
 public import Definitions.Def_NumberField_AdelicBox
 public import Theorems.Thm_NumberField_AdelicBox_isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -91,3 +94,24 @@ theorem solution (F : Type) [Field F] [NumberField F]
     MeasureTheory.MeasurePreserving (fun x => algebraMap F (AdeleRing (𝓞 F) F) a * x) μ μ :=
   FltWs24.AdelicModulusOne.measurePreserving_mul F μ a ha
     (NumberField.AdelicBox.isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox F μ a ha)
+
+end S_NumberField_AdeleRing_measurePreserving_mul_algebraMap
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_measurePreserving_mul_algebraMap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open NumberField
+theorem NumberField.AdeleRing.measurePreserving_mul_algebraMap (F : Type) [Field F] [NumberField F]
+    [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]
+    (μ : MeasureTheory.Measure (AdeleRing (𝓞 F) F)) [μ.IsAddHaarMeasure] [μ.Regular]
+    (a : F) (ha : a ≠ 0) :
+    MeasureTheory.MeasurePreserving (fun x => algebraMap F (AdeleRing (𝓞 F) F) a * x) μ μ := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_measurePreserving_mul_algebraMap.solution
+
+end

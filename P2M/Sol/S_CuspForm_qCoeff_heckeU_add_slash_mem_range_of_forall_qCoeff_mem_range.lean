@@ -4,7 +4,7 @@ public import Definitions.Def_CuspForm_TwoCuspLattice
 public import Theorems.Thm_CuspForm_stableT
 public import Theorems.Thm_CuspForm_stableD
 public import Theorems.Thm_CuspForm_qCoeff_heckeTLinH_eq_qCoeff_mul_add_pow_mul_qCoeff_diamondLinH
-public import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
+public import P2M.Sol.S_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

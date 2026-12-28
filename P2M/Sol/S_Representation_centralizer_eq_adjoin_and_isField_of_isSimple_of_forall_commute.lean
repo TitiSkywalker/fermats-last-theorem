@@ -1,6 +1,6 @@
 module
 public import Mathlib.RepresentationTheory.Basic
-public import Theorems.Thm_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
+public import P2M.Sol.S_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

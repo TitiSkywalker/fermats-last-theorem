@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -106,3 +108,29 @@ theorem solution
   obtain ⟨z, hzM, hzc⟩ := nonempty_inter_closedPoints ⟨y, hi⟩ (hM i)
   have hzD : z ∈ closure C \ C := by rw [← hMe]; exact Set.mem_iUnion_of_mem i hzM
   exact hzD.2 (key z hzD.1 hzc)
+
+end S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open Topology
+
+theorem IsConstructible.isClosed_of_forall_specializes_mem_of_jacobsonSpace
+    {X : Type u} [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [QuasiSober X] [JacobsonSpace X]
+    {C : Set X} (hC : IsConstructible C)
+    (h : ∀ x ∈ C, ∀ y : X, x ⤳ y → IsClosed ({y} : Set X) → y ∈ C) :
+    IsClosed C := by p2m_exact_reverting @_root_.P2MW.S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace.solution
+
+end

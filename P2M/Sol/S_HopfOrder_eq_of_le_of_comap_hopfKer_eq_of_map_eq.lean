@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
 public import Definitions.Def_HopfAlgebra_HopfOrderData
-public import Theorems.Thm_HopfOrder_isHopfOrder_map
+public import P2M.Sol.S_HopfOrder_isHopfOrder_map
 public import Theorems.Thm_HopfOrder_map_hopfKer_eq_inf_hopfKer
 public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 public import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective

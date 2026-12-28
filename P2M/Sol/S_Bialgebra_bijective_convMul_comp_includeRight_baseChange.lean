@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -72,3 +74,39 @@ theorem solution
     simp [Algebra.algebraMap_eq_smul_one]
   · intro T' _ _ _ _ u f
     rfl
+
+end S_Bialgebra_bijective_convMul_comp_includeRight_baseChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_Bialgebra_bijective_convMul_comp_includeRight_baseChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Bialgebra.bijective_convMul_comp_includeRight_baseChange
+    (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B]
+    (H : Type*) [Ring H] [Bialgebra A H]
+    (T : Type*) [CommRing T] [Algebra A T] [Algebra B T] [IsScalarTower A B T] :
+    Function.Bijective (fun f : WithConv (B ⊗[A] H →ₐ[B] T) =>
+        WithConv.toConv ((f.ofConv.restrictScalars A).comp Algebra.TensorProduct.includeRight)) ∧
+      (∀ f g : WithConv (B ⊗[A] H →ₐ[B] T),
+        WithConv.toConv (((f * g).ofConv.restrictScalars A).comp Algebra.TensorProduct.includeRight)
+          = WithConv.toConv ((f.ofConv.restrictScalars A).comp Algebra.TensorProduct.includeRight) *
+            WithConv.toConv ((g.ofConv.restrictScalars A).comp Algebra.TensorProduct.includeRight)) ∧
+      WithConv.toConv (((1 : WithConv (B ⊗[A] H →ₐ[B] T)).ofConv.restrictScalars A).comp
+          Algebra.TensorProduct.includeRight) = (1 : WithConv (H →ₐ[A] T)) ∧
+      ∀ (T' : Type*) [CommRing T'] [Algebra A T'] [Algebra B T'] [IsScalarTower A B T']
+        (u : T →ₐ[B] T') (f : WithConv (B ⊗[A] H →ₐ[B] T)),
+        WithConv.toConv (((u.comp f.ofConv).restrictScalars A).comp Algebra.TensorProduct.includeRight)
+          = WithConv.toConv ((u.restrictScalars A).comp
+              ((f.ofConv.restrictScalars A).comp Algebra.TensorProduct.includeRight)) := by p2m_exact_reverting @_root_.P2MW.S_Bialgebra_bijective_convMul_comp_includeRight_baseChange.solution
+
+end

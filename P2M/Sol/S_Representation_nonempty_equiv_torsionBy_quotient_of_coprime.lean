@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -341,3 +343,29 @@ theorem solution
     (h2 : ∀ g, (p : ℤ) • (⊤ : Submodule ℤ A) ≤ ((p : ℤ) • (⊤ : Submodule ℤ A)).comap (ρ g)) :
     Nonempty ((ρ.subrepresentation _ h1).Equiv (ρ.quotient _ h2)) :=
   TorsRed.main hG _ A ρ h1 h2 rfl
+
+end S_Representation_nonempty_equiv_torsionBy_quotient_of_coprime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_nonempty_equiv_torsionBy_quotient_of_coprime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical TensorProduct Pointwise
+
+theorem Representation.nonempty_equiv_torsionBy_quotient_of_coprime
+    {G : Type} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] (hG : (Nat.card G).Coprime p)
+    {A : Type} [AddCommGroup A] [Finite A] (ρ : Representation ℤ G A)
+    (h1 : ∀ g, Submodule.torsionBy ℤ A (p : ℤ) ≤ (Submodule.torsionBy ℤ A (p : ℤ)).comap (ρ g))
+    (h2 : ∀ g, (p : ℤ) • (⊤ : Submodule ℤ A) ≤ ((p : ℤ) • (⊤ : Submodule ℤ A)).comap (ρ g)) :
+    Nonempty ((ρ.subrepresentation _ h1).Equiv (ρ.quotient _ h2)) := by p2m_exact_reverting @_root_.P2MW.S_Representation_nonempty_equiv_torsionBy_quotient_of_coprime.solution
+
+end

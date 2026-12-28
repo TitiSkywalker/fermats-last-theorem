@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,19 @@ end
 
 theorem solution (z : UpperHalfPlane) : Complex.exp (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) = ModularForm.eta z :=
   DedekindEtaLog.exp_logEta z
+
+end S_ModularForm_exp_logEta
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_exp_logEta.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularForm.exp_logEta (z : UpperHalfPlane) : Complex.exp (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) = ModularForm.eta z := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exp_logEta.solution
+
+end

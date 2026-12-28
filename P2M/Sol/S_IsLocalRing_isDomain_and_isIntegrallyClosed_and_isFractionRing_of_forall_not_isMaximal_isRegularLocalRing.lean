@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
-public import Theorems.Thm_IsIntegral_exists_notMem_and_algebraMap_eq_mul_of_isIntegrallyClosed_localization_atPrime
-public import Theorems.Thm_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors
-public import Theorems.Thm_Subalgebra_eq_bot_of_moduleFinite_of_forall_ne_maximalIdeal_of_isRegular_pair
-public import Theorems.Thm_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
+public import P2M.Sol.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+public import P2M.Sol.S_IsIntegral_exists_notMem_and_algebraMap_eq_mul_of_isIntegrallyClosed_localization_atPrime
+public import P2M.Sol.S_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors
+public import P2M.Sol.S_Subalgebra_eq_bot_of_moduleFinite_of_forall_ne_maximalIdeal_of_isRegular_pair
+public import P2M.Sol.S_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -136,3 +139,34 @@ theorem solution
   letI : Field F := hF.toField
   haveI : IsDomain B := Function.Injective.isDomain (algebraMap B F) hinj
   exact ⟨inferInstance, (isIntegrallyClosed_iff_isIntegrallyClosedIn F).2 hicl, hF, hQ⟩
+
+end S_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsLocalRing.isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+    {R₀ : Type*} [CommRing R₀] [IsDomain R₀] [IsNoetherianRing R₀] [IsIntegrallyClosed R₀]
+    (K₀ : Type*) [Field K₀] [Algebra R₀ K₀] [IsFractionRing R₀ K₀]
+    {B : Type*} [CommRing B] [IsNoetherianRing B] [IsLocalRing B] [Algebra R₀ B] [Module.Finite R₀ B]
+    (hdim : ringKrullDim B ≤ (2 : WithBot ℕ∞))
+    (F : Type*) [CommRing F] [Algebra B F] [Algebra R₀ F] [Algebra K₀ F]
+    [IsScalarTower R₀ B F] [IsScalarTower R₀ K₀ F]
+    [IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors R₀)) F]
+    (hinj : Function.Injective (algebraMap B F))
+    [IsReduced F] [Algebra.IsSeparable K₀ F]
+    (hR1 : ∀ (𝔭 : Ideal B) [𝔭.IsPrime], ¬ 𝔭.IsMaximal →
+      IsRegularLocalRing (Localization.AtPrime 𝔭))
+    (a b : B) (hab : RingTheory.Sequence.IsRegular B [a, b]) :
+    IsDomain B ∧ IsIntegrallyClosed B ∧ IsField F ∧ IsFractionRing B F := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing.solution
+
+end

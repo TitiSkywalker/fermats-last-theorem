@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -151,3 +153,28 @@ theorem solution
     {ρ : ℕ} (η : Module.Basis (Fin ρ) R (LinearMap.ker (Fintype.linearCombination R σ))) :
     m.choose 2 ≤ ρ :=
   KoszulMin.main σ hσ η
+
+end S_IsLocalRing_choose_two_le_of_basis_ker_linearCombination
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_choose_two_le_of_basis_ker_linearCombination.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped BigOperators
+
+theorem IsLocalRing.choose_two_le_of_basis_ker_linearCombination
+    {R : Type} [CommRing R] [IsLocalRing R] {m : ℕ} (σ : Fin m → R)
+    (hσ : ∀ c : Fin m → R, ∑ i, c i * σ i ∈ IsLocalRing.maximalIdeal R ^ 2 →
+      ∀ i, c i ∈ IsLocalRing.maximalIdeal R)
+    {ρ : ℕ} (η : Module.Basis (Fin ρ) R (LinearMap.ker (Fintype.linearCombination R σ))) :
+    m.choose 2 ≤ ρ := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_choose_two_le_of_basis_ker_linearCombination.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -62,3 +64,25 @@ theorem solution
     congr 1; funext t; congr 1; funext s; simp [hf]
   rw [e1, e2, S1aAsm.nested_eq f U hU h0 hF, S1aAsm.nested_eq f U hU h0 hF]
   exact hsymm _ _
+
+end S_deriv_deriv_comm_of_contDiffOn
+end P2MW
+end
+
+-- merged from Theorems/Thm_deriv_deriv_comm_of_contDiffOn.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem deriv_deriv_comm_of_contDiffOn
+    (F : ℝ → ℝ → ℂ) (U : Set (ℝ × ℝ)) (hU : IsOpen U) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ U)
+    (hF : ContDiffOn ℝ 2 (fun p : ℝ × ℝ => F p.1 p.2) U) :
+    deriv (fun s : ℝ => deriv (fun t : ℝ => F s t) 0) 0
+      = deriv (fun t : ℝ => deriv (fun s : ℝ => F s t) 0) 0 := by p2m_exact_reverting @_root_.P2MW.S_deriv_deriv_comm_of_contDiffOn.solution
+
+end

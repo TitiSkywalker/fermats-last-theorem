@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_exteriorPower_iotaMulti_comp_eq_det_smul
+public import P2M.Sol.S_exteriorPower_iotaMulti_comp_eq_det_smul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

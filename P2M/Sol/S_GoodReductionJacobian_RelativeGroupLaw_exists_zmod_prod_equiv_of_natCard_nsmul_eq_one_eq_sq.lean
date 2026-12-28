@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-public import Theorems.Thm_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
+public import P2M.Sol.S_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

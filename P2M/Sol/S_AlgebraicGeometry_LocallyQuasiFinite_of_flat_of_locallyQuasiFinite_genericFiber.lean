@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_Algebra_QuasiFinite_of_flat_of_quasiFinite_genericFiber
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -56,3 +59,30 @@ theorem solution
   show (algebraMap R S).QuasiFinite
   rw [RingHom.quasiFinite_algebraMap]
   exact Algebra.QuasiFinite.of_flat_of_quasiFinite_genericFiber (K := K) h2
+
+end S_AlgebraicGeometry_LocallyQuasiFinite_of_flat_of_locallyQuasiFinite_genericFiber
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_LocallyQuasiFinite_of_flat_of_locallyQuasiFinite_genericFiber.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits
+
+theorem AlgebraicGeometry.LocallyQuasiFinite.of_flat_of_locallyQuasiFinite_genericFiber
+    {R K : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Ring.DimensionLEOne R]
+    [Field K] [Algebra R K] [IsFractionRing R K]
+    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of R)) [Flat f] [LocallyOfFiniteType f]
+    [LocallyQuasiFinite (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))))] :
+    LocallyQuasiFinite f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_of_flat_of_locallyQuasiFinite_genericFiber.solution
+
+end

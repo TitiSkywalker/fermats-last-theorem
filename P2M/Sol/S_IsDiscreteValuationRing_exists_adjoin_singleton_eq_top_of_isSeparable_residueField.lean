@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -226,3 +228,29 @@ theorem solution
     (hinj : Function.Injective (algebraMap A B)) :
     ∃ x : B, Algebra.adjoin A {x} = ⊤ :=
   HerbrandPortM.IsDiscreteValuationRing.exists_adjoin_singleton_eq_top hinj inferInstance
+
+end S_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] ValuationSubring.lowerRamificationGroup_normal IsLocalRing.lowerRamificationGroup_normal
+attribute [-simp] Ideal.inertia_top ValuationSubring.mem_lowerRamificationGroup IsLocalRing.pointwise_smul_maximalIdeal IsLocalRing.pointwise_smul_maximalIdeal_pow IsLocalRing.mem_lowerRamificationGroup
+
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.exists_adjoin_singleton_eq_top_of_isSeparable_residueField
+    {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    {B : Type*} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+    [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
+    (hinj : Function.Injective (algebraMap A B)) :
+    ∃ x : B, Algebra.adjoin A {x} = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField.solution
+
+end

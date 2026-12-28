@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -160,3 +162,26 @@ theorem solution {V : Type*} {T : SimpleGraph V} {Γ : Type*} [Group Γ] [MulAct
       (∀ u : V, ∃ v ∈ D, v ∈ MulAction.orbit Γ u) := by
   obtain ⟨D, h0, hD⟩ := GroupTheory.GraphTransversal.exists_isConnectedTransversal hsmul hpre v₀
   exact ⟨D, h0, hD.walkConnected, hD.eq_of_mem_orbit, hD.exists_mem_orbit⟩
+
+end S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+end P2MW
+end
+
+-- merged from Theorems/Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem SimpleGraph.exists_walkConnected_transversal_of_preconnected {V : Type*} {T : SimpleGraph V} {Γ : Type*} [Group Γ] [MulAction Γ V]
+    (hsmul : ∀ (γ : Γ) {v w : V}, T.Adj v w → T.Adj (γ • v) (γ • w))
+    (hpre : T.Preconnected) (v₀ : V) :
+    ∃ D : Set V, v₀ ∈ D ∧
+      (∀ v ∈ D, ∀ w ∈ D, ∃ p : T.Walk v w, ∀ x ∈ p.support, x ∈ D) ∧
+      (∀ v ∈ D, ∀ w ∈ D, v ∈ MulAction.orbit Γ w → v = w) ∧
+      (∀ u : V, ∃ v ∈ D, v ∈ MulAction.orbit Γ u) := by p2m_exact_reverting @_root_.P2MW.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected.solution
+
+end

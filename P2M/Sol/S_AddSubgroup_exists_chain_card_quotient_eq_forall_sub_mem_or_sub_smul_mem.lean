@@ -1,7 +1,7 @@
 module
 public import Mathlib
-public import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
-public import Theorems.Thm_Fin_exists_chain_append
+public import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
+public import P2M.Sol.S_Fin_exists_chain_append
 public import Definitions.Def_Compat_Mathlib430
 set_option backward.proofsInPublic true
 set_option Elab.async true

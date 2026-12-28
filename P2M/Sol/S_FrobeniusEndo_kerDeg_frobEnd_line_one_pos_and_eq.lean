@@ -1,7 +1,7 @@
 module
 public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_line_one_pos_and_eq_of_torsion
-public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq
+public import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

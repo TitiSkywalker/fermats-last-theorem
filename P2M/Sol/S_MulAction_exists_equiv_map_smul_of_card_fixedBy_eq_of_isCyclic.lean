@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -203,3 +205,28 @@ theorem solution
       exact h c)
   exact ⟨(Equiv.Set.univ X).symm.trans (e.trans (Equiv.Set.univ Y)),
     fun c x => he c x (Set.mem_univ _) (Set.mem_univ _)⟩
+
+end S_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
+end P2MW
+end
+
+-- merged from Theorems/Thm_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem MulAction.exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
+    {C : Type} [Group C] [IsCyclic C] [Finite C]
+    {X Y : Type} [MulAction C X] [MulAction C Y] [Finite X] [Finite Y]
+    (h : ∀ c : C, Nat.card (MulAction.fixedBy X c) = Nat.card (MulAction.fixedBy Y c)) :
+    ∃ e : X ≃ Y, ∀ (c : C) (x : X), e (c • x) = c • e x := by p2m_exact_reverting @_root_.P2MW.S_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic.solution
+
+end

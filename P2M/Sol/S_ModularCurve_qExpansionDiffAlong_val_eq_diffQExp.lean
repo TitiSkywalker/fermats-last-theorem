@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_HeckeDifferential
-public import Theorems.Thm_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_coeff
 public import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
 set_option backward.proofsInPublic true
 set_option Elab.async true

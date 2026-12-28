@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,3 +100,30 @@ theorem solution
   rw [contDiff_infty]
   intro n
   exact S30ParamSmooth.contDiff_integral_smul_comp μ c hc w hw hwc n Ψ hΨ hΨc
+
+end S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+    {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [SecondCountableTopology X]
+    (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
+    {M P E : Type} [NormedAddCommGroup M] [NormedSpace ℝ M] [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (c : X → M) (hc : Continuous c) (w : X → ℝ) (hw : Continuous w) (hwc : HasCompactSupport w)
+    (Ψ : M × P → E) (hΨ : ContDiff ℝ (⊤ : ℕ∞) Ψ) (hΨc : HasCompactSupport Ψ) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun p : P => ∫ x, w x • Ψ (c x, p) ∂μ) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport.solution
+
+end

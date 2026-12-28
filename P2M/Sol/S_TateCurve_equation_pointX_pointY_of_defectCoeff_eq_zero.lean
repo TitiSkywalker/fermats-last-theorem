@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_TateCurve_Defect
 public import Theorems.Thm_TateCurve_equation_of_defectCoeff_eq_zero
-public import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
+public import P2M.Sol.S_TateCurve_exists_zpow_mul_mem_annulus
 public import Theorems.Thm_TateCurve_pointX_zpow_mul
 public import Theorems.Thm_TateCurve_pointY_zpow_mul
 set_option backward.proofsInPublic true

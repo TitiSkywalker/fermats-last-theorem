@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -114,3 +116,30 @@ theorem solution
       le_bot_iff.mp fun x hx => (hval x hx).elim
     have h0 := (basicOpen_eq_bot_iff _).mp hbot
     exact ⟨c, (sub_eq_zero.mp h0).symm⟩
+
+end S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 800000
+
+theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral
+    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] [IsIntegral X] :
+    Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral.solution
+
+end

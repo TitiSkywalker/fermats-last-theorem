@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
 public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

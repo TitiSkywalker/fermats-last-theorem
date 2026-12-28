@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
@@ -9,11 +10,16 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-public import Theorems.Thm_MvPowerSeries_annihilator_ker_eq_span_det
-public import Theorems.Thm_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import P2M.Sol.S_MvPowerSeries_annihilator_ker_eq_span_det
+public import P2M.Sol.S_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -549,3 +555,28 @@ theorem solution
     Module.length 𝒪 (RingHom.ker πT).Cotangent =
       Module.length 𝒪 (𝒪 ⧸ (RingHom.ker πT).annihilator.map πT) :=
   main πT hCI
+
+end S_AlgHom_length_cotangent_eq_of_exists_presentation
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_length_cotangent_eq_of_exists_presentation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w x
+theorem AlgHom.length_cotangent_eq_of_exists_presentation
+    {𝒪 : Type u} {T : Type w}
+    [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    [CommRing T] [IsLocalRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [Module.Free 𝒪 T]
+    (πT : T →ₐ[𝒪] 𝒪)
+    (hCI : ∃ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) 𝒪),
+        Nonempty ((MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)) ≃ₐ[𝒪] T)) :
+    Module.length 𝒪 (RingHom.ker πT).Cotangent =
+      Module.length 𝒪 (𝒪 ⧸ (RingHom.ker πT).annihilator.map πT) := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_length_cotangent_eq_of_exists_presentation.solution
+
+end

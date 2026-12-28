@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_LocallyConstantClasses
-public import Theorems.Thm_groupCohomology_finrank_H1_add_finrank_range_norm
+public import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -107,3 +109,26 @@ theorem solution
     refine ⟨⟨L, hLint⟩, fun n => ?_⟩
     rw [SModEq.sub_mem, mem_span_pow_iff_v_le ϖ hϖ0, AddSubgroupClass.coe_sub, Valuation.map_sub_swap]
     exact hLn n
+
+end S_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
+end P2MW
+end
+
+-- merged from Theorems/Thm_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open Valued Filter Topology in
+
+theorem Valued.isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
+    {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [hK : Valued K Γ₀]
+    [CompleteSpace K] (ϖ : 𝒪[K]) (hϖ0 : (ϖ : K) ≠ 0)
+    (harch : ∀ γ : Γ₀, γ ≠ 0 → ∃ n : ℕ, Valued.v (ϖ : K) ^ n < γ) :
+    IsAdicComplete (Ideal.span {ϖ}) 𝒪[K] := by p2m_exact_reverting @_root_.P2MW.S_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt.solution
+
+end

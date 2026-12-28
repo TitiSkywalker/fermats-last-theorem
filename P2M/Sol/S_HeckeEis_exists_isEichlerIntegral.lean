@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_HeckeEis_BinaryFormRep
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Definitions.Def_HeckeEis_EichlerIntegral
-public import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
+public import P2M.Sol.S_Complex_exists_hasDerivAt_of_starConvex
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

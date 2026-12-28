@@ -2,7 +2,7 @@ module
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_ModularCurve_HeckeModule
 public import Definitions.Def_HopfAlgebra_CartierDualInstances
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

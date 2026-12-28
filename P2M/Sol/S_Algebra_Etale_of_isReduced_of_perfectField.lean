@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -26,3 +28,23 @@ theorem solution
     exact Algebra.FormallyEtale.of_equiv ((IsArtinianRing.equivPi B).restrictScalars K).symm
   haveI : Algebra.FiniteType K B := inferInstance
   exact ⟨hfe, Algebra.FinitePresentation.of_finiteType.mp inferInstance⟩
+
+end S_Algebra_Etale_of_isReduced_of_perfectField
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_of_isReduced_of_perfectField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.Etale.of_isReduced_of_perfectField
+    (K B : Type*) [Field K] [PerfectField K] [CommRing B] [Algebra K B]
+    [Module.Finite K B] [IsReduced B] : Algebra.Etale K B := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_of_isReduced_of_perfectField.solution
+
+end

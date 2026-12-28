@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -136,3 +138,23 @@ theorem solution
   obtain ⟨T, rfl⟩ := hJ
   rw [FlatColon.colon_span, Ideal.map_span, FlatColon.colon_span, FlatColon.map_colon_finset]
 
+end S_Ideal_map_colon_eq_colon_map_of_flat
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_map_colon_eq_colon_map_of_flat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem Ideal.map_colon_eq_colon_map_of_flat
+    {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
+    (I J : Ideal R) (hJ : J.FG) :
+    (Submodule.colon I (J : Set R)).map (algebraMap R S)
+      = Submodule.colon (I.map (algebraMap R S)) (J.map (algebraMap R S) : Set S) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_map_colon_eq_colon_map_of_flat.solution
+
+end

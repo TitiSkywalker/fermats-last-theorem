@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
 public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
 public import Definitions.Def_LanglandsTunnell_P52Interface
 public import Definitions.Def_LanglandsTunnell_RealizationDictionary

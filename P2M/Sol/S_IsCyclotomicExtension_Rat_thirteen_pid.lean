@@ -1,9 +1,12 @@
 module
+
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Algebra.Polynomial.SpecificDegree
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -729,3 +732,20 @@ open scoped NumberField in
 theorem solution (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {13} ℚ K] :
     IsPrincipalIdealRing (𝓞 K) :=
   M3aS12.thirteen_pid K
+
+end S_IsCyclotomicExtension_Rat_thirteen_pid
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_Rat_thirteen_pid.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped NumberField
+theorem IsCyclotomicExtension.Rat.thirteen_pid (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {13} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_Rat_thirteen_pid.solution
+
+end

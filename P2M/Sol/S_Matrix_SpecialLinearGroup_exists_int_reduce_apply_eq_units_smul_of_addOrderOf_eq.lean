@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -69,3 +72,29 @@ theorem solution
       Matrix.cons_val_zero, Matrix.cons_val_one, hφ] at h1
     simp only [Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply]
     linear_combination h1
+
+end S_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex
+attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem Matrix.SpecialLinearGroup.exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq
+    (m : ℕ) [NeZero m] (w : ZMod m × ZMod m) (hw : addOrderOf w = m) (a : (ZMod m)ˣ) :
+    ∃ γ : SL(2, ℤ),
+      ((γ 0 0 : ℤ) : ZMod m) * w.1 + ((γ 0 1 : ℤ) : ZMod m) * w.2 = (a : ZMod m) * w.1 ∧
+      ((γ 1 0 : ℤ) : ZMod m) * w.1 + ((γ 1 1 : ℤ) : ZMod m) * w.2 = (a : ZMod m) * w.2 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq.solution
+
+end

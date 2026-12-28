@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +41,25 @@ theorem solution
   · show (g' * g).map f = 1
     rw [Matrix.map_mul, hg']
     exact Matrix.nonsing_inv_mul gb hdet
+
+end S_Matrix_exists_isUnit_det_and_mul_map_castRingHom_zmod_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_isUnit_det_and_mul_map_castRingHom_zmod_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_isUnit_det_and_mul_map_castRingHom_zmod_eq_one
+    {m : Type} [Fintype m] [DecidableEq m] (n : ℕ)
+    (g : Matrix m m ℤ) (hg : IsUnit ((g.det : ℤ) : ZMod n)) :
+    ∃ g' : Matrix m m ℤ, IsUnit ((g'.det : ℤ) : ZMod n) ∧
+      (g * g').map (Int.castRingHom (ZMod n)) = 1 ∧ (g' * g).map (Int.castRingHom (ZMod n)) = 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_isUnit_det_and_mul_map_castRingHom_zmod_eq_one.solution
+
+end

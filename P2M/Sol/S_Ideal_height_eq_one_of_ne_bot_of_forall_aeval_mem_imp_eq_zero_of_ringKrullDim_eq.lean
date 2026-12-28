@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-public import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+public import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+public import P2M.Sol.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -113,3 +116,29 @@ theorem solution
     rw [Ideal.height_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot, Set.mem_singleton_iff] at h0
     exact hp h0
   exact enat_eq_one_of_add_eq_of_le hsum hle hne
+
+end S_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Ideal.height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq
+    (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
+    [Algebra.FiniteType k A]
+    (p : Ideal A) [p.IsPrime] (hp : p ≠ ⊥)
+    (d : ℕ) (hd : ((d + 1 : ℕ) : WithBot ℕ∞) = ringKrullDim A)
+    (f : Fin d → A) (hind : ∀ Q : MvPolynomial (Fin d) k, MvPolynomial.aeval f Q ∈ p → Q = 0) :
+    p.height = 1 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq.solution
+
+end

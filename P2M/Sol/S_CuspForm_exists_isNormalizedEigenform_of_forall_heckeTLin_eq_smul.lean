@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperatorForms
-public import Theorems.Thm_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
+public import P2M.Sol.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 public import Theorems.Thm_ModularForm_eq_zero_of_coeffHecke_eigen_of_apply_one_eq_zero
 public import Theorems.Thm_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
 public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
@@ -10,7 +10,7 @@ public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_coeffHecke
 public import Theorems.Thm_CuspForm_heckeTLin_comm
 public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
 public import Theorems.Thm_CuspForm_heckeULin_comm
-public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

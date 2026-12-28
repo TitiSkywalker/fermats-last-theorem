@@ -2,7 +2,7 @@ module
 public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 public import Definitions.Def_CerednikDrinfeld_QMIsogeny
 public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-public import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_eq
+public import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

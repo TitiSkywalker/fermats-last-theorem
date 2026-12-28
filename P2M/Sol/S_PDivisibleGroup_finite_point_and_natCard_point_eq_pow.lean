@@ -3,8 +3,8 @@ public import Mathlib
 public import Definitions.Def_PDivisibleGroup_Basic
 public import Definitions.Def_EllipticCurve_TateModule
 public import Definitions.Def_PDivisibleGroup_Points
-public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+public import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

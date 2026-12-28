@@ -7,7 +7,7 @@ public import Definitions.Def_MvFormalGroup_BigWittLaw
 public import Definitions.Def_MvFormalGroup_BigWittFrobenius
 public import Definitions.Def_MvFormalGroup_ArtinHasse
 public import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+public import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

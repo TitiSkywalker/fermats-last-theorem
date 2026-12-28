@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
-public import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
+public import P2M.Sol.S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

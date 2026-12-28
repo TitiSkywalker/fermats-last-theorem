@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import P2M.Util
+public import Mathlib.NumberTheory.ModularForms.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -275,3 +278,22 @@ theorem solution (N' : ℕ) (hN' : N' = 1 ∨ N' = 2) :
   rcases hN' with rfl | rfl
   · exact RC2rCosets.arm_one
   · exact ⟨fun a b => by rw [RC2rCosets.f_eq_zero a, RC2rCosets.f_eq_zero b]⟩
+
+end S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem CuspForm.subsingleton_gamma0_four_of_eq_one_or_eq_two (N' : ℕ) (hN' : N' = 1 ∨ N' = 2) :
+    Subsingleton (CuspForm (CongruenceSubgroup.Gamma0 N') (4 : ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two.solution
+
+end

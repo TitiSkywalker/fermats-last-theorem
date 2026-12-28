@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +34,23 @@ theorem solution {F : Type*} [Field F] [DecidableEq F]
     rw [Affine.negY] at hy
     linear_combination hy
   rw [← evalEval_ψ₂_sq_of_equation' W h.left, hψ, zero_pow two_ne_zero]
+
+end S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+namespace WeierstrassCurve
+theorem eval_Psi2Sq_of_two_nsmul_eq_zero {F : Type*} [Field F] [DecidableEq F]
+    {W : WeierstrassCurve.Affine F} {x y : F} (h : W.Nonsingular x y)
+    (h2 : 2 • (Affine.Point.some _ _ h : W.Point) = 0) : W.Ψ₂Sq.eval x = 0 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero.solution
+end WeierstrassCurve
+
+end

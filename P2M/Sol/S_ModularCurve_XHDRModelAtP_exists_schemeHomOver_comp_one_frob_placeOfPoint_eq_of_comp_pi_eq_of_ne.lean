@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtP
-public import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_of_not_mem_range_of_isClosedImmersion
+public import P2M.Sol.S_AlgebraicGeometry_mem_smoothLocus_of_not_mem_range_of_isClosedImmersion
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

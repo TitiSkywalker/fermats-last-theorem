@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
+public import P2M.Sol.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 public import Mathlib.FieldTheory.Finite.Basic

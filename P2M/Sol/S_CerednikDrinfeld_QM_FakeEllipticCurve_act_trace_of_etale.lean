@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMModuli
-public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
+public import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CuspForm_Newforms
 public import Definitions.Def_CuspForm_Petersson
-public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
 public import Theorems.Thm_CuspForm_IsNewform_finrank_iInf_eigenspace_dualMap_heckeTLin_eq_one
 set_option backward.proofsInPublic true

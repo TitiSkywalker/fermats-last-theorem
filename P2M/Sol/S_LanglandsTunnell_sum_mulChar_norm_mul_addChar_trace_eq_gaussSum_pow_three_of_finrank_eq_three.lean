@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.NumberTheory.GaussSum
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.Tactic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -781,3 +783,24 @@ theorem solution
     ∑ y : F', χ (Algebra.norm F y) * ψ (Algebra.trace F F' y) = (gaussSum χ ψ) ^ 3 := by
   classical
   exact CubicLift.sum_norm_trace_eq_gaussSum_cube h3 hχ ψ
+
+end S_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LanglandsTunnell.sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
+    (F : Type) [Field F] [Fintype F] (F' : Type) [Field F'] [Algebra F F'] [Fintype F']
+    (h3 : Module.finrank F F' = 3) (χ : MulChar F ℂ) (hχ : χ ≠ 1) (ψ : AddChar F ℂ) :
+    ∑ y : F', χ (Algebra.norm F y) * ψ (Algebra.trace F F' y) = (gaussSum χ ψ) ^ 3 := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three.solution
+
+end

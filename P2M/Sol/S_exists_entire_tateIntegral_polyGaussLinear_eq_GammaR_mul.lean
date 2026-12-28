@@ -1,7 +1,8 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 public import Mathlib.Data.Real.Sign
-public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
 public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Algebra.Polynomial.Derivative
@@ -9,6 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1859,3 +1862,32 @@ theorem solution (n δ : ℕ) (hδ : δ ≤ 1) :
   · exact PolyGaussTate.conj3 n δ hδ
   · intro z
     exact PolyGaussTate.continuousOn_Efun n δ z
+
+end S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul (n δ : ℕ) (hδ : δ ≤ 1) :
+    ∃ E : (Fin (n + 1) → ℂ) → ℝ → ℝ → ℂ → ℂ,
+      (∀ (c : Fin (n + 1) → ℂ) (A B : ℝ), Differentiable ℂ (E c A B)) ∧
+      (∀ (c : Fin (n + 1) → ℂ) (A B : ℝ), 0 < A → ∀ z : ℂ, 0 < z.re →
+        ∫ ρ : ℝ, (∑ j : Fin (n + 1), c j * (ρ : ℂ) ^ (j : ℕ)) *
+            (Real.exp (-(Real.pi * (A * ρ ^ 2 + 2 * B * ρ))) : ℂ) * (Real.sign ρ : ℂ) ^ δ * ((|ρ| : ℝ) : ℂ) ^ (z - 1) =
+          Complex.Gammaℝ (z + δ) * E c A B z) ∧
+      (∀ σ₁ σ₂ : ℝ, ∃ (C M : ℝ) (N : ℕ), ∀ (c : Fin (n + 1) → ℂ) (A B : ℝ), 0 < A → ∀ z : ℂ, σ₁ ≤ z.re → z.re ≤ σ₂ →
+        ‖E c A B z‖ ≤ C * (∑ j : Fin (n + 1), ‖c j‖) * max A A⁻¹ ^ N * (1 + |B|) ^ N *
+          Real.exp (Real.pi * B ^ 2 / A) * Real.exp (M * |z.im|)) ∧
+      (∀ z : ℂ, ContinuousOn (fun p : (Fin (n + 1) → ℂ) × ℝ × ℝ => E p.1 p.2.1 p.2.2 z)
+        {p : (Fin (n + 1) → ℂ) × ℝ × ℝ | 0 < p.2.1}) := by p2m_exact_reverting @_root_.P2MW.S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -35,3 +37,26 @@ theorem solution {R : Type*} [CommRing R] (S : Submonoid R)
   rw [smul_zero, Submonoid.coe_mul, Submonoid.coe_mul, mul_smul, mul_smul]
   rw [hv', ← map_smul, ← map_smul, hs', map_zero]
 
+end S_IharaLemma_injective_of_ker_le_torsion
+end P2MW
+end
+
+-- merged from Theorems/Thm_IharaLemma_injective_of_ker_le_torsion.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IharaLemma.injective_of_ker_le_torsion {R : Type*} [CommRing R] (S : Submonoid R)
+    {V W V' W' : Type*} [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+    [AddCommGroup V'] [Module R V'] [AddCommGroup W'] [Module R W']
+    (g : V →ₗ[R] V') [IsLocalizedModule S g] (h : W →ₗ[R] W') [IsLocalizedModule S h]
+    (f : V →ₗ[R] W) (F : V' →ₗ[R] W') (hcomm : ∀ v, F (g v) = h (f v))
+    (E : Submodule R V) (hE : ∀ e ∈ E, ∃ s : S, (s : R) • e = 0) (hker : ∀ v, f v = 0 → v ∈ E) :
+    Function.Injective F := by p2m_exact_reverting @_root_.P2MW.S_IharaLemma_injective_of_ker_le_torsion.solution
+
+end

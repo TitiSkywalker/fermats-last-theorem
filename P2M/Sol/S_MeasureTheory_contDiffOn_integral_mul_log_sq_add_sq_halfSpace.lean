@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -773,3 +775,27 @@ theorem solution
   funext s
   rw [Complex.real_smul, mul_comm]
   rfl
+
+end S_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.contDiffOn_integral_mul_log_sq_add_sq_halfSpace
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (g : E × ℝ → ℂ) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hgc : HasCompactSupport g) :
+    ContDiffOn ℝ (⊤ : ℕ∞) (fun p : E × ℝ => ∫ s : ℝ, g (p.1, s) * (Real.log (s ^ 2 + p.2 ^ 2) : ℂ))
+      {p : E × ℝ | 0 ≤ p.2} := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace.solution
+
+end

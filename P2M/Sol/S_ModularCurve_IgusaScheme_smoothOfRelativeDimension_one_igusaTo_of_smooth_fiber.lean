@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_IgusaScheme
-public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+public import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

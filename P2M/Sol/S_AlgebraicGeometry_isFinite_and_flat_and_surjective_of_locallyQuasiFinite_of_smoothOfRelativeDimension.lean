@@ -1,11 +1,14 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-public import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
-public import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+public import P2M.Sol.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Sol.S_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
+public import P2M.Sol.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+public import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+public import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -324,3 +327,33 @@ theorem solution
     (φ : X ⟶ Y) (hφ : φ ≫ fY = fX) [LocallyQuasiFinite φ] :
     IsFinite φ ∧ Flat φ ∧ Surjective φ :=
   QFFlatSurj.main fX fY g φ hφ
+
+end S_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
+    {K : Type u} [Field K] {X Y : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of K)) (fY : Y ⟶ Spec (CommRingCat.of K))
+    [IsIntegral X] [IsIntegral Y] [IsProper fX] [IsSeparated fY]
+    (g : ℕ) [SmoothOfRelativeDimension g fX] [SmoothOfRelativeDimension g fY]
+    (φ : X ⟶ Y) (hφ : φ ≫ fY = fX) [LocallyQuasiFinite φ] :
+    IsFinite φ ∧ Flat φ ∧ Surjective φ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension.solution
+
+end

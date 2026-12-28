@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodHomPair
 public import Theorems.Thm_ModularCurve_periodHomPair_injective
 public import Theorems.Thm_ModularCurve_range_periodHomPair_le_parabolicHoms
-public import Theorems.Thm_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex
+public import P2M.Sol.S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex
 public import Theorems.Thm_ModularCurve_eichlerShimura_dim_parabolic
 set_option backward.proofsInPublic true
 set_option Elab.async true

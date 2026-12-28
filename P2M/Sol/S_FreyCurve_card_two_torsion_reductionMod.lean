@@ -4,7 +4,7 @@ public import Definitions.Def_FLTPrelim_FreyPackage
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
 
-public import Theorems.Thm_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
+public import P2M.Sol.S_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
 
 public import Theorems.Thm_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
 set_option backward.proofsInPublic true

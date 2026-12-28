@@ -1,11 +1,14 @@
 module
+
 public import Mathlib
 public import Definitions.Def_NumberField_TateGlobalZeta
-public import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
-public import Theorems.Thm_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
-public import Theorems.Thm_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
-public import Theorems.Thm_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
-public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import P2M.Sol.S_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
+public import P2M.Sol.S_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
+public import P2M.Sol.S_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
+public import P2M.Sol.S_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
+public import P2M.Sol.S_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -382,3 +385,29 @@ theorem solution
             (1 - (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) →
       ∀ s : ℂ, -1 / 2 ≤ s.re → s.re ≤ 5 / 2 → ‖Z s‖ ≤ C * (2 + |s.im|) ^ A :=
   R4LDCZstrip.main T
+
+end S_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem NumberField.TateGlobal.exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc
+    (K : Type) [Field K] [NumberField K] (T : Finset (HeightOneSpectrum (𝓞 K))) :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
+      ∀ (Z : ℂ → ℂ), Differentiable ℂ Z →
+        (∀ s : ℂ, 1 < s.re → Z s = (s - 1) * ∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ T},
+            (1 - (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) →
+      ∀ s : ℂ, -1 / 2 ≤ s.re → s.re ≤ 5 / 2 → ‖Z s‖ ≤ C * (2 + |s.im|) ^ A := by p2m_exact_reverting @_root_.P2MW.S_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc.solution
+
+end

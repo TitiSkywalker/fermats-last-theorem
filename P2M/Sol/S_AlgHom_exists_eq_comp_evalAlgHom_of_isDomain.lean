@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -150,3 +155,23 @@ theorem solution
     (φ : (Π j, A j) →ₐ[K] Ω) :
     ∃ (j : J) (φ₀ : A j →ₐ[K] Ω), φ = φ₀.comp (Pi.evalAlgHom K A j) :=
   W2G9.exists_factor_algHom φ
+
+end S_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgHom.exists_eq_comp_evalAlgHom_of_isDomain
+    {K : Type*} [Field K] {Ω : Type*} [CommRing Ω] [Algebra K Ω] [IsDomain Ω]
+    {J : Type*} [_root_.Finite J] {A : J → Type*} [∀ j, CommRing (A j)] [∀ j, Algebra K (A j)]
+    (φ : (Π j, A j) →ₐ[K] Ω) :
+    ∃ (j : J) (φ₀ : A j →ₐ[K] Ω), φ = φ₀.comp (Pi.evalAlgHom K A j) := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain.solution
+
+end

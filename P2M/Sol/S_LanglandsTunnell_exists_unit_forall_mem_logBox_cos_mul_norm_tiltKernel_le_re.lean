@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -6,6 +7,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,3 +100,30 @@ theorem solution
   have hMe : 0 ≤ M * Real.exp Z.re := mul_nonneg hM (Real.exp_nonneg _)
   calc Real.cos Δ * (M * Real.exp Z.re) = M * Real.exp Z.re * Real.cos Δ := by ring
     _ ≤ M * Real.exp Z.re * Real.cos (Z.im - φ₀) := mul_le_mul_of_nonneg_left hcos hMe
+
+end S_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory Set
+
+theorem LanglandsTunnell.exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
+    (S A B : ℂ) (δ ℓw ℓr : ℝ) (hδ : 0 ≤ δ)
+    (hΔ : ((abs A.im) + (abs B.im)) * δ + (abs S.im) * Real.exp (4 * δ) * Real.exp (-(2 * (ℓw + ℓr))) ≤ Real.pi) :
+    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ (w r M : ℝ), 0 ≤ M →
+      w ∈ Icc (Real.exp (ℓw - δ)) (Real.exp (ℓw + δ)) → r ∈ Icc (Real.exp (ℓr - δ)) (Real.exp (ℓr + δ)) →
+      Real.cos (((abs A.im) + (abs B.im)) * δ + (abs S.im) * Real.exp (4 * δ) * Real.exp (-(2 * (ℓw + ℓr)))) *
+          ‖((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-S) * ((w : ℝ) : ℂ) ^ A * ((r : ℝ) : ℂ) ^ B * (M : ℂ)‖
+        ≤ (u * (((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-S) * ((w : ℝ) : ℂ) ^ A * ((r : ℝ) : ℂ) ^ B * (M : ℂ))).re := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re.solution
+
+end

@@ -1,11 +1,15 @@
 module
+
 public import Mathlib.RingTheory.Valuation.RamificationGroup
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Invariant.Basic
 public import Mathlib.RingTheory.Invariant.Galois
 public import Mathlib.RingTheory.Valuation.LocalSubring
-public import Theorems.Thm_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-public import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+public import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+public import P2M.Sol.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -164,3 +168,26 @@ theorem solution
   rw [← mem_centerQ_iff O O₂ hO₂, val_smul_lt_one_iff O O₁ hO₁ σ b, hσ]
   exact Ideal.mem_pointwise_smul_iff_inv_smul_mem (a := σ) (S := centerQ O O₁ hO₁) (x := b)
 
+end S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem ValuationSubring.exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
+    {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensional E F] [IsGalois E F]
+    (O₁ O₂ : ValuationSubring F)
+    (h : ∀ x : E, algebraMap E F x ∈ O₁ ↔ algebraMap E F x ∈ O₂) :
+    ∃ σ : F ≃ₐ[E] F, σ • O₁ = O₂ := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois.solution
+
+end

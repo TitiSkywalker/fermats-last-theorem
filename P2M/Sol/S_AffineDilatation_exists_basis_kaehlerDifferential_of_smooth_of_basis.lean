@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_RingTheory_AffineDilatation
-public import Theorems.Thm_Algebra_Etale_of_basis_eq_D
+public import P2M.Sol.S_Algebra_Etale_of_basis_eq_D
 public import Theorems.Thm_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 public import Theorems.Thm_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
 set_option backward.proofsInPublic true

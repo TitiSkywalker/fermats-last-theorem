@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -120,3 +122,28 @@ theorem solution
     · have hx : MvPolynomial.X (Fin.castSucc i) = ι (MvPolynomial.X i) := (MvPolynomial.rename_X _ _).symm
       rw [hx, hφι']
       rfl
+
+end S_MvPolynomial_exists_quotient_span_quotient_span_singleton_algEquiv_of_isIdempotentElem
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_exists_quotient_span_quotient_span_singleton_algEquiv_of_isIdempotentElem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem MvPolynomial.exists_quotient_span_quotient_span_singleton_algEquiv_of_isIdempotentElem
+    (R : Type u) [CommRing R] (N : ℕ) (f : Fin N → MvPolynomial (Fin N) R)
+    (e : MvPolynomial (Fin N) R ⧸ Ideal.span (Set.range f)) (he : IsIdempotentElem e) :
+    ∃ f' : Fin (N + 1) → MvPolynomial (Fin (N + 1)) R,
+      Nonempty ((MvPolynomial (Fin (N + 1)) R ⧸ Ideal.span (Set.range f')) ≃ₐ[R]
+        ((MvPolynomial (Fin N) R ⧸ Ideal.span (Set.range f)) ⧸ Ideal.span {e})) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_exists_quotient_span_quotient_span_singleton_algEquiv_of_isIdempotentElem.solution
+
+end

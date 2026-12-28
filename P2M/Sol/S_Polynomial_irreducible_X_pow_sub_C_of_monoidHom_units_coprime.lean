@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -85,3 +87,29 @@ theorem solution
   have hqP : P = q := eq_of_monic_of_dvd_of_natDegree_le hqmonic hPmonic hqdvd (by rw [hPdeg, heq])
   rw [hqP]
   exact hqirr
+
+end S_Polynomial_irreducible_X_pow_sub_C_of_monoidHom_units_coprime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_irreducible_X_pow_sub_C_of_monoidHom_units_coprime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open Polynomial
+
+theorem Polynomial.irreducible_X_pow_sub_C_of_monoidHom_units_coprime
+    {K : Type u} [Field K] {N : ℕ} (hN : 0 < N) {β : K} (hβ : β ≠ 0)
+    (φ : Kˣ →* Multiplicative ℤ)
+    (hφ : (Multiplicative.toAdd (φ (Units.mk0 β hβ))).natAbs.Coprime N) :
+    Irreducible (X ^ N - C β) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_irreducible_X_pow_sub_C_of_monoidHom_units_coprime.solution
+
+end

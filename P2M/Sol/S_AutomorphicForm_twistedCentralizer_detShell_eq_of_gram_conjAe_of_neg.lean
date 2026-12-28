@@ -2,7 +2,7 @@ module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 public import Theorems.Thm_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg
-public import Theorems.Thm_MeasureTheory_lintegral_inv_sq_quadForm_shell_eq
+public import P2M.Sol.S_MeasureTheory_lintegral_inv_sq_quadForm_shell_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

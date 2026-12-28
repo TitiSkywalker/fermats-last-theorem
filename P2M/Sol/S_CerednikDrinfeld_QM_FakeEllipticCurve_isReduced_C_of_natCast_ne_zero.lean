@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMModuli
-public import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
+public import P2M.Sol.S_IsReduced_of_finrank_le_natCard_algHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
+public import P2M.Sol.S_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -201,3 +204,27 @@ theorem solution
     (hrad : ∀ x : C, ∃ (n : ℕ) (y : C), y ∈ D ∧ IsNilpotent (x ^ ringExpChar K ^ n - y))
     (S : Subalgebra K C) (hS : Algebra.Etale K S) : S ≤ D:=
   PI0C2.le_of_etale K C D hD hrad S hS
+
+end S_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Algebra.le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
+    (K : Type u) [Field K] (C : Type v) [CommRing C] [Algebra K C]
+    (D : Subalgebra K C) (hD : Algebra.Etale K D)
+    (hrad : ∀ x : C, ∃ (n : ℕ) (y : C), y ∈ D ∧ IsNilpotent (x ^ ringExpChar K ^ n - y))
+    (S : Subalgebra K C) (hS : Algebra.Etale K S) : S ≤ D := by p2m_exact_reverting @_root_.P2MW.S_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent.solution
+
+end

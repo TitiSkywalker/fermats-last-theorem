@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -167,3 +169,29 @@ theorem solution
     · intro hN2
       have hcases : N = 1 ∨ N = 2 := by have := Nat.pos_of_ne_zero hN; omega
       rcases hcases with rfl | rfl <;> simp <;> decide
+
+end S_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.exists_mem_Gamma_map_eq_of_not_dvd
+    (N p : ℕ) [NeZero N] [Fact p.Prime] (hpN : ¬ p ∣ N) :
+    (∀ g : SL(2, ZMod p), ∃ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma N ∧
+        Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) γ = g) ∧
+    (∀ γ : SL(2, ℤ), Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) γ = 1 ↔
+        γ ∈ CongruenceSubgroup.Gamma p) ∧
+    ((-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma1 N ↔ N ≤ 2) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd.solution
+
+end

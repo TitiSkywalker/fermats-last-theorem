@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,29 @@ theorem solution
         (𝒳₀.affineCover.f i ≫ f₀)
     exact IsReduced.of_openCover (X := pullback f₀ _) 𝒰
   exact AlgebraicGeometry.GeometricallyReduced.of_isReduced_of_perfectField _
+
+end S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
+    (𝒪₀ : Type u) [CommRing 𝒪₀] [IsDomain 𝒪₀] [CharZero 𝒪₀]
+    (K₀ : Type u) [Field K₀] [Algebra 𝒪₀ K₀] [IsFractionRing 𝒪₀ K₀]
+    (𝒳₀ : Scheme.{u}) (f₀ : 𝒳₀ ⟶ Spec (CommRingCat.of 𝒪₀)) [IsReduced 𝒳₀] [LocallyOfFiniteType f₀] :
+    GeometricallyReduced (Limits.pullback.snd f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero.solution
+
+end

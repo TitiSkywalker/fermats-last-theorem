@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isRoot_and_valued_sub_mul_le_of_valued_eval_lt
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_exists_isRoot_and_valued_sub_mul_le_of_valued_eval_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -135,3 +137,31 @@ theorem solution
   haveI : IsIso φ := by rw [hφ]; infer_instance
   have := ideal_map_ringEquiv_eq hdim (asIso φ).commRingCatIsoToRingEquiv (stalkIdeal I U x hxU)
   exact this
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one
+    {X : Scheme.{u}} (I : X.IdealSheafData) (σ : X ≅ X) (x : X) (hx : σ.hom.base x = x)
+    [IsNoetherianRing (X.presheaf.stalk x)] [IsDomain (X.presheaf.stalk x)]
+    [IsIntegrallyClosed (X.presheaf.stalk x)] (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1)
+    (U : X.affineOpens) (hxU : x ∈ (U : X.Opens)) :
+    Ideal.map (X.presheaf.germ U x hxU).hom ((I.comap σ.hom).ideal U) =
+      Ideal.map (X.presheaf.germ U x hxU).hom (I.ideal U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one.solution
+
+end

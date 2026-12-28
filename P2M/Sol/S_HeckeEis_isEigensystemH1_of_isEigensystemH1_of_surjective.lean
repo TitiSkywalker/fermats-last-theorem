@@ -6,7 +6,7 @@ public import Definitions.Def_Gamma0CoeffCohomologyEigen
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-public import Theorems.Thm_TW12CD1Dock_subsingleton_H2_gamma0
+public import P2M.Sol.S_TW12CD1Dock_subsingleton_H2_gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

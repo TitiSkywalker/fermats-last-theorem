@@ -5,7 +5,7 @@ public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-public import Theorems.Thm_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero
+public import P2M.Sol.S_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

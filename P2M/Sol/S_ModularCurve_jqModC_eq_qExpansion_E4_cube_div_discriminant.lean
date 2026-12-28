@@ -3,8 +3,8 @@ public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 public import Theorems.Thm_ModularCurve_coeffEmb_jq
 set_option backward.proofsInPublic true
 set_option Elab.async true

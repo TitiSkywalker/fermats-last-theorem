@@ -1,8 +1,12 @@
 module
-public import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
+
+public import P2M.Sol.S_ArithmeticFunction_sum_moebius_filter_dvd
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.Group
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -199,3 +203,24 @@ theorem solution {G : Type*} [Group G] [Finite G] (σ τ : G) :
       · rw [orderOf_pow' σ hk0.ne', Nat.Coprime.gcd_eq_one (Nat.coprime_comm.mp hk),
           Nat.div_one]
   rw [Finset.sum_congr rfl fun g _ => hstep3 g, ← ncard_eq_sum_indicator]
+
+end S_FrobeniusDensity_weight_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_FrobeniusDensity_weight_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped Classical in
+theorem FrobeniusDensity.weight_eq {G : Type*} [Group G] [Finite G] (σ τ : G) :
+    ∑ f ∈ (orderOf σ).divisors,
+        (ArithmeticFunction.moebius (orderOf σ / f)) *
+          ((f : ℤ) * ({x : G ⧸ Subgroup.zpowers (σ ^ (orderOf σ / f)) | τ • x = x}.ncard : ℤ))
+      = ({g : G | ∃ k : ℕ, k.Coprime (orderOf σ) ∧ g * σ ^ k * g⁻¹ = τ}.ncard : ℤ) := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusDensity_weight_eq.solution
+
+end

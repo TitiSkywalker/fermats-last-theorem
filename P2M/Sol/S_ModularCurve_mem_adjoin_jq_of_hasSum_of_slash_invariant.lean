@@ -6,9 +6,9 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-public import Theorems.Thm_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-public import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
+public import P2M.Sol.S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
+public import P2M.Sol.S_ModularCurve_E4_cube_div_discriminant_smul
 public import Theorems.Thm_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty
 set_option backward.proofsInPublic true
 set_option Elab.async true

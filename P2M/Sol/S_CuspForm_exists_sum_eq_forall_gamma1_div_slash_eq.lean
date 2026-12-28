@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
+public import P2M.Sol.S_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

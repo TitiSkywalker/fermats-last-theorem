@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
-public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

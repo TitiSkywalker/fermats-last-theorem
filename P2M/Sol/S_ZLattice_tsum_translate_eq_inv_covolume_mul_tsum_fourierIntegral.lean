@@ -1,7 +1,12 @@
 module
-public import Theorems.Thm_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
+
+public import P2M.Sol.S_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
 public import Mathlib.Algebra.Module.ZLattice.Covolume
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -210,5 +215,31 @@ theorem solution
   rw [hterm, hphase, mul_assoc]
 
 end LatticeTranslate
+
+end
+
+end S_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
+end P2MW
+end
+
+-- merged from Theorems/Thm_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped FourierTransform SchwartzMap
+theorem ZLattice.tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure]
+    (B : LinearMap.BilinForm ℝ V) (hB : B.Nondegenerate)
+    (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] (f : 𝓢(V, ℂ)) (t : V) :
+    ∑' x : L, f (t + x) =
+      (ZLattice.covolume L μ : ℂ)⁻¹ *
+        ∑' y : LinearMap.BilinForm.dualSubmodule B.flip L,
+          VectorFourier.fourierIntegral 𝐞 μ B f y * (𝐞 (B t y) : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral.solution
 
 end

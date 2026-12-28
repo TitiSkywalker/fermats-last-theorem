@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -29,3 +31,28 @@ theorem solution
     rw [← Category.id_comp (β ∣_ U), ← e.inv_hom_id, Category.assoc, h1, Category.comp_id]
   rw [h2]
   infer_instance
+
+end S_AlgebraicGeometry_isIso_morphismRestrict_of_isOpenImmersion_of_range_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_morphismRestrict_of_isOpenImmersion_of_range_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+
+universe u
+
+theorem AlgebraicGeometry.isIso_morphismRestrict_of_isOpenImmersion_of_range_eq
+    {P P' : Scheme.{u}} (β : P' ⟶ P) (U : P.Opens) (s : (U : Scheme.{u}) ⟶ P') [IsOpenImmersion s]
+    (hsβ : s ≫ β = U.ι) (hsr : Set.range s.base = β.base ⁻¹' (U : Set P)) :
+    IsIso (β ∣_ U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_morphismRestrict_of_isOpenImmersion_of_range_eq.solution
+
+end

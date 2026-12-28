@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -42,3 +44,27 @@ theorem solution
     ext x; exact hchar i x
   rw [this]
   exact (basicOpen (e i)).isOpen
+
+end S_PrimeSpectrum_exists_locallyConstant_forall_apply_eq_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_PrimeSpectrum_exists_locallyConstant_forall_apply_eq_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open PrimeSpectrum
+
+theorem PrimeSpectrum.exists_locallyConstant_forall_apply_eq_iff
+    {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
+    (e : ι → R) (he : CompleteOrthogonalIdempotents e) :
+    ∃ f : LocallyConstant (PrimeSpectrum R) ι,
+      ∀ (i : ι) (x : PrimeSpectrum R), f x = i ↔ e i ∉ x.asIdeal := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_exists_locallyConstant_forall_apply_eq_iff.solution
+
+end

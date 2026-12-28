@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
 public import Definitions.Def_ModularCurve_KatzLevelPQuotient
-public import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
-public import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
+public import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
+public import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

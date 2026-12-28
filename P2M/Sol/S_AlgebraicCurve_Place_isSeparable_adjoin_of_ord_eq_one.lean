@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_Differentials
-public import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import P2M.Sol.S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
 public import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
 public import Mathlib.FieldTheory.Relrank
 set_option backward.proofsInPublic true

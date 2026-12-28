@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -303,3 +305,27 @@ theorem solution
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (hX i)
     rw [← ha, smul_comm]
     exact (ASM21.M2L.rowSp I).smul_mem a hℓwt
+
+end S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow
+    (ℓ : ℕ) [Fact ℓ.Prime] (e : ℕ)
+    (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ (e + 1)))) (Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ (e + 1)))))
+    (hI : Nonempty (↥I ≃+ (ZMod (ℓ ^ e) × ZMod (ℓ ^ e)))) :
+    ∃ J : Submodule (Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ (e + 1)))) (Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ (e + 1)))),
+      I ≤ J ∧ Nonempty (↥J ≃+ (ZMod (ℓ ^ (e + 1)) × ZMod (ℓ ^ (e + 1)))) ∧
+      ∀ x ∈ J, (ℓ : Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ (e + 1)))) • x ∈ I := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.solution
+
+end

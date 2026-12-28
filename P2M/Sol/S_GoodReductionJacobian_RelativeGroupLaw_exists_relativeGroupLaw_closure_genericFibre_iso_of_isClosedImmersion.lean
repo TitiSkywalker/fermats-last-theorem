@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_baseChange
-public import Theorems.Thm_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain
+public import P2M.Sol.S_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

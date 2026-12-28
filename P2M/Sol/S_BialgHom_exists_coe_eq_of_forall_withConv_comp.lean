@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -70,3 +72,33 @@ theorem solution
     rw [e3, e1, e2]
     exact h1.symm
   exact ⟨BialgHom.ofAlgHom φ hcounit hcomul, rfl⟩
+
+end S_BialgHom_exists_coe_eq_of_forall_withConv_comp
+end P2MW
+end
+
+-- merged from Theorems/Thm_BialgHom_exists_coe_eq_of_forall_withConv_comp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open TensorProduct
+
+universe u
+
+theorem BialgHom.exists_coe_eq_of_forall_withConv_comp
+    {R : Type u} [CommRing R] {K : Type u} [CommRing K] [Algebra R K] (hinj : Function.Injective (algebraMap R K))
+    {H : Type u} [CommRing H] [Bialgebra R H] {H' : Type u} [CommRing H'] [Bialgebra R H']
+    (φ : H →ₐ[R] H')
+    (hsep : ∀ x : H' ⊗[R] H', (∀ θ : H' ⊗[R] H' →ₐ[R] K, θ x = 0) → x = 0)
+    (hone : (1 : WithConv (H' →ₐ[R] K)).ofConv.comp φ = (1 : WithConv (H →ₐ[R] K)).ofConv)
+    (hmul : ∀ χ χ' : WithConv (H' →ₐ[R] K),
+      (χ * χ').ofConv.comp φ = (WithConv.toConv (χ.ofConv.comp φ) * WithConv.toConv (χ'.ofConv.comp φ)).ofConv) :
+    ∃ ψ : H →ₐc[R] H', (ψ : H →ₐ[R] H') = φ := by p2m_exact_reverting @_root_.P2MW.S_BialgHom_exists_coe_eq_of_forall_withConv_comp.solution
+
+end

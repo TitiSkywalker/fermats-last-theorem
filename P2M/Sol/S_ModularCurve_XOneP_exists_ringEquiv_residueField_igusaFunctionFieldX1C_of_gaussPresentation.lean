@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-public import Theorems.Thm_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
+public import P2M.Sol.S_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

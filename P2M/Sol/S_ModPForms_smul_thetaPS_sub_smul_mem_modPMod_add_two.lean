@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CuspForm_ModPForms
 public import Definitions.Def_SwdAlgebra
-public import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
+public import P2M.Sol.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

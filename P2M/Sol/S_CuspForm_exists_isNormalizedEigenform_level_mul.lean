@@ -5,7 +5,7 @@ public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
 public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

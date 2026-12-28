@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
+public import P2M.Sol.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,23 @@ theorem solution
   haveI : UniqueFactorizationMonoid (PowerSeries D) := inferInstance
   haveI : UniqueFactorizationMonoid (Polynomial (PowerSeries D)) := inferInstance
   exact UniqueFactorizationMonoid.irreducible_iff_prime.mp (k3prime_aux hc0 hcu)
+
+end S_PowerSeries_prime_X_sq_sub_C_X_mul_X_add_C_C
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_prime_X_sq_sub_C_X_mul_X_add_C_C.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem PowerSeries.prime_X_sq_sub_C_X_mul_X_add_C_C
+    {D : Type*} [CommRing D] [IsDomain D] [IsPrincipalIdealRing D]
+    {c : D} (hc0 : c ≠ 0) (hcu : ¬IsUnit c) :
+    Prime (Polynomial.X ^ 2 - Polynomial.C (PowerSeries.X : PowerSeries D) * Polynomial.X +
+      Polynomial.C (PowerSeries.C c) : Polynomial (PowerSeries D)) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_prime_X_sq_sub_C_X_mul_X_add_C_C.solution
+
+end

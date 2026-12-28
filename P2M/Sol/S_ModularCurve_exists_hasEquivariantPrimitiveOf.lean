@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodOf
-public import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+public import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

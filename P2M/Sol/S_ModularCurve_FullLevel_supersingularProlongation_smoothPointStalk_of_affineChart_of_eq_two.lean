@@ -5,7 +5,7 @@ public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
 public import Definitions.Def_ModularCurve_PlaceWidthChar
 public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-public import Theorems.Thm_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one
+public import P2M.Sol.S_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

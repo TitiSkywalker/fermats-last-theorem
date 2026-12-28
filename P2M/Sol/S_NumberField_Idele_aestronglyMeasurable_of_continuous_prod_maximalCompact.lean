@@ -12,7 +12,7 @@ public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Definitions.Def_NumberField_AdelicBox
 public import Definitions.Def_NumberField_IdeleProductMeasure
 public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 public import Definitions.Def_AutomorphicForm_ArchKFinite
-public import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
+public import P2M.Sol.S_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

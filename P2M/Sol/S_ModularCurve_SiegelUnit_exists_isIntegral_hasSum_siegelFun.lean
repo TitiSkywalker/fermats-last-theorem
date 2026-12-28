@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SiegelFunction
-public import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
+public import P2M.Sol.S_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

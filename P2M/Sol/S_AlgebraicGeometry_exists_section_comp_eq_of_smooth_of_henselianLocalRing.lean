@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_etale_nhd_section_of_smooth
-public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+public import P2M.Sol.S_AlgebraicGeometry_exists_etale_nhd_section_of_smooth
+public import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -79,3 +82,31 @@ theorem solution
     ∃ σ : Spec (CommRingCat.of R) ⟶ U, σ ≫ f = 𝟙 _ ∧
       Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ σ = x :=
   HensSection.main f x hx
+
+end S_AlgebraicGeometry_exists_section_comp_eq_of_smooth_of_henselianLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_section_comp_eq_of_smooth_of_henselianLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_section_comp_eq_of_smooth_of_henselianLocalRing
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {U : Scheme.{u}} (f : U ⟶ Spec (CommRingCat.of R)) [Smooth f]
+    (x : Spec (CommRingCat.of (IsLocalRing.ResidueField R)) ⟶ U)
+    (hx : x ≫ f = Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) :
+    ∃ σ : Spec (CommRingCat.of R) ⟶ U, σ ≫ f = 𝟙 _ ∧
+      Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ σ = x := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_smooth_of_henselianLocalRing.solution
+
+end

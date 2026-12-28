@@ -2,7 +2,7 @@ module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 
-public import Theorems.Thm_LanglandsTunnell_CubicInduction_twoRowTable_contragredient_eq_inv_pow_mul
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_twoRowTable_contragredient_eq_inv_pow_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

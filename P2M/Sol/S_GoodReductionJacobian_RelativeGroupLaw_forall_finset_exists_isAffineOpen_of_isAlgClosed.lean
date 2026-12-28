@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_JacJ1Iface
-public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

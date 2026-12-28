@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
-public import Theorems.Thm_NumberField_exists_isIntegral_discr_mul_and_sum_algEquiv_apply_mul_eq
+public import P2M.Sol.S_NumberField_exists_isIntegral_discr_mul_and_sum_algEquiv_apply_mul_eq
 public import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true

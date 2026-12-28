@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
-public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+public import P2M.Sol.S_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
+public import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -164,3 +167,37 @@ theorem solution
     apply hinj ((faithfulSMul_iff_algebraMap_injective O C).mp h)
     rw [← he1, ← he1, ← halg, ← halg, hxy]
   exact ⟨hlocT, hlh, e₂, hcompT, hdom, hff, he₂⟩
+
+end S_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing in
+open scoped TensorProduct in
+
+theorem IsLocalRing.exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
+    {O : Type u} {C : Type v} [CommRing O] [IsNoetherianRing O] [IsLocalRing O]
+    [CommRing C] [IsNoetherianRing C] [IsLocalRing C]
+    [Algebra O C] [Module.Finite O C] [IsLocalHom (algebraMap O C)] :
+    ∃ (_ : IsLocalRing ((AdicCompletion (maximalIdeal O) O) ⊗[O] C))
+      (_ : IsLocalHom (algebraMap (AdicCompletion (maximalIdeal O) O) ((AdicCompletion (maximalIdeal O) O) ⊗[O] C)))
+      (e : ResidueField C ≃+* ResidueField ((AdicCompletion (maximalIdeal O) O) ⊗[O] C)),
+      IsAdicComplete (maximalIdeal ((AdicCompletion (maximalIdeal O) O) ⊗[O] C))
+        ((AdicCompletion (maximalIdeal O) O) ⊗[O] C) ∧
+      (IsDomain (AdicCompletion (maximalIdeal C) C) → IsDomain ((AdicCompletion (maximalIdeal O) O) ⊗[O] C)) ∧
+      (FaithfulSMul O C → FaithfulSMul (AdicCompletion (maximalIdeal O) O) ((AdicCompletion (maximalIdeal O) O) ⊗[O] C)) ∧
+      ∀ c : C, e (residue C c) = residue ((AdicCompletion (maximalIdeal O) O) ⊗[O] C) (1 ⊗ₜ[O] c) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv.solution
+
+end

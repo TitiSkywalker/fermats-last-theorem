@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
+public import P2M.Sol.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

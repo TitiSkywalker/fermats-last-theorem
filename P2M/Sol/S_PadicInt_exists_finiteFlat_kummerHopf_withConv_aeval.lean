@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_PadicInt_KummerCarrier
 public import Theorems.Thm_PadicInt_KummerCarrier_bialgebra_axioms
 public import Theorems.Thm_PadicInt_KummerCarrier_exists_antipode
 public import Theorems.Thm_PadicInt_KummerCarrier_evalAt_bijective_convHom
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,34 @@ theorem solution
     obtain ⟨hw, heq⟩ := hψeval i j
     show (ψ (i, j)).ofConv h = _
     rw [hψof, heq, evalAt_eq_aeval_polyLift]
+
+end S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
+end P2MW
+end
+
+-- merged from Theorems/Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
+
+open scoped NNReal
+theorem PadicInt.exists_finiteFlat_kummerHopf_withConv_aeval
+    (p : ℕ) [Fact p.Prime] (u : ℚ_[p]) (hu : ‖u‖₊ = 1)
+    (ζ η : AlgebraicClosure ℚ_[p]) (hζ : IsPrimitiveRoot ζ p)
+    (hη : η ^ p = algebraMap ℚ_[p] (AlgebraicClosure ℚ_[p]) u) :
+    ∃ (H : Type) (_ : CommRing H) (_ : HopfAlgebra ℤ_[p] H),
+      Module.Finite ℤ_[p] H ∧
+      Module.Flat ℤ_[p] H ∧
+      Coalgebra.IsCocomm ℤ_[p] H ∧
+      ∃ ψ : (ZMod p × ZMod p) ≃ WithConv (H →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p]),
+        (∀ a b, ψ (a + b) = ψ a * ψ b) ∧
+        ∃ F : H → ZMod p → Polynomial ℤ_[p],
+          ∀ (i j : ZMod p) (h : H),
+            (ψ (i, j)) h
+              = Polynomial.aeval (ζ ^ i.val * η ^ j.val) (F h j) := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval.solution
+
+end

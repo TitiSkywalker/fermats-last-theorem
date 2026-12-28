@@ -3,7 +3,7 @@ public import Definitions.Def_AlgebraicCurve_DivisorPushPull
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
-public import Theorems.Thm_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
+public import P2M.Sol.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
 public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
 public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg

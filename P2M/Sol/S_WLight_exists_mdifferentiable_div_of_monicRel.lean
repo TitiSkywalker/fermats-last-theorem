@@ -2,7 +2,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Mathlib.Analysis.Meromorphic.NormalForm
-public import Theorems.Thm_WLight_exists_analyticOnNhd_div_of_monicRel
+public import P2M.Sol.S_WLight_exists_analyticOnNhd_div_of_monicRel
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

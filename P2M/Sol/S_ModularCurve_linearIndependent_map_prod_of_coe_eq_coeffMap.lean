@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
-public import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
+public import P2M.Sol.S_LinearIndependent_exists_det_submatrix_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

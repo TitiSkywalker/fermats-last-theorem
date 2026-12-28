@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_AtkinLehnerPartial
 public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
 public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_map_algHom
+public import P2M.Sol.S_AlgebraicCurve_isIntegral_adjoin_map_algHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

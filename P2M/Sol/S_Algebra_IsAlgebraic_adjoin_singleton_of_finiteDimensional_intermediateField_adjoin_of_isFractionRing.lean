@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,3 +100,28 @@ theorem solution
   haveI : Algebra.IsAlgebraic ↥E F := Algebra.IsAlgebraic.of_finite ↥E F
   refine ⟨fun x => ?_⟩
   exact (IsFractionRing.isAlgebraic_iff ↥S ↥E F).mpr (Algebra.IsAlgebraic.isAlgebraic x)
+
+end S_Algebra_IsAlgebraic_adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsAlgebraic_adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.IsAlgebraic.adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing
+    (R : Type u) [CommRing R] [IsDomain R]
+    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    (F : Type u) [Field F] [Algebra R F] [Algebra K F] [IsScalarTower R K F]
+    (g : F) (hFD : FiniteDimensional ↥(IntermediateField.adjoin K ({g} : Set F)) F) :
+    Algebra.IsAlgebraic ↥(Algebra.adjoin R ({g} : Set F)) F := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsAlgebraic_adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing.solution
+
+end

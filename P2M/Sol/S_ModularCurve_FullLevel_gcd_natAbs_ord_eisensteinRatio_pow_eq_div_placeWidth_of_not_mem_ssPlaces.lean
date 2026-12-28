@@ -11,7 +11,7 @@ public import Theorems.Thm_ModularCurve_c4_tatePowerSeries
 public import Theorems.Thm_ModularCurve_c6_tatePowerSeries
 public import Theorems.Thm_ModularCurve_Delta_tatePowerSeries
 public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

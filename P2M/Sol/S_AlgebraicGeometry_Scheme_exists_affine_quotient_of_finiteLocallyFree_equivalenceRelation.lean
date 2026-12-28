@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
+public import P2M.Sol.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

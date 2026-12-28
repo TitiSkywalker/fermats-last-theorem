@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+public import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
 public import Theorems.Thm_WeierstrassCurve_exists_finiteFree_hopfAlgebra_padicInt_torsionBy_rank_psq_of_isUnit_discr
-public import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

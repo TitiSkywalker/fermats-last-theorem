@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_Patching_SystemTypes
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1839,3 +1841,22 @@ theorem solution
     (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] (n : ℕ) :
     ringKrullDim (MvPowerSeries (Fin n) 𝓞) = ((n + 1 : ℕ) : WithBot ℕ∞) :=
   Ws14Port.MvPowerSeries.ringKrullDim_fin 𝓞 n
+
+end S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+theorem MvPowerSeries.ringKrullDim_fin_eq_of_isDiscreteValuationRing
+    (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] (n : ℕ) :
+    ringKrullDim (MvPowerSeries (Fin n) 𝓞) = ((n + 1 : ℕ) : WithBot ℕ∞) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing.solution
+
+end

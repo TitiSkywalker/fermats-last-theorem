@@ -1,8 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegral_of_forall_isPrime_isIntegral_quotient_mk
-public import Theorems.Thm_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
-public import Theorems.Thm_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top
+public import P2M.Sol.S_IsIntegral_of_forall_isPrime_isIntegral_quotient_mk
+public import P2M.Sol.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
+public import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -217,3 +222,27 @@ theorem solution
       ∀ (φ : B →+* K), (∀ r : R, φ (algebraMap R B r) ∈ V) → ∀ b : B, φ b ∈ V) :
     Algebra.IsIntegral R B :=
   IntValCrit.main R B h
+
+end S_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.IsIntegral.of_forall_valuationSubring_isDiscreteValuationRing_apply_mem
+    (R B : Type u) [CommRing R] [IsNoetherianRing R] [CommRing B] [Algebra R B] [Algebra.FiniteType R B]
+    (h : ∀ (K : Type u) [Field K] (V : ValuationSubring K), IsDiscreteValuationRing V →
+      ∀ (φ : B →+* K), (∀ r : R, φ (algebraMap R B r) ∈ V) → ∀ b : B, φ b ∈ V) :
+    Algebra.IsIntegral R B := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem.solution
+
+end

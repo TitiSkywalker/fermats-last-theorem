@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Ideal.Span
@@ -9,8 +10,8 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.Algebra.FiveLemma
-
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -2245,3 +2246,27 @@ theorem solution
     (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
     RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) :=
   Koszul.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span M f y hy hyf hf
+
+end S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+theorem RingTheory.Sequence.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+    {P : Type u} [CommRing P] [IsLocalRing P] [IsNoetherianRing P]
+    {M : Type v} [AddCommGroup M] [Module P M] [Module.Finite P M]
+    {n : ℕ} (f y : Fin n → P)
+    (hy : RingTheory.Sequence.IsWeaklyRegular M (List.ofFn y))
+    (hyf : ∀ k, y k ∈ Ideal.span (Set.range f))
+    (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
+    RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) := by p2m_exact_reverting @_root_.P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.solution
+
+end

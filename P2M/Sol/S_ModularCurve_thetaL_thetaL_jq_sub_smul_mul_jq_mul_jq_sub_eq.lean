@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_TateFormal
 public import Definitions.Def_ModularCurve_ModularUnit
-public import Theorems.Thm_EisensteinSeries_ramanujan_system_qExpansion_int
+public import P2M.Sol.S_EisensteinSeries_ramanujan_system_qExpansion_int
 public import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
 public import Theorems.Thm_ModularCurve_thetaL_jq_mul_deltaSeries
 set_option backward.proofsInPublic true

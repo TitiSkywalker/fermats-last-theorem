@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_HopfAlgebra_CartierDualMap
 public import Definitions.Def_HopfAlgebra_HopfKerHopf
-public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
+public import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
 public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true

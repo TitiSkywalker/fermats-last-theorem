@@ -1,8 +1,10 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Data.ZMod.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -154,3 +156,20 @@ end M4cP4TateZ
 theorem solution (W : WeierstrassCurve ℤ) : W.Δ ≠ 1 ∧ W.Δ ≠ -1 :=
   ⟨fun h => M4cP4TateZ.false_of_Δ_eq W 1 (Or.inl rfl) h,
     fun h => M4cP4TateZ.false_of_Δ_eq W (-1) (Or.inr rfl) h⟩
+
+end S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve
+theorem WeierstrassCurve.Delta_ne_one_and_Delta_ne_neg_one (W : WeierstrassCurve ℤ) : W.Δ ≠ 1 ∧ W.Δ ≠ -1 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one.solution
+
+end

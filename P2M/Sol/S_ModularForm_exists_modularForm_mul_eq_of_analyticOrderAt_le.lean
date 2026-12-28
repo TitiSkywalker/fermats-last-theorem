@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -195,3 +197,29 @@ theorem solution (N : ℕ) {a b : ℤ} (c : ℤ) (habc : b + c = a)
             bdd_at_cusps' := fun {cc} hc => ?_ }, hfΨ⟩
   have hc' : IsCusp cc (Matrix.SpecialLinearGroup.mapGL ℝ).range := hc.mono (Subgroup.map_le_range _ _)
   exact (OnePoint.isBoundedAt_iff_forall_SL2Z hc').mpr fun γ _ => hcusp' γ
+
+end
+end S_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped MatrixGroups ModularForm
+
+theorem ModularForm.exists_modularForm_mul_eq_of_analyticOrderAt_le (N : ℕ) {a b : ℤ} (c : ℤ) (habc : b + c = a)
+    (Φ : ModularForm (CongruenceSubgroup.Gamma0 N) a) (Ψ : ModularForm (CongruenceSubgroup.Gamma0 N) b) (hΨ : Ψ ≠ 0)
+    (hord : ∀ τ : UpperHalfPlane, analyticOrderAt ((Ψ : UpperHalfPlane → ℂ) ∘ UpperHalfPlane.ofComplex) (τ : ℂ) ≤
+      analyticOrderAt ((Φ : UpperHalfPlane → ℂ) ∘ UpperHalfPlane.ofComplex) (τ : ℂ))
+    (hcusp : ∀ A : Matrix.SpecialLinearGroup (Fin 2) ℤ, ∃ C : ℝ,
+      ∀ᶠ τ : UpperHalfPlane in UpperHalfPlane.atImInfty,
+        ‖((Φ : UpperHalfPlane → ℂ) ∣[a] (A : GL (Fin 2) ℝ)) τ‖ ≤ C * ‖((Ψ : UpperHalfPlane → ℂ) ∣[b] (A : GL (Fin 2) ℝ)) τ‖) :
+    ∃ f : ModularForm (CongruenceSubgroup.Gamma0 N) c, ∀ τ : UpperHalfPlane, f τ * Ψ τ = Φ τ := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le.solution
+
+end

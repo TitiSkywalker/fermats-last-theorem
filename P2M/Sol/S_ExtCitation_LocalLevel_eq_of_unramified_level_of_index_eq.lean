@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Definitions.Def_GroupCohomology_CyclicCarry
 public import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
-public import Theorems.Thm_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
-public import Theorems.Thm_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
+public import P2M.Sol.S_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
+public import P2M.Sol.S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -497,3 +500,32 @@ theorem solution (q : ℕ) [Fact q.Prime]
   exact le_antisymm
     (le_of_unramified_levels q L G hG N' N hidx.symm π' hπ'G hπ'1 hπ'max π hπG hπ1 hπmax)
     (le_of_unramified_levels q L G hG N N' hidx π hπG hπ1 hπmax π' hπ'G hπ'1 hπ'max)
+
+end S_ExtCitation_LocalLevel_eq_of_unramified_level_of_index_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_eq_of_unramified_level_of_index_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory groupCohomology ExtCitation.LocalLevel
+
+theorem ExtCitation.LocalLevel.eq_of_unramified_level_of_index_eq (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    (N N' : Subgroup G) [N.Normal] [N'.Normal] (hidx : N.index = N'.index)
+    (π : L) (hπG : ∀ g : G, g • π = π) (hπ1 : ‖(π : PadicAlgCl q)‖ < 1)
+    (hπmax : ∀ y : L, (∀ n ∈ N, n • y = y) → ‖(y : PadicAlgCl q)‖ < 1 → ‖(y : PadicAlgCl q)‖ ≤ ‖(π : PadicAlgCl q)‖)
+    (π' : L) (hπ'G : ∀ g : G, g • π' = π') (hπ'1 : ‖(π' : PadicAlgCl q)‖ < 1)
+    (hπ'max : ∀ y : L, (∀ n ∈ N', n • y = y) → ‖(y : PadicAlgCl q)‖ < 1 → ‖(y : PadicAlgCl q)‖ ≤ ‖(π' : PadicAlgCl q)‖) :
+    N = N' := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_eq_of_unramified_level_of_index_eq.solution
+
+end

@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +101,27 @@ theorem solution
     (R : IntermediateField κ (LaurentSeries κ)) :
     IsDomain (↥R ⊗[κ] k) :=
   RegExt.isDomain κ k R
+
+end S_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem IntermediateField.isDomain_tensorProduct_of_le_laurentSeries
+    (κ : Type*) [Field κ] (k : Type*) [Field k] [Algebra κ k]
+    (R : IntermediateField κ (LaurentSeries κ)) :
+    IsDomain (↥R ⊗[κ] k) := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries.solution
+
+end

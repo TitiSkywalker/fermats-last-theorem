@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-public import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
+public import P2M.Sol.S_Representation_exists_extend_forall_apply_mul_of_injective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

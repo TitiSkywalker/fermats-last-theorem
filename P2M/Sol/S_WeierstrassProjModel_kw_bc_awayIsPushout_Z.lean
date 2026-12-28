@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-public import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+public import P2M.Sol.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

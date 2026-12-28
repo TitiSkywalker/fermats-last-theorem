@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +38,24 @@ theorem solution (R : Type*) [CommSemiring R] (k : ℕ) (m : ℤ) :
   rw [hsum, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+
+end S_LaurentPolynomial_T_one_add_T_neg_one_pow_apply_eq_sum_ite_choose
+end P2MW
+end
+
+-- merged from Theorems/Thm_LaurentPolynomial_T_one_add_T_neg_one_pow_apply_eq_sum_ite_choose.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LaurentPolynomial.T_one_add_T_neg_one_pow_apply_eq_sum_ite_choose
+    (R : Type*) [CommSemiring R] (k : ℕ) (m : ℤ) :
+    ((LaurentPolynomial.T 1 + LaurentPolynomial.T (-1)) ^ k : LaurentPolynomial R).coeff m =
+      ∑ i ∈ Finset.range (k + 1), if (2 * (i : ℤ) - k = m) then ((k.choose i : ℕ) : R) else 0 := by p2m_exact_reverting @_root_.P2MW.S_LaurentPolynomial_T_one_add_T_neg_one_pow_apply_eq_sum_ite_choose.solution
+
+end

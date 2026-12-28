@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
+public import P2M.Sol.S_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
 public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
 set_option backward.proofsInPublic true
 set_option Elab.async true

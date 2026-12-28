@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_MvPolynomial_CrossingQuotient
 public import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-public import Theorems.Thm_LaurentPolynomial_uniqueFactorizationMonoid
+public import P2M.Sol.S_LaurentPolynomial_uniqueFactorizationMonoid
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

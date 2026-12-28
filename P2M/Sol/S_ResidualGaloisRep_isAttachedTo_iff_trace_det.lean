@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_GaloisRep_Residual
-public import Theorems.Thm_LinearMap_charpoly_eq_iff_of_finrank_eq_two
+public import P2M.Sol.S_LinearMap_charpoly_eq_iff_of_finrank_eq_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

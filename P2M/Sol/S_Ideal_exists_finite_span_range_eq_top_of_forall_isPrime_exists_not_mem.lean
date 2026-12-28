@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +34,26 @@ theorem solution
     ext b; simp
   rw [this]
   exact h1T
+
+end S_Ideal_exists_finite_span_range_eq_top_of_forall_isPrime_exists_not_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_finite_span_range_eq_top_of_forall_isPrime_exists_not_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Ideal.exists_finite_span_range_eq_top_of_forall_isPrime_exists_not_mem
+    {B : Type u} [CommRing B] (P : B → Prop)
+    (hloc : ∀ 𝔭 : Ideal B, 𝔭.IsPrime → ∃ f : B, f ∉ 𝔭 ∧ P f) :
+    ∃ (ι : Type u) (_ : Finite ι) (f : ι → B), Ideal.span (Set.range f) = ⊤ ∧ ∀ i : ι, P (f i) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_finite_span_range_eq_top_of_forall_isPrime_exists_not_mem.solution
+
+end

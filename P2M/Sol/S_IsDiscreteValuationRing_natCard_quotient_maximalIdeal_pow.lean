@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +62,22 @@ theorem solution {R : Type*} [CommRing R] [IsDomain R]
       rw [← hgrange]
       exact (Nat.card_congr (LinearEquiv.ofInjective g hginj).toEquiv).symm
     rw [← hmul, hcardS, ih, pow_succ, mul_comm]
+
+end S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem IsDiscreteValuationRing.natCard_quotient_maximalIdeal_pow {R : Type*} [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] (n : ℕ) :
+    Nat.card (R ⧸ IsLocalRing.maximalIdeal R ^ n) = Nat.card (IsLocalRing.ResidueField R) ^ n := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow.solution
+
+end

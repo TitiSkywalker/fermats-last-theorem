@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
+public import P2M.Sol.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

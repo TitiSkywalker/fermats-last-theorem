@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-public import Theorems.Thm_PowerSeries_taylorShift_add
-public import Theorems.Thm_PowerSeries_taylorShift_mul
-public import Theorems.Thm_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
+public import P2M.Sol.S_PowerSeries_norm_coeff_mul_mul_pow_le
+public import P2M.Sol.S_PowerSeries_taylorShift_add
+public import P2M.Sol.S_PowerSeries_taylorShift_mul
+public import P2M.Sol.S_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -121,3 +124,26 @@ theorem solution
         (c1s_bdd_prod Finset.univ (F b) hρ.le hFb) a ha,
       c1s_shift_C, c1s_shift_prod Finset.univ (F b) hρ hFb a ha, ih hFs]
 
+end S_PowerSeries_taylorShift_sum_C_mul_prod
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_taylorShift_sum_C_mul_prod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.taylorShift_sum_C_mul_prod
+    {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    {ι : Type*} (s : Finset ι) (c : ι → L) {κ : Type*} [Fintype κ] (F : ι → κ → PowerSeries L)
+    {ρ : ℝ} (hρ : 0 < ρ) (hF : ∀ i ∈ s, ∀ j n, ‖PowerSeries.coeff n (F i j)‖ * ρ ^ n ≤ 1)
+    (a : L) (ha : ‖a‖ < ρ) :
+    (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) (∑ i ∈ s, PowerSeries.C (c i) * ∏ j, F i j) * ((n + k).choose n : L) * a ^ k)
+      = ∑ i ∈ s, PowerSeries.C (c i) * ∏ j, (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) (F i j) * ((n + k).choose n : L) * a ^ k) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_taylorShift_sum_C_mul_prod.solution
+
+end

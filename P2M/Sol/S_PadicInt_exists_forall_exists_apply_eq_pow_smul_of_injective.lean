@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PadicInt_addMonoidHom_map_smul_of_free
+public import P2M.Sol.S_PadicInt_addMonoidHom_map_smul_of_free
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -38,3 +41,25 @@ theorem solution
   have hspec := PadicInt.unitCoeff_spec hdet
   nth_rw 1 [hspec]
   rw [mul_assoc, mul_comm ((p : ℤ_[p]) ^ _), ← mul_assoc, Units.mul_inv, one_mul]
+
+end S_PadicInt_exists_forall_exists_apply_eq_pow_smul_of_injective
+end P2MW
+end
+
+-- merged from Theorems/Thm_PadicInt_exists_forall_exists_apply_eq_pow_smul_of_injective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+p2m_open "scoped PadicInt~addMonoidHom_map_smul_of_free"
+
+theorem PadicInt.exists_forall_exists_apply_eq_pow_smul_of_injective
+    (p : ℕ) [Fact p.Prime] {n : ℕ} (f : (Fin n → ℤ_[p]) →+ (Fin n → ℤ_[p])) (hf : Function.Injective f) :
+    ∃ N : ℕ, ∀ v : Fin n → ℤ_[p], ∃ w : Fin n → ℤ_[p], f w = (p : ℤ_[p]) ^ N • v := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_exists_forall_exists_apply_eq_pow_smul_of_injective.solution
+
+end

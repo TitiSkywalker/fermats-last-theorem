@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +77,29 @@ theorem solution
       right_inv := fun w => by
         apply Subtype.ext
         exact pullback.lift_fst _ _ _ }
+
+end S_AlgebraicGeometry_finrank_eq_natCard_of_isFinite_of_etale_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_finrank_eq_natCard_of_isFinite_of_etale_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed"
+
+theorem AlgebraicGeometry.finrank_eq_natCard_of_isFinite_of_etale_of_isAlgClosed
+    {S : Type u} [CommRing S] {W : Scheme.{u}} (q : W ⟶ Spec (CommRingCat.of S)) [IsFinite q] [Etale q]
+    (k : Type u) [Field k] [IsAlgClosed k] (sk : S →+* k) :
+    q.finrank (Spec.map (CommRingCat.ofHom sk) (IsLocalRing.closedPoint k)) =
+      Nat.card {w : Spec (CommRingCat.of k) ⟶ W // w ≫ q = Spec.map (CommRingCat.ofHom sk)} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_finrank_eq_natCard_of_isFinite_of_etale_of_isAlgClosed.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Theorems.Thm_WeierstrassCurve_exists_hauptmodulThree_of_not_modRepIsIrreducible
 public import Theorems.Thm_WeierstrassCurve_exists_hauptmodulFive_of_not_modRepIsIrreducible
-public import Theorems.Thm_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
+public import P2M.Sol.S_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -160,3 +162,26 @@ theorem solution {ℓ : ℕ} [Fact ℓ.Prime] (hℓ5 : 5 ≤ ℓ)
       ∧ ∀ m, 1 ≤ m → (ℓ : ℤ) ∣ T.coeff m :=
   ModularCurve.StarBank.eisInt_series hℓ5 hk
 
+end S_ModularCurve_StarBank_eisInt_series
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_StarBank_eisInt_series.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped ArithmeticFunction.sigma
+open Finset
+theorem ModularCurve.StarBank.eisInt_series {ℓ : ℕ} [Fact ℓ.Prime] (hℓ5 : 5 ≤ ℓ)
+    (hk : 3 ≤ ℓ - 1) :
+    ∃ T : PowerSeries ℤ,
+      T.map (Int.castRingHom ℂ)
+        = ((bernoulli (ℓ - 1)).num : ℂ) • UpperHalfPlane.qExpansion 1 (⇑(ModularForm.E hk))
+      ∧ PowerSeries.constantCoeff T = (bernoulli (ℓ - 1)).num
+      ∧ ∀ m, 1 ≤ m → (ℓ : ℤ) ∣ T.coeff m := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_StarBank_eisInt_series.solution
+
+end

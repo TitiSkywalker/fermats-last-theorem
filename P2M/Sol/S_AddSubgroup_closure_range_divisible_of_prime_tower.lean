@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -120,3 +122,29 @@ theorem solution
         ∃ z' ∈ AddSubgroup.closure (Set.range f), k • z' = z) ∧
       (∀ t ∈ I, ∀ z ∈ AddSubgroup.closure (Set.range f), t • z = 0) :=
   RekeyTower.tower_closure_spec p hp f htrans htors I hkill hne
+
+end S_AddSubgroup_closure_range_divisible_of_prime_tower
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddSubgroup_closure_range_divisible_of_prime_tower.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AddSubgroup.closure_range_divisible_of_prime_tower
+    {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    (p : ℕ) (hp : p.Prime) (f : ℕ → M)
+    (htrans : ∀ n, p • f (n + 1) = f n) (htors : ∀ n, p ^ n • f n = 0)
+    (I : Set R) (hkill : ∀ t ∈ I, ∀ n, t • f n = 0) (hne : ∃ n, f n ≠ 0) :
+    AddSubgroup.closure (Set.range f) ≠ ⊥ ∧
+      (∀ z ∈ AddSubgroup.closure (Set.range f), ∀ k : ℕ, 0 < k →
+        ∃ z' ∈ AddSubgroup.closure (Set.range f), k • z' = z) ∧
+      (∀ t ∈ I, ∀ z ∈ AddSubgroup.closure (Set.range f), t • z = 0) := by p2m_exact_reverting @_root_.P2MW.S_AddSubgroup_closure_range_divisible_of_prime_tower.solution
+
+end

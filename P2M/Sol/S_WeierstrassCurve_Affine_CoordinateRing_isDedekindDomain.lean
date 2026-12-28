@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -188,3 +191,21 @@ open WeierstrassCurve.Affine.CoordinateRing.DetInfra
 
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing :=
   isDedekindDomain_of_isAlgClosed' (W := W.toAffine)
+
+end S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing
+open scoped Polynomial.Bivariate
+theorem WeierstrassCurve.Affine.CoordinateRing.isDedekindDomain {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.solution
+
+end

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
-public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import P2M.Sol.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
+public import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -298,3 +301,22 @@ theorem solution {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
   · haveI := isElliptic_𝓦p_Fp p hp2
     exact exists_preΨ'_eq_expand_of_UIdentity_int p hp2 (UIdentity_univ p)
       (WeierstrassCurve.isCoprime_Phi_PsiSq _ (p : ℤ)) W
+
+end S_WeierstrassCurve_exists_prePsi_eq_expand
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_prePsi_eq_expand.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
+attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
+
+open Polynomial WeierstrassCurve
+theorem WeierstrassCurve.exists_prePsi_eq_expand {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p] (W : WeierstrassCurve R) : ∃ g : Polynomial R, W.preΨ' p = Polynomial.expand R p g := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_prePsi_eq_expand.solution
+
+end

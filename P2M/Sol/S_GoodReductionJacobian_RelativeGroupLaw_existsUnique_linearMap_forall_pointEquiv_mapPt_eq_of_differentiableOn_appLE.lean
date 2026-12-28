@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+public import P2M.Sol.S_Complex_contDiffOn_one_of_differentiableOn_pi
 public import Definitions.Def_CerednikDrinfeld_QMModuli
 set_option backward.proofsInPublic true
 set_option Elab.async true

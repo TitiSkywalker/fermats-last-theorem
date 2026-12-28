@@ -1,8 +1,8 @@
 module
 public import Mathlib
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_LanglandsTunnell_C8Tower
-public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
+public import P2M.Sol.S_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

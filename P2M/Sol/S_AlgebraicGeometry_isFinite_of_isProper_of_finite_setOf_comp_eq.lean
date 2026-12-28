@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-public import Theorems.Thm_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -192,3 +194,27 @@ theorem solution
   classical
   obtain ⟨α, h0, h1, h⟩ := SignApproxSol.main 𝔪 h𝔪 (Set.toFinset N)
   exact ⟨α, h0, h1, fun φ => by rw [h φ, Set.mem_toFinset]⟩
+
+end S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+    (K : Type*) [Field K] [NumberField K] (𝔪 : Ideal (𝓞 K)) (h𝔪 : 𝔪 ≠ ⊥)
+    (N : Set (K →+* ℝ)) :
+    ∃ α : 𝓞 K, α ≠ 0 ∧ α - 1 ∈ 𝔪 ∧
+      ∀ φ : K →+* ℝ, φ (algebraMap (𝓞 K) K α) < 0 ↔ φ ∈ N := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff.solution
+
+end

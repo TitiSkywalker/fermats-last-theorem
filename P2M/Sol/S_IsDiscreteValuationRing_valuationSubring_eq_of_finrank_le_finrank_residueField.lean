@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsDiscreteValuationRing_primesOver_integralClosure_eq_range_of_finrank_le_sum_inertiaDeg
-public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+public import P2M.Sol.S_IsDiscreteValuationRing_primesOver_integralClosure_eq_range_of_finrank_le_sum_inertiaDeg
+public import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -160,3 +163,35 @@ theorem solution
       (hover := fun _ => hover) (fun _ _ _ => Subsingleton.elim _ _) (fun _ => Module.finrank E F) (fun _ => hd) (by simp)
   obtain ⟨_, hW'eq⟩ := h5 W' hW' hOW' hmW'
   rw [hW'eq, hWeq]
+
+end S_IsDiscreteValuationRing_valuationSubring_eq_of_finrank_le_finrank_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_valuationSubring_eq_of_finrank_le_finrank_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.valuationSubring_eq_of_finrank_le_finrank_residueField
+    {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    {F : Type*} [Field F] [Algebra O F] [FaithfulSMul O F]
+    (E : Type*) [Field E] [Algebra O E] [IsFractionRing O E] [Algebra E F]
+    [IsScalarTower O E F] [FiniteDimensional E F] [Algebra.IsSeparable E F]
+    (W : ValuationSubring F) (hW : W ≠ ⊤) (hOW : ∀ x : O, algebraMap O F x ∈ W)
+    (hmW : ∀ x ∈ IsLocalRing.maximalIdeal O, algebraMap O F x ∈ W.nonunits)
+
+    [Algebra O ↥W] (halg : ∀ x : O, ((algebraMap O ↥W x : ↥W) : F) = algebraMap O F x)
+    [Algebra (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField ↥W)]
+    (hres : ∀ x : O, algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField ↥W)
+      (IsLocalRing.residue O x) = IsLocalRing.residue ↥W (algebraMap O ↥W x))
+    (hf : Module.finrank E F ≤ Module.finrank (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField ↥W)) :
+    ∀ W' : ValuationSubring F, W' ≠ ⊤ → (∀ x : O, algebraMap O F x ∈ W') →
+      (∀ x ∈ IsLocalRing.maximalIdeal O, algebraMap O F x ∈ W'.nonunits) → W' = W := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_valuationSubring_eq_of_finrank_le_finrank_residueField.solution
+
+end

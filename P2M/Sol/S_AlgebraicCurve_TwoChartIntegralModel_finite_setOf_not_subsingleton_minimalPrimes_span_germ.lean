@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+public import P2M.Sol.S_ringKrullDim_le_of_ringHom_isIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

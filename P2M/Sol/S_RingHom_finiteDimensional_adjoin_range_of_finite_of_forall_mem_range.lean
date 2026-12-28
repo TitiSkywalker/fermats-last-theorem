@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -62,3 +64,23 @@ theorem solution
   rw [heq]
   haveI : Finite (χ' '' (t : Set S)) := Set.toFinite _
   exact IntermediateField.finiteDimensional_adjoin hint
+
+end S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
+    {R S E K : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S]
+    [Field E] [Field K] [Algebra E K]
+    (χ' : S →+* K) (h : ∀ r : R, χ' (algebraMap R S r) ∈ (algebraMap E K).range) :
+    FiniteDimensional E (IntermediateField.adjoin E (Set.range χ')) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range.solution
+
+end

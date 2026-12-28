@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -177,3 +179,33 @@ theorem solution
     · intro h p hpm hp hmem; exact h ⟨p, hpm, hp, hmem⟩
   rw [key x hx, key y hy, not_iff_not]
   exact ⟨fun h => L3 y x hy hx hxy h, fun h => L3 x y hx hy hyx h⟩
+
+end S_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
+    (A K : Type) [CommRing A] [IsLocalRing A] [Field K] [Algebra A K] (V : ValuationSubring K)
+    (hAV : ∀ a : A, algebraMap A K a ∈ V)
+    (hmV : ∀ a : A, a ∈ maximalIdeal A → (⟨algebraMap A K a, hAV a⟩ : ↥V) ∈ maximalIdeal ↥V)
+    (x y : K) (hx : x ∈ V) (hy : y ∈ V)
+    (hxy : IsIntegral ↥(Algebra.adjoin A ({x} : Set K)) y)
+    (hyx : IsIntegral ↥(Algebra.adjoin A ({y} : Set K)) x) :
+    (∀ p : Polynomial A, p.Monic → ∀ hp : Polynomial.aeval x (p.map (algebraMap A K)) ∈ V,
+        (⟨_, hp⟩ : ↥V) ∉ maximalIdeal ↥V) ↔
+    (∀ p : Polynomial A, p.Monic → ∀ hp : Polynomial.aeval y (p.map (algebraMap A K)) ∈ V,
+        (⟨_, hp⟩ : ↥V) ∉ maximalIdeal ↥V) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin.solution
+
+end

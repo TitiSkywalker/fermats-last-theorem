@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RiemannForm
 public import Definitions.Def_JacJ1Iface
-public import Theorems.Thm_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
+public import P2M.Sol.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

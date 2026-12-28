@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_ModularCurve_UVCrossingModel
 
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

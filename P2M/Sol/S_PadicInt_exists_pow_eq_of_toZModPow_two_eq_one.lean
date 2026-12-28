@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three
+public import P2M.Sol.S_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

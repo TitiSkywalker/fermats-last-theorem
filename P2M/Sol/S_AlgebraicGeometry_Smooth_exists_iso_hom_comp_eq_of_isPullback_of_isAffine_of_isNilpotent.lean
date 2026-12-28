@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-public import Theorems.Thm_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map
+public import P2M.Sol.S_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

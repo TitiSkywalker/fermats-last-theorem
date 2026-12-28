@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -42,3 +44,33 @@ theorem solution
     exact hrect
   refine ⟨?_, htop.paste_vert hi₀⟩
   exact MorphismProperty.of_isPullback htop.flip inferInstance
+
+end S_AlgebraicGeometry_isAffineHom_and_isPullback_pullback_lift_of_isPullback
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isAffineHom_and_isPullback_pullback_lift_of_isPullback.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isAffineHom_and_isPullback_pullback_lift_of_isPullback
+    {T k : Type u} [CommRing T] [CommRing k] (ρ : T →+* k)
+    {A₀ Ak : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (fk : Ak ⟶ Spec (CommRingCat.of k))
+    (i₀ : Ak ⟶ A₀) [IsAffineHom i₀] (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ))) :
+    IsAffineHom (pullback.lift (pullback.fst fk fk ≫ i₀) (pullback.snd fk fk ≫ i₀)
+          (by rw [Category.assoc, Category.assoc, hi₀.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ∧
+    IsPullback (pullback.lift (pullback.fst fk fk ≫ i₀) (pullback.snd fk fk ≫ i₀)
+          (by rw [Category.assoc, Category.assoc, hi₀.w, ← Category.assoc, ← Category.assoc, pullback.condition]))
+      (pullback.fst fk fk ≫ fk) (pullback.fst f₀ f₀ ≫ f₀) (Spec.map (CommRingCat.ofHom ρ)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isAffineHom_and_isPullback_pullback_lift_of_isPullback.solution
+
+end

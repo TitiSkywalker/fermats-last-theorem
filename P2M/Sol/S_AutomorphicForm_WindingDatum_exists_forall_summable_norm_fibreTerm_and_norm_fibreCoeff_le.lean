@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AutomorphicForm_WindingDatum
-public import Theorems.Thm_AddSubgroup_exists_forall_sum_prod_inv_one_add_abs_sq_le_of_discreteTopology
+public import P2M.Sol.S_AddSubgroup_exists_forall_sum_prod_inv_one_add_abs_sq_le_of_discreteTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

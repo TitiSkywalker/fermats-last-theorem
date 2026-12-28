@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
+public import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 public import Theorems.Thm_WeierstrassCurve_reducePoint_some
 set_option backward.proofsInPublic true
 set_option Elab.async true

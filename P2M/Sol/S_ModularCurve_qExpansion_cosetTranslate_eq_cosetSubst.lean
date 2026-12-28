@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_PrimCosetReps
 public import Theorems.Thm_ModularCurve_hasSum_cosetSubst_coeff_mul_qParam_pow
-public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

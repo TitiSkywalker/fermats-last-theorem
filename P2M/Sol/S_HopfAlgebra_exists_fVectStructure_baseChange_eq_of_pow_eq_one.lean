@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_HopfAlgebra_FVectStructure
-public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
+public import P2M.Sol.S_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

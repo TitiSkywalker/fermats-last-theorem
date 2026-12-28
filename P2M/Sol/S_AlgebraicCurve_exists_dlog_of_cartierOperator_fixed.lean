@@ -2,7 +2,7 @@ module
 public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
 public import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
 public import Mathlib.NumberTheory.Wilson
-public import Theorems.Thm_Derivation_add_mulLeft_pow_char
+public import P2M.Sol.S_Derivation_add_mulLeft_pow_char
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

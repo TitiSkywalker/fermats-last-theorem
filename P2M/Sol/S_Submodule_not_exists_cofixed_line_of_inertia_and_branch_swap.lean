@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Module.Submodule.Lattice
@@ -9,6 +10,8 @@ public import Mathlib.Data.Finite.Card
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Abel
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +102,29 @@ theorem solution
     have : τ • y - y ∈ M ⊓ N := ⟨hIquo τ hτI y, hNcof τ y⟩
     rw [hinf, Submodule.mem_bot] at this
     exact hτy (sub_eq_zero.mp this)
+
+end S_Submodule_not_exists_cofixed_line_of_inertia_and_branch_swap
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_not_exists_cofixed_line_of_inertia_and_branch_swap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.not_exists_cofixed_line_of_inertia_and_branch_swap
+    {p : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
+    {V : Type*} [AddCommGroup V] [Module (ZMod p) V] (hcard : Nat.card V = p ^ 2)
+    {G : Type*} [SMul G V] {I : Set G} {M : Submodule (ZMod p) V}
+    (hMtop : M ≠ ⊤)
+    (hIquo : ∀ τ ∈ I, ∀ y : V, τ • y - y ∈ M)
+    (hIram : ∃ τ ∈ I, ∃ y : V, τ • y ≠ y)
+    (hswap : ∃ σ : G, ∀ y : V, y ∉ M → σ • y + y ∈ M) :
+    ¬ ∃ N : Submodule (ZMod p) V,
+        (∀ g : G, ∀ x ∈ N, g • x ∈ N) ∧ N ≠ ⊥ ∧ N ≠ ⊤ ∧
+          ∀ g : G, ∀ y : V, g • y - y ∈ N := by p2m_exact_reverting @_root_.P2MW.S_Submodule_not_exists_cofixed_line_of_inertia_and_branch_swap.solution
+
+end

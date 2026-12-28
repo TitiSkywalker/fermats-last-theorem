@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoChartCechSerrePairingInt
-public import Theorems.Thm_LinearMap_bijective_and_flip_bijective_of_baseChange_residueField
+public import P2M.Sol.S_LinearMap_bijective_and_flip_bijective_of_baseChange_residueField
 public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_HomOver_serrePairingInt_map
 set_option backward.proofsInPublic true
 set_option Elab.async true

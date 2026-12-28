@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_HopfAlgebra_exists_algEquiv_pi_of_injective_points_of_finrank_eq
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_pi_of_injective_points_of_finrank_eq
 public import Theorems.Thm_GaloisRep_apply_mem_range_algebraMap_of_galoisTrivial
 public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
 set_option backward.proofsInPublic true

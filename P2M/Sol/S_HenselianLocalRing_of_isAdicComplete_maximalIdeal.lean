@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -16,3 +18,23 @@ theorem solution (R : Type u) [CommRing R] [IsLocalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R] : HenselianLocalRing R := by
   refine { is_henselian := fun f hf a₀ h₁ h₂ => ?_ }
   exact HenselianRing.is_henselian f hf a₀ h₁ (h₂.map (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R)))
+
+end S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+theorem HenselianLocalRing.of_isAdicComplete_maximalIdeal (R : Type u) [CommRing R] [IsLocalRing R]
+    [IsAdicComplete (IsLocalRing.maximalIdeal R) R] : HenselianLocalRing R := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_of_isAdicComplete_maximalIdeal.solution
+
+end

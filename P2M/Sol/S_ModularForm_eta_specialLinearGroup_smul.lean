@@ -2,9 +2,9 @@ module
 public import Definitions.Def_NumberTheory_DedekindSum
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Theorems.Thm_rademacher_phi_step
-public import Theorems.Thm_Complex_sqrt_mul_sqrt_eq_of_re_pos
-public import Theorems.Thm_ModularForm_eta_add_intCast
-public import Theorems.Thm_ModularForm_eta_modular_S_smul
+public import P2M.Sol.S_Complex_sqrt_mul_sqrt_eq_of_re_pos
+public import P2M.Sol.S_ModularForm_eta_add_intCast
+public import P2M.Sol.S_ModularForm_eta_modular_S_smul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

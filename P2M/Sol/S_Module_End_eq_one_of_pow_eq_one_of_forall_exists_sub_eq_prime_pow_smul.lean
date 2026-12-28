@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -303,3 +305,28 @@ theorem solution
     u = 1 :=
   P2mKcSerreRigidity.eq_one_of_pow_eq_one_of_forall_exists_sub_eq_prime_pow_smul hp a ha ha2 htf hsep
     u m hm hu hcong
+
+end S_Module_End_eq_one_of_pow_eq_one_of_forall_exists_sub_eq_prime_pow_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_End_eq_one_of_pow_eq_one_of_forall_exists_sub_eq_prime_pow_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.End.eq_one_of_pow_eq_one_of_forall_exists_sub_eq_prime_pow_smul
+    {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
+    {p : ℕ} (hp : p.Prime) (a : ℕ) (ha : 1 ≤ a) (ha2 : p = 2 → 2 ≤ a)
+    (htf : ∀ x : M, p • x = 0 → x = 0)
+    (hsep : ∀ x : M, (∀ n : ℕ, ∃ y : M, x = p ^ n • y) → x = 0)
+    (u : M →ₗ[R] M) (m : ℕ) (hm : m ≠ 0) (hu : u ^ m = 1)
+    (hcong : ∀ x : M, ∃ y : M, u x - x = p ^ a • y) :
+    u = 1 := by p2m_exact_reverting @_root_.P2MW.S_Module_End_eq_one_of_pow_eq_one_of_forall_exists_sub_eq_prime_pow_smul.solution
+
+end

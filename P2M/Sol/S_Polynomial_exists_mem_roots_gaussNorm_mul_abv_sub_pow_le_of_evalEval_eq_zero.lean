@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Polynomial_abv_eval_le_gaussNorm
+public import P2M.Sol.S_Polynomial_abv_eval_le_gaussNorm
 public import Theorems.Thm_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +63,30 @@ theorem solution
     Polynomial.exists_mem_roots_gaussNorm_mul_abv_sub_pow_le v hv (H.coeff 0) hy
       (hbound.trans_lt hlt)
   exact ⟨a, ha, ha1, hle.trans hbound⟩
+
+end S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+open scoped Polynomial.Bivariate
+
+theorem Polynomial.exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero
+    {K : Type*} [Field K] [IsAlgClosed K] (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v)
+    (H : K[X][Y]) {B : ℝ} (hB : ∀ j, (H.coeff j).gaussNorm v 1 ≤ B)
+    {y w : K} (hy : v y ≤ 1) (hH : H.evalEval y w = 0)
+    (hlt : B * v w < (H.eval 0).gaussNorm v 1) :
+    ∃ a ∈ (H.eval 0).roots, v a ≤ 1 ∧
+      (H.eval 0).gaussNorm v 1 * v (y - a) ^ (H.eval 0).natDegree ≤ B * v w := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero.solution
+
+end

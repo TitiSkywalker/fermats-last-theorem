@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +34,23 @@ theorem solution
     push_cast
     rw [hk]
     ring
+
+end S_AddCircle_exists_eq_coe_div_of_nsmul_eq_zero_of_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddCircle_exists_eq_coe_div_of_nsmul_eq_zero_of_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AddCircle.exists_eq_coe_div_of_nsmul_eq_zero_of_dvd
+    (t : AddCircle (1 : ℚ)) (n N : ℕ) (hN : 0 < N) (hnN : n ∣ N) (ht : n • t = 0) :
+    ∃ a : ℤ, t = (((a : ℚ) / (N : ℚ) : ℚ) : AddCircle (1 : ℚ)) := by p2m_exact_reverting @_root_.P2MW.S_AddCircle_exists_eq_coe_div_of_nsmul_eq_zero_of_dvd.solution
+
+end

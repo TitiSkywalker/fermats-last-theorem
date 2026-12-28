@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
-public import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+public import P2M.Sol.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
+public import P2M.Sol.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -130,3 +133,21 @@ theorem solution {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
         ≤ R * (2 * π * circleAverage (fun z ↦ |Real.log ‖F z‖|) c r) :=
           mul_le_mul_of_nonneg_right hr.2.le (mul_nonneg (by positivity) hCA0)
       _ ≤ R * (2 * π * (2 * log⁺ B - Real.log ‖F c‖)) := by gcongr
+
+end S_AnalyticOnNhd_integrableOn_log_norm_ball
+end P2MW
+end
+
+-- merged from Theorems/Thm_AnalyticOnNhd_integrableOn_log_norm_ball.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AnalyticOnNhd.integrableOn_log_norm_ball {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
+    (hF : AnalyticOnNhd ℂ F (Metric.closedBall c R)) (hc : F c ≠ 0) :
+    MeasureTheory.IntegrableOn (fun z ↦ Real.log ‖F z‖) (Metric.ball c R) := by p2m_exact_reverting @_root_.P2MW.S_AnalyticOnNhd_integrableOn_log_norm_ball.solution
+
+end

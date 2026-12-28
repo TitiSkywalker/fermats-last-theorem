@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_KaehlerModule
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-public import Theorems.Thm_IsLocalization_AtPrime_exists_notMem_forall_isDomain_away_of_isReduced
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Sol.S_IsLocalization_AtPrime_exists_notMem_forall_isDomain_away_of_isReduced
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

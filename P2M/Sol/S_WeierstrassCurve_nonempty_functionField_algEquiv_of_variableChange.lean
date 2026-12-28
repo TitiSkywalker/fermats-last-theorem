@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
 public import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -747,3 +750,24 @@ universe u in
 theorem solution {F : Type u} [Field F] (W : WeierstrassCurve F) (C : WeierstrassCurve.VariableChange F) :
     Nonempty (W.toAffine.FunctionField ≃ₐ[F] (C • W).toAffine.FunctionField) :=
   ⟨(FLT.Mrtw60aVCPlaceSeamS3.mrtw60aVCPlaceSeamAlgEquiv (C := C) (W := W.toAffine) (V := (C • W).toAffine) rfl).symm⟩
+
+end S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
+attribute [-simp] WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
+
+universe u
+theorem WeierstrassCurve.nonempty_functionField_algEquiv_of_variableChange
+    {F : Type u} [Field F] (W : WeierstrassCurve F) (C : WeierstrassCurve.VariableChange F) :
+    Nonempty (W.toAffine.FunctionField ≃ₐ[F] (C • W).toAffine.FunctionField) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange.solution
+
+end

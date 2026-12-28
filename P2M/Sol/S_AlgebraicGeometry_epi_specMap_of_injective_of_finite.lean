@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,26 @@ theorem solution
     ⟨hfin.to_isIntegral.comap_surjective hφ⟩
   haveI := isSchemeTheoreticallyDominant_specMap_of_injective (CommRingCat.ofHom φ) hφ
   exact Scheme.epi_of_surjective_of_app_injective _ ((Spec.map (CommRingCat.ofHom φ)).app_injective)
+
+end S_AlgebraicGeometry_epi_specMap_of_injective_of_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_epi_specMap_of_injective_of_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem AlgebraicGeometry.epi_specMap_of_injective_of_finite
+    {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
+    (hφ : Function.Injective φ) (hfin : φ.Finite) :
+    CategoryTheory.Epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_epi_specMap_of_injective_of_finite.solution
+
+end

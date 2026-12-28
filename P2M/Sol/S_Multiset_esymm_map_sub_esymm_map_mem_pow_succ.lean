@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +62,24 @@ theorem solution
   obtain ⟨hts, htk⟩ := ht
   rw [← htk]
   exact prod_sub_prod_mem_pow_succ I t y z (fun i hi => hz i (hts hi)) (fun i hi => hyz i (hts hi))
+
+end S_Multiset_esymm_map_sub_esymm_map_mem_pow_succ
+end P2MW
+end
+
+-- merged from Theorems/Thm_Multiset_esymm_map_sub_esymm_map_mem_pow_succ.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Multiset.esymm_map_sub_esymm_map_mem_pow_succ
+    (A : Type) [CommRing A] (I : Ideal A) (ι : Type) (s : Finset ι) (y z : ι → A)
+    (hz : ∀ i ∈ s, z i ∈ I) (hyz : ∀ i ∈ s, y i - z i ∈ I ^ 2) (k : ℕ) :
+    (s.val.map y).esymm k - (s.val.map z).esymm k ∈ I ^ (k + 1) := by p2m_exact_reverting @_root_.P2MW.S_Multiset_esymm_map_sub_esymm_map_mem_pow_succ.solution
+
+end

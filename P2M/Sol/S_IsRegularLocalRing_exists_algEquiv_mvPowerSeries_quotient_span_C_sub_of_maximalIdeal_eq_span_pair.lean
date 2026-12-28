@@ -1,13 +1,16 @@
 module
+
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.MvPowerSeries.Basic
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
-public import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-public import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
-public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-public import Theorems.Thm_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
-public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import P2M.Sol.S_IsRegularLocalRing_mvPowerSeries_fin
+public import P2M.Sol.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+public import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import P2M.Sol.S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -163,3 +166,35 @@ theorem solution
   · rw [AlgEquiv.symm_apply_eq]
     show x₁ = ψ (Ideal.Quotient.mk (Ideal.span {C π - h}) (X 1))
     rw [hψmk, hφ1]
+
+end S_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+open IsLocalRing MvPowerSeries
+
+theorem IsRegularLocalRing.exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair
+    (W₀ : Type) [CommRing W₀] [IsDomain W₀] [IsDiscreteValuationRing W₀]
+    (π : W₀) (hπ : maximalIdeal W₀ = Ideal.span {π})
+    (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Algebra W₀ R]
+    [IsAdicComplete (maximalIdeal R) R] [IsRegularLocalRing R]
+    (hdim : ringKrullDim R = 2)
+    (hres : ∀ r : R, ∃ w : W₀, r - algebraMap W₀ R w ∈ maximalIdeal R)
+    (hπR : algebraMap W₀ R π ∈ maximalIdeal R)
+    (x₀ x₁ : R) (hmax : maximalIdeal R = Ideal.span {x₀, x₁}) :
+    ∃ (h : MvPowerSeries (Fin 2) W₀) (_ : MvPowerSeries.constantCoeff h = 0)
+      (e : R ≃ₐ[W₀] (MvPowerSeries (Fin 2) W₀ ⧸ Ideal.span {MvPowerSeries.C π - h})),
+      e x₀ = Ideal.Quotient.mk _ (MvPowerSeries.X 0) ∧ e x₁ = Ideal.Quotient.mk _ (MvPowerSeries.X 1) := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair.solution
+
+end

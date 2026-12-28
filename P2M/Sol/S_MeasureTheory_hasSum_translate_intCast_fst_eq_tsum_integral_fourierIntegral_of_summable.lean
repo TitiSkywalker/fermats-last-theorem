@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
+public import P2M.Sol.S_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

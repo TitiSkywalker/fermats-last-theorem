@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_LaurentCoeff
-public import Theorems.Thm_ModularCurve_theta_coeff
-public import Theorems.Thm_ModularCurve_theta_mul
+public import P2M.Sol.S_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_mul
 public import Theorems.Thm_ModularCurve_coeff_inv_mul_thetaL_eq_zero_and_coeff_zero_eq_order
 set_option backward.proofsInPublic true
 set_option Elab.async true

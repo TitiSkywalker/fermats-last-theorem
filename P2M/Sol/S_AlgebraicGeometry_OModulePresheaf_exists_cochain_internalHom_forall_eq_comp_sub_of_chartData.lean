@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
+public import P2M.Sol.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
 set_option backward.proofsInPublic true

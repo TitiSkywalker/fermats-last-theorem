@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -500,3 +502,34 @@ theorem solution
       Finite (MulAction.stabilizer (WeierstrassCurve.VariableChange F) E) ∧
         Nat.card (MulAction.stabilizer (WeierstrassCurve.VariableChange F) E) ≤ 24) :=
   P2MKcAutBound.main E
+
+end S_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve
+
+theorem WeierstrassCurve.finite_stabilizer_and_natCard_le_of_j
+    {F : Type*} [Field F] (E : WeierstrassCurve F) [E.IsElliptic] :
+    ((6 : F) ≠ 0 → E.j = 0 →
+      Finite (MulAction.stabilizer (VariableChange F) E) ∧
+        Nat.card (MulAction.stabilizer (VariableChange F) E) ≤ 6) ∧
+    ((6 : F) ≠ 0 → E.j = 1728 →
+      Finite (MulAction.stabilizer (VariableChange F) E) ∧
+        Nat.card (MulAction.stabilizer (VariableChange F) E) ≤ 4) ∧
+    (ringChar F = 3 → E.j = 0 →
+      Finite (MulAction.stabilizer (VariableChange F) E) ∧
+        Nat.card (MulAction.stabilizer (VariableChange F) E) ≤ 12) ∧
+    (ringChar F = 2 → E.j = 0 →
+      Finite (MulAction.stabilizer (VariableChange F) E) ∧
+        Nat.card (MulAction.stabilizer (VariableChange F) E) ≤ 24) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j.solution
+
+end

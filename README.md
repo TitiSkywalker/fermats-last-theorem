@@ -46,3 +46,4 @@ Each stage passed FinalCheck. Measurements use det_cost --async with 84 workers.
 |---|---:|---:|---:|---:|
 | 05 modularize (all) | 60,475 | 2,929,302,371,948,546 | 6.127 | 393.12 |
 | 06-privatize | 60,475 | 2,928,971,071,532,828 | 6.130 | 390.31 |
+| 07-merge | 55,796 | 2,890,658,919,243,786 | 6.222 | 388.24 |

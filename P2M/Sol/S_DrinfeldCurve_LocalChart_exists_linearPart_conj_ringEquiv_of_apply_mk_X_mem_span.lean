@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
-public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import P2M.Sol.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

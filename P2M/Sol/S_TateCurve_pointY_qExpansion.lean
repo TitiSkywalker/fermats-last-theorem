@@ -3,7 +3,7 @@ public import Definitions.Def_TateCurve_PointSeries
 public import Definitions.Def_TateCurve_Tails
 public import Theorems.Thm_TateCurve_pointY_normalForm
 public import Theorems.Thm_TateCurve_hasSum_yfun
-public import Theorems.Thm_TateCurve_tsum_succ_prod_eq_tsum_divisors
+public import P2M.Sol.S_TateCurve_tsum_succ_prod_eq_tsum_divisors
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

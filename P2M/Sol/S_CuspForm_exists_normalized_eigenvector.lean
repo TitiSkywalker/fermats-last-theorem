@@ -1,8 +1,8 @@
 module
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularForm_HeckeOperatorForms
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-public import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
 public import Theorems.Thm_CuspForm_heckeTLin_comm
 public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
 public import Theorems.Thm_CuspForm_heckeULin_comm

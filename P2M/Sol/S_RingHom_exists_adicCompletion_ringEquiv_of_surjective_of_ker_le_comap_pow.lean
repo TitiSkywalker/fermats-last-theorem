@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -109,3 +111,26 @@ theorem solution
   rw [AdicCompletion.algebraMap_apply, AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, Algebra.algebraMap_self,
     RingHom.id_apply, RingHom.id_apply]
   exact apply_of_eq_of _ _ e E hE θ he_mk b
+
+end S_RingHom_exists_adicCompletion_ringEquiv_of_surjective_of_ker_le_comap_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_exists_adicCompletion_ringEquiv_of_surjective_of_ker_le_comap_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u
+
+theorem RingHom.exists_adicCompletion_ringEquiv_of_surjective_of_ker_le_comap_pow
+    {B C : Type u} [CommRing B] [CommRing C] (θ : B →+* C) (hθ : Function.Surjective θ)
+    (𝔪 : Ideal C) (hker : ∀ n : ℕ, RingHom.ker θ ≤ (Ideal.comap θ 𝔪) ^ n) :
+    ∃ e : AdicCompletion (Ideal.comap θ 𝔪) B ≃+* AdicCompletion 𝔪 C,
+      ∀ b : B, e (algebraMap B (AdicCompletion (Ideal.comap θ 𝔪) B) b) = algebraMap C (AdicCompletion 𝔪 C) (θ b) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_exists_adicCompletion_ringEquiv_of_surjective_of_ker_le_comap_pow.solution
+
+end

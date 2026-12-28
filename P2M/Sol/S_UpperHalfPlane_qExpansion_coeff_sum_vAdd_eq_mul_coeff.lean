@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -205,3 +207,28 @@ theorem solution (f : UpperHalfPlane → ℂ) (h₀ : ℕ) (hh₀ : 0 < h₀)
       (h₀ : ℂ) * PowerSeries.coeff (h₀ * m) (UpperHalfPlane.qExpansion (h₀ : ℝ) f) :=
   ProjTranslates.main hh₀ hper hhol hbdd m
 
+end S_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
+end P2MW
+end
+
+-- merged from Theorems/Thm_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open UpperHalfPlane in
+open scoped Manifold in
+
+theorem UpperHalfPlane.qExpansion_coeff_sum_vAdd_eq_mul_coeff (f : UpperHalfPlane → ℂ) (h₀ : ℕ) (hh₀ : 0 < h₀)
+    (hper : Function.Periodic (f ∘ UpperHalfPlane.ofComplex) (h₀ : ℝ))
+    (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) (hbdd : UpperHalfPlane.IsBoundedAtImInfty f) (m : ℕ) :
+    PowerSeries.coeff m (UpperHalfPlane.qExpansion 1
+        (fun τ : UpperHalfPlane => ∑ j ∈ Finset.range h₀, f (((j : ℕ) : ℝ) +ᵥ τ))) =
+      (h₀ : ℂ) * PowerSeries.coeff (h₀ * m) (UpperHalfPlane.qExpansion (h₀ : ℝ) f) := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff.solution
+
+end

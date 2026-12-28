@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Adic
 public import Definitions.Def_Deformations_ProartinianCat
-public import Theorems.Thm_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
+public import P2M.Sol.S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

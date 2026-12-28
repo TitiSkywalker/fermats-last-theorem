@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_forall_dual_quotient_eq_trace_of_mem_comap_one_div_traceDual
+public import P2M.Sol.S_Algebra_exists_forall_dual_quotient_eq_trace_of_mem_comap_one_div_traceDual
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

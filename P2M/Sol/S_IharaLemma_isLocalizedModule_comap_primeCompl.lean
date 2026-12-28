@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -43,3 +45,26 @@ theorem solution {Λ B : Type*} [CommRing Λ] [CommRing B] [Algebra Λ B]
     refine ⟨⟨s, hs⟩, ?_⟩
     simpa [Submonoid.smul_def] using hc
 
+end S_IharaLemma_isLocalizedModule_comap_primeCompl
+end P2MW
+end
+
+-- merged from Theorems/Thm_IharaLemma_isLocalizedModule_comap_primeCompl.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IharaLemma.isLocalizedModule_comap_primeCompl {Λ B : Type*} [CommRing Λ] [CommRing B] [Algebra Λ B]
+    (hπ : Function.Surjective (algebraMap Λ B))
+    (𝔭 : Ideal B) [𝔭.IsPrime]
+    {M N : Type*} [AddCommGroup M] [AddCommGroup N] [Module B M] [Module B N] [Module Λ M] [Module Λ N]
+    [IsScalarTower Λ B M] [IsScalarTower Λ B N]
+    (f : M →ₗ[B] N) [IsLocalizedModule 𝔭.primeCompl f] :
+    IsLocalizedModule (𝔭.comap (algebraMap Λ B)).primeCompl (f.restrictScalars Λ) := by p2m_exact_reverting @_root_.P2MW.S_IharaLemma_isLocalizedModule_comap_primeCompl.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularCurve_X1
 public import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-public import Theorems.Thm_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
+public import P2M.Sol.S_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

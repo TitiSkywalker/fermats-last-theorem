@@ -28,7 +28,7 @@ public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
 public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 public import Definitions.Def_M4aHerbrand_GenuineDescent
 public import Definitions.Def_LanglandsTunnell_LambdaSquared
-public import Theorems.Thm_exists_det_of_apply_ne_zero_of_linearIndependent
+public import P2M.Sol.S_exists_det_of_apply_ne_zero_of_linearIndependent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 public import Theorems.Thm_ValuationSubring_exists_uniform_pow_mul_mem_of_liesOverPrime
 set_option backward.proofsInPublic true
 set_option Elab.async true

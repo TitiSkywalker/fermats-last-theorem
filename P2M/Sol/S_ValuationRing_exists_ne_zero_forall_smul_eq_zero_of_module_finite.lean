@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -56,3 +58,22 @@ theorem solution
   have hmT : m ∈ T := (mem_torsion_iff m).mpr ⟨⟨c, mem_nonZeroDivisors_of_ne_zero hc0⟩, hcm⟩
   have := Submodule.mem_annihilator.mp ha ⟨m, hmT⟩ Submodule.mem_top
   exact congrArg Subtype.val this
+
+end S_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationRing.exists_ne_zero_forall_smul_eq_zero_of_module_finite
+    {R : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
+    {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] :
+    ∃ a : R, a ≠ 0 ∧ ∀ m : M, (∃ c : R, c ≠ 0 ∧ c • m = 0) → a • m = 0 := by p2m_exact_reverting @_root_.P2MW.S_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite.solution
+
+end

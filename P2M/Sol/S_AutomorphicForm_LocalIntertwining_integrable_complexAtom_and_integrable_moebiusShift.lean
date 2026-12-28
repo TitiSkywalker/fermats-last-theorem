@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -223,3 +225,30 @@ theorem solution
   intro atom
   exact ⟨IntArchC.integrable_complexFactor a₀ b₀ m _habm (σ : ℂ) (_hσ),
     IntArchC.main a b c d _hdet a₀ b₀ m _habm σ _hσ⟩
+
+end S_AutomorphicForm_LocalIntertwining_integrable_complexAtom_and_integrable_moebiusShift
+end P2MW
+end
+
+-- merged from Theorems/Thm_AutomorphicForm_LocalIntertwining_integrable_complexAtom_and_integrable_moebiusShift.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem AutomorphicForm.LocalIntertwining.integrable_complexAtom_and_integrable_moebiusShift
+    (a b c d : ℂ) (_hdet : a * d - b * c ≠ 0) (a₀ b₀ m : ℕ) (_habm : a₀ + b₀ ≤ m) (σ : ℝ) (_hσ : 0 < σ) :
+    let atom : ℝ → ℂ → ℂ := fun σ z =>
+      z ^ a₀ * (starRingEnd ℂ) z ^ b₀ * (((1 + ‖z‖ ^ 2 : ℝ) : ℂ)) ^ (-(2 * (σ : ℂ) + 1) - ((m : ℂ)) / 2)
+    Integrable (atom σ) ∧
+    Integrable (fun z : ℂ =>
+      (((‖a * d - b * c‖ ^ 2 : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((‖a + z * c‖ ^ 2 : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
+        * atom σ ((b + z * d) / (a + z * c))) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_LocalIntertwining_integrable_complexAtom_and_integrable_moebiusShift.solution
+
+end

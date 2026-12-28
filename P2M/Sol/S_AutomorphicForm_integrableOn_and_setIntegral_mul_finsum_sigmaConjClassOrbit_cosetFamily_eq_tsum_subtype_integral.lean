@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 public import Definitions.Def_AutomorphicForm_AdelicLsXi
 set_option backward.proofsInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -219,3 +221,24 @@ theorem solution
     exact W.isUnit_Δ.ne_zero hΔ
   rw [Nat.card_congr (MulAction.stabilizerEquivStabilizer hW).toEquiv]
   exact AUT24.natCard_stabilizer_nf W ha₃
+
+end S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_twentyFour_of_j_eq_zero_of_charP_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_twentyFour_of_j_eq_zero_of_charP_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem WeierstrassCurve.natCard_stabilizer_variableChange_eq_twentyFour_of_j_eq_zero_of_charP_two
+    {F : Type*} [Field F] [IsAlgClosed F] [CharP F 2]
+    (E : WeierstrassCurve F) [E.IsElliptic] (hj : E.j = 0) :
+    Nat.card (MulAction.stabilizer (WeierstrassCurve.VariableChange F) E) = 24 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_twentyFour_of_j_eq_zero_of_charP_two.solution
+
+end

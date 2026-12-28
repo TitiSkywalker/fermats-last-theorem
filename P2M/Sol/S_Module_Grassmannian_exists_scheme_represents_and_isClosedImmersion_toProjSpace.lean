@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
-public import Theorems.Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
+public import P2M.Sol.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 public import Theorems.Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents
 set_option backward.proofsInPublic true
 set_option Elab.async true

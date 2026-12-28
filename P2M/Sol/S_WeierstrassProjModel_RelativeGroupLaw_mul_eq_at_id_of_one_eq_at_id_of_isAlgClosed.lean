@@ -3,7 +3,7 @@ public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
 public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_grpObj_eq
-public import Theorems.Thm_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
+public import P2M.Sol.S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

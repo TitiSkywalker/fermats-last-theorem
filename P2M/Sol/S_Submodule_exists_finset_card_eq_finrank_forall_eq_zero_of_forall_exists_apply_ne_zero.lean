@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -140,3 +142,30 @@ theorem solution
     ∃ Q : Finset ι, ↑Q ⊆ good ∧ Disjoint Q T₀ ∧ Q.card = Module.finrank k D ∧
       ∀ ψ ∈ D, (∀ i ∈ Q, f i ψ = 0) → ψ = 0 :=
   P2mTWSel.main f D good hpad hkill T₀
+
+end S_Submodule_exists_finset_card_eq_finrank_forall_eq_zero_of_forall_exists_apply_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_exists_finset_card_eq_finrank_forall_eq_zero_of_forall_exists_apply_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Submodule.exists_finset_card_eq_finrank_forall_eq_zero_of_forall_exists_apply_ne_zero
+    {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
+    {ι : Type*} {W : ι → Type*} [∀ i, AddCommGroup (W i)] [∀ i, Module k (W i)]
+    (f : ∀ i, V →ₗ[k] W i) (D : Submodule k V) [FiniteDimensional k D]
+    (good : Set ι)
+    (hpad : ∀ T : Finset ι, ∃ i ∈ good, i ∉ T)
+    (hkill : ∀ ψ ∈ D, ψ ≠ 0 → ∀ T : Finset ι, ∃ i ∈ good, i ∉ T ∧ f i ψ ≠ 0)
+    (T₀ : Finset ι) :
+    ∃ Q : Finset ι, ↑Q ⊆ good ∧ Disjoint Q T₀ ∧ Q.card = Module.finrank k D ∧
+      ∀ ψ ∈ D, (∀ i ∈ Q, f i ψ = 0) → ψ = 0 := by p2m_exact_reverting @_root_.P2MW.S_Submodule_exists_finset_card_eq_finrank_forall_eq_zero_of_forall_exists_apply_ne_zero.solution
+
+end

@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.Etale.Descent
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -170,3 +173,26 @@ theorem solution (n : ℕ) :
     DescendsAlong (@SmoothOfRelativeDimension n : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
   AlgebraicGeometry.dsrd_smoothOfRelativeDimension_descendsAlong n
+
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory MorphismProperty AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact
+    (n : ℕ) :
+    DescendsAlong (@SmoothOfRelativeDimension n : MorphismProperty Scheme.{u})
+      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact.solution
+
+end

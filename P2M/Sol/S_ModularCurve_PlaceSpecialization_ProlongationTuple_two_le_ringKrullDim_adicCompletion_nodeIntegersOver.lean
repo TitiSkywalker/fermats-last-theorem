@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-public import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+public import P2M.Sol.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

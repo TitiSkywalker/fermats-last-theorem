@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.MvPowerSeries.Equiv
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.Regular.RegularSequence
@@ -6,16 +7,19 @@ public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
-public import Theorems.Thm_MvPowerSeries_exists_algEquiv_quotient_map_C
-public import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff
-public import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
-public import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
-public import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-public import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
-public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
-public import Theorems.Thm_Module_Finite_of_finite_quotient_map_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_exists_algEquiv_quotient_map_C
+public import P2M.Sol.S_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff
+public import P2M.Sol.S_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
+public import P2M.Sol.S_MvPowerSeries_isRegular_C_cons_X
+public import P2M.Sol.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+public import P2M.Sol.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+public import P2M.Sol.S_Module_Finite_of_finite_quotient_map_maximalIdeal
+public import Definitions.Def_Algebra_PatchingDatum
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -433,3 +437,29 @@ theorem solution
       (∀ x : MvPowerSeries (Fin r) 𝒪, ∃ c : Fin e → MvPowerSeries (Fin r) 𝒪, x = ∑ j, φ (c j) * β j) ∧
       (∀ c : Fin e → MvPowerSeries (Fin r) 𝒪, ∑ j, φ (c j) * β j = 0 → ∀ j, c j = 0) :=
   FrobDictFREEB.exists_coords f φ hφ
+
+end S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_coords_of_quotient_span_finite_free.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+theorem MvPowerSeries.exists_coords_of_quotient_span_finite_free
+    {𝒪 : Type u} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    {r : ℕ} (f : Fin r → MvPowerSeries (Fin r) 𝒪)
+    [Module.Finite 𝒪 (MvPowerSeries (Fin r) 𝒪 ⧸ Ideal.span (Set.range f))]
+    [Module.Free 𝒪 (MvPowerSeries (Fin r) 𝒪 ⧸ Ideal.span (Set.range f))]
+    (φ : MvPowerSeries (Fin r) 𝒪 →ₐ[𝒪] MvPowerSeries (Fin r) 𝒪) (hφ : ∀ i, φ (MvPowerSeries.X i) = f i) :
+    ∃ (e : ℕ) (β : Fin e → MvPowerSeries (Fin r) 𝒪),
+      (∀ x : MvPowerSeries (Fin r) 𝒪, ∃ c : Fin e → MvPowerSeries (Fin r) 𝒪, x = ∑ j, φ (c j) * β j) ∧
+      (∀ c : Fin e → MvPowerSeries (Fin r) 𝒪, ∑ j, φ (c j) * β j = 0 → ∀ j, c j = 0) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free.solution
+
+end

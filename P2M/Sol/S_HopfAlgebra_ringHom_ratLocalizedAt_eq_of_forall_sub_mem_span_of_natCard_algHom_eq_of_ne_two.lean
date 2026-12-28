@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
 public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 public import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
 set_option backward.proofsInPublic true

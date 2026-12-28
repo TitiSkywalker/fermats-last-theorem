@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,28 @@ theorem solution
     simp only [map_sub, hGH]; ring
   rw [hrew, SModEq.sub_mem, sub_zero, smul_eq_mul, Ideal.mul_top]
   exact Ideal.sub_mem _ (hGn n _ hr) (hHn n _ hr)
+
+end S_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem RingHom.eq_of_forall_exists_sub_mem_pow_of_comp_eq
+    (R Rh S : Type) [CommRing R] [CommRing Rh] [CommRing S]
+    (ι : R →+* Rh) (I : Ideal Rh)
+    (hdense : ∀ (x : Rh) (n : ℕ), ∃ r : R, x - ι r ∈ I ^ n)
+    (J : Ideal S) [IsHausdorff J S]
+    (G H : Rh →+* S) (hG : ∀ x ∈ I, G x ∈ J) (hH : ∀ x ∈ I, H x ∈ J)
+    (h : G.comp ι = H.comp ι) :
+    G = H := by p2m_exact_reverting @_root_.P2MW.S_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq.solution
+
+end

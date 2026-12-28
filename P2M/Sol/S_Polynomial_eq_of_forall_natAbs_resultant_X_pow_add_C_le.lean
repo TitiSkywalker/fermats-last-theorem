@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
+public import P2M.Sol.S_Polynomial_eq_of_forall_sum_roots_pow_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -306,3 +309,28 @@ theorem solution (P Q : Polynomial ℤ) (hP : P.Monic) (hQ : Q.Monic)
           ((Polynomial.X ^ n + Polynomial.C c : Polynomial ℤ).resultant P).natAbs) :
     P = Q :=
   P2mResCmp.main P Q hP hQ hdeg S hS₁ hS₂ h
+
+end S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Polynomial.eq_of_forall_natAbs_resultant_X_pow_add_C_le (P Q : Polynomial ℤ)
+    (hP : P.Monic) (hQ : Q.Monic) (hdeg : P.natDegree = Q.natDegree)
+    (S : Set ℤ) (hS₁ : ∀ b : ℤ, ∃ c ∈ S, b ≤ c) (hS₂ : ∀ b : ℤ, ∃ c ∈ S, c ≤ b)
+    (h : ∀ n : ℕ, 0 < n → ∀ c ∈ S,
+      (Polynomial.X ^ n + Polynomial.C c : Polynomial ℤ).resultant P ≠ 0 →
+        ((Polynomial.X ^ n + Polynomial.C c : Polynomial ℤ).resultant Q).natAbs ≤
+          ((Polynomial.X ^ n + Polynomial.C c : Polynomial ℤ).resultant P).natAbs) :
+    P = Q := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.solution
+
+end

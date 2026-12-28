@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -28,3 +30,27 @@ theorem solution
 
   haveI : Nontrivial (k ⊗[R] A) := g.toRingHom.domain_nontrivial
   exact hg.isDomain g.toRingHom
+
+end S_Algebra_TensorProduct_isDomain_of_injective_of_flat
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_TensorProduct_isDomain_of_injective_of_flat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Algebra.TensorProduct.isDomain_of_injective_of_flat
+    (R k A K : Type*) [CommRing R] [CommRing k] [Algebra R k] [Module.Flat R k]
+    [CommRing A] [Algebra R A] [CommRing K] [Algebra R K]
+    (f : A →ₐ[R] K) (hf : Function.Injective f) [IsDomain (k ⊗[R] K)] :
+    IsDomain (k ⊗[R] A) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_TensorProduct_isDomain_of_injective_of_flat.solution
+
+end

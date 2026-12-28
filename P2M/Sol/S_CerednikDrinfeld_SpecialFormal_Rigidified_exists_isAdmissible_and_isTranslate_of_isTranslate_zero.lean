@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-public import Theorems.Thm_WittVector_ringHom_map_frobenius_of_finite
+public import P2M.Sol.S_WittVector_ringHom_map_frobenius_of_finite
 public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true

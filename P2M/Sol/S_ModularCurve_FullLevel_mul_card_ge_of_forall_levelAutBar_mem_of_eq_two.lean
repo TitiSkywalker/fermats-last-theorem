@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_ModularCurve_FullLevel_exists_igusaValuationSubrings_of_eq_two
-public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+public import P2M.Sol.S_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

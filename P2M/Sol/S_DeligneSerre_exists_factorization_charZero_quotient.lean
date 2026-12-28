@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_DeligneSerre_exists_minimalPrime_le
-public import Theorems.Thm_DeligneSerre_charZero_quotient
+public import P2M.Sol.S_DeligneSerre_exists_minimalPrime_le
+public import P2M.Sol.S_DeligneSerre_charZero_quotient
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +47,26 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T]
     Ideal.Quotient.lift 𝔭 χ (fun a ha => ?_), rfl⟩
   have hker : a ∈ RingHom.ker χ := h𝔭le ha
   rwa [RingHom.mem_ker] at hker
+
+end S_DeligneSerre_exists_factorization_charZero_quotient
+end P2MW
+end
+
+-- merged from Theorems/Thm_DeligneSerre_exists_factorization_charZero_quotient.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem DeligneSerre.exists_factorization_charZero_quotient {T : Type*} [CommRing T] [Module.Finite ℤ T]
+  [Module.IsTorsionFree ℤ T] {k : Type*} [Field k] (χ : T →+* k) :
+  ∃ 𝔭 ∈ minimalPrimes T,
+    𝔭 ≤ RingHom.ker χ ∧
+      (∀ (n : ℤ), (algebraMap ℤ T) n ∈ 𝔭 → n = 0) ∧
+        CharZero (T ⧸ 𝔭) ∧
+          IsDomain (T ⧸ 𝔭) ∧
+            Module.Finite ℤ (T ⧸ 𝔭) ∧ Algebra.IsIntegral ℤ (T ⧸ 𝔭) ∧ ∃ red : T ⧸ 𝔭 →+* k, red.comp (Ideal.Quotient.mk 𝔭) = χ := by p2m_exact_reverting @_root_.P2MW.S_DeligneSerre_exists_factorization_charZero_quotient.solution
+
+end

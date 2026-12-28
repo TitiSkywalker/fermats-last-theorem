@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_ContinuousH2
 public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-public import Theorems.Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
+public import P2M.Sol.S_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
 public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
 set_option backward.proofsInPublic true
 set_option Elab.async true

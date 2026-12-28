@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -176,3 +178,33 @@ theorem solution
       obtain ⟨φ₀, hφ₀, rfl⟩ := Finset.mem_image.mp h𝔓
       rw [Set.Finite.mem_toFinset]
       exact hκcond φ₀ hφ₀
+
+end S_Algebra_card_algHom_le_finsum_finrank_quotient
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_card_algHom_le_finsum_finrank_quotient.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+
+theorem Algebra.card_algHom_le_finsum_finrank_quotient
+    {Ô : Type u} [CommRing Ô] [IsDomain Ô] [IsDiscreteValuationRing Ô]
+    (ϖ : Ô) (hϖ0 : ϖ ≠ 0)
+    (S : Type u) [CommRing S] [Algebra Ô S] [Module.Finite Ô S]
+    (C : Type v) [Field C] [Algebra Ô C] (hinj : Function.Injective (algebraMap Ô C))
+    (Φ : Finset (S →ₐ[Ô] C)) :
+    (Φ.card : ℕ∞) ≤
+      ∑ᶠ (𝔓 : PrimeSpectrum S) (_ : 𝔓.asIdeal ∈ minimalPrimes S ∧ algebraMap Ô S ϖ ∉ 𝔓.asIdeal),
+        (Module.finrank Ô (S ⧸ 𝔓.asIdeal) : ℕ∞) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_card_algHom_le_finsum_finrank_quotient.solution
+
+end

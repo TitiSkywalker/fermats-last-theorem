@@ -2,9 +2,9 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_KroneckerTransport
-public import Theorems.Thm_ModularForm_E4_mul_etaProduct_eq
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+public import P2M.Sol.S_ModularForm_E4_mul_etaProduct_eq
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

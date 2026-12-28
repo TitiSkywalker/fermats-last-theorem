@@ -13,7 +13,7 @@ public import Definitions.Def_PDivisibleGroup_Points
 
 public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
 public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
-public import Theorems.Thm_ValuationSubring_algHom_apply_mem_of_moduleFinite
+public import P2M.Sol.S_ValuationSubring_algHom_apply_mem_of_moduleFinite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

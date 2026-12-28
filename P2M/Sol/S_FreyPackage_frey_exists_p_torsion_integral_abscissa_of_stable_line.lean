@@ -1,7 +1,7 @@
 module
 public import Mathlib.Algebra.Algebra.Rat
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 public import Theorems.Thm_FreyPackage_freyCurve_discriminant
 public import Definitions.Def_FLTPrelim_Ramification
 set_option backward.proofsInPublic true

@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
-public import Theorems.Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
-public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import P2M.Sol.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
+public import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

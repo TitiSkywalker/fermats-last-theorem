@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_SemistableModel
-public import Theorems.Thm_IsLocalRing_mem_range_algebraMap_of_flat_of_isLocalHom
+public import P2M.Sol.S_IsLocalRing_mem_range_algebraMap_of_flat_of_isLocalHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_CharacterModule_natCard_eq_of_finite
+public import P2M.Sol.S_CharacterModule_natCard_eq_of_finite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -136,3 +139,23 @@ theorem solution
     Nat.card (CharacterModule G ⧸ (Ideal.span s • (⊤ : Submodule A (CharacterModule G))))
       = Nat.card ↥(Submodule.torsionBySet A G s) :=
   P2MPontryagin.natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet s hs hfin
+
+end S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+end P2MW
+end
+
+-- merged from Theorems/Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem CharacterModule.natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+    (A : Type*) [CommRing A] (G : Type*) [AddCommGroup G] [Module A G]
+    (s : Set A) (hs : s.Finite) (hfin : Finite ↥(Submodule.torsionBySet A G s)) :
+    Nat.card (CharacterModule G ⧸ (Ideal.span s • (⊤ : Submodule A (CharacterModule G))))
+      = Nat.card ↥(Submodule.torsionBySet A G s) := by p2m_exact_reverting @_root_.P2MW.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet.solution
+
+end

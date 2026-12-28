@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
 public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_nat_mul
+public import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_nat_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

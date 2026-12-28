@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
+public import P2M.Sol.S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -4,7 +4,7 @@ public import Definitions.Def_HeckeEis_BinaryFormRep
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Definitions.Def_HeckeEis_EichlerIntegral
 public import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
-public import Theorems.Thm_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
+public import P2M.Sol.S_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

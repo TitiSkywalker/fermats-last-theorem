@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
+public import P2M.Sol.S_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

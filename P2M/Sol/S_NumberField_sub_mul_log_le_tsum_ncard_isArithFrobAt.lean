@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
+public import P2M.Sol.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

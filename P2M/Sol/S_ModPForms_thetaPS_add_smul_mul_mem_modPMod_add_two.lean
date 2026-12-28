@@ -8,7 +8,7 @@ public import Theorems.Thm_ModPForms_natCast_smul_heckeV_qP_sub_qP_mem_modPMod
 public import Theorems.Thm_ModPForms_heckeV_mem_modPMod_mul
 public import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
 public import Theorems.Thm_ModPForms_mul_mem_modPMod_add
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

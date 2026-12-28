@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Trace
@@ -6,6 +7,9 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import Mathlib.Algebra.Algebra.Rat
 public import P2M.Util
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -537,3 +541,24 @@ theorem solution {k : Type*} {G : Type*} {V₁ : Type*}
   (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
   ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) :=
   BrauerNesbitt.case_irreducible_irreducible ρ₁ ρ₂ htr
+
+end S_BrauerNesbitt_case_irreducible_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_BrauerNesbitt_case_irreducible_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem BrauerNesbitt.case_irreducible_irreducible {k : Type*} {G : Type*} {V₁ : Type*}
+  {V₂ : Type*} [Field k] [Monoid G] [AddCommGroup V₁] [Module k V₁] [FiniteDimensional k V₁] [AddCommGroup V₂]
+  [Module k V₂] [FiniteDimensional k V₂] (ρ₁ : Representation k G V₁) (ρ₂ : Representation k G V₂)
+  [IsAlgClosed k] [ρ₁.IsIrreducible] [ρ₂.IsIrreducible]
+  (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
+  ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) := by p2m_exact_reverting @_root_.P2MW.S_BrauerNesbitt_case_irreducible_irreducible.solution
+
+end

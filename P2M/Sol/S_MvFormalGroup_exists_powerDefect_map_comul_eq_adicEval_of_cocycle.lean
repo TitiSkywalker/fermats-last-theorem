@@ -5,7 +5,7 @@ public import Definitions.Def_MvFormalGroup_BasicV2
 public import Definitions.Def_MvFormalGroup_EndRingV2
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_MvFormalGroup_PointsV2
-public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+public import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import all Mathlib.RingTheory.MvPowerSeries.Evaluation
 set_option backward.proofsInPublic true
 set_option Elab.async true

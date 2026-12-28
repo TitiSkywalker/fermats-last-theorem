@@ -1,8 +1,10 @@
 module
+
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -525,3 +527,35 @@ theorem solution (R : Type) [CommRing R] :
       rw [ProjWeierstrassDehomog.zChartPolyEquiv_apply]
       exact ProjWeierstrassDehomog.zChartAwayDehom_awayMk n a ha⟩,
     fun V => ProjWeierstrassDehomog.aeval_polynomial_eq_toAffine_polynomial V⟩
+
+end S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open MvPolynomial
+
+attribute [local instance] MvPolynomial.gradedAlgebra in
+theorem WeierstrassProjModel.exists_ringEquiv_zChartAwayDegreeZero (R : Type) [CommRing R] :
+    (∃ e : HomogeneousLocalization.Away (homogeneousSubmodule (Fin 3) R)
+          (X 2 : MvPolynomial (Fin 3) R) ≃+*
+        Polynomial (Polynomial R),
+      ∀ (n : ℕ) (a : MvPolynomial (Fin 3) R)
+        (ha : a ∈ homogeneousSubmodule (Fin 3) R (n • 1)),
+        e (HomogeneousLocalization.Away.mk (homogeneousSubmodule (Fin 3) R)
+            ((mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X _ 2)) n a ha)
+          = aeval (![Polynomial.C Polynomial.X, Polynomial.X, 1] :
+              Fin 3 → Polynomial (Polynomial R)) a) ∧
+    ∀ (V : WeierstrassCurve.Projective R),
+      aeval (![Polynomial.C Polynomial.X, Polynomial.X, 1] :
+          Fin 3 → Polynomial (Polynomial R)) V.polynomial
+        = V.toAffine.polynomial := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero.solution
+
+end

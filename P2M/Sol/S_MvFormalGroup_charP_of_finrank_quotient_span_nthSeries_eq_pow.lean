@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_MvFormalGroup_BasicV2
 public import Definitions.Def_MvFormalGroup_EndRingV2
 public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

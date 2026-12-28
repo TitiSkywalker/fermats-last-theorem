@@ -3,7 +3,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
-public import Theorems.Thm_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
+public import P2M.Sol.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

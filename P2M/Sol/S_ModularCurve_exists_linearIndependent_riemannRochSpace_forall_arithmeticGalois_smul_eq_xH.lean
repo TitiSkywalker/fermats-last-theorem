@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XH
 public import Definitions.Def_AlgebraicCurve_AdelicIndex
-public import Theorems.Thm_Module_exists_basis_forall_semilinear_apply_eq_of_isGalois
+public import P2M.Sol.S_Module_exists_basis_forall_semilinear_apply_eq_of_isGalois
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

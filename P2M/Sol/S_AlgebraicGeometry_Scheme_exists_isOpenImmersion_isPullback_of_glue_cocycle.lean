@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -132,3 +135,35 @@ theorem solution
     GlueCocycleAux.isOpenImmersion_chart j t ht_refl ht_trans, GlueCocycleAux.chart_toBase j t ht_refl ht_trans f ht_over,
     GlueCocycleAux.iUnion_range_chart j t ht_refl ht_trans,
     GlueCocycleAux.isPullback j t ht_refl ht_trans⟩
+
+end S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isPullback_of_glue_cocycle
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isPullback_of_glue_cocycle.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.exists_isOpenImmersion_isPullback_of_glue_cocycle
+    {S X U : Scheme.{u}} (f : X ⟶ S) (j : U ⟶ X) [IsOpenImmersion j]
+    {ι : Type u} (t : ι → ι → (U ≅ U))
+    (ht_over : ∀ i k, (t i k).hom ≫ j ≫ f = j ≫ f)
+    (ht_refl : ∀ i, t i i = Iso.refl U)
+    (ht_trans : ∀ i k l, (t i k).hom ≫ (t k l).hom = (t i l).hom) :
+    ∃ (N : Scheme.{u}) (gN : N ⟶ S) (e : ι → (X ⟶ N)),
+      (∀ i, IsOpenImmersion (e i)) ∧
+      (∀ i, e i ≫ gN = f) ∧
+      (⋃ i, Set.range (e i).base) = Set.univ ∧
+      (∀ i k, i ≠ k → IsPullback j ((t i k).hom ≫ j) (e i) (e k)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isPullback_of_glue_cocycle.solution
+
+end

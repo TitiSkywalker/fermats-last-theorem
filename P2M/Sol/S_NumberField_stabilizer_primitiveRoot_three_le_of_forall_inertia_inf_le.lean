@@ -4,7 +4,7 @@ public import Mathlib.NumberTheory.RamificationInertia.Unramified
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import Mathlib.NumberTheory.Cyclotomic.Discriminant
-public import Theorems.Thm_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+public import P2M.Sol.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

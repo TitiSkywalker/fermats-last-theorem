@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -79,3 +81,30 @@ theorem solution
   have hg : Submodule.span A (Set.range g) = ⊤ :=
     eq_top_iff.mpr (hspan ▸ Submodule.span_mono hsub)
   exact C1Sol.free_and_finrank_eq_of_span_eq_top d g hg hM
+
+end S_Module_free_and_finrank_eq_of_finrank_eq_mul_of_finrank_residueField_tensor_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_free_and_finrank_eq_of_finrank_eq_mul_of_finrank_residueField_tensor_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing TensorProduct
+
+theorem Module.free_and_finrank_eq_of_finrank_eq_mul_of_finrank_residueField_tensor_le
+    {𝒪 A M : Type*} [CommRing 𝒪] [IsDomain 𝒪] [CommRing A] [IsLocalRing A] [Algebra 𝒪 A]
+    [Module.Finite 𝒪 A] [Module.Free 𝒪 A]
+    [AddCommGroup M] [Module 𝒪 M] [Module A M] [IsScalarTower 𝒪 A M]
+    [Module.Finite 𝒪 M] [Module.Free 𝒪 M]
+    (d : ℕ) (hd : Module.finrank (ResidueField A) (ResidueField A ⊗[A] M) ≤ d)
+    (hM : Module.finrank 𝒪 M = d * Module.finrank 𝒪 A) :
+    Module.Free A M ∧ Module.finrank A M = d := by p2m_exact_reverting @_root_.P2MW.S_Module_free_and_finrank_eq_of_finrank_eq_mul_of_finrank_residueField_tensor_le.solution
+
+end

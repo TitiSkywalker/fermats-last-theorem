@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_ClassGroup_ModP
 public import Definitions.Def_Stickelberger_Basic
 public import P2M.Util
 public import P2M.Sol.S_ExtCitation_Cyclotomic_thaine_relation_plusField

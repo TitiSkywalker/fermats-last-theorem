@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
-public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+public import P2M.Sol.S_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
+public import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -76,3 +79,27 @@ theorem solution
   · intro a b
     apply eq_of_forall_ghostComponent_eq p hp
     intro k; rw [hs, map_add, hs, hs, hiter, map_add]
+
+end S_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem WittVector.exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
+    {R : Type u} [CommRing R] (p : ℕ) [Fact p.Prime] (hp : (p : R) ∈ nonZeroDivisors R)
+    (σ : R →+* R) (hσ : ∀ a : R, σ a - a ^ p ∈ Ideal.span {(p : R)}) :
+    ∃ s : R →+* WittVector p R, ∀ (a : R) (n : ℕ),
+      WittVector.ghostComponent n (s a) = (⇑σ)^[n] a := by p2m_exact_reverting @_root_.P2MW.S_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift.solution
+
+end

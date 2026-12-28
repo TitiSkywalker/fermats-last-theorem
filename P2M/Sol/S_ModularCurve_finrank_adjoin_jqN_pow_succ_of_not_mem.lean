@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_ModularCurve_PhiGen
 public import Theorems.Thm_ModularCurve_coeffMap_qExpand
 public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-public import Theorems.Thm_Polynomial_irreducible_of_transitive_ringAut
+public import P2M.Sol.S_Polynomial_irreducible_of_transitive_ringAut
 public import Mathlib.NumberTheory.Cyclotomic.Gal
 set_option backward.proofsInPublic true
 set_option Elab.async true

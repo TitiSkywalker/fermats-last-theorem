@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
-public import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+public import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
 public import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true

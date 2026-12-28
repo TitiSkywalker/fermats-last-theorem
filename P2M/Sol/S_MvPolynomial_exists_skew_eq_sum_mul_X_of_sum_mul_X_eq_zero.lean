@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -129,3 +131,27 @@ theorem solution
     ∃ e : Fin m → Fin m → MvPolynomial (Fin m) B,
       (∀ j k, e j k = -e k j) ∧ (∀ j, e j j = 0) ∧ ∀ j, c j = ∑ k, e j k * MvPolynomial.X k :=
   Ws23.K1.main B c hc
+
+end S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem MvPolynomial.exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
+    (B : Type*) [CommRing B] {m : ℕ} (c : Fin m → MvPolynomial (Fin m) B)
+    (hc : ∑ j, c j * MvPolynomial.X j = 0) :
+    ∃ e : Fin m → Fin m → MvPolynomial (Fin m) B,
+      (∀ j k, e j k = -e k j) ∧ (∀ j, e j j = 0) ∧ ∀ j, c j = ∑ k, e j k * MvPolynomial.X k := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero.solution
+
+end

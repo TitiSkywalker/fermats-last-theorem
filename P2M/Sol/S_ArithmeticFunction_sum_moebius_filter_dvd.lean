@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +42,22 @@ theorem solution {n m : ℕ} (hn : n ≠ 0) (hm : m ∣ n) :
   constructor
   · intro h; have := Nat.eq_mul_of_div_eq_right hm h; omega
   · rintro rfl; exact Nat.div_self (Nat.pos_of_ne_zero hn)
+
+end S_ArithmeticFunction_sum_moebius_filter_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_ArithmeticFunction_sum_moebius_filter_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped ArithmeticFunction.Moebius
+theorem ArithmeticFunction.sum_moebius_filter_dvd {n m : ℕ} (hn : n ≠ 0) (hm : m ∣ n) :
+    ∑ f ∈ n.divisors, ArithmeticFunction.moebius (n / f) * (if m ∣ f then 1 else 0)
+      = if m = n then 1 else 0 := by p2m_exact_reverting @_root_.P2MW.S_ArithmeticFunction_sum_moebius_filter_dvd.solution
+
+end

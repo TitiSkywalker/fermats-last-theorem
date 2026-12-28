@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -75,3 +77,26 @@ theorem solution
   refine R5.single (h := fun z => ∏ j ∈ t, h j z) hf hp hpole
     (Finset.analyticAt_fun_prod t hh) ?_ hfg
   exact Finset.prod_ne_zero_iff.mpr hh0
+
+end S_MeromorphicAt_exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeromorphicAt_exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem MeromorphicAt.exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod
+    {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ι κ : Type*}
+    {s : Finset ι} {t : Finset κ} {f : ι → 𝕜 → 𝕜} {p : 𝕜 → 𝕜} {h : κ → 𝕜 → 𝕜} {x : 𝕜}
+    (hf : ∀ i ∈ s, MeromorphicAt (f i) x)
+    (hp : MeromorphicAt p x) (hpole : meromorphicOrderAt p x < 0)
+    (hh : ∀ j ∈ t, AnalyticAt 𝕜 (h j) x) (hh0 : ∀ j ∈ t, h j x ≠ 0)
+    (hfg : ∀ᶠ z in nhdsWithin x {x}ᶜ, (∏ i ∈ s, f i z) = p z * ∏ j ∈ t, h j z) :
+    ∃ i ∈ s, meromorphicOrderAt (f i) x < 0 := by p2m_exact_reverting @_root_.P2MW.S_MeromorphicAt_exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod.solution
+
+end

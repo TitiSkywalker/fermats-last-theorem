@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -53,3 +56,26 @@ theorem solution
     IsLocalization.of_le_isUnit (fun x hx => by
       (simp [mem_maximalIdeal, mem_nonunits_iff] at hx; exact hx))
   exact isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime' B (B ⊗[W] W') (maximalIdeal _) (B ⊗[W] W')
+
+end S_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Algebra.Etale.isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing
+    {W : Type*} [CommRing W] (B W' : Type*) [CommRing B] [CommRing W'] [Algebra W B] [Algebra W W']
+    [Algebra.Etale W W'] [IsDomain B] [IsIntegrallyClosed B] [IsLocalRing (B ⊗[W] W')] :
+    IsDomain (B ⊗[W] W') ∧ IsIntegrallyClosed (B ⊗[W] W') := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing.solution
+
+end

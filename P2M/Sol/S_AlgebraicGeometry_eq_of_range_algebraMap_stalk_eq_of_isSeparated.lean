@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -114,3 +116,27 @@ theorem solution
     rw [Scheme.Hom.comp_apply, Spec_closedPoint]
     exact Scheme.fromSpecStalk_closedPoint
   rw [← hx, hfg, hy]
+
+end S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.eq_of_range_algebraMap_stalk_eq_of_isSeparated
+    {X : Scheme.{u}} [IsIntegral X] [X.IsSeparated] (x y : X)
+    (h : (algebraMap (X.presheaf.stalk x) X.functionField).range =
+      (algebraMap (X.presheaf.stalk y) X.functionField).range) :
+    x = y := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated.solution
+
+end

@@ -4,7 +4,7 @@ public import Definitions.Def_GroupCohomology_ContinuousH2
 public import Definitions.Def_GroupCohomology_ContinuousH2Map
 public import Definitions.Def_GroupCohomology_ContinuousH1
 public import Theorems.Thm_groupCohomology_finiteDimensional_continuous_of_shortExact
-public import Theorems.Thm_Rep_exists_devissage_of_not_simple
+public import P2M.Sol.S_Rep_exists_devissage_of_not_simple
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

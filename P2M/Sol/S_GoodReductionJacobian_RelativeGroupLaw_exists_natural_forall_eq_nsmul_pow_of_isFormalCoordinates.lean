@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
-public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

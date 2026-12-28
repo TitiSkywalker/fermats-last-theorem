@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-public import Theorems.Thm_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
-public import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import P2M.Sol.S_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
+public import P2M.Sol.S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -940,3 +943,34 @@ theorem solution
     Finite {x : G // n • x = 0} := by
   haveI := hsm; haveI := hpr
   exact AlgebraicGeometry.FinTorsHead.JPHead.finite_torsion c mul pts hadd n hn
+
+end S_AlgebraicGeometry_finite_torsion_of_isProper_of_smooth
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_finite_torsion_of_isProper_of_smooth.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open CategoryTheory
+
+theorem AlgebraicGeometry.finite_torsion_of_isProper_of_smooth
+    (K : Type*) [Field K] [IsAlgClosed K]
+    (J : AlgebraicGeometry.Scheme)
+    (c : J ⟶ AlgebraicGeometry.Spec (CommRingCat.of K))
+    (hsm : AlgebraicGeometry.Smooth c)
+    (hpr : AlgebraicGeometry.IsProper c)
+    (mul : CategoryTheory.Limits.pullback c c ⟶ J)
+    (G : Type*) [AddCommGroup G]
+    (pts : G ≃ {σ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ J // σ ≫ c = 𝟙 _})
+    (hadd : ∀ x y : G, (pts (x + y)).1 =
+      CategoryTheory.Limits.pullback.lift (pts x).1 (pts y).1
+        ((pts x).2.trans (pts y).2.symm) ≫ mul)
+    (n : ℕ) (hn : (n : K) ≠ 0) :
+    Finite {x : G // n • x = 0} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_finite_torsion_of_isProper_of_smooth.solution
+
+end

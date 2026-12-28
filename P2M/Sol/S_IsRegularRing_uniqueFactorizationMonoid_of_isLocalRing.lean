@@ -1,16 +1,19 @@
 module
+
 public import Mathlib
 public import Definitions.Def_Patching_SystemTypes
-public import Theorems.Thm_IsRegularLocalRing_isDomain
-public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-public import Theorems.Thm_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
-public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import P2M.Sol.S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
+public import P2M.Sol.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 public import Theorems.Thm_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
 public import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
 public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free
 public import Theorems.Thm_Module_depth_le_ringKrullDim
 public import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
-public import Theorems.Thm_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
+public import P2M.Sol.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -655,3 +658,24 @@ theorem solution
   haveI : IsRegularLocalRing R := IsRegularLocalRing.of_isRegularRing_of_isLocalRing R
   refine ufd_of_ringKrullDim_le (maximalIdeal R).spanFinrank R (le_of_eq ?_)
   exact (IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)).symm
+
+end S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+theorem IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing
+    (R : Type*) [CommRing R] [IsDomain R] [IsLocalRing R] [IsRegularRing R] :
+    UniqueFactorizationMonoid R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.solution
+
+end

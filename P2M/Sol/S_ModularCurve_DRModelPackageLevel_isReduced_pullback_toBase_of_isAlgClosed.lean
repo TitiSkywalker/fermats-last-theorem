@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackageLevel
 public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

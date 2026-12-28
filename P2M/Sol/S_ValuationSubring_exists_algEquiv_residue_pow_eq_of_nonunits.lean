@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+public import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -280,3 +283,29 @@ theorem solution
       ∀ (x : AlgebraicClosure ℚ) (hxL : x ∈ L) (hxA : x ∈ A) (hδ : δ x ∈ A),
         IsLocalRing.residue ↥A ⟨δ x, hδ⟩ ^ (q ^ m) = IsLocalRing.residue ↥A ⟨x, hxA⟩ :=
   Ws25.L9b.main K A hq hqA L m hfix
+
+end S_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_algEquiv_residue_pow_eq_of_nonunits
+    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K]
+    (A : ValuationSubring (AlgebraicClosure ℚ)) {q : ℕ} (hq : q.Prime)
+    (hqA : ((q : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
+    (L : IntermediateField ↥K (AlgebraicClosure ℚ)) [FiniteDimensional ↥K L] (m : ℕ)
+    (hfix : ∀ (x : AlgebraicClosure ℚ) (hxK : x ∈ K) (hxA : x ∈ A),
+      IsLocalRing.residue ↥A ⟨x, hxA⟩ ^ (q ^ m) = IsLocalRing.residue ↥A ⟨x, hxA⟩) :
+    ∃ δ : AlgebraicClosure ℚ ≃ₐ[↥K] AlgebraicClosure ℚ,
+      (∀ x : AlgebraicClosure ℚ, x ∈ L → (x ∈ A ↔ δ x ∈ A)) ∧
+      ∀ (x : AlgebraicClosure ℚ) (hxL : x ∈ L) (hxA : x ∈ A) (hδ : δ x ∈ A),
+        IsLocalRing.residue ↥A ⟨δ x, hδ⟩ ^ (q ^ m) = IsLocalRing.residue ↥A ⟨x, hxA⟩ := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits.solution
+
+end

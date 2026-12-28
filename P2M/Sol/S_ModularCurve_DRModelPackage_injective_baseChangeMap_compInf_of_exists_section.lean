@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
 public import Theorems.Thm_ModularCurve_DRModel_isIso_residueFieldMap_snd_baseChangeMap_residue_apply
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PDivisibleGroup_Points
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
 set_option backward.proofsInPublic true
 set_option Elab.async true

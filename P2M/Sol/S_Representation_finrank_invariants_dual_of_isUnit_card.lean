@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -68,3 +70,25 @@ theorem solution
         intro w
         simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype, hPc] }
   rw [LinearEquiv.finrank_eq e, Subspace.dual_finrank_eq]
+
+end S_Representation_finrank_invariants_dual_of_isUnit_card
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_finrank_invariants_dual_of_isUnit_card.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u
+open Module
+theorem Representation.finrank_invariants_dual_of_isUnit_card
+    {k : Type*} [Field k] {Δ : Type*} [Group Δ] [Fintype Δ] (hΔ : IsUnit ((Fintype.card Δ : k)))
+    {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V] (ρ : Representation k Δ V) :
+    finrank k ρ.dual.invariants = finrank k ρ.invariants := by p2m_exact_reverting @_root_.P2MW.S_Representation_finrank_invariants_dual_of_isUnit_card.solution
+
+end

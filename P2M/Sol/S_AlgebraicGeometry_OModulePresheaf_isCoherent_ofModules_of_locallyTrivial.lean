@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

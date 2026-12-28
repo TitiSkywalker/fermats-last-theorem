@@ -8,7 +8,7 @@ public import Definitions.Def_LanglandsTunnell_Lift48
 public import Definitions.Def_AutomorphicForm_HeckeEigensystem
 public import Definitions.Def_TaylorWiles_Primes
 public import Definitions.Def_LanglandsTunnell_C8Character
-public import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
+public import P2M.Sol.S_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -17,7 +17,7 @@ public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.LocalRing.Quotient
-public import Theorems.Thm_Module_length_quotient_le_of_inertia_additive_family
+public import P2M.Sol.S_Module_length_quotient_le_of_inertia_additive_family
 public import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
 public import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_pointwise_smul_iff
 public import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_comp_eq_of_isOfType

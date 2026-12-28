@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Gamma0HeckeOperatorHom
 public import Definitions.Def_IharaIota
-public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+public import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

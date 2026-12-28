@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
+public import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -92,3 +95,28 @@ theorem solution
   · obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (evalₐ I 1 w)
     refine ⟨a, ?_⟩
     rw [hmaxW, ← hmapI, ← hker, map_sub, ← ha, AlgHom.commutes, Ideal.Quotient.algebraMap_eq, sub_self]
+
+end S_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem IsDiscreteValuationRing.exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
+    (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] :
+    ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : IsDiscreteValuationRing W)
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal W) W) (σ : A →+* W) (_ : IsLocalHom σ),
+      Ideal.map σ (IsLocalRing.maximalIdeal A) = IsLocalRing.maximalIdeal W ∧
+      ∀ w : W, ∃ a : A, w - σ a ∈ IsLocalRing.maximalIdeal W := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal.solution
+
+end

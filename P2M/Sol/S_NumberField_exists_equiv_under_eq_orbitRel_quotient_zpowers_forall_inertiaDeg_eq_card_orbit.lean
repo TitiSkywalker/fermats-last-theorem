@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -420,3 +422,34 @@ theorem solution
     rw [MulAction.Quotient.smul_mk, smul_eq_mul, inv_mul_cancel]
   rw [h3] at h2
   exact h2
+
+end S_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsDedekindDomain NumberField
+open scoped Pointwise
+
+theorem NumberField.exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit
+    (E K : Type) [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] [IsGalois E K]
+    (F : IntermediateField E K)
+    (v : HeightOneSpectrum (𝓞 E)) (Q : Ideal (𝓞 K)) [Q.IsMaximal] (hQ : Q.under (𝓞 E) = v.asIdeal)
+    (hunr : Q.inertia (K ≃ₐ[E] K) = ⊥)
+    (σ : K ≃ₐ[E] K) (hσ : IsArithFrobAt (𝓞 E) σ Q) :
+    ∃ e : {u : HeightOneSpectrum (𝓞 F) // u.under (𝓞 E) = v} ≃
+        MulAction.orbitRel.Quotient (Subgroup.zpowers σ) ((K ≃ₐ[E] K) ⧸ F.fixingSubgroup),
+      ∀ u : {u : HeightOneSpectrum (𝓞 F) // u.under (𝓞 E) = v},
+        v.asIdeal.inertiaDeg' (u : HeightOneSpectrum (𝓞 F)).asIdeal =
+          Nat.card (MulAction.orbitRel.Quotient.orbit (e u)) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit.solution
+
+end

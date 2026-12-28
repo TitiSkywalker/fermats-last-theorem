@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
+public import P2M.Sol.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

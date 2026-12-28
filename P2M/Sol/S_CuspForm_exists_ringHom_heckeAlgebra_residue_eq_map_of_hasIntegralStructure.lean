@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+public import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 public import Theorems.Thm_CuspForm_heckeLocal_residue_pi
 set_option backward.proofsInPublic true
 set_option Elab.async true

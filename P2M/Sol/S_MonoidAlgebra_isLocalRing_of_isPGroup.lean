@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.Nakayama
@@ -6,6 +7,9 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.Algebra.CharP.Lemmas
 public import P2M.Util
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -147,3 +151,20 @@ theorem solution
     exact (maximalIdeal.isMaximal 𝒪).ne_top
       ((Ideal.eq_top_iff_one _).mpr (by simpa using (maximalIdeal 𝒪).add_mem h1 ha))
   · exact Or.inl (isUnit_of_counit_not_mem hp hG ha)
+
+end S_MonoidAlgebra_isLocalRing_of_isPGroup
+end P2MW
+end
+
+-- merged from Theorems/Thm_MonoidAlgebra_isLocalRing_of_isPGroup.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+theorem MonoidAlgebra.isLocalRing_of_isPGroup {𝒪 : Type u} [CommRing 𝒪] [IsLocalRing 𝒪] {p : ℕ} [Fact p.Prime] (hp : (p : 𝒪) ∈ IsLocalRing.maximalIdeal 𝒪) {G : Type v} [CommGroup G] [Finite G] (hG : IsPGroup p G) : IsLocalRing (MonoidAlgebra 𝒪 G) := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_isLocalRing_of_isPGroup.solution
+
+end

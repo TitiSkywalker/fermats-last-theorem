@@ -3,7 +3,7 @@ public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_EllipticCurve_ZeroComponentAt
 public import Theorems.Thm_WeierstrassCurve_nonsingular_residue_of_isGoodPrimeFor
-public import Theorems.Thm_WeierstrassCurve_mem_valuationSubring_of_equation
+public import P2M.Sol.S_WeierstrassCurve_mem_valuationSubring_of_equation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

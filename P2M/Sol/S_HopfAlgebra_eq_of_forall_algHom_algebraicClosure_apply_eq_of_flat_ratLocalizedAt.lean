@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
+public import P2M.Sol.S_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,28 @@ theorem solution
     simp [Φ, LinearMap.lTensor_tmul]
   refine ⟨g r, ?_⟩
   rw [← h2, ← hxr, h1]
+
+end S_IsAlgebraic_mem_range_algebraMap_rat_of_isDomain_tensorProduct_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAlgebraic_mem_range_algebraMap_rat_of_isDomain_tensorProduct_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+
+theorem IsAlgebraic.mem_range_algebraMap_rat_of_isDomain_tensorProduct_of_isAlgClosed
+    (K : Type) [Field K] [CharZero K]
+    (C : Type) [Field C] [IsAlgClosed C] [CharZero C]
+    (h : IsDomain (K ⊗[ℚ] C))
+    (x : K) (hx : IsAlgebraic ℚ x) :
+    x ∈ Set.range (algebraMap ℚ K) := by p2m_exact_reverting @_root_.P2MW.S_IsAlgebraic_mem_range_algebraMap_rat_of_isDomain_tensorProduct_of_isAlgClosed.solution
+
+end

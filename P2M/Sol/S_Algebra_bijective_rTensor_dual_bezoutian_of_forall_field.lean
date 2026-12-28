@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
+public import P2M.Sol.S_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

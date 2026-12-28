@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_Bialgebra_counit_comp_algEquiv_of_comul_compat
-public import Theorems.Thm_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat
+public import P2M.Sol.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
+public import P2M.Sol.S_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat
 public import Theorems.Thm_HopfAlgebra_basis_structureConstants_mem_ratLocalizedAt_range_of_bialgHom_basis_match
 set_option backward.proofsInPublic true
 set_option Elab.async true

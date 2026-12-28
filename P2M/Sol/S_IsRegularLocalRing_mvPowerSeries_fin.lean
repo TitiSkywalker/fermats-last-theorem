@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -392,3 +394,21 @@ theorem solution (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞]
     haveI : IsRegularLocalRing (PowerSeries (MvPowerSeries (Fin n) 𝓞)) :=
       W2PS.PowerSeries.isRegularLocalRing_powerSeries _
     exact IsRegularLocalRing.of_ringEquiv (W2MV.MvPowerSeries.finSuccRingEquiv 𝓞 n).symm
+
+end S_IsRegularLocalRing_mvPowerSeries_fin
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_mvPowerSeries_fin.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsRegularLocalRing.mvPowerSeries_fin (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞]
+    [IsDiscreteValuationRing 𝓞] (n : ℕ) :
+    IsRegularLocalRing (MvPowerSeries (Fin n) 𝓞) := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_mvPowerSeries_fin.solution
+
+end

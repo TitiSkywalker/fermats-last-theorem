@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-public import Theorems.Thm_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
+public import P2M.Sol.S_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

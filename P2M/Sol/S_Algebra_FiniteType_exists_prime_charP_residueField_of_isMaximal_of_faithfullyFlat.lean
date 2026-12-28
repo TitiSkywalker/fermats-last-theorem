@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
+public import P2M.Sol.S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +44,26 @@ theorem solution
 
   rw [CharP.charP_iff_prime_eq_zero hp, ← map_natCast (IsLocalRing.residue R) p, IsLocalRing.residue_eq_zero_iff]
   exact h4
+
+end S_Algebra_FiniteType_exists_prime_charP_residueField_of_isMaximal_of_faithfullyFlat
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FiniteType_exists_prime_charP_residueField_of_isMaximal_of_faithfullyFlat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.FiniteType.exists_prime_charP_residueField_of_isMaximal_of_faithfullyFlat
+    {S : Type} [CommRing S] [Algebra.FiniteType ℤ S] (𝔭 : PrimeSpectrum S) (h𝔪 : 𝔭.asIdeal.IsMaximal)
+    (R : Type) [CommRing R] [IsLocalRing R] [Algebra S R] [Algebra (Localization.AtPrime 𝔭.asIdeal) R]
+    [IsScalarTower S (Localization.AtPrime 𝔭.asIdeal) R]
+    (hff : Module.FaithfullyFlat (Localization.AtPrime 𝔭.asIdeal) R) :
+    ∃ p : ℕ, p.Prime ∧ CharP (IsLocalRing.ResidueField R) p := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FiniteType_exists_prime_charP_residueField_of_isMaximal_of_faithfullyFlat.solution
+
+end

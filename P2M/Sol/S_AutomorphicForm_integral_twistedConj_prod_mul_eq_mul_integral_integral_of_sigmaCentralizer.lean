@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AutomorphicForm_SigmaCentralizer
-public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import P2M.Sol.S_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

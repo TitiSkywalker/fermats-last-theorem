@@ -1,6 +1,10 @@
 module
-public import Theorems.Thm_LocalParametrix_exists_symbol_norm_iteratedFDeriv_le_integrable_iterate_sub_one_of_span_eq_top
-public import Theorems.Thm_LocalParametrix_continuous_fourier_and_contDiffOn_compl_zero_of_norm_iteratedFDeriv_le
+
+public import P2M.Sol.S_LocalParametrix_exists_symbol_norm_iteratedFDeriv_le_integrable_iterate_sub_one_of_span_eq_top
+public import P2M.Sol.S_LocalParametrix_continuous_fourier_and_contDiffOn_compl_zero_of_norm_iteratedFDeriv_le
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -688,3 +692,33 @@ theorem solution
                   ∑ i, iteratedFDeriv ℝ 2 G y (fun _ => A i y))^[m] F) x * u x) +
           ∫ x, F x * w x :=
   R4P1Engine.main A x₀ hA m hm
+
+end S_LocalParametrix_exists_continuous_contDiffOn_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_LocalParametrix_exists_continuous_contDiffOn_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory Topology
+
+theorem LocalParametrix.exists_continuous_contDiffOn_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    {ι : Type*} [Fintype ι] (A : ι → V →L[ℝ] V) (x₀ : V)
+    (hA : Submodule.span ℝ (Set.range fun i => A i x₀) = ⊤)
+    (m : ℕ) (hm : Module.finrank ℝ V < 2 * m) :
+    ∃ u w : V → ℂ, Continuous u ∧ Continuous w ∧ ContDiffOn ℝ (⊤ : ℕ∞) u {x₀}ᶜ ∧
+      ∀ F : V → ℂ, ContDiff ℝ (⊤ : ℕ∞) F → HasCompactSupport F →
+        F x₀ = (∫ x, ((fun (G : V → ℂ) (y : V) =>
+                  ∑ i, iteratedFDeriv ℝ 2 G y (fun _ => A i y))^[m] F) x * u x) +
+          ∫ x, F x * w x := by p2m_exact_reverting @_root_.P2MW.S_LocalParametrix_exists_continuous_contDiffOn_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top.solution
+
+end

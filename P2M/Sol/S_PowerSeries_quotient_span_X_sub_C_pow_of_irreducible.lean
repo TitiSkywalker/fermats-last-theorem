@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -152,3 +154,26 @@ theorem solution
     ((IsDiscreteValuationRing.TFAE D hnf).out 0 4).mpr hprinc
   refine ⟨hIprime, inferInstance, hDloc, ?_⟩
   exact (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mpr hmax
+
+end S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem PowerSeries.quotient_span_X_sub_C_pow_of_irreducible
+    {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
+    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) :
+    (Ideal.span {(PowerSeries.X : PowerSeries W) - PowerSeries.C (ϖ ^ e)}).IsPrime ∧
+    IsPrincipalIdealRing (PowerSeries W ⧸ Ideal.span {(PowerSeries.X : PowerSeries W) - PowerSeries.C (ϖ ^ e)}) ∧
+    IsLocalRing (PowerSeries W ⧸ Ideal.span {(PowerSeries.X : PowerSeries W) - PowerSeries.C (ϖ ^ e)}) ∧
+    Irreducible (Ideal.Quotient.mk (Ideal.span {(PowerSeries.X : PowerSeries W) - PowerSeries.C (ϖ ^ e)})
+      (PowerSeries.C ϖ)) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible.solution
+
+end

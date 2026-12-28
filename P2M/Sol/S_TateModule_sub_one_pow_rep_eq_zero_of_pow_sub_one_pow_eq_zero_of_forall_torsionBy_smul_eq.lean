@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_EllipticCurve_TateModule
-public import Theorems.Thm_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
+public import P2M.Sol.S_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

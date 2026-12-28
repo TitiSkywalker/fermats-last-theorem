@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_exists_commute_mul_eq_orderOf_coprime_pow_prime_pow_eq_one
-public import Theorems.Thm_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
-public import Theorems.Thm_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
-public import Theorems.Thm_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
+public import P2M.Sol.S_exists_commute_mul_eq_orderOf_coprime_pow_prime_pow_eq_one
+public import P2M.Sol.S_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
+public import P2M.Sol.S_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
+public import P2M.Sol.S_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -157,3 +160,32 @@ theorem solution
     apply hne
     funext i
     rw [hn' i, this]; simp
+
+end S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
+    {p : ℕ} [Fact p.Prime] {G : Type} [Group G] [Finite G]
+    {r : ℕ} (S : Fin r → Rep.{0} (ZMod p) G) [∀ i, FiniteDimensional (ZMod p) (S i)]
+    (hS : ∀ i, (S i).ρ.IsIrreducible) (hij : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (n : Fin r → ℤ)
+    (h : ∀ H : Subgroup G, IsCyclic H → (Nat.card H).Coprime p →
+      ∀ T : Rep.{0} (ZMod p) H, FiniteDimensional (ZMod p) T →
+        ∑ i, n i * (Module.finrank (ZMod p) (T ⟶ Rep.res H.subtype (S i)) : ℤ) = 0) :
+    n = 0 := by p2m_exact_reverting @_root_.P2MW.S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero.solution
+
+end

@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed
+public import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-public import Theorems.Thm_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_span_pow_of_isLocalRing_of_perfectField
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_span_pow_of_isLocalRing_of_perfectField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -68,3 +71,29 @@ theorem solution
     refine ⟨n, r, fun i => p ^ e i, fun i => ⟨Nat.one_lt_pow (he i).ne' hpp.one_lt, e i, ?_⟩,
       ⟨eB.trans (AlgEquiv.piCongrRight fun _ => eI)⟩⟩
     rw [ringExpChar.eq k p]
+
+end S_HopfAlgebra_exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.IsHopfTower.refl HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
+attribute [-simp] HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
+
+set_option autoImplicit false
+
+universe u
+
+theorem HopfAlgebra.exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed
+    (k : Type u) [Field k] [IsAlgClosed k] (B : Type u) [CommRing B] [HopfAlgebra k B] [Module.Finite k B] :
+    ∃ (n r : ℕ) (q : Fin r → ℕ),
+      (∀ i, 1 < q i ∧ ∃ e : ℕ, q i = ringExpChar k ^ e) ∧
+      Nonempty (B ≃ₐ[k] (Fin n → (MvPolynomial (Fin r) k ⧸ Ideal.span (Set.range fun i => (MvPolynomial.X i : MvPolynomial (Fin r) k) ^ q i)))) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed.solution
+
+end

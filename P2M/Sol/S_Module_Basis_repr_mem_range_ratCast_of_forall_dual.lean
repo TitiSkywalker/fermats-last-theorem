@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -147,3 +149,27 @@ theorem solution
     (h : V) (hh : ∀ a : A, φ a h ∈ Set.range ((↑) : ℚ → ℂ)) (i : ι) :
     b.repr h i ∈ Set.range ((↑) : ℚ → ℂ) :=
   RatCoords.main b φ hinj hφb h hh i
+
+end S_Module_Basis_repr_mem_range_ratCast_of_forall_dual
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Basis_repr_mem_range_ratCast_of_forall_dual.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.Basis.repr_mem_range_ratCast_of_forall_dual
+    {ι : Type*} [Fintype ι] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis ι ℂ V) {A : Type*} (φ : A → V →ₗ[ℂ] ℂ)
+    (hinj : ∀ x : V, (∀ a : A, φ a x = 0) → x = 0)
+    (hφb : ∀ (a : A) (i : ι), φ a (b i) ∈ Set.range ((↑) : ℚ → ℂ))
+    (h : V) (hh : ∀ a : A, φ a h ∈ Set.range ((↑) : ℚ → ℂ)) (i : ι) :
+    b.repr h i ∈ Set.range ((↑) : ℚ → ℂ) := by p2m_exact_reverting @_root_.P2MW.S_Module_Basis_repr_mem_range_ratCast_of_forall_dual.solution
+
+end

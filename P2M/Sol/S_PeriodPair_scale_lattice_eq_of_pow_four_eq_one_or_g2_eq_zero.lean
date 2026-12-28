@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PeriodPair_Uniformization
-public import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+public import P2M.Sol.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

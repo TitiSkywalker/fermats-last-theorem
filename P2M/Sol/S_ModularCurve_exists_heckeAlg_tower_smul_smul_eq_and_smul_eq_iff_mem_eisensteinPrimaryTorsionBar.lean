@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-public import Theorems.Thm_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
+public import P2M.Sol.S_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

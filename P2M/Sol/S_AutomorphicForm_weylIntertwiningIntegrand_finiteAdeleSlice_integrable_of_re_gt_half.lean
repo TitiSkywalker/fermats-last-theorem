@@ -4,7 +4,7 @@ public import Definitions.Def_AutomorphicForm_EtaFamily
 public import Definitions.Def_AutomorphicForm_WeylIntertwining
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_NumberField_AdelicBox
-public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+public import P2M.Sol.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

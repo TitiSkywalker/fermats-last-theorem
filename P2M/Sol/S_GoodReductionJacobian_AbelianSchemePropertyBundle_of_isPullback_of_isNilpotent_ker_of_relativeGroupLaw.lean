@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_JacJ1Iface
-public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+public import P2M.Sol.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

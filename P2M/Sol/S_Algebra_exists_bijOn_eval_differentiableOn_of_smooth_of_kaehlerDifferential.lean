@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_isStandardEtale_polynomial_localizationAway_of_smooth_of_kaehlerDifferential
-public import Theorems.Thm_Algebra_IsStandardEtale_exists_forall_algHom_evalEval_eq_zero_and_ext_and_surj_and_repr
-public import Theorems.Thm_Complex_exists_differentiableOn_forall_evalEval_eq_zero_iff_eq_of_evalEval_derivative_ne_zero
+public import P2M.Sol.S_Algebra_exists_isStandardEtale_polynomial_localizationAway_of_smooth_of_kaehlerDifferential
+public import P2M.Sol.S_Algebra_IsStandardEtale_exists_forall_algHom_evalEval_eq_zero_and_ext_and_surj_and_repr
+public import P2M.Sol.S_Complex_exists_differentiableOn_forall_evalEval_eq_zero_iff_eq_of_evalEval_derivative_ne_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -198,3 +201,33 @@ theorem solution
     refine ⟨L σ' hg0, ⟨?_, ?_⟩, hLcomp σ' hg0⟩
     · rw [hL σ' hg0]; exact ht0
     · rw [hxval (L σ' hg0), hLcomp σ' hg0]; exact ha0
+
+end S_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Topology
+
+theorem Algebra.exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
+    (S : Type) [CommRing S] [IsDomain S] [Algebra ℂ S] [Algebra.FiniteType ℂ S] (hsm : Algebra.Smooth ℂ S)
+    (hrank : Module.rank S (KaehlerDifferential ℂ S) = 1)
+    (σ₀ : S →ₐ[ℂ] ℂ) (t : S)
+    (hdt : KaehlerDifferential.D ℂ S t ∉ (RingHom.ker σ₀.toRingHom) • (⊤ : Submodule S (KaehlerDifferential ℂ S))) :
+    ∃ (r : ℝ) (𝒰 : Set (S →ₐ[ℂ] ℂ)), 0 < r ∧ σ₀ ∈ 𝒰 ∧
+      Set.BijOn (fun σ : S →ₐ[ℂ] ℂ => σ t) 𝒰 (Metric.ball (σ₀ t) r) ∧
+      (∀ s : S, ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (Metric.ball (σ₀ t) r) ∧ ∀ σ ∈ 𝒰, σ s = F (σ t)) ∧
+
+      (∀ σ ∈ 𝒰, ∃ (fs : Finset S) (ε : ℝ), 0 < ε ∧
+        ∀ σ' : S →ₐ[ℂ] ℂ, (∀ s ∈ fs, ‖σ' s - σ s‖ < ε) → σ' ∈ 𝒰) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential.solution
+
+end

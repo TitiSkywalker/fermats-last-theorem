@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +34,23 @@ theorem solution
     | tmul x y => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   rw [hnat, Coalgebra.comm_comul]
+
+end S_Coalgebra_IsCocomm_of_surjective_bialgHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_Coalgebra_IsCocomm_of_surjective_bialgHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+open scoped TensorProduct
+theorem Coalgebra.IsCocomm.of_surjective_bialgHom
+    {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Bialgebra R A] [Coalgebra.IsCocomm R A]
+    {B : Type*} [Semiring B] [Bialgebra R B] (π : A →ₐc[R] B) (hπ : Function.Surjective π) :
+    Coalgebra.IsCocomm R B := by p2m_exact_reverting @_root_.P2MW.S_Coalgebra_IsCocomm_of_surjective_bialgHom.solution
+
+end

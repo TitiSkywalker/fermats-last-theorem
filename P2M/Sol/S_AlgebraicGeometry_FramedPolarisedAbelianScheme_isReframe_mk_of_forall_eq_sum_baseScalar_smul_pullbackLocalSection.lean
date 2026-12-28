@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaReframe
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

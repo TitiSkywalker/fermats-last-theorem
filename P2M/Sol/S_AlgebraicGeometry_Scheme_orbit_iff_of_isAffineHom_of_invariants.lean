@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -132,3 +134,29 @@ theorem solution
   change hU.fromSpec.base Q' = x' at e1
   rw [hQQ] at e1
   exact e2.symm.trans e1 ▸ rfl
+
+end S_AlgebraicGeometry_Scheme_orbit_iff_of_isAffineHom_of_invariants
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_orbit_iff_of_isAffineHom_of_invariants.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.orbit_iff_of_isAffineHom_of_invariants
+    {M X : Scheme.{0}} (π : M ⟶ X)
+    {H : Type} [Group H] [Finite H] (ρ : H →* Aut M)
+    (hπ : ∀ h : H, (ρ h).hom ≫ π = π) (haff : IsAffineHom π)
+    (hinv : ∀ V : X.Opens, Set.range (π.app V) =
+      {s | ∀ h : H, (ρ h).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ h]) s = s}) :
+    ∀ x x' : M, π.base x = π.base x' ↔ ∃ h : H, (ρ h).hom.base x = x' := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_orbit_iff_of_isAffineHom_of_invariants.solution
+
+end

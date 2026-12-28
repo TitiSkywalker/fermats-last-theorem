@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_opens_coe_eq_singleton_and_isIso_iota_comp_of_formallyUnramified_of_isAlgClosed
-public import Theorems.Thm_AlgebraicGeometry_Scheme_connectedSpace_of_forall_isIdempotentElem
+public import P2M.Sol.S_AlgebraicGeometry_exists_opens_coe_eq_singleton_and_isIso_iota_comp_of_formallyUnramified_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_connectedSpace_of_forall_isIdempotentElem
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -68,3 +71,30 @@ theorem solution
           rw [Category.assoc, ← Category.assoc (U.ι ≫ q), show (U.ι ≫ q) ≫ e.inv = 𝟙 _ from e.hom_inv_id,
             Category.id_comp]
       _ = Spec.map (CommRingCat.ofHom ψ) ≫ e.inv ≫ U.ι := by rw [← Category.assoc x', hx', hx]
+
+end S_AlgebraicGeometry_exists_eq_specMap_comp_of_formallyUnramified_of_forall_isIdempotentElem_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_eq_specMap_comp_of_formallyUnramified_of_forall_isIdempotentElem_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_eq_specMap_comp_of_formallyUnramified_of_forall_isIdempotentElem_of_isAlgClosed
+    {k : Type u} [Field k] [IsAlgClosed k] {H : Scheme.{u}} (q : H ⟶ Spec (CommRingCat.of k))
+    [LocallyOfFiniteType q] [FormallyUnramified q]
+    (B : Type u) [CommRing B] [Nontrivial B] (ψ : k →+* B) (hB : ∀ b : B, IsIdempotentElem b → b = 0 ∨ b = 1)
+    (x : Spec (CommRingCat.of B) ⟶ H) (hx : x ≫ q = Spec.map (CommRingCat.ofHom ψ)) :
+    ∃ h : Spec (CommRingCat.of k) ⟶ H, h ≫ q = 𝟙 _ ∧ x = Spec.map (CommRingCat.ofHom ψ) ≫ h := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_eq_specMap_comp_of_formallyUnramified_of_forall_isIdempotentElem_of_isAlgClosed.solution
+
+end

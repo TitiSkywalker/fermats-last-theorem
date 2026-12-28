@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
-public import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+public import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
+public import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -386,3 +389,31 @@ theorem solution
   refine ⟨(H1Aux.exists_algHom ψbar).choose, (H1Aux.exists_algHom ψbar).choose_spec, ?_⟩
   intro ψ' hψ'
   exact H1Aux.algHom_eq_of_map_eq _ _ (hψ'.trans (H1Aux.exists_algHom ψbar).choose_spec.symm)
+
+end S_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem Algebra.Etale.existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+    (R : Type u) [CommRing R] [HenselianLocalRing R]
+    (O : Type v) [CommRing O] [Algebra R O] [Module.Finite R O] [Algebra.Etale R O]
+    (C : Type w) [CommRing C] [Algebra R C] [Module.Finite R C]
+    (ψbar : IsLocalRing.ResidueField R ⊗[R] O →ₐ[IsLocalRing.ResidueField R] IsLocalRing.ResidueField R ⊗[R] C) :
+    ∃! ψ : O →ₐ[R] C,
+      Algebra.TensorProduct.map (AlgHom.id (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField R)) ψ = ψbar := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing.solution
+
+end

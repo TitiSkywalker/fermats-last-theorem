@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
-public import Theorems.Thm_Algebra_FormallySmooth_isDomain_of_isLocalizationAtPrime_of_prime_algebraMap
-public import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
+public import P2M.Sol.S_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
+public import P2M.Sol.S_Algebra_FormallySmooth_isDomain_of_isLocalizationAtPrime_of_prime_algebraMap
+public import P2M.Sol.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -217,3 +220,35 @@ theorem solution
     RingHom.formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
       ϖ hϖ i hi_fs hi_ft hi_res (algebraMap B S t) hm htn
   exact ⟨t, ht𝔫, hm, h1, h2, h3⟩
+
+end S_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem Algebra.FormallySmooth.exists_etaleCoordinate_of_krullDimLE_one
+    {A B S : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [Algebra A B]
+    [Algebra.FormallySmooth A B] [Algebra.FinitePresentation A B]
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ})
+    (hprime : Prime (algebraMap A B ϖ)) (hdim : Ring.KrullDimLE 1 (B ⧸ Ideal.span {algebraMap A B ϖ}))
+    (𝔫 : Ideal B) [𝔫.IsMaximal] (hϖ𝔫 : algebraMap A B ϖ ∈ 𝔫) (hne : 𝔫 ≠ Ideal.span {algebraMap A B ϖ})
+    (hrat : Function.Surjective ((Ideal.Quotient.mk 𝔫).comp (algebraMap A B)))
+    [CommRing S] [Algebra B S] [IsLocalization.AtPrime S 𝔫] [IsLocalRing S] :
+    ∃ t : B, t ∈ 𝔫 ∧
+      maximalIdeal S = Ideal.span {algebraMap B S (algebraMap A B ϖ), algebraMap B S t} ∧
+      (Polynomial.eval₂RingHom ((algebraMap B S).comp (algebraMap A B)) (algebraMap B S t)).FormallySmooth ∧
+      (Polynomial.eval₂RingHom ((algebraMap B S).comp (algebraMap A B)) (algebraMap B S t)).FormallyUnramified ∧
+      (Polynomial.eval₂RingHom ((algebraMap B S).comp (algebraMap A B)) (algebraMap B S t)).EssFiniteType := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one.solution
+
+end

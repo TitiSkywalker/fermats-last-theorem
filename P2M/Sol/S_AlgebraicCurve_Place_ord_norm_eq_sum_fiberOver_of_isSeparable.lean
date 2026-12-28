@@ -2,7 +2,7 @@ module
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
 public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-public import Theorems.Thm_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
+public import P2M.Sol.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

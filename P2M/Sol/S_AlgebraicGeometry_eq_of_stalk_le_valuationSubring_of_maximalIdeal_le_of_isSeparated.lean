@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +82,31 @@ theorem solution
   let l₂ : S.commSq.LiftStruct := ⟨lift 𝒪v x₂ h₂, generic_comp_lift 𝒪v x₂ h₂, terminal.hom_ext _ _⟩
   have hl : lift 𝒪v x₁ h₁ = lift 𝒪v x₂ h₂ := congrArg CommSq.LiftStruct.l (hsub.elim l₁ l₂)
   rw [← lift_closedPoint 𝒪v x₁ h₁ h₁', ← lift_closedPoint 𝒪v x₂ h₂ h₂', hl]
+
+end S_AlgebraicGeometry_eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated
+    {X : Scheme.{0}} [IsIntegral X] [X.IsSeparated]
+    (𝒪v : ValuationSubring X.functionField) (x₁ x₂ : X)
+    (h₁ : ∀ g : X.presheaf.stalk x₁, algebraMap (X.presheaf.stalk x₁) X.functionField g ∈ 𝒪v)
+    (h₁' : ∀ g : X.presheaf.stalk x₁, g ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x₁) →
+      algebraMap (X.presheaf.stalk x₁) X.functionField g ∈ 𝒪v.nonunits)
+    (h₂ : ∀ g : X.presheaf.stalk x₂, algebraMap (X.presheaf.stalk x₂) X.functionField g ∈ 𝒪v)
+    (h₂' : ∀ g : X.presheaf.stalk x₂, g ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x₂) →
+      algebraMap (X.presheaf.stalk x₂) X.functionField g ∈ 𝒪v.nonunits) :
+    x₁ = x₂ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -90,3 +92,28 @@ theorem solution
     {p : Ideal A} (hpb : p ≠ ⊥) [p.IsMaximal] (P : Ideal B) [P.IsMaximal] [P.LiesOver p] :
     P.inertia G = ⊥ ↔ p.ramificationIdxIn B = 1 ∧ Algebra.IsSeparable (A ⧸ p) (B ⧸ P) :=
   P2mInertiaTrivial.inertia_eq_bot_iff G P hpb
+
+end S_Ideal_inertia_eq_bot_iff_ramificationIdxIn_eq_one_and_isSeparable
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_inertia_eq_bot_iff_ramificationIdxIn_eq_one_and_isSeparable.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem Ideal.inertia_eq_bot_iff_ramificationIdxIn_eq_one_and_isSeparable
+    {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B]
+    [Algebra A B] [Module.Finite A B] [Module.IsTorsionFree A B]
+    (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
+    {p : Ideal A} (hpb : p ≠ ⊥) [p.IsMaximal] (P : Ideal B) [P.IsMaximal] [P.LiesOver p] :
+    P.inertia G = ⊥ ↔ p.ramificationIdxIn B = 1 ∧ Algebra.IsSeparable (A ⧸ p) (B ⧸ P) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_inertia_eq_bot_iff_ramificationIdxIn_eq_one_and_isSeparable.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_LocallyConstantClasses
-public import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
+public import P2M.Sol.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

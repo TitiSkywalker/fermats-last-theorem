@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,28 @@ theorem solution
     _ ≤ Module.finrank Ω (TensorProduct R Ω B →ₗ[Ω] Ω) := hcard
     _ = Module.finrank Ω (TensorProduct R Ω B) := hdual
     _ ≤ d := hfinΩ
+
+end S_Algebra_card_algHom_le_finrank_residueField_tensorProduct
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_card_algHom_le_finrank_residueField_tensorProduct.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.card_algHom_le_finrank_residueField_tensorProduct
+    (R : Type*) [CommRing R] [IsLocalRing R]
+    (B : Type*) [CommRing B] [Algebra R B] [Module.Finite R B]
+    (Ω : Type*) [Field Ω] [Algebra R Ω] :
+    Finite (B →ₐ[R] Ω) ∧
+      Nat.card (B →ₐ[R] Ω) ≤
+        Module.finrank (IsLocalRing.ResidueField R)
+          (TensorProduct R (IsLocalRing.ResidueField R) B) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_card_algHom_le_finrank_residueField_tensorProduct.solution
+
+end

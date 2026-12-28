@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -146,3 +148,29 @@ theorem solution
   haveI : Algebra.FormallySmooth Rp Sq :=
     Algebra.FormallySmooth.of_formallySmooth_residueField_tensor (Algebra.algebraMapSubmonoid Sp q.primeCompl)
   exact Algebra.FormallySmooth.comp R Rp Sq
+
+end S_Algebra_isSmoothAt_of_isSmoothAt_fiber
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_isSmoothAt_of_isSmoothAt_fiber.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.isSmoothAt_of_isSmoothAt_fiber
+    {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S] [Algebra.FinitePresentation R S]
+    (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p]
+    (Q : Ideal (p.Fiber S)) [Q.IsPrime]
+    (hQ : Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S).toRingHom = q)
+    [Algebra.IsSmoothAt p.ResidueField Q] :
+    Algebra.IsSmoothAt R q := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isSmoothAt_of_isSmoothAt_fiber.solution
+
+end

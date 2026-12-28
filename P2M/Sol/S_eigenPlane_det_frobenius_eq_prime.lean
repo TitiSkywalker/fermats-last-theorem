@@ -5,7 +5,7 @@ public import Definitions.Def_GaloisRep_Adic
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Theorems.Thm_W54_tateModule_frobeniusQuadratic
 public import Theorems.Thm_W54_jZeroPPowTorsion_frobeniusQuadratic
-public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+public import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

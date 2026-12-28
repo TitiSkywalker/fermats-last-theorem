@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,26 @@ theorem solution
     (κ : Type u₁) (D : Type u₂) [CommRing κ] [CommRing D] [Algebra κ D] (f : κ[X]) :
     Nonempty (D ⊗[κ] (κ[X] ⧸ Ideal.span {f}) ≃+* D[X] ⧸ Ideal.span {f.map (algebraMap κ D)}) :=
   Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton κ D f
+
+end S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Polynomial
+open scoped TensorProduct
+
+universe u₁ u₂
+
+theorem Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton
+    (κ : Type u₁) (D : Type u₂) [CommRing κ] [CommRing D] [Algebra κ D] (f : κ[X]) :
+    Nonempty (D ⊗[κ] (κ[X] ⧸ Ideal.span {f}) ≃+* D[X] ⧸ Ideal.span {f.map (algebraMap κ D)}) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.solution
+
+end

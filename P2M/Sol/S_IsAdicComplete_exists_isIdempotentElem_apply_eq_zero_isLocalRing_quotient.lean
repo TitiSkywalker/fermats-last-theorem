@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
+public import P2M.Sol.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

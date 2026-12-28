@@ -2,7 +2,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
 public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

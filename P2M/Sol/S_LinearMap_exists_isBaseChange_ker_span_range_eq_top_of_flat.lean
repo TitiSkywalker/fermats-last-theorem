@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -67,3 +69,33 @@ theorem solution
   rw [eq_top_iff]
   rintro y -
   exact mem_span_of_isBaseChange hg y
+
+end S_LinearMap_exists_isBaseChange_ker_span_range_eq_top_of_flat
+end P2MW
+end
+
+-- merged from Theorems/Thm_LinearMap_exists_isBaseChange_ker_span_range_eq_top_of_flat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem LinearMap.exists_isBaseChange_ker_span_range_eq_top_of_flat
+    {B : Type u} [CommRing B] {B' : Type u} [CommRing B'] [Algebra B B'] [Module.Flat B B']
+    {M : Type v} [AddCommGroup M] [Module B M]
+    {M' : Type v} [AddCommGroup M'] [Module B M'] [Module B' M'] [IsScalarTower B B' M']
+    (μ : M →ₗ[B] M') (hμ : IsBaseChange B' μ)
+    {r : ℕ} (p : (Fin r → B) →ₗ[B] M)
+    (p' : (Fin r → B') →ₗ[B'] M') (hp' : ∀ v : Fin r → B, p' (fun i => algebraMap B B' (v i)) = μ (p v)) :
+    ∃ g : ↥(LinearMap.ker p) →ₗ[B] ↥(LinearMap.ker p'),
+      (∀ (s : ↥(LinearMap.ker p)) (i : Fin r), ((g s : ↥(LinearMap.ker p')) : Fin r → B') i = algebraMap B B' ((s : Fin r → B) i)) ∧
+      IsBaseChange B' g ∧
+      Submodule.span B' (Set.range g) = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_exists_isBaseChange_ker_span_range_eq_top_of_flat.solution
+
+end

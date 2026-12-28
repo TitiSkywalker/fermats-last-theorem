@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-public import Theorems.Thm_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
+public import P2M.Sol.S_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

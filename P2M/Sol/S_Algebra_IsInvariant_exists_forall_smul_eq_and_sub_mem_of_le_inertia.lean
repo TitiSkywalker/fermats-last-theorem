@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,30 @@ theorem solution
   refine ⟨b', fun h hh => b'.2 ⟨h, hh⟩, ?_⟩
   rw [Ideal.Quotient.algebraMap_mk_of_liesOver] at hy
   exact Ideal.Quotient.eq.mp hy.symm
+
+end S_Algebra_IsInvariant_exists_forall_smul_eq_and_sub_mem_of_le_inertia
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsInvariant_exists_forall_smul_eq_and_sub_mem_of_le_inertia.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem Algebra.IsInvariant.exists_forall_smul_eq_and_sub_mem_of_le_inertia
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    {G : Type*} [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A B]
+    [Algebra.IsInvariant A B G]
+    (P : Ideal A) (Q : Ideal B) [P.IsMaximal] [Q.IsMaximal] [Q.LiesOver P]
+    [Algebra.IsSeparable (A ⧸ P) (B ⧸ Q)]
+    (H : Subgroup G) (hH : H ≤ Q.inertia G) (b : B) :
+    ∃ b' : B, (∀ h ∈ H, h • b' = b') ∧ b - b' ∈ Q := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsInvariant_exists_forall_smul_eq_and_sub_mem_of_le_inertia.solution
+
+end

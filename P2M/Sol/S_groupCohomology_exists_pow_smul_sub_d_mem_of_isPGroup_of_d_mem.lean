@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -83,3 +85,28 @@ theorem solution
   show (p ^ k : ℤ) • (ν (c g) - (A.ρ (c g 0) (-(u • s)) - -(u • s))) ∈ W
   rw [show c g 0 = g from rfl, hfin]
   exact W.add_mem (W.zsmul_mem (hsum g) _) (W.zsmul_mem (hidx _) _)
+
+end S_groupCohomology_exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory groupCohomology
+
+theorem groupCohomology.exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem
+    {G : Type} [Group G] [Finite G] (p : ℕ) [Fact p.Prime] (hG : IsPGroup p G)
+    (A : Rep.{0} ℤ G) (W : AddSubgroup A) (hW : ∀ (g : G) (a : A), a ∈ W → A.ρ g a ∈ W) [W.FiniteIndex]
+    (ν : (Fin 1 → G) → A)
+    (hν : ∀ g : Fin 2 → G, ((inhomogeneousCochains A).d 1 2).hom ν g ∈ W) :
+    ∃ (m : (Fin 0 → G) → A) (k : ℕ),
+      ∀ g : Fin 1 → G, (p ^ k : ℤ) • (ν g - ((inhomogeneousCochains A).d 0 1).hom m g) ∈ W := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem.solution
+
+end

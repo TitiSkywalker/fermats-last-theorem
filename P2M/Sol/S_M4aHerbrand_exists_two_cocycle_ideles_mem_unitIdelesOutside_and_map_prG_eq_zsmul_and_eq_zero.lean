@@ -6,7 +6,7 @@ public import Definitions.Def_NumberField_ArchimedeanIdeleModule
 public import Definitions.Def_NumberField_SIdeleModule
 public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
 public import Theorems.Thm_M4aHerbrand_exists_hom_coind_ideles_finPart_eq_and_eq_one
-public import Theorems.Thm_groupCohomology_exists_two_cocycle_coind_apply_one_eq
+public import P2M.Sol.S_groupCohomology_exists_two_cocycle_coind_apply_one_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

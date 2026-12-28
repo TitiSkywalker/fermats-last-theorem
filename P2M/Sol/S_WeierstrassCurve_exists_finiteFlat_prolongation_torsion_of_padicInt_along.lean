@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_WeierstrassCurve_exists_hopfAlgebra_rat_torsionBy_withConv_equiv_along
-public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_dvr_of_padicInt_of_withConv_equiv_along
+public import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_dvr_of_padicInt_of_withConv_equiv_along
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

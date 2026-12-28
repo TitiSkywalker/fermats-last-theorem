@@ -1,7 +1,10 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -131,3 +134,26 @@ theorem solution
       IsDedekindDomain.HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) x = WithZero.exp (2 * (s : ℤ)) ∧
       IsDedekindDomain.HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) y = WithZero.exp (3 * (s : ℤ)) :=
   PoleDichotomy.valuation_dichotomy R W h hx
+
+end S_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.exists_valuation_eq_exp_of_not_le_one
+    (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    (W : WeierstrassCurve K) [W.IsIntegral R] {x y : K} (h : W.toAffine.Equation x y)
+    (hx : ¬ IsDedekindDomain.HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) x ≤ 1) :
+    ∃ s : ℕ, 0 < s ∧
+      IsDedekindDomain.HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) x = WithZero.exp (2 * (s : ℤ)) ∧
+      IsDedekindDomain.HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) y = WithZero.exp (3 * (s : ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one.solution
+
+end

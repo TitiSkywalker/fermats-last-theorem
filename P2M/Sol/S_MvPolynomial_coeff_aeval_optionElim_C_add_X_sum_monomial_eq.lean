@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
 public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
 public import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -101,3 +104,30 @@ theorem solution {K : Type*} [CommRing K] {e m : ℕ}
       = PowerSeries.coeff (i : ℕ) (MvPolynomial.aeval (fun o : Option (Fin e) =>
         Option.elim o (PowerSeries.C a + PowerSeries.X) Y) H) :=
   JetBridgeMv.coeff_aeval_optionElim_eq H a w Y hY i
+
+end S_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv
+attribute [-simp] AlgebraicCurve.Place.taylorRem_zero AlgebraicCurve.jetMatrix_order_zero AlgebraicCurve.Place.taylorCoeff_zero AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring
+
+set_option autoImplicit false
+
+theorem MvPolynomial.coeff_aeval_optionElim_C_add_X_sum_monomial_eq {K : Type*} [CommRing K] {e m : ℕ}
+    (H : MvPolynomial (Option (Fin e)) K) (a : K) (w : Fin e → Fin m → K) (Y : Fin e → PowerSeries K)
+    (hY : ∀ j (i : Fin m), PowerSeries.coeff (i : ℕ) (Y j) = w j i) (i : Fin m) :
+    (MvPolynomial.aeval (fun o : Option (Fin e) =>
+        Option.elim o (Polynomial.C a + Polynomial.X)
+          (fun j => ∑ r : Fin m, Polynomial.monomial (r : ℕ) (w j r))) H).coeff i
+      = PowerSeries.coeff (i : ℕ) (MvPolynomial.aeval (fun o : Option (Fin e) =>
+        Option.elim o (PowerSeries.C a + PowerSeries.X) Y) H) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq.solution
+
+end

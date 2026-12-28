@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
@@ -10,6 +11,9 @@ public import Mathlib.RingTheory.Ideal.NatInt
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import P2M.Util
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.Data.Complex.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -77,3 +81,19 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔓 : Ideal T)
     apply Subtype.ext
     show φ (Ideal.Quotient.mk 𝔓 t) = 0
     rw [h, map_zero]
+
+end S_Ideal_exists_ringHom_integralClosure_ker_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_ringHom_integralClosure_ker_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Ideal.exists_ringHom_integralClosure_ker_eq {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔓 : Ideal T) (h𝔓 : 𝔓.IsPrime) (hint : ∀ n : ℤ, (n : T) ∈ 𝔓 → n = 0) : ∃ f : T →+* integralClosure ℤ ℂ, RingHom.ker f = 𝔓 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ringHom_integralClosure_ker_eq.solution
+
+end

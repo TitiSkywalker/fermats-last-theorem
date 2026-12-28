@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -49,3 +51,27 @@ theorem solution
     rfl
   | add x y hx hy =>
     rw [TensorProduct.tmul_add, map_add, map_add, map_add, map_add, map_add, hx, hy]
+
+end S_AlgHom_liftEquiv_symm_withConv_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_liftEquiv_symm_withConv_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open TensorProduct in
+theorem AlgHom.liftEquiv_symm_withConv_mul
+    (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
+    (A : Type*) [CommRing A] [Bialgebra R A]
+    (B : Type*) [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
+    (f g : WithConv (S ⊗[R] A →ₐ[S] B)) :
+    WithConv.toConv ((AlgHom.liftEquiv R S A B).symm (f * g).ofConv)
+    = WithConv.toConv ((AlgHom.liftEquiv R S A B).symm f.ofConv)
+      * WithConv.toConv ((AlgHom.liftEquiv R S A B).symm g.ofConv) := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_liftEquiv_symm_withConv_mul.solution
+
+end

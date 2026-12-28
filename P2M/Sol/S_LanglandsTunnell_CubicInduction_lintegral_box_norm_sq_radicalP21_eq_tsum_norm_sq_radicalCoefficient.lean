@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
 set_option backward.proofsInPublic true
 set_option Elab.async true

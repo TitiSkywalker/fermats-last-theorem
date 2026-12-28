@@ -1,6 +1,6 @@
 module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div
+public import P2M.Sol.S_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

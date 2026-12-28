@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_MazurStepThreeInputs
 public import Definitions.Def_ModularCurve_HeckeModule
 public import Definitions.Def_ModularCurve_JZeroTorsionFinite
 public import Definitions.Def_ModularCurve_EisensteinIdeal
-public import Theorems.Thm_Submodule_Quotient_isOfFinAddOrder_of_forall_isMaximal_of_subalgebra_fg
+public import P2M.Sol.S_Submodule_Quotient_isOfFinAddOrder_of_forall_isMaximal_of_subalgebra_fg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

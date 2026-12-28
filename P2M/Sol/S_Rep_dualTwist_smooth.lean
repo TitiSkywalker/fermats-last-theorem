@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_Selmer
-public import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
+public import P2M.Sol.S_Representation_exists_isGalois_level_forall_apply_eq_self
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

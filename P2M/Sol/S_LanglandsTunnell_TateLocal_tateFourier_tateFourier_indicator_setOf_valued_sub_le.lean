@@ -3,7 +3,7 @@ public import Definitions.Def_LanglandsTunnell_TateLocalZeta
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-public import Theorems.Thm_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
+public import P2M.Sol.S_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

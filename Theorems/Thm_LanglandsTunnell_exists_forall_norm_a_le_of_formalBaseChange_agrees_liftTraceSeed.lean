@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 public import Definitions.Def_AutomorphicForm_FormalBaseChange
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed

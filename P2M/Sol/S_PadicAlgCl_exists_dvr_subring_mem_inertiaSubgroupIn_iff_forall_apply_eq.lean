@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
 public import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
 public import Theorems.Thm_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
-public import Theorems.Thm_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
+public import P2M.Sol.S_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

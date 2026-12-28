@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -89,3 +91,25 @@ theorem solution
         {g : SL(2, K) | ∃ z : K, (g : Matrix (Fin 2) (Fin 2) K) = !![1, z; 0, 1]} ∪
         {g : SL(2, K) | (g : Matrix (Fin 2) (Fin 2) K) = !![0, 1; -1, 0]}) = ⊤ :=
   Matrix.SpecialLinearGroup.BruhatGeneration.closure_eq_top
+
+end S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped MatrixGroups
+theorem Matrix.SpecialLinearGroup.closure_diagonal_unipotent_weyl_eq_top
+    {K : Type*} [Field K] :
+    Subgroup.closure
+      ({g : SL(2, K) | ∃ a : K, (g : Matrix (Fin 2) (Fin 2) K) = !![a, 0; 0, a⁻¹]} ∪
+        {g : SL(2, K) | ∃ z : K, (g : Matrix (Fin 2) (Fin 2) K) = !![1, z; 0, 1]} ∪
+        {g : SL(2, K) | (g : Matrix (Fin 2) (Fin 2) K) = !![0, 1; -1, 0]}) = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top.solution
+
+end

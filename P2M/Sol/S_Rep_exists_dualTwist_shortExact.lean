@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_Selmer
-public import Theorems.Thm_LinearMap_exact_dualMap_of_exact
+public import P2M.Sol.S_LinearMap_exact_dualMap_of_exact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -3,10 +3,10 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_TateCohomology
 public import Definitions.Def_GroupCohomology_TateSeam
 public import Definitions.Def_GroupCohomology_TateShiftMaps
-public import Theorems.Thm_Submodule_free_of_free_of_isPrincipalIdealRing
+public import P2M.Sol.S_Submodule_free_of_free_of_isPrincipalIdealRing
 public import Theorems.Thm_Rep_exists_retract_free_of_forall_isZero
 public import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
-public import Theorems.Thm_Rep_nonempty_res_free_iso_free
+public import P2M.Sol.S_Rep_nonempty_res_free_iso_free
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

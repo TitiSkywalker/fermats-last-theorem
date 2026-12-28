@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,25 @@ theorem solution
   refine ⟨e.toLinearEquiv.finiteDimensional, ?_, AlgEquiv.Algebra.isSeparable e⟩
   rw [← e.toLinearEquiv.finrank_eq, hrkA]
   exact hdeg
+
+end S_IntermediateField_finiteDimensional_and_finrank_le_and_isSeparable_of_pow_eq_of_adjoin_simple_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_finiteDimensional_and_finrank_le_and_isSeparable_of_pow_eq_of_adjoin_simple_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IntermediateField.finiteDimensional_and_finrank_le_and_isSeparable_of_pow_eq_of_adjoin_simple_eq_top
+    {F E : Type*} [Field F] [Field E] [Algebra F E]
+    (n : ℕ) (hn : (n : F) ≠ 0) (a : E) (b : F) (hb : b ≠ 0) (hab : a ^ n = algebraMap F E b)
+    (hgen : IntermediateField.adjoin F ({a} : Set E) = ⊤) :
+    FiniteDimensional F E ∧ Module.finrank F E ≤ n ∧ Algebra.IsSeparable F E := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_finiteDimensional_and_finrank_le_and_isSeparable_of_pow_eq_of_adjoin_simple_eq_top.solution
+
+end

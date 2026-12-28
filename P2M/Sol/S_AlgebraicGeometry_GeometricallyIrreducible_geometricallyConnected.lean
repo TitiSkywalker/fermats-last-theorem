@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -24,3 +26,22 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
   haveI : IrreducibleSpace X' := hg hI hS
   infer_instance
 
+end S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [GeometricallyIrreducible f] : GeometricallyConnected f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.solution
+
+end

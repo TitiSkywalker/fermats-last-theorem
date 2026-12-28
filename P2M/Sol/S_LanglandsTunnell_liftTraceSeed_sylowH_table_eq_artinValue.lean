@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_C8Character
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 public import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
 set_option backward.proofsInPublic true

@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Data.Complex.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -50,3 +55,23 @@ theorem solution
     rw [P2mAevalConstTerm.pencil_at_zero M]
   rw [← this]
   exact hF0
+
+end S_Matrix_aeval_const_term_eq_zero_of_forall_pos
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_aeval_const_term_eq_zero_of_forall_pos.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem
+Matrix.aeval_const_term_eq_zero_of_forall_pos
+    {R d : ℕ} (M : Fin (d + 1) → Matrix (Fin R) (Fin R) ℂ) (q : Polynomial ℂ)
+    (h : ∀ y : ℝ, 0 < y → Polynomial.aeval (∑ a : Fin (d + 1), ((y : ℂ) ^ (a : ℕ)) • M a) q = 0) :
+    Polynomial.aeval (M 0) q = 0 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_aeval_const_term_eq_zero_of_forall_pos.solution
+
+end

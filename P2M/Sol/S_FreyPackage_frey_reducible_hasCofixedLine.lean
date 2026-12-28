@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 public import Theorems.Thm_FreyPackage_freyCurve_discriminant
 public import Theorems.Thm_FreyPackage_frey_stable_submodule_fixed_or_cofixed
 public import Theorems.Thm_FreyPackage_frey_torsion_fixed_eq_zero

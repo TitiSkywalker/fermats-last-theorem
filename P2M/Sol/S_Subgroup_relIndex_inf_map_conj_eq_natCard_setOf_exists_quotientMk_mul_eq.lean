@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,24 @@ theorem solution
         group
   rw [Subgroup.relIndex, hstab, MulAction.index_stabilizer, horb, Set.ncard_def]
   rfl
+
+end S_Subgroup_relIndex_inf_map_conj_eq_natCard_setOf_exists_quotientMk_mul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subgroup_relIndex_inf_map_conj_eq_natCard_setOf_exists_quotientMk_mul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Subgroup.relIndex_inf_map_conj_eq_natCard_setOf_exists_quotientMk_mul_eq
+    {G : Type*} [Group G] (K : Subgroup G) (g : G) :
+    (K ⊓ K.map (MulAut.conj g).toMonoidHom).relIndex K =
+      Nat.card {c : G ⧸ K // ∃ k ∈ K, (QuotientGroup.mk (k * g) : G ⧸ K) = c} := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_relIndex_inf_map_conj_eq_natCard_setOf_exists_quotientMk_mul_eq.solution
+
+end

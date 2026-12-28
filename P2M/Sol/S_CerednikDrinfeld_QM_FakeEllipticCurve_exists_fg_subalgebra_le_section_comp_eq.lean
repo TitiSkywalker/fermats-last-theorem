@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_pullback_fst_comp_eq_of_locallyOfFiniteType
+public import P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_pullback_fst_comp_eq_of_locallyOfFiniteType
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 set_option backward.proofsInPublic true
 set_option Elab.async true

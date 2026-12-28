@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
+public import P2M.Sol.S_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -101,3 +104,32 @@ theorem solution
         refine Finset.sum_congr rfl fun i _ => ?_; rw [hcoef_e i]
     _ ≤ ∫ y, ‖w y‖ ^ 2 ∂μ := hB
     _ = ∑ j', ‖x j'‖ ^ 2 := hwnorm
+
+end
+end S_MeasureTheory_sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped ComplexConjugate
+
+theorem MeasureTheory.sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) {n m : ℕ}
+    (e : Fin n → X → ℂ) (f : Fin m → X → ℂ)
+    (_he : ∀ i, MemLp (e i) 2 μ) (_hf : ∀ j, MemLp (f j) 2 μ)
+    (_heon : ∀ i i' : Fin n, ∫ x, e i x * conj (e i' x) ∂μ = if i = i' then 1 else 0)
+    (_hfon : ∀ j j' : Fin m, ∫ x, f j x * conj (f j' x) ∂μ = if j = j' then 1 else 0)
+    (x : Fin m → ℂ) :
+    ∑ i : Fin n, ‖∑ j' : Fin m, conj (∫ y, e i y * conj (f j' y) ∂μ) * x j'‖ ^ 2 ≤ ∑ j' : Fin m, ‖x j'‖ ^ 2 := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal.solution
+
+end

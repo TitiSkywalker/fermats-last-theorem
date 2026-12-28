@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 public import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -388,3 +390,27 @@ theorem solution
 
 end
 
+end S_ContinuousLinearMap_eq_zero_of_forall_exists_mem_sub_real_smul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ContinuousLinearMap_eq_zero_of_forall_exists_mem_sub_real_smul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped InnerProductSpace
+
+theorem ContinuousLinearMap.eq_zero_of_forall_exists_mem_sub_real_smul_eq
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : H →L[ℂ] H) (E : Submodule ℂ H)
+    (hsym : ∀ x ∈ E, ∀ y ∈ E, ⟪T x, y⟫_ℂ = ⟪x, T y⟫_ℂ)
+    (v : H) (hsurj : ∀ c : ℝ, ∃ w ∈ E, T w - (c : ℂ) • w = v) :
+    v = 0 := by p2m_exact_reverting @_root_.P2MW.S_ContinuousLinearMap_eq_zero_of_forall_exists_mem_sub_real_smul_eq.solution
+
+end

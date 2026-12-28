@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
+public import P2M.Sol.S_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
-public import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+public import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
+public import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -97,3 +100,33 @@ theorem solution
         (Pi.algHom K _ fun ν : WithConv (A →ₐ[K] L) => (WithConv.ofConv ν : A →ₐ[K] L))
         (fun _ _ => Commute.all _ _) :
         L ⊗[K] A →ₐ[L] (WithConv (A →ₐ[K] L) → L)) := EvalBijL.main K A L
+
+end S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+universe u v w
+
+theorem Algebra.Etale.finite_and_bijective_lift_pi_algHom_of_isAlgClosed
+    (K : Type u) [Field K] (A : Type v) [CommRing A] [Algebra K A] [Module.Finite K A] [Algebra.Etale K A]
+    (L : Type w) [Field L] [Algebra K L] [IsAlgClosed L] :
+    Finite (WithConv (A →ₐ[K] L)) ∧
+    Function.Bijective
+      (Algebra.TensorProduct.lift
+        (Algebra.ofId L (WithConv (A →ₐ[K] L) → L))
+        (Pi.algHom K _ fun ν : WithConv (A →ₐ[K] L) => (WithConv.ofConv ν : A →ₐ[K] L))
+        (fun _ _ => Commute.all _ _) :
+        L ⊗[K] A →ₐ[L] (WithConv (A →ₐ[K] L) → L)) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed.solution
+
+end

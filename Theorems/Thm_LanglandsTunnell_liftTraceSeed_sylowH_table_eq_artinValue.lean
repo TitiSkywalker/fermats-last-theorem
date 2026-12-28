@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_C8Character
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_liftTraceSeed_sylowH_table_eq_artinValue

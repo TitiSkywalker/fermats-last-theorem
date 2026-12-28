@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -100,3 +102,19 @@ end FrobeniusEndo
 
 theorem solution (a q : ℤ) (hq : 1 ≤ q) (N : ℕ) : ∃ r : ℕ, N < r ∧ r.Prime ∧ ∃ c : ZMod r, c ^ 2 - (a : ZMod r) * c + (q : ZMod r) = 0 :=
   FrobeniusEndo.exists_prime_gt_and_quadratic_root a q hq N
+
+end S_FrobeniusEndo_exists_prime_gt_and_quadratic_root
+end P2MW
+end
+
+-- merged from Theorems/Thm_FrobeniusEndo_exists_prime_gt_and_quadratic_root.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem FrobeniusEndo.exists_prime_gt_and_quadratic_root (a q : ℤ) (hq : 1 ≤ q) (N : ℕ) : ∃ r : ℕ, N < r ∧ r.Prime ∧ ∃ c : ZMod r, c ^ 2 - (a : ZMod r) * c + (q : ZMod r) = 0 := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusEndo_exists_prime_gt_and_quadratic_root.solution
+
+end

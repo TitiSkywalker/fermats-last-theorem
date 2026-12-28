@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -307,3 +309,33 @@ theorem solution
     | zero => simp
     | add _ _ _ _ h₁ h₂ => rw [map_add]; exact Submodule.add_mem _ h₁ h₂
     | smul r _ _ h => rw [map_smul]; exact Submodule.smul_mem _ _ h
+
+end S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
+end P2MW
+end
+
+-- merged from Theorems/Thm_Coalgebra_exists_finiteDimensional_le_comul_mem_span.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v
+
+theorem Coalgebra.exists_finiteDimensional_le_comul_mem_span
+    {k : Type u} [Field k] {C : Type v} [AddCommGroup C] [Module k C] [Coalgebra k C]
+    (K : Submodule k C)
+    (hK : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
+      Submodule.span k {t : C ⊗[k] C | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
+    (x : C) (hx : x ∈ K) :
+    ∃ D : Submodule k C, D ≤ K ∧ FiniteDimensional k ↥D ∧ x ∈ D ∧
+      ∀ y ∈ D, Coalgebra.comul (R := k) y ∈
+        Submodule.span k {t : C ⊗[k] C | ∃ a ∈ D, ∃ b ∈ D, t = a ⊗ₜ[k] b} := by p2m_exact_reverting @_root_.P2MW.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span.solution
+
+end

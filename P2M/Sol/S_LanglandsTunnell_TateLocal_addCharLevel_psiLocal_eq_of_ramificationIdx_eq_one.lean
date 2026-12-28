@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_DedekindDomain_IntegralClosure
+public import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
 set_option backward.proofsInPublic true

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_CohCarrier_Level
-public import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_and_mem_span_of_mem_span_of_saturated
+public import P2M.Sol.S_PowerSeries_exists_eq_C_mul_map_and_mem_span_of_mem_span_of_saturated
 public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gammaH
 set_option backward.proofsInPublic true
 set_option Elab.async true

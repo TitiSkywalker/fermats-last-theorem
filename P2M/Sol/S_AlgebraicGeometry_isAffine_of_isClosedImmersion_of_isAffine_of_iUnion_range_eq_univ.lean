@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
 public import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_range_union_range
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,3 +101,28 @@ theorem solution
     (hcov : ⋃ j : Fin n, Set.range (i j).base = Set.univ) :
     IsAffine X :=
   UnionAffine29.main n X Z i hci haff hred hcov
+
+end S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+p2m_open "CategoryTheory AlgebraicGeometry~isAffine_of_isClosedImmersion_of_isAffine_of_range_union_range"
+
+theorem AlgebraicGeometry.isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ
+    (X : Scheme.{0}) (n : ℕ) (Z : Fin n → Scheme.{0}) (i : ∀ j : Fin n, Z j ⟶ X)
+    (hci : ∀ j : Fin n, IsClosedImmersion (i j)) (haff : ∀ j : Fin n, IsAffine (Z j))
+    (hred : IsReduced X)
+    (hcov : ⋃ j : Fin n, Set.range (i j).base = Set.univ) :
+    IsAffine X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ.solution
+
+end

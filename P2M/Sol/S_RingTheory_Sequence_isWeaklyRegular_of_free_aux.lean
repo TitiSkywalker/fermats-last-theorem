@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_isSMulRegular_iff_of_free
+public import P2M.Sol.S_isSMulRegular_iff_of_free
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

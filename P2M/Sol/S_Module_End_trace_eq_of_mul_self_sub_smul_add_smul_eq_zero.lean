@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Determinant
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +46,19 @@ theorem solution {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
   have z00 : M 0 0 = 0 := (mul_eq_zero.mp k00).resolve_right hta
   have z01 : M 0 1 = 0 := (mul_eq_zero.mp k01).resolve_right hta
   exact hc (by linear_combination -hd + M 1 1 * z00 - M 1 0 * z01)
+
+end S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Module.End.trace_eq_of_mul_self_sub_smul_add_smul_eq_zero {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V] (b : Module.Basis (Fin 2) k V) {f : Module.End k V} {a c : k} (hrel : f * f - a • f + c • 1 = 0) (hdet : LinearMap.det f = c) (hc : c ≠ 0) : LinearMap.trace k V f = a := by p2m_exact_reverting @_root_.P2MW.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero.solution
+
+end

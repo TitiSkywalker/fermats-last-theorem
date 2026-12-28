@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -85,3 +87,23 @@ theorem solution
       rw [← key]
       exact (ValuationSubring.ofPrime.congr_simp W Q _ hQeq).trans (ValuationSubring.ofPrime_top W)
   · rw [ValuationSubring.mem_nonunits_iff]; exact hmem𝔭 r
+
+end S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+    {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
+    (V : ValuationSubring K) (hRV : ∀ r : R, algebraMap R K r ∈ V) (hV : V ≠ ⊤) :
+    ∃ v : IsDedekindDomain.HeightOneSpectrum R, V = v.valuationSubringAtPrime K ∧
+      ∀ r : R, r ∈ v.asIdeal ↔ algebraMap R K r ∈ V.nonunits := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem.solution
+
+end

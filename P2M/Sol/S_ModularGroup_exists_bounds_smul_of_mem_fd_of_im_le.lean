@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -29,3 +31,23 @@ theorem solution (S : Finset SL(2, ℤ)) (Y : ℝ) :
   refine ⟨B, y₀, Y₁, hy₀, fun σ hσ z hz hzY => ?_⟩
   have hw : σ • z ∈ K := Set.mem_iUnion₂.mpr ⟨σ, hσ, z, ⟨hz, hzY⟩, rfl⟩
   exact ⟨hB ⟨_, hw, rfl⟩, hlow _ hw, hY₁ ⟨_, hw, rfl⟩⟩
+
+end S_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped UpperHalfPlane MatrixGroups
+
+theorem ModularGroup.exists_bounds_smul_of_mem_fd_of_im_le (S : Finset SL(2, ℤ)) (Y : ℝ) :
+    ∃ B y₀ Y₁ : ℝ, 0 < y₀ ∧ ∀ σ ∈ S, ∀ z ∈ ModularGroup.fd, z.im ≤ Y →
+      |(σ • z).re| ≤ B ∧ y₀ ≤ (σ • z).im ∧ (σ • z).im ≤ Y₁ := by p2m_exact_reverting @_root_.P2MW.S_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le.solution
+
+end

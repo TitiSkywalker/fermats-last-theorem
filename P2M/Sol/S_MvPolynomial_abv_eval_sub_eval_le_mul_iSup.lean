@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -90,3 +92,25 @@ theorem solution
     have := abv_monomial_sub_le μ hμ x v hx hv m
     simpa only [Finsupp.prod] using this
   exact mul_le_mul h1 h2 (apply_nonneg _ _) hC0
+
+end S_MvPolynomial_abv_eval_sub_eval_le_mul_iSup
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_abv_eval_sub_eval_le_mul_iSup.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem MvPolynomial.abv_eval_sub_eval_le_mul_iSup
+    {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
+    {r : ℕ} (G : MvPolynomial (Fin r) K) (C : ℝ) (hC : ∀ m, μ (G.coeff m) ≤ C)
+    (x v : Fin r → K) (hx : ∀ l, μ (x l) ≤ 1) (hv : ∀ l, μ (v l) ≤ 1) :
+    μ (MvPolynomial.eval x G - MvPolynomial.eval v G) ≤ C * ⨆ l, μ (x l - v l) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_abv_eval_sub_eval_le_mul_iSup.solution
+
+end

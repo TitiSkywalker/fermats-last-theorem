@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Data.Nat.Factorization.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -50,3 +52,19 @@ theorem solution (p : Polynomial ℚ) (N : ℤ) (hN : N ≠ 0) (hden : ∀ k : �
       mod_cast ht
     rw [ht', ← mul_assoc, Rat.mul_den_eq_num, Int.cast_mul]
   · exact ⟨0, by simp [Polynomial.notMem_support_iff.mp hk]⟩
+
+end S_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Polynomial.exists_eval_eq_coeff_zero_add_pow_mul (p : Polynomial ℚ) (N : ℤ) (hN : N ≠ 0) (hden : ∀ k : ℕ, ∀ q : ℕ, q.Prime → q ∣ (p.coeff k).den → (q : ℤ) ∣ N) : ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → ∀ m : ℤ, ∃ z : ℤ, p.eval ((N : ℚ) ^ K * m) = p.coeff 0 + (N : ℚ) ^ (K - K₀) * z := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul.solution
+
+end

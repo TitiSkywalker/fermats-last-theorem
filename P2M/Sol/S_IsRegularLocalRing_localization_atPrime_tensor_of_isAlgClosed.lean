@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +43,32 @@ theorem solution
   have hst' : IsRegularLocalRing ((structurePresheafInCommRingCat (k ⊗[k₀] R)).stalk x) := hst
   exact @IsRegularLocalRing.of_ringEquiv _ _ hst' _ _
     (StructureSheaf.stalkIso (k ⊗[k₀] R) x).toRingEquiv.symm
+
+end S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open scoped TensorProduct
+
+universe u
+
+theorem IsRegularLocalRing.localization_atPrime_tensor_of_isAlgClosed
+    {k₀ : Type u} [Field k₀] [IsAlgClosed k₀] (R : Type u) [CommRing R] [Algebra k₀ R]
+    [Algebra.FiniteType k₀ R] (n : ℕ)
+    (hreg : ∀ (p : Ideal R) (_ : p.IsMaximal),
+      IsRegularLocalRing (Localization.AtPrime p) ∧
+        ringKrullDim (Localization.AtPrime p) = (n : ℕ∞))
+    (k : Type u) [Field k] [Algebra k₀ k] (q : Ideal (k ⊗[k₀] R)) [q.IsPrime] :
+    IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed.solution
+
+end

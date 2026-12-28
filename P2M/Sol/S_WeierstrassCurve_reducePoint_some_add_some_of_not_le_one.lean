@@ -2,8 +2,8 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Definitions.Def_EllipticCurve_PointReduction
-public import Theorems.Thm_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one
-public import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
+public import P2M.Sol.S_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one
+public import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 public import Theorems.Thm_WeierstrassCurve_reducePoint_some
 set_option backward.proofsInPublic true
 set_option Elab.async true

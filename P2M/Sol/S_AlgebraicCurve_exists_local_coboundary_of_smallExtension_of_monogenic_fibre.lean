@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
+public import P2M.Sol.S_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

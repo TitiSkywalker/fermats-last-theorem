@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
 public import Theorems.Thm_ModularCurve_realize_eq_div
 public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange
-public import Theorems.Thm_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
+public import P2M.Sol.S_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

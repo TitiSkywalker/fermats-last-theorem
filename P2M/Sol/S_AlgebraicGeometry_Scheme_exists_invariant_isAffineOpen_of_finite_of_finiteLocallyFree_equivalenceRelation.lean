@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -437,3 +439,33 @@ theorem solution
     (hSU : ∀ x ∈ S, ∀ r : R, s r = x → t r ∈ U) :
     ∃ W : X.Opens, IsAffineOpen W ∧ S ⊆ (W : Set X) ∧ W ≤ U ∧ s ⁻¹ᵁ W = t ⁻¹ᵁ W :=
   Q1NBHDfin.main_finite s t hequiv hS hU hSU
+
+end S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
+    {X R : Scheme.{u}} (s t : R ⟶ X)
+    [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
+    [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
+    (hequiv : ∀ T : Scheme.{u},
+      _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
+    {S : Set X} (hS : S.Finite) {U : X.Opens} (hU : IsAffineOpen U)
+    (hSU : ∀ x ∈ S, ∀ r : R, s r = x → t r ∈ U) :
+    ∃ W : X.Opens, IsAffineOpen W ∧ S ⊆ (W : Set X) ∧ W ≤ U ∧ s ⁻¹ᵁ W = t ⁻¹ᵁ W := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation.solution
+
+end

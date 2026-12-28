@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,26 @@ theorem solution
     rw [Ideal.dvd_iff_le] at hdvd ⊢
     rw [← hQv]
     exact Ideal.comap_mono hdvd
+
+end S_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open NumberField IsDedekindDomain HeckeCharacter LanglandsTunnell.P2.Artin
+
+theorem LanglandsTunnell.P2.Artin.exists_ne_bot_forall_inertia_ne_bot_dvd
+    (E L' : Type*) [Field E] [NumberField E] [Field L'] [NumberField L'] [Algebra E L'] [IsGalois E L'] :
+    ∃ 𝔯 : Ideal (𝓞 E), 𝔯 ≠ ⊥ ∧
+      ∀ (v : HeightOneSpectrum (𝓞 E)) (Q : Ideal (𝓞 L')), Q.IsMaximal → Q.under (𝓞 E) = v.asIdeal →
+        Q.inertia (L' ≃ₐ[E] L') ≠ ⊥ → v.asIdeal ∣ 𝔯 := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd.solution
+
+end

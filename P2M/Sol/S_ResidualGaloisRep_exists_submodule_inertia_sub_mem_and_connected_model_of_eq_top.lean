@@ -9,7 +9,7 @@ public import Definitions.Def_HopfAlgebra_HopfKer
 public import Definitions.Def_HopfAlgebra_HopfKerHopf
 public import Theorems.Thm_HopfAlgebra_exists_connected_etale_sequence_padicInt
 public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+public import P2M.Sol.S_HopfAlgebra_exists_comp_antipode_convMul_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

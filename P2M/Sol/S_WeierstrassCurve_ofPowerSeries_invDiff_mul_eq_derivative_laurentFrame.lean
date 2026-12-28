@@ -7,7 +7,7 @@ public import Definitions.Def_WeierstrassCurve_FormalGroup
 public import Definitions.Def_WeierstrassCurve_HasseInvariant
 public import Definitions.Def_FormalGroup_PointTransport
 public import Theorems.Thm_WeierstrassCurve_formalW_mul_eq_sub_mul_subst_pderiv_formalGroupLawFixed
-public import Theorems.Thm_LaurentSeries_derivative_mul
+public import P2M.Sol.S_LaurentSeries_derivative_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +62,28 @@ theorem solution
     (s : S) (hs : IsClosed ({s} : Set S)) (hg : Set.range g.base ⊆ {s}) :
     ∃ t : Z ⟶ Spec (S.residueField s), t ≫ S.fromSpecResidueField s = g :=
   AlgebraicGeometry.exists_eq_comp_fromSpecResidueField_of_range_subset_aux g s hs hg
+
+end S_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
+    {Z S : Scheme.{u}} [IsReduced Z] (g : Z ⟶ S) [QuasiCompact g]
+    (s : S) (hs : IsClosed ({s} : Set S)) (hg : Set.range g.base ⊆ {s}) :
+    ∃ t : Z ⟶ Spec (S.residueField s), t ≫ S.fromSpecResidueField s = g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton.solution
+
+end

@@ -1,6 +1,10 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -107,3 +111,26 @@ theorem solution
     (a b c d : ℂ) (_hdet : a * d - b * c ≠ 0) (G : ℂ → ℂ) :
     ∫ z : ℂ, ((‖a * d - b * c‖ ^ 2 / ‖a + z * c‖ ^ 4 : ℝ) : ℂ) * G ((b + z * d) / (a + z * c))
       = ∫ u : ℂ, G u := ARCHA3C.main a b c d _hdet G
+
+end S_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.integral_normSq_det_div_mul_comp_moebius_complex
+    (a b c d : ℂ) (_hdet : a * d - b * c ≠ 0) (G : ℂ → ℂ) :
+    ∫ z : ℂ, ((‖a * d - b * c‖ ^ 2 / ‖a + z * c‖ ^ 4 : ℝ) : ℂ) * G ((b + z * d) / (a + z * c))
+      = ∫ u : ℂ, G u := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex.solution
+
+end

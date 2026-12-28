@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-public import Theorems.Thm_AutomorphicForm_GL2Real_setIntegral_image_ellipticCoords_eq_integral_jacobian_smul
+public import P2M.Sol.S_AutomorphicForm_GL2Real_setIntegral_image_ellipticCoords_eq_integral_jacobian_smul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

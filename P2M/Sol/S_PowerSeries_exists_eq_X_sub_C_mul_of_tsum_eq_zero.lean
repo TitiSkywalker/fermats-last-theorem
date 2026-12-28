@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -100,3 +102,24 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
     rw [hHc]
     exact (le_div_iff₀ (pow_pos hρ (j + 1))).mp (l1_norm_tsum_shifted_le F hρ hF a ha (j + 1))
 
+end S_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.exists_eq_X_sub_C_mul_of_tsum_eq_zero {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    (F : PowerSeries L) {ρ M : ℝ} (hρ : 0 < ρ) (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M)
+    (a : L) (ha : ‖a‖ < ρ) (hFa : ∑' n, PowerSeries.coeff n F * a ^ n = 0) :
+    ∃ H : PowerSeries L, F = (PowerSeries.X - PowerSeries.C a) * H ∧
+      ∀ n, ‖PowerSeries.coeff n H‖ * ρ ^ (n + 1) ≤ M := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero.solution
+
+end

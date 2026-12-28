@@ -13,7 +13,7 @@ public import Definitions.Def_MvFormalGroup_EndRingV2
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_MvFormalGroup_PointsV2
 public import Definitions.Def_Deformation_SplitCoordinates
-public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+public import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 import all Mathlib.RingTheory.MvPowerSeries.Evaluation
 set_option backward.proofsInPublic true

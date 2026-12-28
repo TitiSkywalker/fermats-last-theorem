@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import P2M.Sol.S_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 set_option backward.proofsInPublic true
 set_option Elab.async true

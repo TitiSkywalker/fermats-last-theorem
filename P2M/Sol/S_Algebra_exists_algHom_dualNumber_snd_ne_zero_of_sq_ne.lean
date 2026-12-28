@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -117,3 +119,25 @@ theorem solution
   show TrivSqZeroExt.snd (f t₀) ≠ 0
   rw [hf]
   simpa using hδt₀
+
+end S_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
+    (Ω : Type*) [Field Ω] (S : Type*) [CommRing S] [Algebra Ω S]
+    (𝔪 : Ideal S) [𝔪.IsMaximal] (hres : Function.Surjective (algebraMap Ω (S ⧸ 𝔪)))
+    (hne : 𝔪 ^ 2 ≠ 𝔪) :
+    ∃ (φ : S →ₐ[Ω] DualNumber Ω) (s : S), TrivSqZeroExt.snd (φ s) ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne.solution
+
+end

@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Definitions.Def_AlgebraicCurve_Repartitions
 public import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
-public import Theorems.Thm_IsLocalRing_hensel_lift_unique
+public import P2M.Sol.S_IsLocalRing_hensel_lift_unique
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

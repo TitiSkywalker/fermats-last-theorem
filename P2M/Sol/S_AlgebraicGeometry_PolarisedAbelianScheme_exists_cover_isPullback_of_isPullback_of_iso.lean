@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 
-public import Theorems.Thm_Ideal_exists_finset_span_eq_top_of_forall_prime_exists_not_mem
+public import P2M.Sol.S_Ideal_exists_finset_span_eq_top_of_forall_prime_exists_not_mem
 public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
 set_option backward.proofsInPublic true
 set_option Elab.async true

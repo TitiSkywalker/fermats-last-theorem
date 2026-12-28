@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_CurveModel
-public import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
+public import P2M.Sol.S_AlgebraicCurve_finite_compl_of_isOpen
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

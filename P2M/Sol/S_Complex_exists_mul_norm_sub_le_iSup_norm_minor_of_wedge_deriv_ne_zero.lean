@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +97,24 @@ theorem solution {r : ℕ} {φ : ℂ → Fin r → ℂ} {c : ℂ}
   refine hmain.trans ?_
   exact le_ciSup (f := fun p : Fin r × Fin r ↦ ‖φ z p.1 * φ w p.2 - φ z p.2 * φ w p.1‖)
     (Set.finite_range _).bddAbove (i, j)
+
+end S_Complex_exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero {r : ℕ} {φ : ℂ → Fin r → ℂ} {c : ℂ}
+    {R : ℝ} (hR : 0 < R) (hφ : ∀ i, DifferentiableOn ℂ (fun z ↦ φ z i) (Metric.ball c R))
+    (hw : ∃ p : Fin r × Fin r,
+      φ c p.1 * deriv (fun z ↦ φ z p.2) c - φ c p.2 * deriv (fun z ↦ φ z p.1) c ≠ 0) :
+    ∃ ρ > 0, ∃ C > 0, ∀ z ∈ Metric.ball c ρ, ∀ w ∈ Metric.ball c ρ,
+      C * ‖z - w‖ ≤ ⨆ p : Fin r × Fin r, ‖φ z p.1 * φ w p.2 - φ z p.2 * φ w p.1‖ := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero.solution
+
+end

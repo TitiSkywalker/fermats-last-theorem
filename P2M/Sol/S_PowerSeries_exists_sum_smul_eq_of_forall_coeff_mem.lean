@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -42,3 +44,25 @@ theorem solution
     rw [show (((⟨(g i).coeff m, hg i m⟩ : K₀) • π (c i) : K₀) : L) = ((g i).coeff m) * (π (c i) : L) from rfl]
     exact mul_comm _ _
   rw [← key, hπι ⟨_, hm⟩]
+
+end S_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.exists_sum_smul_eq_of_forall_coeff_mem
+    {L : Type} [Field L] (K₀ : Subfield L) {n : ℕ} (g : Fin n → PowerSeries L)
+    (hg : ∀ (i : Fin n) (m : ℕ), (g i).coeff m ∈ K₀)
+    (c : Fin n → L) (h : ∀ m : ℕ, (∑ i, c i • g i).coeff m ∈ K₀) :
+    ∃ c' : Fin n → L, (∀ i, c' i ∈ K₀) ∧ ∑ i, c' i • g i = ∑ i, c i • g i := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem.solution
+
+end

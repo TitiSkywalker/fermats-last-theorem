@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_RepPi
 public import Definitions.Def_GroupCohomology_RelationModule
 public import Definitions.Def_GroupCohomology_RelationModuleRes
-public import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+public import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

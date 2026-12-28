@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 public import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
 public import Theorems.Thm_WeierstrassCurve_fullKernelHom_surjective_of_isAlgClosed
-public import Theorems.Thm_WeierstrassCurve_eq_of_infinite_setOf_equation
+public import P2M.Sol.S_WeierstrassCurve_eq_of_infinite_setOf_equation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

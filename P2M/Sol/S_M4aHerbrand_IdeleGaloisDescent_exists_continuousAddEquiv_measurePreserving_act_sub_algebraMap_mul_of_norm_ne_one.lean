@@ -4,7 +4,7 @@ public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_NumberField_AdelicBox
 public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

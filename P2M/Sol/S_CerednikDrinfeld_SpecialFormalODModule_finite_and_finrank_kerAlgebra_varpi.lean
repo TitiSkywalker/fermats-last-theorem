@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
+public import P2M.Sol.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

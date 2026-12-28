@@ -1,9 +1,9 @@
 module
 public import Definitions.Def_NumberTheory_DedekindSum
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
-public import Theorems.Thm_ModularForm_logEta_modular_S_smul
-public import Theorems.Thm_ModularForm_logEta_add_intCast
-public import Theorems.Thm_Complex_log_add_log_eq_log_sub_of_re_pos
+public import P2M.Sol.S_ModularForm_logEta_modular_S_smul
+public import P2M.Sol.S_ModularForm_logEta_add_intCast
+public import P2M.Sol.S_Complex_log_add_log_eq_log_sub_of_re_pos
 public import Theorems.Thm_rademacher_phi_step
 set_option backward.proofsInPublic true
 set_option Elab.async true

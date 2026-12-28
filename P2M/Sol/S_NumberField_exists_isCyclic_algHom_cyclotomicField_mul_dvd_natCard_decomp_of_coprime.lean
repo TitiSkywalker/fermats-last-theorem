@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
 public import Definitions.Def_NumberField_ArchimedeanIdeleModule
 set_option backward.proofsInPublic true
 set_option Elab.async true

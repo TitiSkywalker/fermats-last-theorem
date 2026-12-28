@@ -1,7 +1,7 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-public import Theorems.Thm_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import P2M.Sol.S_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 set_option backward.proofsInPublic true

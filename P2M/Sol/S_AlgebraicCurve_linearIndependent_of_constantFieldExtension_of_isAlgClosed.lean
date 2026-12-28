@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+public import P2M.Sol.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -586,3 +589,29 @@ theorem solution (K F K' F' : Type*)
   rw [linearIndependent_iff_finset_linearIndependent]
   intro s
   exact linearIndependent_algebraMap_of_fintype hx hx₁ (hb.comp ((↑) : s → ι) Subtype.val_injective)
+
+end S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgebraicCurve.linearIndependent_of_constantFieldExtension_of_isAlgClosed
+    (K F K' F' : Type*)
+    [Field K] [Field F] [Field K'] [Field F'] [Algebra K F] [Algebra K' F']
+    [Algebra K K'] [Algebra F F'] [Algebra K F'] [IsScalarTower K K' F'] [IsScalarTower K F F']
+    [IsAlgClosed K]
+    (hfg : ∃ x : F, Transcendental K x ∧ FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F)
+    (hfg' : ∃ x : F', Transcendental K' x ∧
+      FiniteDimensional (IntermediateField.adjoin K' ({x} : Set F')) F')
+    (hgen : IntermediateField.adjoin K' (Set.range (algebraMap F F')) = ⊤)
+    {ι : Type*} {b : ι → F} (hb : LinearIndependent K b) :
+    LinearIndependent K' (fun i => algebraMap F F' (b i)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed.solution
+
+end

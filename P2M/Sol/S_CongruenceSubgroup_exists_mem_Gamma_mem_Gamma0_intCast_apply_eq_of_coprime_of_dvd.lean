@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -79,3 +82,26 @@ theorem solution
     rw [map_intCast] at this
     rw [this, ← hu, ZMod.unitsMap_def]
     simp
+
+end S_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_intCast_apply_eq_of_coprime_of_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_intCast_apply_eq_of_coprime_of_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.exists_mem_Gamma_mem_Gamma0_intCast_apply_eq_of_coprime_of_dvd
+    (q M' : ℕ) [NeZero q] [NeZero M'] (hqM' : Nat.Coprime q M') (ℓ : ℕ) (hℓ : ℓ ∣ M') (d : (ZMod ℓ)ˣ) :
+    ∃ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma q ∧ γ ∈ CongruenceSubgroup.Gamma0 M' ∧
+      ((γ 1 1 : ℤ) : ZMod ℓ) = (d : ZMod ℓ) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_intCast_apply_eq_of_coprime_of_dvd.solution
+
+end

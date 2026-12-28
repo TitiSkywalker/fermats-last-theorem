@@ -3,9 +3,9 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-public import Theorems.Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
-public import Theorems.Thm_Valuation_map_eval_eq_pow_of_one_lt
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
+public import P2M.Sol.S_Valuation_map_eval_eq_pow_of_one_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

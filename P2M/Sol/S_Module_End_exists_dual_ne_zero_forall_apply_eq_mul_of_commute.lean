@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +97,25 @@ theorem solution
     {ι : Type*} (T : ι → Module.End K W) (hT : ∀ i j : ι, Commute (T i) (T j)) :
     ∃ (μ : W →ₗ[K] K) (c : ι → K), μ ≠ 0 ∧ ∀ (i : ι) (w : W), μ (T i w) = c i * μ w :=
   WsF.CommonEigen.exists_dual_ne_zero_forall_comp_eq_smul_of_commute T hT
+
+end S_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.End.exists_dual_ne_zero_forall_apply_eq_mul_of_commute
+    {K : Type*} [Field K] [IsAlgClosed K]
+    {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K W] [Nontrivial W]
+    {ι : Type*} (T : ι → Module.End K W) (hT : ∀ i j : ι, Commute (T i) (T j)) :
+    ∃ (μ : W →ₗ[K] K) (c : ι → K), μ ≠ 0 ∧ ∀ (i : ι) (w : W), μ (T i w) = c i * μ w := by p2m_exact_reverting @_root_.P2MW.S_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute.solution
+
+end

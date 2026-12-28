@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_DoubleComplex
 public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_E2II_zero_of_forall_subsingleton_colH_transpose
-public import Theorems.Thm_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
+public import P2M.Sol.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,25 @@ theorem solution
         _ = Nat.card ↥(P : Subgroup (K ≃ₐ[k] K)) * (P : Subgroup (K ≃ₐ[k] K)).index := hPi.symm
     rw [hidx]
     exact P.not_dvd_index
+
+end S_IsGalois_exists_intermediateField_isPGroup_and_not_dvd_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsGalois_exists_intermediateField_isPGroup_and_not_dvd_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+
+theorem IsGalois.exists_intermediateField_isPGroup_and_not_dvd_finrank
+    (k K : Type*) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K] [IsGalois k K]
+    (p : ℕ) [Fact p.Prime] :
+    ∃ E : IntermediateField k K, IsPGroup p (K ≃ₐ[↥E] K) ∧ ¬ p ∣ Module.finrank k ↥E := by p2m_exact_reverting @_root_.P2MW.S_IsGalois_exists_intermediateField_isPGroup_and_not_dvd_finrank.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_XH
 public import Theorems.Thm_CongruenceSubgroup_gamma1_inf_gamma0_mul_eq_gammaH_ker
-public import Theorems.Thm_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime
+public import P2M.Sol.S_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -23,3 +25,22 @@ theorem solution
     apply le_antisymm
     · exact Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes (Ideal.span {x}) P hP
     · exact hspan ▸ Ideal.height_mono hle
+
+end S_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Ideal.height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+    {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    {x : R} (hx : x ≠ 0) (P : Ideal R) [P.IsPrime] (hxP : x ∈ P) :
+    P.height = 1 ↔ P ∈ (Ideal.span {x}).minimalPrimes := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem.solution
+
+end

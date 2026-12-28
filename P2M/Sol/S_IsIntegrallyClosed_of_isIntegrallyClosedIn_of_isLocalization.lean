@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +38,22 @@ theorem solution
     (L : Type*) [CommRing L] [IsDomain L] [Algebra C L] [IsLocalization M L]
     [IsIntegrallyClosedIn C L] [IsIntegrallyClosed L] : IsIntegrallyClosed C :=
   IsIntegrallyClosed.of_isIntegrallyClosedIn_of_isLocalization M hM L
+
+end S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsIntegrallyClosed.of_isIntegrallyClosedIn_of_isLocalization
+    {C : Type*} [CommRing C] [IsDomain C] (M : Submonoid C) (hM : M ≤ nonZeroDivisors C)
+    (L : Type*) [CommRing L] [IsDomain L] [Algebra C L] [IsLocalization M L]
+    [IsIntegrallyClosedIn C L] [IsIntegrallyClosed L] : IsIntegrallyClosed C := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization.solution
+
+end

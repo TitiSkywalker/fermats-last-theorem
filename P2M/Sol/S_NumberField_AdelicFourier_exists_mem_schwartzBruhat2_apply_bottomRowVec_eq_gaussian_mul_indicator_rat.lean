@@ -2,7 +2,7 @@ module
 public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
 public import Definitions.Def_LanglandsTunnell_DeltaLift
 
-public import Theorems.Thm_SchwartzMap_exists_euclideanSpace_apply_eq_exp_neg_pi_mul_norm_sq
+public import P2M.Sol.S_SchwartzMap_exists_euclideanSpace_apply_eq_exp_neg_pi_mul_norm_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

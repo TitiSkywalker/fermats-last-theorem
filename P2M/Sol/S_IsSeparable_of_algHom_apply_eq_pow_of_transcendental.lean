@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -237,3 +239,27 @@ theorem solution
     rw [aeval_def, ← eval_map, hmS, eval_map, ← aeval_def]
     exact minpoly.aeval L g
   exact hmSsep.of_dvd (minpoly.dvd S g hmSg)
+
+end S_IsSeparable_of_algHom_apply_eq_pow_of_transcendental
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsSeparable_of_algHom_apply_eq_pow_of_transcendental.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsSeparable.of_algHom_apply_eq_pow_of_transcendental
+    {K F : Type*} [Field K] [Field F] [Algebra K F] [IsAlgClosed K]
+    (p r : ℕ) [Fact p.Prime] [CharP F p] (hr : 0 < r)
+    (φ : F →ₐ[K] F) (t : F) (ht : Transcendental K t) (hφt : φ t = t ^ p ^ r)
+    (hsep : Algebra.IsSeparable (IntermediateField.adjoin K ({t} : Set F)) F)
+    (g : F) (hg : φ g = g ^ p ^ r) :
+    IsSeparable (Subfield.closure ({c : F | c ^ p ^ r = c} ∪ {t})) g := by p2m_exact_reverting @_root_.P2MW.S_IsSeparable_of_algHom_apply_eq_pow_of_transcendental.solution
+
+end

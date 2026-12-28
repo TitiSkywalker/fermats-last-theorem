@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,32 @@ theorem solution
   have hcY : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) cY :=
     MorphismProperty.of_isPullback (P := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hY.flip hq
   exact of_isPullback_of_descendsAlong (P := @IsClosedImmersion) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hX.flip hcY h
+
+end S_AlgebraicGeometry_isClosedImmersion_of_isPullback_of_faithfullyFlat
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isClosedImmersion_of_isPullback_of_faithfullyFlat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open scoped TensorProduct
+
+theorem AlgebraicGeometry.isClosedImmersion_of_isPullback_of_faithfullyFlat
+    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
+    {X Y X' Y' : Scheme.{u}} (g : Y ⟶ Spec (CommRingCat.of S)) (g' : Y' ⟶ Spec (CommRingCat.of S')) (cY : Y' ⟶ Y)
+    (hY : IsPullback cY g' g (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
+    (i : X ⟶ Y) (i' : X' ⟶ Y') (cX : X' ⟶ X) (hX : IsPullback cX i' i cY)
+    (h : IsClosedImmersion i') :
+    IsClosedImmersion i := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isClosedImmersion_of_isPullback_of_faithfullyFlat.solution
+
+end

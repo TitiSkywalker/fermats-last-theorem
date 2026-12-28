@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -67,3 +69,30 @@ theorem solution
   have hN := @FibreNoethAux.isNoetherianRing_of_essFiniteType (A ⧸ maximalIdeal A)
     ((X.presheaf.stalk x) ⧸ (maximalIdeal A).map (algebraMap A (X.presheaf.stalk x))) _ _ _ hq inferInstance
   exact hN
+
+end S_AlgebraicGeometry_Scheme_isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open AlgebraicGeometry CategoryTheory IsLocalRing
+
+theorem AlgebraicGeometry.Scheme.isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType
+    (A : Type) [CommRing A] [IsLocalRing A]
+    (X : Scheme.{0}) (f : X ⟶ Spec (CommRingCat.of A)) [LocallyOfFiniteType f]
+    (x : X) (hx : f.base x = closedPoint A) :
+    IsNoetherianRing
+      ((X.presheaf.stalk x) ⧸ Ideal.map
+        ((X.presheaf.germ ⊤ x trivial).hom.comp (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))
+        (maximalIdeal A)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType.solution
+
+end

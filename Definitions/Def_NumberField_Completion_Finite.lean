@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-public import Definitions.Def_Mathlib_Topology_Algebra_Valued_WithZeroMulInt
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
 public import Definitions.Def_Mathlib_LinearAlgebra_Countable
 set_option backward.proofsInPublic true
 set_option Elab.async true

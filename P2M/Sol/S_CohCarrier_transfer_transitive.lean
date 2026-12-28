@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.GroupTheory.Transfer
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -101,3 +103,24 @@ theorem solution {G : Type*} [Group G] {C : Type*} [CommGroup C] (K L : Subgroup
   simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv]
   group
 
+end S_CohCarrier_transfer_transitive
+end P2MW
+end
+
+-- merged from Theorems/Thm_CohCarrier_transfer_transitive.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem CohCarrier.transfer_transitive {G : Type*} [Group G] {C : Type*} [CommGroup C] (K L : Subgroup G) (hKL : K ≤ L)
+    [K.FiniteIndex] [L.FiniteIndex] [(K.subgroupOf L).FiniteIndex] (ψ : K →* C) :
+    MonoidHom.transfer ψ
+      = MonoidHom.transfer
+          (MonoidHom.transfer (ψ.comp (Subgroup.subgroupOfEquivOfLe hKL).toMonoidHom)) := by p2m_exact_reverting @_root_.P2MW.S_CohCarrier_transfer_transitive.solution
+
+end

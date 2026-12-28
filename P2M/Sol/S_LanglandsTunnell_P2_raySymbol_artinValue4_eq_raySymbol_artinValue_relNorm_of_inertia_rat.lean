@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_C4Character
 public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-public import Theorems.Thm_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
+public import P2M.Sol.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 public import Theorems.Thm_LanglandsTunnell_artinValue4_eq_artinValue_under_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true

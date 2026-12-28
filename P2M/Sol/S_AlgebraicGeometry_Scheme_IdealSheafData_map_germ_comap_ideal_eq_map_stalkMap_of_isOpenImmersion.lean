@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -77,3 +79,29 @@ theorem solution
       Ideal.map (f.stalkMap x).hom (Ideal.map (Y.presheaf.germ (U : Y.Opens) (f.base x) hU).hom (I.ideal U)) := by
   change G (I.comap f) V x hV = Ideal.map (f.stalkMap x).hom (G I U (f.base x) hU)
   rw [G_comap f I V x hV, G_eq I ⟨f ''ᵁ V, V.2.image_of_isOpenImmersion f⟩ U (f.base x) ⟨x, hV, rfl⟩ hU]
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open AlgebraicGeometry CategoryTheory
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (I : Y.IdealSheafData) (x : X)
+    (U : Y.affineOpens) (hU : f.base x ∈ (U : Y.Opens)) (V : X.affineOpens) (hV : x ∈ (V : X.Opens)) :
+    Ideal.map (X.presheaf.germ (V : X.Opens) x hV).hom ((I.comap f).ideal V) =
+      Ideal.map (f.stalkMap x).hom (Ideal.map (Y.presheaf.germ (U : Y.Opens) (f.base x) hU).hom (I.ideal U)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion.solution
+
+end

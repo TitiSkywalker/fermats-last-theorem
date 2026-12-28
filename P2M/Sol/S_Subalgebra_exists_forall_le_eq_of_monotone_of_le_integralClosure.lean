@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_integralClosure_moduleFinite_of_isReduced_of_charZero
+public import P2M.Sol.S_integralClosure_moduleFinite_of_isReduced_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

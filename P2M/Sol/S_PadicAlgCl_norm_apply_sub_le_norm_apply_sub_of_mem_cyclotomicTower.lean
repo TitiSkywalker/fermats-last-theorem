@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_PadicAlgCl_CyclotomicTower
-public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-public import Theorems.Thm_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
+public import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import P2M.Sol.S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

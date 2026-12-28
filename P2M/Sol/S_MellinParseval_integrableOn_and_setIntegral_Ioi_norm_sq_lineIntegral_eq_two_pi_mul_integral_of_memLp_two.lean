@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -187,3 +189,29 @@ theorem solution
         ‖∫ t : ℝ, (y : ℂ) ^ ((σ : ℂ) + (t : ℂ) * Complex.I) * a t‖ ^ 2
       = 2 * Real.pi * ∫ t : ℝ, ‖a t‖ ^ 2 :=
   MellinPlancherel.integrableOn_and_setIntegral σ a _ha _ha2
+
+end S_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MellinParseval.integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two
+    (σ : ℝ) (a : ℝ → ℂ) (_ha : Integrable a) (_ha2 : MemLp a 2) :
+    IntegrableOn (fun y : ℝ => (y ^ (-(2 * σ)) / y) *
+        ‖∫ t : ℝ, (y : ℂ) ^ ((σ : ℂ) + (t : ℂ) * Complex.I) * a t‖ ^ 2) (Set.Ioi 0) ∧
+    ∫ y in Set.Ioi (0 : ℝ), (y ^ (-(2 * σ)) / y) *
+        ‖∫ t : ℝ, (y : ℂ) ^ ((σ : ℂ) + (t : ℂ) * Complex.I) * a t‖ ^ 2
+      = 2 * Real.pi * ∫ t : ℝ, ‖a t‖ ^ 2 := by p2m_exact_reverting @_root_.P2MW.S_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two.solution
+
+end

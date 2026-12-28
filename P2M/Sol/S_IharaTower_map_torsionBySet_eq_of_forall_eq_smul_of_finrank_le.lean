@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
@@ -7,6 +8,8 @@ public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import P2M.Util
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -171,3 +174,38 @@ theorem solution
     rw [(Submodule.equivMapOfInjective i hinj A).symm.finrank_eq]
     exact hrank
   exact eq_of_le_of_finrank_le_of_isSaturated (A.map i) B hincl hrk hWsat
+
+end S_IharaTower_map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_IharaTower_map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IharaTower.map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    {T : Type} [CommRing T] [Algebra 𝒪 T] {T' : Type} [CommRing T'] [Algebra 𝒪 T']
+    {M : Type} [AddCommGroup M] [Module T M] [Module 𝒪 M] [IsScalarTower 𝒪 T M]
+    [Module.Finite 𝒪 M] [Module.Free 𝒪 M]
+    {M' : Type} [AddCommGroup M'] [Module T' M'] [Module 𝒪 M'] [IsScalarTower 𝒪 T' M']
+    [Module.Finite 𝒪 M'] [Module.Free 𝒪 M']
+    (i : M →ₗ[𝒪] M') (πT : T →ₐ[𝒪] 𝒪) (πT' : T' →ₐ[𝒪] 𝒪)
+    {ϖ : 𝒪} (hϖ : Irreducible ϖ)
+    (hres : ∀ (v : M) (x : M'), i v = ϖ • x → ∃ v₁ : M, v = ϖ • v₁)
+    (hincl : Submodule.map i ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).restrictScalars 𝒪) ≤
+      (Submodule.torsionBySet T' M' ↑(RingHom.ker πT')).restrictScalars 𝒪)
+    (hrank : Module.finrank 𝒪
+        ((Submodule.torsionBySet T' M' ↑(RingHom.ker πT')).restrictScalars 𝒪) ≤
+      Module.finrank 𝒪 ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).restrictScalars 𝒪)) :
+    Function.Injective i ∧
+    Submodule.map i ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).restrictScalars 𝒪) =
+      (Submodule.torsionBySet T' M' ↑(RingHom.ker πT')).restrictScalars 𝒪 := by p2m_exact_reverting @_root_.P2MW.S_IharaTower_map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
+public import P2M.Sol.S_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

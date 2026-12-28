@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -382,3 +384,31 @@ theorem solution
          (IsLocalRing.maximalIdeal A).inertiaDeg' (IsLocalRing.maximalIdeal B.1)) =
       Module.finrank K F :=
   ValuationSubring.FundamentalEquality.main A
+
+end S_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+    {K F : Type*} [Field K] [Field F] [Algebra K F] [FiniteDimensional K F]
+    (A : ValuationSubring K) [IsDiscreteValuationRing A]
+    [Module.Finite A (integralClosure A F)] :
+    {B : ValuationSubring F | ∀ x : K, algebraMap K F x ∈ B ↔ x ∈ A}.Finite ∧
+    (∀ B : ValuationSubring F, (∀ x : K, algebraMap K F x ∈ B ↔ x ∈ A) →
+      IsDiscreteValuationRing B) ∧
+    ∑ᶠ B : {B : ValuationSubring F // ∀ x : K, algebraMap K F x ∈ B ↔ x ∈ A},
+      (letI : Algebra A B.1 := (((algebraMap K F).comp A.subtype).codRestrict B.1
+          fun a => (B.2 a).mpr a.2).toAlgebra
+       (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B.1) *
+         (IsLocalRing.maximalIdeal A).inertiaDeg' (IsLocalRing.maximalIdeal B.1)) =
+      Module.finrank K F := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_Deformations_MatrixRepresentation
 public import Definitions.Def_Representation_AbsolutelyIrreducible
 public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-public import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+public import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

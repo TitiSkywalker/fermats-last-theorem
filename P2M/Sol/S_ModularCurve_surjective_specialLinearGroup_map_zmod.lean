@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -161,3 +163,21 @@ theorem solution (N : ℕ) [NeZero N] :
   fin_cases i <;> fin_cases j <;>
     simpa [RingHom.mapMatrix_apply, Matrix.map_apply]
       using ‹_›
+
+end S_ModularCurve_surjective_specialLinearGroup_map_zmod
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_surjective_specialLinearGroup_map_zmod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularCurve.surjective_specialLinearGroup_map_zmod (N : ℕ) [NeZero N] :
+    Function.Surjective
+      (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_surjective_specialLinearGroup_map_zmod.solution
+
+end

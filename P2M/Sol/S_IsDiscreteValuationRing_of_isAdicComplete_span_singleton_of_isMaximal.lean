@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -75,3 +77,24 @@ theorem solution
     exact ⟨c, by rw [pow_succ, ← mul_assoc, ← hu, ← hc']; ring⟩
   obtain ⟨v, hv⟩ := hunit u huI
   exact ⟨n, ⟨v, by rw [hv, mul_comm, hu]⟩⟩
+
+end S_IsDiscreteValuationRing_of_isAdicComplete_span_singleton_of_isMaximal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_of_isAdicComplete_span_singleton_of_isMaximal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.of_isAdicComplete_span_singleton_of_isMaximal
+    (R : Type) [CommRing R] [IsDomain R] (ϖ : R) (hϖ : ϖ ≠ 0)
+    (hc : IsAdicComplete (Ideal.span {ϖ}) R) (hm : (Ideal.span {ϖ}).IsMaximal) :
+    IsDiscreteValuationRing R := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_of_isAdicComplete_span_singleton_of_isMaximal.solution
+
+end

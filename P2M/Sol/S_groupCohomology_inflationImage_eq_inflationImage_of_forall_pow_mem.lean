@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_LocallyConstantClasses
 public import Theorems.Thm_groupCohomology_mem_inflationImage_iff_exists_cocycles1_apply_eq_zero
 public import Theorems.Thm_groupCohomology_inflationImage_antitone
-public import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
+public import P2M.Sol.S_groupCohomology_subsingleton_H1_of_isUnit_card
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

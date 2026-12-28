@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_GaloisRep_TameCharacter
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 public import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true

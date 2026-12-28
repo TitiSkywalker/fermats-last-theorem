@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -676,3 +678,35 @@ theorem solution
     exact Nat.eq_of_mul_eq_mul_left hpos this
   rw [← h2, h3]
   rfl
+
+end S_ValuationSubring_natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg
+    {C : Type*} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
+    (K : Type*) [Field K] [Algebra C K] [IsFractionRing C K]
+    {L : Type*} [Field L] [IsAlgClosed L] [Algebra C L] [Algebra K L] [IsScalarTower C K L] [Algebra.IsAlgebraic K L]
+    (A : ValuationSubring L) (hCA : ∀ c : C, algebraMap C L c ∈ A)
+    (hCAmax : ∀ c : C, (⟨algebraMap C L c, hCA c⟩ : ↥A) ∈ maximalIdeal ↥A ↔ c ∈ maximalIdeal C)
+    (κ : Type*) [Field κ] [Algebra K κ] [Algebra C κ] [IsScalarTower C K κ] [FiniteDimensional K κ] [Algebra.IsSeparable K κ]
+    (B : ValuationSubring κ) (hCB : ∀ c : C, algebraMap C κ c ∈ B)
+    (hCBmax : ∀ c : C, (⟨algebraMap C κ c, hCB c⟩ : ↥B) ∈ maximalIdeal ↥B ↔ c ∈ maximalIdeal C) :
+    Finite {σ : κ →ₐ[K] L // A.comap (σ : κ →+* L) = B} ∧
+    Nat.card {σ : κ →ₐ[K] L // A.comap (σ : κ →+* L) = B} =
+      (letI : Algebra C ↥B := ((algebraMap C κ).codRestrict B hCB).toAlgebra
+       (maximalIdeal C).ramificationIdx' (maximalIdeal ↥B) * (maximalIdeal C).inertiaDeg' (maximalIdeal ↥B)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg.solution
+
+end

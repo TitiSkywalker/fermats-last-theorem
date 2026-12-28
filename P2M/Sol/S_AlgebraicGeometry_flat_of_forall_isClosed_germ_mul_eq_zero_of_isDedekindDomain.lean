@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_AlgebraicGeometry_flat_iff_forall_appLE_mul_eq_zero_of_isDedekindDomain
+public import P2M.Sol.S_AlgebraicGeometry_flat_iff_forall_appLE_mul_eq_zero_of_isDedekindDomain
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

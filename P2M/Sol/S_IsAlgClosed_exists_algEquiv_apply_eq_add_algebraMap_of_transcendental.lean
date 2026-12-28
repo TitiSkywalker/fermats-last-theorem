@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -96,3 +98,22 @@ theorem solution
   rw [show ((e (algebraMap (MvPolynomial B K) _ (X t₀)) : L) : K') =
       algebraMap L K' (e (algebraMap (MvPolynomial B K) _ (X t₀))) from rfl, hE]
   exact hψt
+
+end S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsAlgClosed.exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+    (K K' : Type*) [Field K] [Field K'] [Algebra K K'] [IsAlgClosed K']
+    (t : K') (ht : Transcendental K t) (a : K) :
+    ∃ τ : K' ≃ₐ[K] K', τ t = t + algebraMap K K' a := by p2m_exact_reverting @_root_.P2MW.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental.solution
+
+end

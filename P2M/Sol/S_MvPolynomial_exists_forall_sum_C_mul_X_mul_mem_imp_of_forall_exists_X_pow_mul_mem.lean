@@ -1,4 +1,5 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
@@ -6,6 +7,8 @@ public import Definitions.Def_Nat_MacaulayPow
 public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
 public import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
 public import Theorems.Thm_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -165,3 +168,29 @@ theorem solution
   obtain ⟨G, hG0, hG⟩ := D2SOL.main n K I hI hsat
   obtain ⟨a, ha⟩ := D2SOL.exists_eval_ne_zero n K hG0
   exact ⟨a, hG a ha⟩
+
+end S_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor open MvPolynomial hiding exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+theorem MvPolynomial.exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem
+    (n : ℕ) (K : Type) [Field K] [Infinite K] (I : Ideal (MvPolynomial (Fin (n + 1)) K))
+    (hI : ∀ p ∈ I, ∀ i : ℕ, homogeneousComponent i p ∈ I)
+    (hsat : ∀ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) K), F.IsHomogeneous d →
+      (∀ i : Fin (n + 1), ∃ N : ℕ, MvPolynomial.X i ^ N * F ∈ I) → F ∈ I) :
+    ∃ a : Fin (n + 1) → K, ∀ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) K), F.IsHomogeneous d →
+      (∑ i : Fin (n + 1), MvPolynomial.C (a i) * MvPolynomial.X i) * F ∈ I → F ∈ I := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem.solution
+
+end

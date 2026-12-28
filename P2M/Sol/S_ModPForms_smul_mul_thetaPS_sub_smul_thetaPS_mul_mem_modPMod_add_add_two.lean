@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CuspForm_ModPForms
-public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

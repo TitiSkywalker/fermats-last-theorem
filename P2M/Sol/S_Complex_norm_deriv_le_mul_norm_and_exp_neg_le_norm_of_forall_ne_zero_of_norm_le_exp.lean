@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -169,3 +171,28 @@ theorem solution
     ∀ s ∈ Metric.closedBall s₀ (R / 2),
       ‖deriv F s‖ ≤ 48 * M / R * ‖F s‖ ∧ Real.exp (-(5 * M)) ≤ ‖F s‖ :=
   R4BC.main F s₀ R M hR hM hd hnz hup hlo
+
+end S_Complex_norm_deriv_le_mul_norm_and_exp_neg_le_norm_of_forall_ne_zero_of_norm_le_exp
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_norm_deriv_le_mul_norm_and_exp_neg_le_norm_of_forall_ne_zero_of_norm_le_exp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Complex.norm_deriv_le_mul_norm_and_exp_neg_le_norm_of_forall_ne_zero_of_norm_le_exp
+    (F : ℂ → ℂ) (s₀ : ℂ) (R M : ℝ) (hR : 0 < R) (hM : 0 < M)
+    (hd : DifferentiableOn ℂ F (Metric.ball s₀ R))
+    (hnz : ∀ z ∈ Metric.ball s₀ R, F z ≠ 0)
+    (hup : ∀ z ∈ Metric.ball s₀ R, ‖F z‖ ≤ Real.exp M)
+    (hlo : Real.exp (-M) ≤ ‖F s₀‖) :
+    ∀ s ∈ Metric.closedBall s₀ (R / 2),
+      ‖deriv F s‖ ≤ 48 * M / R * ‖F s‖ ∧ Real.exp (-(5 * M)) ≤ ‖F s‖ := by p2m_exact_reverting @_root_.P2MW.S_Complex_norm_deriv_le_mul_norm_and_exp_neg_le_norm_of_forall_ne_zero_of_norm_le_exp.solution
+
+end

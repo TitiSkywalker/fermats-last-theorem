@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_CoordRing
-public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
+public import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

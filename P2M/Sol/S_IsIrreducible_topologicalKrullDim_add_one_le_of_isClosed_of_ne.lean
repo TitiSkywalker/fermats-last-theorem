@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,26 @@ theorem solution
     (hZ : IsIrreducible Z) (hY : IsClosed Y) (hYZ : Y ⊆ Z) (hne : Y ≠ Z) :
     topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z :=
   P2mDim.main hZ hY hYZ hne
+
+end S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne
+    {X : Type u} [TopologicalSpace X] {Y Z : Set X}
+    (hZ : IsIrreducible Z) (hY : IsClosed Y) (hYZ : Y ⊆ Z) (hne : Y ≠ Z) :
+    topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z := by p2m_exact_reverting @_root_.P2MW.S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne.solution
+
+end

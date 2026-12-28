@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import P2M.Util
+public import Mathlib.Analysis.Fourier.FourierTransform
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -228,5 +231,31 @@ theorem solution
   ring
 
 end BFourier
+
+end
+
+end S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped FourierTransform SchwartzMap
+theorem VectorFourier.fourierIntegral_flip_fourierIntegral_eq
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure]
+    (B : LinearMap.BilinForm ℝ V) (hB : B.Nondegenerate)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℝ V)
+    (f : 𝓢(V, ℂ)) (x : V) :
+    VectorFourier.fourierIntegral 𝐞 μ B.flip (VectorFourier.fourierIntegral 𝐞 μ B f) x
+      = ((μ.real (ZSpan.fundamentalDomain b)) ^ 2 / |(Matrix.of fun i j => B (b i) (b j)).det| : ℝ)
+        * f (-x) := by p2m_exact_reverting @_root_.P2MW.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq.solution
 
 end

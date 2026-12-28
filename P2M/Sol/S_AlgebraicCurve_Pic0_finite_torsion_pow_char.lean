@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-public import Theorems.Thm_Submodule_finite_torsionBy_pow_of_finite_torsionBy
+public import P2M.Sol.S_Submodule_finite_torsionBy_pow_of_finite_torsionBy
 public import Theorems.Thm_AlgebraicCurve_Pic0_finite_torsion_char
 set_option backward.proofsInPublic true
 set_option Elab.async true

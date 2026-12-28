@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +97,32 @@ theorem solution
     rw [← this]; exact hs
   have := (HasRingHomProperty.Spec_iff (P := @Flat) (φ := CommRingCat.ofHom ((Ideal.Quotient.mk (J.ideal U)).comp θ))).mpr key
   exact HasRingHomProperty.appTop (P := @Flat) _ this
+
+end S_AlgebraicGeometry_IdealSheafData_flat_subschemeInclusion_comp_of_forall_mul_mem_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IdealSheafData_flat_subschemeInclusion_comp_of_forall_mul_mem_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.IdealSheafData.flat_subschemeInclusion_comp_of_forall_mul_mem_of_isDiscreteValuationRing
+    {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of O)) (J : X.IdealSheafData)
+    (hsat : ∀ (ϖ : O), Irreducible ϖ → ∀ (U : X.affineOpens) (s : Γ(X, U)),
+        X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op
+            (q.appTop ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ϖ)) * s ∈ J.ideal U →
+          s ∈ J.ideal U) :
+    Flat (J.subschemeι ≫ q) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IdealSheafData_flat_subschemeInclusion_comp_of_forall_mul_mem_of_isDiscreteValuationRing.solution
+
+end

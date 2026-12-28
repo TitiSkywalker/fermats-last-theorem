@@ -5,7 +5,7 @@ public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
 public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+public import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

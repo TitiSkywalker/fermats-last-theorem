@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
+public import P2M.Sol.S_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

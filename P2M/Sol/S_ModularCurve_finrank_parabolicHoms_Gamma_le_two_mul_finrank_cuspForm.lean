@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodMap
 public import Theorems.Thm_ModularCurve_six_mul_level_mul_finrank_parabolicHoms_Gamma_add_eq
-public import Theorems.Thm_ModularCurve_twelve_mul_add_mul_index_le_finrank_cuspForm_Gamma
+public import P2M.Sol.S_ModularCurve_twelve_mul_add_mul_index_le_finrank_cuspForm_Gamma
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

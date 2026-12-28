@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Modularity
-public import Theorems.Thm_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
-public import Theorems.Thm_ModularForm_exists_levelOne_esymm_qExpansion_congr_of_gamma0_two
+public import P2M.Sol.S_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
+public import P2M.Sol.S_ModularForm_exists_levelOne_esymm_qExpansion_congr_of_gamma0_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

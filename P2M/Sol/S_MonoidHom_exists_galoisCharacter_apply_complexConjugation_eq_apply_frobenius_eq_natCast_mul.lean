@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GaloisRep_ComplexConjugation
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
 public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-public import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+public import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

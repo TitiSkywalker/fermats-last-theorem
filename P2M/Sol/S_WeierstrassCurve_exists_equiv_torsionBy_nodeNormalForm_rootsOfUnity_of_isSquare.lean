@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_addEquiv_nodeNormalForm_additive_units
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_exists_addEquiv_nodeNormalForm_additive_units
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

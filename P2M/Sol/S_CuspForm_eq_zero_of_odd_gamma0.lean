@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -24,3 +26,22 @@ theorem solution (N : ℕ) (k : ℤ) (hk : Odd k)
   have h2 : (2 : ℂ) * f z = 0 := by linear_combination hf
   rw [CuspForm.zero_apply]
   exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+
+end S_CuspForm_eq_zero_of_odd_gamma0
+end P2MW
+end
+
+-- merged from Theorems/Thm_CuspForm_eq_zero_of_odd_gamma0.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem CuspForm.eq_zero_of_odd_gamma0 (N : ℕ) (k : ℤ) (hk : Odd k)
+    (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_eq_zero_of_odd_gamma0.solution
+
+end

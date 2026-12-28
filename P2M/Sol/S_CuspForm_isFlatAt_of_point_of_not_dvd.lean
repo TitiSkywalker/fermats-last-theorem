@@ -1,7 +1,7 @@
 module
 public import Theorems.Thm_RibetIrr_irreducible_of_point_of_not_dvd
 public import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-public import Theorems.Thm_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
+public import P2M.Sol.S_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
 public import Theorems.Thm_RibetIrr_isFlatAt_of_linearEquiv_baseChange
 set_option backward.proofsInPublic true
 set_option Elab.async true

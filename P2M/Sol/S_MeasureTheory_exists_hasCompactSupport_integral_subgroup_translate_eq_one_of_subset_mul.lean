@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -122,3 +124,31 @@ theorem solution
     ∃ w : G → ℝ, (∀ x, 0 ≤ w x) ∧ Measurable w ∧ HasCompactSupport w ∧
       ∀ x ∈ E, ∫ t : T, w ((t : G) * x) ∂τ = 1 :=
   P2mBruhatSection.main T hT τ hC hE
+
+end S_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped Pointwise
+
+theorem MeasureTheory.exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    (T : Subgroup G) (hT : IsClosed (T : Set G)) [MeasurableSpace T] [BorelSpace T]
+    (τ : Measure T) [τ.IsHaarMeasure] [τ.IsMulRightInvariant]
+    {E C : Set G} (hC : IsCompact C) (hE : E ⊆ (T : Set G) * C) :
+    ∃ w : G → ℝ, (∀ x, 0 ≤ w x) ∧ Measurable w ∧ HasCompactSupport w ∧
+      ∀ x ∈ E, ∫ t : T, w ((t : G) * x) ∂τ = 1 := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul.solution
+
+end

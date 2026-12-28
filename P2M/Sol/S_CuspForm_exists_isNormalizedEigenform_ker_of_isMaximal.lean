@@ -2,9 +2,9 @@ module
 public import Mathlib
 public import Definitions.Def_CuspForm_HeckeAlgebra
 public import Theorems.Thm_CuspForm_hasIntegralStructure_two
-public import Theorems.Thm_DeligneSerre_exists_factorization_charZero_quotient
+public import P2M.Sol.S_DeligneSerre_exists_factorization_charZero_quotient
 public import Theorems.Thm_CuspForm_HasIntegralStructure_exists_isNormalizedEigenform_qCoeff_eq
-public import Theorems.Thm_Ideal_exists_prime_natCast_mem_of_isMaximal
+public import P2M.Sol.S_Ideal_exists_prime_natCast_mem_of_isMaximal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

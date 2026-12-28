@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -91,3 +93,24 @@ theorem solution (p : ℕ) [Fact p.Prime] {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k
     push_cast at keyC ⊢
     exact keyC
   · exact Dvd.dvd.mul_right (Dvd.dvd.neg_right ((hpD.mul_left (2 * (k : ℤ))).mul_right _)) _
+
+end S_ModularForm_eisenstein_qCoeff_p_integral_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem ModularForm.eisenstein_qCoeff_p_integral_dvd (p : ℕ) [Fact p.Prime] {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k)
+    (hpk : p - 1 ∣ k) (m : ℕ) (hm : 0 < m) :
+    ∃ (x : ℤ) (s : ℕ), ¬ p ∣ s ∧
+      (x : ℂ) = s * (PowerSeries.coeff m) (UpperHalfPlane.qExpansion 1 ⇑(ModularForm.E hk)) ∧
+      (p : ℤ) ∣ x := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_eisenstein_qCoeff_p_integral_dvd.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_FunctionField
-public import Theorems.Thm_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
+public import P2M.Sol.S_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
 public import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
 public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_pullbackSection_eq_zero_iff_appLE_sum_mul_eq_zero
-public import Theorems.Thm_TrivSqZeroExt_isLocalRing
+public import P2M.Sol.S_TrivSqZeroExt_isLocalRing
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

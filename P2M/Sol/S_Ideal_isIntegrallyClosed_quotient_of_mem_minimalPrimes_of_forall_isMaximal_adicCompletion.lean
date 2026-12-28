@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
-public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+public import P2M.Sol.S_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
+public import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -103,3 +106,28 @@ theorem solution
     rw [IsLocalization.mk'_eq_zero_iff]
     exact h0
   exact IsIntegrallyClosed.of_equiv (RingEquiv.ofBijective g ⟨hginj, hgsurj⟩)
+
+end S_Ideal_isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply
+
+set_option autoImplicit false
+
+universe u
+
+theorem Ideal.isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion
+    (C : Type u) [CommRing C] [IsNoetherianRing C]
+    (h : ∀ 𝔪 : Ideal C, 𝔪.IsMaximal → IsDomain (AdicCompletion 𝔪 C) ∧ IsIntegrallyClosed (AdicCompletion 𝔪 C))
+    (𝔓 : Ideal C) (h𝔓 : 𝔓 ∈ (⊥ : Ideal C).minimalPrimes) :
+    IsIntegrallyClosed (C ⧸ 𝔓) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Deformations_LocalSplitting
-public import Theorems.Thm_Matrix_sub_smul_one_mul_sub_smul_one_eq_zero
+public import P2M.Sol.S_Matrix_sub_smul_one_mul_sub_smul_one_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

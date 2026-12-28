@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularLocalRing_isDomain
-public import Theorems.Thm_IsLocalRing_exists_mem_maximalIdeal_notMem_sq_forall_minimalPrimes_notMem
-public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-public import Theorems.Thm_IsLocalRing_uniqueFactorizationMonoid_of_isPrincipalIdealRing_quotient
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsLocalRing_exists_mem_maximalIdeal_notMem_sq_forall_minimalPrimes_notMem
+public import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import P2M.Sol.S_IsLocalRing_uniqueFactorizationMonoid_of_isPrincipalIdealRing_quotient
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -79,3 +82,23 @@ theorem solution
       isPrincipalIdealRing_of_spanFinrank_eq_one (R ⧸ Ideal.span {x}) h1
     haveI : IsDomain (R ⧸ Ideal.span {x}) := IsRegularLocalRing.isDomain _
     exact IsLocalRing.uniqueFactorizationMonoid_of_isPrincipalIdealRing_quotient x
+
+end S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.uniqueFactorizationMonoid_of_ringKrullDim_le_two
+    (R : Type*) [CommRing R] [IsRegularLocalRing R] [IsDomain R] (hdim : ringKrullDim R ≤ 2) :
+    UniqueFactorizationMonoid R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMModuli
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
+public import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

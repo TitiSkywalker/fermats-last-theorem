@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +49,25 @@ theorem solution (R S T : Type*) [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [Module.FaithfullyFlat S T] [Module.Flat R T] : Module.Flat R S :=
   Module.Flat.of_flat_of_faithfullyFlat_right_aux R S T
+
+end S_Module_Flat_of_flat_of_faithfullyFlat_right
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Flat_of_flat_of_faithfullyFlat_right.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open TensorProduct
+
+theorem Module.Flat.of_flat_of_faithfullyFlat_right (R S T : Type*) [CommRing R] [CommRing S]
+    [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
+    [Module.FaithfullyFlat S T] [Module.Flat R T] : Module.Flat R S := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_flat_of_faithfullyFlat_right.solution
+
+end

@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 public import Mathlib.RingTheory.WittVector.Complete
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
@@ -8,6 +9,7 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -721,3 +723,27 @@ theorem solution (p : ℕ) [Fact p.Prime]
       rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h ⊢
       exact W3Cohen.pow_dvd_evalO_of_pow_dvd_evalW hp𝒪 f hc n Q h)
     (W3Cohen.density_teichmuller hc)
+
+end S_WittVector_exists_ringHom_isLocalHom_and_residue_comp_eq_comp_constantCoeff
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_exists_ringHom_isLocalHom_and_residue_comp_eq_comp_constantCoeff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WittVector.exists_ringHom_isLocalHom_and_residue_comp_eq_comp_constantCoeff (p : ℕ) [Fact p.Prime]
+    (k₀ : Type) [Field k₀] [Finite k₀] [CharP k₀ p]
+    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    (hp𝒪 : (p : 𝒪) ∈ IsLocalRing.maximalIdeal 𝒪)
+    (f : k₀ →+* IsLocalRing.ResidueField 𝒪) :
+    ∃ g : WittVector p k₀ →+* 𝒪, IsLocalHom g ∧
+      (IsLocalRing.residue 𝒪).comp g =
+        f.comp (WittVector.constantCoeff : WittVector p k₀ →+* k₀) := by p2m_exact_reverting @_root_.P2MW.S_WittVector_exists_ringHom_isLocalHom_and_residue_comp_eq_comp_constantCoeff.solution
+
+end

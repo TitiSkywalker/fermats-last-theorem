@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+public import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -363,3 +366,29 @@ theorem solution
     [Algebra.QuasiFiniteAt R q] :
     Module.Finite R (Localization.AtPrime q) :=
   HenselFiniteAt.moduleFinite_localization q hq
+
+end S_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt
+end P2MW
+end
+
+-- merged from Theorems/Thm_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+universe u v
+
+theorem HenselianLocalRing.moduleFinite_localization_atPrime_of_quasiFiniteAt
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {S : Type v} [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
+    (q : Ideal S) [q.IsPrime] (hq : q.comap (algebraMap R S) = maximalIdeal R) [Algebra.QuasiFiniteAt R q] :
+    Module.Finite R (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt.solution
+
+end

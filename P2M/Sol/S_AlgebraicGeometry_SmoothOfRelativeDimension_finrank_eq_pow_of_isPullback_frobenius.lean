@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_RingHom_Etale_isPushout_frobenius
-public import Theorems.Thm_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
-public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
+public import P2M.Sol.S_RingHom_Etale_isPushout_frobenius
+public import P2M.Sol.S_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
+public import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -208,3 +211,34 @@ theorem solution
       x ≫ F ≫ pr = Spec.map (CommRingCat.ofHom (frobenius B p)) ≫ x) :
     ∀ y : ↥X', F.finrank y = p ^ n :=
   FrobRankMain.main k p f f' n pr hpr F hF hFrob
+
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.finrank_eq_pow_of_isPullback_frobenius
+    (k : Type u) [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (f' : X' ⟶ Spec (CommRingCat.of k))
+    (n : ℕ) [SmoothOfRelativeDimension n f]
+    (pr : X' ⟶ X)
+    (hpr : IsPullback pr f' f (Spec.map (CommRingCat.ofHom (frobenius k p))))
+    (F : X ⟶ X') (hF : F ≫ f' = f)
+    (hFrob : ∀ (B : Type u) [CommRing B] [CharP B p] (x : Spec (CommRingCat.of B) ⟶ X),
+      x ≫ F ≫ pr = Spec.map (CommRingCat.ofHom (frobenius B p)) ≫ x) :
+    ∀ y : ↥X', F.finrank y = p ^ n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius.solution
+
+end

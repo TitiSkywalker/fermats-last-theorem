@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_BorelSubgroup
 public import Definitions.Def_NumberField_IdeleProductMeasure
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
 set_option backward.proofsInPublic true
 set_option Elab.async true

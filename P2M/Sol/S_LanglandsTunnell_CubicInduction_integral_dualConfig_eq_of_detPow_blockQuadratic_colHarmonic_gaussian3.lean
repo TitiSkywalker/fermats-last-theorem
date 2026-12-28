@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import P2M.Sol.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

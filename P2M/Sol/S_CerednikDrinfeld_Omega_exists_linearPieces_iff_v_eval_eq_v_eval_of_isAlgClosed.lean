@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -337,3 +339,28 @@ theorem solution
         · exact hLk _ ((hLc c _).2 (Or.inr (Or.inr ⟨hkk, rfl⟩)))
     rw [hp1, hq1]
     exact eq_of_eq_or_eq hρ₀ (hp2 ▸ hq2 ▸ hW.2.1) hk
+
+end S_CerednikDrinfeld_Omega_exists_linearPieces_iff_v_eval_eq_v_eval_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_CerednikDrinfeld_Omega_exists_linearPieces_iff_v_eval_eq_v_eval_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem CerednikDrinfeld.Omega.exists_linearPieces_iff_v_eval_eq_v_eval_of_isAlgClosed
+    (K : Type) [Field K] [DecidableEq K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [IsAlgClosed K]
+    (p q : Polynomial K) :
+    ∃ (m : ℕ) (L M : Fin m → Finset (K × K)),
+      (∀ k, ∀ er ∈ L k, er.2 ≠ 0) ∧ (∀ k, ∀ er ∈ M k, er.2 ≠ 0) ∧
+      ∀ u : K, q.eval u ≠ 0 →
+        (Valued.v (p.eval u) = Valued.v (q.eval u) ↔
+          ∃ k, (∀ er ∈ L k, Valued.v er.2 ≤ Valued.v (u - er.1)) ∧ (∀ er ∈ M k, Valued.v (u - er.1) ≤ Valued.v er.2)) := by p2m_exact_reverting @_root_.P2MW.S_CerednikDrinfeld_Omega_exists_linearPieces_iff_v_eval_eq_v_eval_of_isAlgClosed.solution
+
+end

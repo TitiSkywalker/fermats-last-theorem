@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -90,3 +92,25 @@ theorem solution
   change φ.restrictScalars R (algebraMap R K x) = _
   rw [AlgHom.commutes]
   rfl
+
+end S_Complex_exists_ringHom_comp_eq_subtype_of_isDiscreteValuationRing_of_finite_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_exists_ringHom_comp_eq_subtype_of_isDiscreteValuationRing_of_finite_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Complex.exists_ringHom_comp_eq_subtype_of_isDiscreteValuationRing_of_finite_residueField
+    (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O']
+    [IsAdicComplete (IsLocalRing.maximalIdeal O') O'] [Finite (IsLocalRing.ResidueField O')] [CharZero O']
+    (R : Subring ℂ) [Countable R] (iota : R →+* O') (hinj : Function.Injective iota) :
+    ∃ e' : O' →+* ℂ, ∀ x : R, e' (iota x) = x := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_ringHom_comp_eq_subtype_of_isDiscreteValuationRing_of_finite_residueField.solution
+
+end

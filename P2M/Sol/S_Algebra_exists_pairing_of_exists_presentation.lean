@@ -1,11 +1,20 @@
 module
+
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-public import Theorems.Thm_MvPowerSeries_exists_bijective_compr2_mul_of_finite
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_exists_bijective_compr2_mul_of_finite
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -280,3 +289,26 @@ theorem solution
       FrobDictNCGOR.bijective_pairing f e b l hl⟩
     simp only [LinearMap.compr₂_apply, LinearMap.mul_apply']
     rw [mul_comm s t, mul_assoc]
+
+end S_Algebra_exists_pairing_of_exists_presentation
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_pairing_of_exists_presentation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w x
+
+theorem Algebra.exists_pairing_of_exists_presentation
+    {𝒪 : Type u} {T : Type w} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [Module.Free 𝒪 T]
+    (hCI : ∃ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) 𝒪),
+      Nonempty ((MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)) ≃ₐ[𝒪] T)) :
+    ∃ C : T →ₗ[𝒪] T →ₗ[𝒪] 𝒪, (∀ s t u : T, C (s * t) u = C t (s * u)) ∧ Function.Bijective C := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_pairing_of_exists_presentation.solution
+
+end

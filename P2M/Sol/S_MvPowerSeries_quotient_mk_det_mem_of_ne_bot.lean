@@ -1,11 +1,14 @@
 module
+
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.Noetherian.Nilpotent
-public import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+public import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -332,3 +335,26 @@ theorem solution
       ∀ J : Ideal (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f)), J ≠ ⊥ →
         Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈ J := by
   exact TateK.main g f hf
+
+end S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+theorem MvPowerSeries.quotient_mk_det_mem_of_ne_bot
+    {k : Type u} [Field k] {n : ℕ} (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) k))
+    (f : Fin n → MvPowerSeries (Fin n) k) (hf : ∀ i, f i = ∑ j, g i j * MvPowerSeries.X j)
+    [Module.Finite k (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f))] :
+    Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ≠ 0 ∧
+      ∀ J : Ideal (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f)), J ≠ ⊥ →
+        Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈ J := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot.solution
+
+end

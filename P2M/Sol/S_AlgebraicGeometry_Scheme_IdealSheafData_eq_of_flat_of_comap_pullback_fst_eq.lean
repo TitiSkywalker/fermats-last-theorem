@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +62,31 @@ theorem solution
   apply le_antisymm
   · exact FlatClosureAux.le_of_flat_of_comap_le K q J₂ J₁ h.le
   · exact FlatClosureAux.le_of_flat_of_comap_le K q J₁ J₂ h.ge
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_flat_of_comap_pullback_fst_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_flat_of_comap_pullback_fst_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.eq_of_flat_of_comap_pullback_fst_eq
+    {R : Type u} [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of R)) (J₁ J₂ : X.IdealSheafData)
+    [Flat (J₁.subschemeι ≫ q)] [Flat (J₂.subschemeι ≫ q)]
+    (h : J₁.comap (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K)))) =
+      J₂.comap (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K))))) :
+    J₁ = J₂ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_flat_of_comap_pullback_fst_eq.solution
+
+end

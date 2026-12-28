@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -38,3 +40,26 @@ theorem solution
   show AlgEquiv.restrictNormalHom L σ • x - x ∈ w.asIdeal.under (𝓞 L)
   rw [Ideal.under_def, Ideal.mem_comap, map_sub, algebraMap_ringOfIntegers_smul_restrictNormalHom E L F]
   exact hσ _
+
+end S_NumberField_map_restrictNormalHom_inertia_le_inertia_under
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_map_restrictNormalHom_inertia_le_inertia_under.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+open NumberField IsDedekindDomain
+
+theorem NumberField.map_restrictNormalHom_inertia_le_inertia_under
+    (E L F : Type) [Field E] [NumberField E] [Field L] [NumberField L] [Field F] [NumberField F]
+    [Algebra E L] [Algebra L F] [Algebra E F] [IsScalarTower E L F] [IsGalois E F] [Normal E L]
+    (w : HeightOneSpectrum (𝓞 F)) :
+    (w.asIdeal.inertia (F ≃ₐ[E] F)).map (AlgEquiv.restrictNormalHom L)
+      ≤ (w.under (𝓞 L)).asIdeal.inertia (L ≃ₐ[E] L) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_map_restrictNormalHom_inertia_le_inertia_under.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

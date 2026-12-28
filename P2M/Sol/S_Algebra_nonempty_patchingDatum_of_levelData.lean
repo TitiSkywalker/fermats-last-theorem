@@ -4,9 +4,9 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
-public import Theorems.Thm_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
-public import Theorems.Thm_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
+public import P2M.Sol.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

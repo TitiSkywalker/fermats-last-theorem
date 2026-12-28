@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.Ideal.Quotient.Index
 public import P2M.Util
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -211,3 +214,25 @@ theorem solution
   refine Module.finite_def.mpr ⟨(Set.finite_range (SolS2.sec p 𝒪'')).toFinset, ?_⟩
   rw [Set.Finite.coe_toFinset]
   exact SolS2.span_sec_eq_top p 𝒪'' hp𝒪''
+
+end S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem RibetIrr.module_finite_padicInt_of_isDiscreteValuationRing
+    (p : ℕ) [Fact p.Prime] (𝒪'' : Type) [CommRing 𝒪''] [IsDomain 𝒪'']
+    [IsDiscreteValuationRing 𝒪''] [Finite (IsLocalRing.ResidueField 𝒪'')]
+    [CharZero 𝒪''] (hp𝒪'' : (p : 𝒪'') ∈ IsLocalRing.maximalIdeal 𝒪'')
+    [Algebra ℤ_[p] 𝒪''] : Module.Finite ℤ_[p] 𝒪'' := by p2m_exact_reverting @_root_.P2MW.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing.solution
+
+end

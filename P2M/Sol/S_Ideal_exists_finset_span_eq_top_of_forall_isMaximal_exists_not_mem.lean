@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +34,24 @@ theorem solution
       exact ⟨T.equivFin ⟨x, hx⟩, by simp only [Equiv.symm_apply_apply]⟩
   rw [hrange, Ideal.eq_top_iff_one]
   exact h1T
+
+end S_Ideal_exists_finset_span_eq_top_of_forall_isMaximal_exists_not_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_finset_span_eq_top_of_forall_isMaximal_exists_not_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Ideal.exists_finset_span_eq_top_of_forall_isMaximal_exists_not_mem
+    {S : Type} [CommRing S] (P : S → Prop)
+    (h : ∀ 𝔭 : PrimeSpectrum S, 𝔭.asIdeal.IsMaximal → ∃ g : S, g ∉ 𝔭.asIdeal ∧ P g) :
+    ∃ (k : ℕ) (g : Fin k → S), Ideal.span (Set.range g) = ⊤ ∧ ∀ i, P (g i) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_finset_span_eq_top_of_forall_isMaximal_exists_not_mem.solution
+
+end

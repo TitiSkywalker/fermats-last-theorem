@@ -4,7 +4,7 @@ public import Definitions.Def_ModularForm_HeckeOperator
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularForm_HeckeOperatorForms
 public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-public import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
+public import P2M.Sol.S_Matrix_exists_specialLinearGroup_mul_upperTriangular
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

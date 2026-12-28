@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 public import Theorems.Thm_ModularCurve_XHDRModelAtP_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
 public import Theorems.Thm_ModularCurve_XHDRModelAtP_finite_crossings
 set_option backward.proofsInPublic true

@@ -1,6 +1,6 @@
 module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-public import Theorems.Thm_Module_Flat_of_flat_of_faithfullyFlat_right
+public import P2M.Sol.S_Module_Flat_of_flat_of_faithfullyFlat_right
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

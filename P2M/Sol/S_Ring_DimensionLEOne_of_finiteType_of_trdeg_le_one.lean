@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +49,23 @@ theorem solution
         IsPrincipalIdealRing.of_surjective e.symm.toRingEquiv.toRingHom e.symm.surjective
       infer_instance
   exact Ring.DimensionLEOne.of_isIntegral (MvPolynomial (Fin s) k) B
+
+end S_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Ring.DimensionLEOne.of_finiteType_of_trdeg_le_one
+    (k : Type*) (B : Type*) [Field k] [CommRing B] [IsDomain B] [Algebra k B] [Algebra.FiniteType k B]
+    (htr : Algebra.trdeg k B ≤ 1) : Ring.DimensionLEOne B := by p2m_exact_reverting @_root_.P2MW.S_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one.solution
+
+end

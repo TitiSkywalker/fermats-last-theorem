@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-public import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
+public import P2M.Sol.S_contDiff_top_and_hasCompactSupport_integral_comp_affine
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_DedekindDomain_IntegralClosure
+public import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one

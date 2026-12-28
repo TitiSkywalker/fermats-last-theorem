@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -134,3 +136,34 @@ theorem solution
         X.basicOpen (1 - (X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom s * g) : X.Opens) : Set X)ᶜ =
       (U : Set X) ∩ (X.basicOpen (f - (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom s) : Set X)ᶜ :=
   AlgebraicGeometry.TwoChartsJne.compl_sup_eq U V f g hg hfg hUV s
+
+end S_AlgebraicGeometry_compl_basicOpen_sub_sup_basicOpen_one_sub_mul_of_twoCharts
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_compl_basicOpen_sub_sup_basicOpen_one_sub_mul_of_twoCharts.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.compl_basicOpen_sub_sup_basicOpen_one_sub_mul_of_twoCharts
+    {X : Scheme.{u}} (U V : X.Opens)
+    (f : Γ(X, U)) (g : Γ(X, V))
+    (hg : U ⊓ V = X.basicOpen g)
+    (hfg : (X.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
+      (X.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
+    (hUV : U ⊔ V = ⊤) (s : Γ(X, ⊤)) :
+    ((X.basicOpen (f - (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom s) ⊔
+        X.basicOpen (1 - (X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom s * g) : X.Opens) : Set X)ᶜ =
+      (U : Set X) ∩ (X.basicOpen (f - (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom s) : Set X)ᶜ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_compl_basicOpen_sub_sup_basicOpen_one_sub_mul_of_twoCharts.solution
+
+end

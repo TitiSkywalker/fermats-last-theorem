@@ -8,8 +8,8 @@ public import Mathlib.Algebra.Polynomial.Bivariate
 public import Mathlib.RingTheory.Polynomial.IsIntegral
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.RingTheory.IntegralClosure.GoingDown
-public import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
-public import Theorems.Thm_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown
+public import P2M.Sol.S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
+public import P2M.Sol.S_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

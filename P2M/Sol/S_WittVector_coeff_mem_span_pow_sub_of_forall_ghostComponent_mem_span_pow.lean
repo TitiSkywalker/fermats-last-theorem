@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -65,3 +67,27 @@ theorem solution
     · exact S17PD.mem_span_pow_of_pow_mul_mem hp hjs hmem
     · rw [Nat.sub_eq_zero_of_le hjs.le, pow_zero, Ideal.span_singleton_one]
       exact Submodule.mem_top
+
+end S_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem WittVector.coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow
+    {S : Type u} [CommRing S] (p : ℕ) [Fact p.Prime] (hp : (p : S) ∈ nonZeroDivisors S)
+    (z : WittVector p S) (s M : ℕ)
+    (hz : ∀ n : ℕ, n < M → WittVector.ghostComponent n z ∈ Ideal.span {(p : S) ^ s}) :
+    ∀ j : ℕ, j < M → z.coeff j ∈ Ideal.span {(p : S) ^ (s - j)} := by p2m_exact_reverting @_root_.P2MW.S_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow.solution
+
+end

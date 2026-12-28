@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+public import P2M.Sol.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -669,3 +672,28 @@ theorem solution {G : Fin 2 → Type*} [∀ i, Group (G i)]
       ≤ H.index + 1 :=
   GroupTheory.OrbifoldBound.main H K hK
 
+end S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem Monoid.CoprodI.finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
+    {G : Fin 2 → Type*} [∀ i, Group (G i)]
+    (H : Subgroup (Monoid.CoprodI G)) [H.FiniteIndex] (K : Type) [Field K]
+    (hK : ∀ i, (Nat.card (G i) : K) ≠ 0) :
+    Module.finrank K (Additive H →+ K)
+      + Nat.card (MulAction.orbitRel.Quotient H
+          (Monoid.CoprodI G ⧸ (Monoid.CoprodI.of (M := G) (i := 0)).range))
+      + Nat.card (MulAction.orbitRel.Quotient H
+          (Monoid.CoprodI G ⧸ (Monoid.CoprodI.of (M := G) (i := 1)).range))
+      ≤ H.index + 1 := by p2m_exact_reverting @_root_.P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.solution
+
+end

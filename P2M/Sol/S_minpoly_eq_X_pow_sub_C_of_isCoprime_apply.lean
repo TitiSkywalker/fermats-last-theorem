@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Polynomial_X_pow_sub_C_irreducible_of_isCoprime_apply
+public import P2M.Sol.S_Polynomial_X_pow_sub_C_irreducible_of_isCoprime_apply
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

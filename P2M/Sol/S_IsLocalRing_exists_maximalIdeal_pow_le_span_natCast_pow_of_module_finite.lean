@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,28 @@ theorem solution
     _ = Ideal.span {(p : R)} ^ n := by
       rw [hJ, ← Ideal.map_pow, pow_mul, ← hspan, Ideal.span_singleton_pow, Ideal.map_span,
         Set.image_singleton, map_pow, map_natCast, ← Ideal.span_singleton_pow]
+
+end S_IsLocalRing_exists_maximalIdeal_pow_le_span_natCast_pow_of_module_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_maximalIdeal_pow_le_span_natCast_pow_of_module_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open IsLocalRing
+
+theorem IsLocalRing.exists_maximalIdeal_pow_le_span_natCast_pow_of_module_finite
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [CharZero 𝒪]
+    (p : ℕ) [Fact p.Prime] (hp𝒪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
+    {R : Type} [CommRing R] [IsLocalRing R] [Algebra 𝒪 R] [Module.Finite 𝒪 R]
+    (hl : IsLocalHom (algebraMap 𝒪 R)) (n : ℕ) :
+    ∃ m : ℕ, maximalIdeal R ^ m ≤ Ideal.span {(p : R)} ^ n := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_maximalIdeal_pow_le_span_natCast_pow_of_module_finite.solution
+
+end

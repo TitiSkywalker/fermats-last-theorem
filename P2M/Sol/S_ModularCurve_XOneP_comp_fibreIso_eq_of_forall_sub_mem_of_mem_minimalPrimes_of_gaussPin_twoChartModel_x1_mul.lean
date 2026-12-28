@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_eq_of_fromSpecStalk_genericPoint_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_eq_of_fromSpecStalk_genericPoint_comp_eq
 public import Definitions.Def_ModularCurve_TwoChartModel
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_JOnePGeom

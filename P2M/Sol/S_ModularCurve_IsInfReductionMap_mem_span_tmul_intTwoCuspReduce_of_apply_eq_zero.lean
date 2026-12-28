@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDifferentialsModL
-public import Theorems.Thm_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
+public import P2M.Sol.S_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

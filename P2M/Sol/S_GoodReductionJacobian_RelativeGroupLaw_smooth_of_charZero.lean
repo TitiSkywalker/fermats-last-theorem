@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
 public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isReduced_of_charZero
-public import Theorems.Thm_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero
+public import P2M.Sol.S_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

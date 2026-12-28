@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -182,3 +185,26 @@ theorem solution
       exact nonempty_piZmodAddEquiv_torsionBy_mul_of_coprime r hab
         (iha ha0 fun d hd => hcard d (hd.mul_right b))
         (ihb hb0 fun d hd => hcard d (hd.mul_left a))
+
+end S_AddCommGroup_nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddCommGroup_nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem AddCommGroup.nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow
+    {A : Type u} [AddCommGroup A] {n : ℕ} (hn : n ≠ 0) (r : ℕ)
+    (hcard : ∀ d : ℕ, d ∣ n → Nat.card (Submodule.torsionBy ℤ A d) = d ^ r) :
+    Nonempty ((Fin r → ZMod n) ≃+ Submodule.torsionBy ℤ A n) := by p2m_exact_reverting @_root_.P2MW.S_AddCommGroup_nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow.solution
+
+end

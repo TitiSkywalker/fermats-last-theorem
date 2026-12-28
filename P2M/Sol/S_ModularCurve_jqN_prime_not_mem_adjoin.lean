@@ -5,7 +5,7 @@ public import Definitions.Def_ModularCurve_PhiGen
 public import Theorems.Thm_ModularCurve_coeffMap_qExpand
 public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
 public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem
-public import Theorems.Thm_Polynomial_mem_range_of_eval_eq_const
+public import P2M.Sol.S_Polynomial_mem_range_of_eval_eq_const
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

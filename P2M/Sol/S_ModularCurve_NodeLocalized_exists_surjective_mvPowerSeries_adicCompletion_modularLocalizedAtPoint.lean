@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_NodeLocalized
 public import Definitions.Def_ModularCurve_NodeDescent
-public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
 public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
 set_option backward.proofsInPublic true
 set_option Elab.async true

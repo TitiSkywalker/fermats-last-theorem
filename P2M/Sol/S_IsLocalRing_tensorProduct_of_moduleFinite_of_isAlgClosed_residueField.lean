@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -133,3 +135,29 @@ theorem solution
   let χ : A ⊗[R] B →ₐ[R] IsLocalRing.ResidueField R := Algebra.TensorProduct.productMap χA χB
   haveI : Nontrivial (A ⊗[R] B) := χ.toRingHom.domain_nontrivial
   exact isLocalRing_of_subsingleton_algHom R (A ⊗[R] B)
+
+end S_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u
+
+theorem IsLocalRing.tensorProduct_of_moduleFinite_of_isAlgClosed_residueField
+    (R : Type u) [CommRing R] [IsLocalRing R] [IsAlgClosed (IsLocalRing.ResidueField R)]
+    (A : Type u) [CommRing A] [Algebra R A] [Module.Finite R A] [IsLocalRing A]
+    (B : Type u) [CommRing B] [Algebra R B] [Module.Finite R B] [IsLocalRing B] :
+    IsLocalRing (A ⊗[R] B) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField.solution
+
+end

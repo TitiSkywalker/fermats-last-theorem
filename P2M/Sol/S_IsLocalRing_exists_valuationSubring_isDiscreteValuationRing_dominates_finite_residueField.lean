@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
-public import Theorems.Thm_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
+public import P2M.Sol.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
+public import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -106,3 +109,33 @@ theorem solution
   haveI : Finite (↥VB ⧸ (maximalIdeal ↥V).comap e.toRingHom) := DvrDomFinGC5.finite_of_isFiniteLength hfl
   exact Finite.of_surjective (Ideal.quotientMap (maximalIdeal ↥V) e.toRingHom le_rfl)
     (Ideal.quotientMap_surjective e.surjective)
+
+end S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+p2m_open "IsLocalRing~exists_valuationSubring_isDiscreteValuationRing_dominates"
+
+theorem IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
+    {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A] (hA : ringKrullDim A = 1)
+    [Finite (ResidueField A)]
+    {K : Type v} [Field K] [Algebra A K] [IsFractionRing A K]
+    {L : Type w} [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L] [Module.Finite K L] :
+    ∃ V : ValuationSubring L, IsDiscreteValuationRing ↥V ∧
+      (∀ a : A, algebraMap A L a ∈ V) ∧
+      (∀ a : A, a ∈ maximalIdeal A ↔ algebraMap A L a ∈ V.nonunits) ∧
+      Finite (ResidueField ↥V) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField.solution
+
+end

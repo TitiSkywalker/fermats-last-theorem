@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Set_ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical
+public import P2M.Sol.S_Set_ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

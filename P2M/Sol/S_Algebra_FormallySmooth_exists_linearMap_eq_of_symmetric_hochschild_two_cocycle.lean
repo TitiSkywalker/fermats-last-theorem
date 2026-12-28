@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -208,3 +210,30 @@ theorem solution
     ∃ l : S →ₗ[R] M, l 1 = 0 ∧ ∀ x y, ψ x y = l (x * y) - x • l y - y • l x :=
   let c : Cocycle R S M := ⟨ψ, hsymm, hone, hcoc⟩
   ⟨Ext.ell c, Ext.ell_one c, Ext.ψ_eq c⟩
+
+end S_Algebra_FormallySmooth_exists_linearMap_eq_of_symmetric_hochschild_two_cocycle
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_exists_linearMap_eq_of_symmetric_hochschild_two_cocycle.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+theorem Algebra.FormallySmooth.exists_linearMap_eq_of_symmetric_hochschild_two_cocycle
+    (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Algebra R S] [Algebra.FormallySmooth R S]
+    (M : Type w) [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
+    (ψ : S →ₗ[R] S →ₗ[R] M)
+    (hsymm : ∀ x y, ψ x y = ψ y x)
+    (hone : ∀ y, ψ 1 y = 0)
+    (hcoc : ∀ x y z, x • ψ y z - ψ (x * y) z + ψ x (y * z) - z • ψ x y = 0) :
+    ∃ l : S →ₗ[R] M, l 1 = 0 ∧ ∀ x y, ψ x y = l (x * y) - x • l y - y • l x := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_exists_linearMap_eq_of_symmetric_hochschild_two_cocycle.solution
+
+end

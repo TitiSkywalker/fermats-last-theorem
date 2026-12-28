@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,28 @@ theorem solution
   refine Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hmonic (minpoly.dvd K y haeval) ?_
   rw [hP.natDegree_map, ← IntermediateField.adjoin.finrank hint]
   exact hdeg
+
+end S_IntermediateField_minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem IntermediateField.minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank
+    {L F : Type*} [Field L] [Field F] [Algebra L F]
+    (x y : F) (P : Polynomial (Polynomial ℤ)) (hP : P.Monic)
+    (hxy : P.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom F) x) y = 0)
+    (hdeg : P.natDegree ≤ Module.finrank (↥(IntermediateField.adjoin L ({x} : Set F)))
+      (↥(IntermediateField.adjoin (↥(IntermediateField.adjoin L ({x} : Set F))) ({y} : Set F)))) :
+    minpoly (↥(IntermediateField.adjoin L ({x} : Set F))) y =
+      P.map (Polynomial.eval₂RingHom (Int.castRingHom (↥(IntermediateField.adjoin L ({x} : Set F))))
+        ⟨x, IntermediateField.mem_adjoin_simple_self L x⟩) := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank.solution
+
+end

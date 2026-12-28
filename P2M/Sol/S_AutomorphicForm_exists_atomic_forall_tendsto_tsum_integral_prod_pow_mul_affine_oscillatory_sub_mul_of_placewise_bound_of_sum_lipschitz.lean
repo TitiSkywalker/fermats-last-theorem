@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
+public import P2M.Sol.S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_NumberField_PrincipalLevel
 public import Definitions.Def_NumberField_TateGlobalZeta

@@ -1,8 +1,8 @@
 module
 public import Definitions.Def_GaloisRep_Adic
 public import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
-public import Theorems.Thm_MonoidHom_charpoly_apply_mul_mul_inv
-public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+public import P2M.Sol.S_MonoidHom_charpoly_apply_mul_mul_inv
+public import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

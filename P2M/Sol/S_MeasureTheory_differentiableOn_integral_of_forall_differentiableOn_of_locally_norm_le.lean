@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -103,3 +105,30 @@ theorem solution
       ∀ z ∈ Metric.ball z₀ ε, ∀ a : Y, ‖F z a‖ ≤ M a) :
     DifferentiableOn ℂ (fun z => ∫ a, F z a ∂ν) U :=
   RS11IC.main ν hU F hmeas hhol hdom
+
+end S_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+    {Y : Type*} [MeasurableSpace Y] (ν : Measure Y)
+    {U : Set ℂ} (hU : IsOpen U) (F : ℂ → Y → ℂ)
+    (hmeas : ∀ z ∈ U, AEStronglyMeasurable (F z) ν)
+    (hhol : ∀ a : Y, DifferentiableOn ℂ (fun z => F z a) U)
+    (hdom : ∀ z₀ ∈ U, ∃ ε : ℝ, 0 < ε ∧ ∃ M : Y → ℝ, Integrable M ν ∧
+      ∀ z ∈ Metric.ball z₀ ε, ∀ a : Y, ‖F z a‖ ≤ M a) :
+    DifferentiableOn ℂ (fun z => ∫ a, F z a ∂ν) U := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
 public import Definitions.Def_CerednikDrinfeld_ToricUniformization
-public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
 public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 set_option backward.proofsInPublic true

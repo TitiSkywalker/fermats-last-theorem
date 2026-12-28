@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -124,3 +126,26 @@ theorem solution
   obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.mp hab
   refine ⟨d, ?_⟩
   rw [eq_div_iff ((map_ne_zero_iff _ (IsFractionRing.injective (Localization.AtPrime 𝔪) (FractionRing R))).mpr hb0), ← map_mul, hd]
+
+end S_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_localization_atPrime_of_adicCompletion.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+theorem IsIntegrallyClosed.localization_atPrime_of_adicCompletion
+    (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] (𝔪 : Ideal R) [𝔪.IsMaximal]
+    [IsDomain (AdicCompletion 𝔪 R)] [IsIntegrallyClosed (AdicCompletion 𝔪 R)] :
+    IsIntegrallyClosed (Localization.AtPrime 𝔪) := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_localization_atPrime_of_adicCompletion.solution
+
+end

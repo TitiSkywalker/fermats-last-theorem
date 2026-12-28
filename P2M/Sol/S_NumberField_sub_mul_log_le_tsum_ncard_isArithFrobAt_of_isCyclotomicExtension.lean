@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_FrobeniusDensity_PrimeSums
 public import Definitions.Def_NumberField_PrimeNormSums
 public import Theorems.Thm_FrobeniusDensity_tailSum_le
-public import Theorems.Thm_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
+public import P2M.Sol.S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -432,3 +435,32 @@ theorem solution
         ∑' p : Nat.Primes, (({P : Ideal (𝓞 L) | P.IsMaximal ∧ ((p : ℕ) : 𝓞 L) ∈ P ∧
             IsArithFrobAt ℤ σ P}.ncard : ℕ) : ℝ) * ((p : ℕ) : ℝ) ^ (-s) :=
   P2mCycloDensity.main K L m σ δ hδ
+
+end S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
+attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
+    (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [IsGalois K L] (m : ℕ) [NeZero m] [IsCyclotomicExtension {m} K L]
+    (σ : L ≃ₐ[K] L) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ s₀ : ℝ, 1 < s₀ ∧ ∀ s : ℝ, 1 < s → s < s₀ →
+      (1 / (orderOf σ : ℝ) - δ) * Real.log (1 / (s - 1)) ≤
+        ∑' p : Nat.Primes, (({P : Ideal (𝓞 L) | P.IsMaximal ∧ ((p : ℕ) : 𝓞 L) ∈ P ∧
+            IsArithFrobAt ℤ σ P}.ncard : ℕ) : ℝ) * ((p : ℕ) : ℝ) ^ (-s) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension.solution
+
+end

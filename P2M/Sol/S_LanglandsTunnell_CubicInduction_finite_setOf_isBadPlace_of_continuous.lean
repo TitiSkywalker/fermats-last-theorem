@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-public import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
+public import P2M.Sol.S_NumberField_exists_finset_forall_ramificationIdx_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -4,7 +4,7 @@ public import Definitions.Def_GroupCohomology_ContinuousH2
 public import Definitions.Def_GroupCohomology_ContinuousH2Map
 public import Definitions.Def_GroupCohomology_ContinuousH1
 public import Theorems.Thm_groupCohomology_finrank_euler_even_eq_odd_of_continuousH2MapHom_surjective
-public import Theorems.Thm_Rep_exists_coind_res_linearEquiv_quotient_fun
+public import P2M.Sol.S_Rep_exists_coind_res_linearEquiv_quotient_fun
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

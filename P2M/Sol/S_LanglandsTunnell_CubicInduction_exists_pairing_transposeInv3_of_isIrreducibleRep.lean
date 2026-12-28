@@ -3,7 +3,7 @@ public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 public import Definitions.Def_NumberField_Completion_Finite
 public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-public import Theorems.Thm_BrauerNesbitt_case_irreducible_irreducible
+public import P2M.Sol.S_BrauerNesbitt_case_irreducible_irreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

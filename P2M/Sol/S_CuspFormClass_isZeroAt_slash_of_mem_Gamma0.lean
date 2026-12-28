@@ -2,7 +2,7 @@ module
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Mathlib.NumberTheory.ModularForms.Basic
-public import Theorems.Thm_CuspFormClass_isZeroAt_slash_ratCast
+public import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

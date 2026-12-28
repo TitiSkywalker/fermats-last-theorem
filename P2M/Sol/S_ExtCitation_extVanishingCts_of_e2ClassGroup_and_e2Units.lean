@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
 public import Definitions.Def_ExtCitation_CyclotomicUnits
-public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 set_option backward.proofsInPublic true
 set_option Elab.async true

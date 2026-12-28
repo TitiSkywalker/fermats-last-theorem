@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.Algebra.Module.ZLattice.Summable
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -135,3 +137,27 @@ theorem solution {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
       {x : E | x ∈ L ∧ ‖a + x‖ ≤ R}.Finite ∧
       (({x : E | x ∈ L ∧ ‖a + x‖ ≤ R}.ncard : ℕ) : ℝ) ≤ C * (1 + R) ^ Module.finrank ℝ E :=
   ZLattice.solution_aux L hL
+
+end
+end S_ZLattice_exists_forall_ncard_add_mem_closedBall_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_ZLattice_exists_forall_ncard_add_mem_closedBall_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ZLattice.exists_forall_ncard_add_mem_closedBall_le
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (L : AddSubgroup E) (hL : DiscreteTopology L) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : E) (R : ℝ), 0 ≤ R →
+      {x : E | x ∈ L ∧ ‖a + x‖ ≤ R}.Finite ∧
+      (({x : E | x ∈ L ∧ ‖a + x‖ ≤ R}.ncard : ℕ) : ℝ) ≤ C * (1 + R) ^ Module.finrank ℝ E := by p2m_exact_reverting @_root_.P2MW.S_ZLattice_exists_forall_ncard_add_mem_closedBall_le.solution
+
+end

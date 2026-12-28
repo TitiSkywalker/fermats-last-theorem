@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -101,3 +103,19 @@ end
 
 theorem solution : Continuous fun τ : UpperHalfPlane => (Real.pi * Complex.I * (τ : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (τ : ℂ))) :=
   DedekindEtaLog.continuous_logEta
+
+end S_ModularForm_continuous_logEta
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_continuous_logEta.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularForm.continuous_logEta : Continuous fun τ : UpperHalfPlane => (Real.pi * Complex.I * (τ : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (τ : ℂ))) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_continuous_logEta.solution
+
+end

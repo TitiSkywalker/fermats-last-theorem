@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -124,3 +126,24 @@ end SchemeLevel
 theorem solution {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
     IsReduced X :=
   AlgebraicGeometry.isReduced_of_smooth_of_field sX
+
+end S_AlgebraicGeometry_isReduced_of_smooth_of_field
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_smooth_of_field.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+theorem AlgebraicGeometry.isReduced_of_smooth_of_field
+    {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
+    IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_smooth_of_field.solution
+
+end

@@ -1,13 +1,16 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ModularCurve_X0
 public import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
 public import Theorems.Thm_ModularCurve_Gamma0_index
 public import Theorems.Thm_ModularCurve_hasSum_coeff_eisenstein4_qParam
-public import Theorems.Thm_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
-public import Theorems.Thm_ModularForm_exists_gamma0_four_apply_eq_apply_two_smul
-public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+public import P2M.Sol.S_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
+public import P2M.Sol.S_ModularForm_exists_gamma0_four_apply_eq_apply_two_smul
+public import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -444,3 +447,25 @@ theorem solution (τ : UpperHalfPlane) :
   rw [ModularCurve.ARails.two_smul_half_smul, ModularCurve.ARails.coe_half_smul] at key
   rw [show (2 : ℂ) * ((τ : ℂ) / 2) = τ by ring, show (4 : ℂ) * ((τ : ℂ) / 2) = 2 * τ by ring] at key
   exact key
+
+end S_ModularForm_E4_mul_eta_pow_eight_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_E4_mul_eta_pow_eight_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+set_option autoImplicit false
+
+theorem ModularForm.E4_mul_eta_pow_eight_eq (τ : UpperHalfPlane) :
+    ModularForm.E₄ τ * ModularForm.eta (τ : ℂ) ^ 8 =
+      ModularForm.eta ((τ : ℂ) / 2) ^ 16 + 16 * ModularForm.eta ((τ : ℂ) / 2) ^ 8 * ModularForm.eta (2 * (τ : ℂ)) ^ 8 +
+        256 * ModularForm.eta (2 * (τ : ℂ)) ^ 16 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_E4_mul_eta_pow_eight_eq.solution
+
+end

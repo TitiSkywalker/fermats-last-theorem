@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_X0
-public import Theorems.Thm_LaurentSeries_exists_eq_C_of_isAlgebraic
+public import P2M.Sol.S_LaurentSeries_exists_eq_C_of_isAlgebraic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

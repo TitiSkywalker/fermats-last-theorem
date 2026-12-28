@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_FrobeniusDensity_PrimeSums
 public import Theorems.Thm_FrobeniusDensity_degOneSum_add_log_isBigO
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -193,3 +196,25 @@ theorem solution
   refine (infinite_setOf_degOneCount_ne_zero (FractionRing R)).mono ?_
   intro ℓ hℓ
   exact nonempty_ringHom_zmod (FractionRing R) i hℓ
+
+end S_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
+end P2MW
+end
+
+-- merged from Theorems/Thm_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal
+attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
+
+set_option autoImplicit false
+
+theorem CommRing.infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
+    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [Module.Finite ℤ R] :
+    {ℓ : ℕ | ℓ.Prime ∧ Nonempty (R →+* ZMod ℓ)}.Infinite := by p2m_exact_reverting @_root_.P2MW.S_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 public import Definitions.Def_FormalGroup_NSeries
 public import Definitions.Def_FormalGroup_DrinfeldBasis
 public import Definitions.Def_WeierstrassCurve_FormalGroupLaw

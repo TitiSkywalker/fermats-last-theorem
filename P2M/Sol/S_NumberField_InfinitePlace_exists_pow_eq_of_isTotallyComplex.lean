@@ -1,6 +1,14 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousH1
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,3 +39,25 @@ theorem solution
   change (e.symm z) ^ n = (u : w.Completion)
   apply e.injective
   rw [map_pow, e.apply_symm_apply, hz]
+
+end S_NumberField_InfinitePlace_exists_pow_eq_of_isTotallyComplex
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_InfinitePlace_exists_pow_eq_of_isTotallyComplex.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory NumberField IsDedekindDomain ExtCitation
+open scoped NumberField.PlaceDecomp NumberField.InfPlaceDecomp
+
+theorem NumberField.InfinitePlace.exists_pow_eq_of_isTotallyComplex
+    (K : Type) [Field K] [NumberField K] [IsTotallyComplex K] (w : InfinitePlace K) (u : (w.Completion)ˣ) (n : ℕ) (hn : 0 < n) :
+    ∃ v : (w.Completion)ˣ, v ^ n = u := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfinitePlace_exists_pow_eq_of_isTotallyComplex.solution
+
+end

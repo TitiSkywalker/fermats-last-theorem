@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -54,3 +56,26 @@ theorem solution
   refine ⟨i + (j + k), t ^ i * a, ?_⟩
   simp only [Submonoid.coe_mul, one_smul, mul_smul, pow_add] at hc' ⊢
   exact hc'.symm
+
+end S_Module_Invertible_exists_notMem_and_forall_exists_pow_smul_eq_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Invertible_exists_notMem_and_forall_exists_pow_smul_eq_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Module.Invertible.exists_notMem_and_forall_exists_pow_smul_eq_smul
+    {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] [Module.Invertible R M]
+    (p : Ideal R) [p.IsPrime] :
+    ∃ t : R, t ∉ p ∧ ∃ m₀ : M, ∀ m : M, ∃ (n : ℕ) (r : R), t ^ n • m = r • m₀ := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_exists_notMem_and_forall_exists_pow_smul_eq_smul.solution
+
+end

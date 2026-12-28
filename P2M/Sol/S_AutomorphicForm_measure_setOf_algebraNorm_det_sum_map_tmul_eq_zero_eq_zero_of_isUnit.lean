@@ -4,7 +4,7 @@ public import Definitions.Def_AutomorphicForm_GodementSection
 public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 public import Definitions.Def_AutomorphicForm_TwistedCommutant
 
-public import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+public import P2M.Sol.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

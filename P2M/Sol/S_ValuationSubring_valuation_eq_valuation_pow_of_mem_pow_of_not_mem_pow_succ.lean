@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -103,3 +105,31 @@ theorem solution
     (n : ℕ) (x : 𝓞 M) (hx : x ∈ Q ^ n) (hx' : x ∉ Q ^ (n + 1)) :
     P.valuation (algebraMap M (AlgebraicClosure ℚ) x) = P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ^ n :=
   IIB_node13.main P M Q hQle hQlt π hπ hπ2 n x hx hx'
+
+end S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
+    (P : ValuationSubring (AlgebraicClosure ℚ))
+    (M : Type) [Field M] [NumberField M] [Algebra M (AlgebraicClosure ℚ)]
+    (Q : Ideal (𝓞 M)) [Q.IsMaximal]
+    (hQle : ∀ x : 𝓞 M, P.valuation (algebraMap M (AlgebraicClosure ℚ) x) ≤ 1)
+    (hQlt : ∀ x : 𝓞 M, x ∈ Q ↔ P.valuation (algebraMap M (AlgebraicClosure ℚ) x) < 1)
+    (π : 𝓞 M) (hπ : π ∈ Q) (hπ2 : π ∉ Q ^ 2)
+    (n : ℕ) (x : 𝓞 M) (hx : x ∈ Q ^ n) (hx' : x ∉ Q ^ (n + 1)) :
+    P.valuation (algebraMap M (AlgebraicClosure ℚ) x) = P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ^ n := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ.solution
+
+end

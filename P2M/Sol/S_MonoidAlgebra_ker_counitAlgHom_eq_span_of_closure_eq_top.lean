@@ -1,7 +1,12 @@
 module
+
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import P2M.Util
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.GroupTheory.PGroup
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -69,3 +74,20 @@ theorem solution
   · rw [Ideal.span_le]
     rintro _ ⟨s, -, rfl⟩
     rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, Bialgebra.counitAlgHom_apply, counit_of, map_one, sub_self]
+
+end S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+theorem MonoidAlgebra.ker_counitAlgHom_eq_span_of_closure_eq_top {𝒪 : Type u} [CommRing 𝒪] {G : Type v} [Group G] (S : Set G) (hS : Subgroup.closure S = ⊤) : RingHom.ker (Bialgebra.counitAlgHom 𝒪 (MonoidAlgebra 𝒪 G)) = Ideal.span ((fun g => MonoidAlgebra.of 𝒪 G g - 1) '' S) := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.MellinTransform
 public import Definitions.Def_LanglandsTunnell_ArchBessel
-public import Theorems.Thm_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
+public import P2M.Sol.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

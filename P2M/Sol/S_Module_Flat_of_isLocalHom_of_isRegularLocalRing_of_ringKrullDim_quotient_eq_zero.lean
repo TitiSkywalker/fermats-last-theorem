@@ -1,11 +1,14 @@
 module
+
 public import Mathlib
 public import Definitions.Def_Patching_SystemTypes
 public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
 public import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
 public import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
-public import Theorems.Thm_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
-public import Theorems.Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+public import P2M.Sol.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
+public import P2M.Sol.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -132,3 +135,30 @@ theorem solution
     (hdim : ringKrullDim S = ringKrullDim R) :
     Module.Flat R S :=
   Ws14MiracleFlat.main R S hfib hdim
+
+end S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+    (R S : Type*) [CommRing R] [CommRing S] [IsNoetherianRing S]
+    [IsRegularLocalRing R] [IsRegularLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)]
+    (hfib : ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)) = 0)
+    (hdim : ringKrullDim S = ringKrullDim R) :
+    Module.Flat R S := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.solution
+
+end

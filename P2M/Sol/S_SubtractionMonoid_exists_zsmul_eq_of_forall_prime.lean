@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,20 @@ theorem solution {A : Type*} [SubtractionMonoid A]
   · obtain ⟨y, hy⟩ := core n.natAbs hna x
     exact ⟨-y, by rw [he, neg_zsmul, zsmul_neg, neg_neg, hy]⟩
 
+end S_SubtractionMonoid_exists_zsmul_eq_of_forall_prime
+end P2MW
+end
+
+-- merged from Theorems/Thm_SubtractionMonoid_exists_zsmul_eq_of_forall_prime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem SubtractionMonoid.exists_zsmul_eq_of_forall_prime {A : Type*} [SubtractionMonoid A]
+    (h : ∀ p : ℕ, p.Prime → ∀ x : A, ∃ y : A, (p : ℤ) • y = x) :
+    ∀ n : ℤ, n ≠ 0 → ∀ x : A, ∃ y : A, n • y = x := by p2m_exact_reverting @_root_.P2MW.S_SubtractionMonoid_exists_zsmul_eq_of_forall_prime.solution
+
+end

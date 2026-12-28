@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
-public import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+public import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+public import P2M.Sol.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -225,3 +228,34 @@ theorem solution
           (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A) (u : A ⊗[R] A)) :
     ∃ a : Aˣ, (u : A ⊗[R] A) = (↑a⁻¹ : A) ⊗ₜ[R] (a : A) :=
   FltWs29.H90.main u hu
+
+end S_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open TensorProduct
+
+theorem Module.FaithfullyFlat.exists_eq_inv_tmul_of_amitsur_cocycle
+    {R : Type u} [CommRing R] [Subsingleton (CommRing.Pic R)]
+    {A : Type v} [CommRing A] [Algebra R A] [Module.FaithfullyFlat R A]
+    (u : (A ⊗[R] A)ˣ)
+    (hu : Algebra.TensorProduct.map (AlgHom.id R A)
+          (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] A) (u : A ⊗[R] A) *
+        (Algebra.TensorProduct.includeRight : A ⊗[R] A →ₐ[R] A ⊗[R] (A ⊗[R] A)) (u : A ⊗[R] A) =
+      Algebra.TensorProduct.map (AlgHom.id R A)
+          (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A) (u : A ⊗[R] A)) :
+    ∃ a : Aˣ, (u : A ⊗[R] A) = (↑a⁻¹ : A) ⊗ₜ[R] (a : A) := by p2m_exact_reverting @_root_.P2MW.S_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle.solution
+
+end

@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ModularCurve_X0
-public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import P2M.Sol.S_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
 public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -178,3 +181,26 @@ theorem solution (N : ℕ)
     (hF : ∀ n ≤ N, (UpperHalfPlane.qExpansion 1 (⇑F : UpperHalfPlane → ℂ)).coeff n ∈ R) (n : ℕ) :
     (UpperHalfPlane.qExpansion 1 (⇑F : UpperHalfPlane → ℂ)).coeff n ∈ R :=
   A2LevelOneCrit.main N F R hF n
+
+end S_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
+
+set_option autoImplicit false
+open scoped MatrixGroups in
+
+theorem ModularForm.levelOne_qExpansion_coeff_mem_of_coeff_le_mem (N : ℕ)
+    (F : ModularForm 𝒮ℒ (12 * (N : ℤ))) (R : Subring ℂ)
+    (hF : ∀ n ≤ N, (UpperHalfPlane.qExpansion 1 (⇑F : UpperHalfPlane → ℂ)).coeff n ∈ R) (n : ℕ) :
+    (UpperHalfPlane.qExpansion 1 (⇑F : UpperHalfPlane → ℂ)).coeff n ∈ R := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem.solution
+
+end

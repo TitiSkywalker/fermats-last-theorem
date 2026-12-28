@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_CartierDual
-public import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+public import P2M.Sol.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

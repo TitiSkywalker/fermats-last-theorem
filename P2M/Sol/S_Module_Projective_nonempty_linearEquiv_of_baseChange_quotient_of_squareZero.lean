@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -100,3 +102,31 @@ theorem solution
         (by simp only [LinearMap.comp_apply, hab]),
      fun p => let ⟨q, hq⟩ := hf'f_surj p; ⟨f' q, by simpa [LinearMap.comp_apply] using hq⟩⟩
   exact ⟨LinearEquiv.ofBijective f hf_bij⟩
+
+end S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+set_option autoImplicit false
+
+open TensorProduct
+
+theorem Module.Projective.nonempty_linearEquiv_of_baseChange_quotient_of_squareZero
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ^ 2 = ⊥)
+    (P₁ P₂ : Type u) [AddCommGroup P₁] [AddCommGroup P₂] [Module R P₁] [Module R P₂]
+    [Module.Projective R P₁] [Module.Finite R P₁]
+    [Module.Projective R P₂] [Module.Finite R P₂]
+    (e : ((R ⧸ I) ⊗[R] P₁) ≃ₗ[R ⧸ I] ((R ⧸ I) ⊗[R] P₂)) :
+    Nonempty (P₁ ≃ₗ[R] P₂) := by p2m_exact_reverting @_root_.P2MW.S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X0ModL
 public import Theorems.Thm_ModularCurve_transcendental_jqModC
 public import Theorems.Thm_ModularCurve_adjoin_jqModC_eq_top
-public import Theorems.Thm_IntermediateField_finrank_adjoin_aeval_of_transcendental
+public import P2M.Sol.S_IntermediateField_finrank_adjoin_aeval_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

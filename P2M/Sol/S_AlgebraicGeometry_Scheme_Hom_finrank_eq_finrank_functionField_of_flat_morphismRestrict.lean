@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
-public import Theorems.Thm_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
+public import P2M.Sol.S_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -252,3 +255,30 @@ theorem solution
   letI := φ.toAlgebra
   show Module.finrank F KX = Module.finrank Y.functionField X.functionField
   exact (Algebra.finrank_eq_of_equiv_equiv eV eX hc).symm
+
+end S_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_functionField_of_flat_morphismRestrict
+    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (π : X ⟶ Y) [IsFinite π] (hsurj : Function.Surjective π)
+    (φ : Y.functionField →+* X.functionField)
+    (hφ : X.fromSpecStalk (genericPoint X) ≫ π = Spec.map (CommRingCat.ofHom φ) ≫ Y.fromSpecStalk (genericPoint Y))
+    (V : Y.Opens) [Flat (π ∣_ V)] [LocallyOfFinitePresentation (π ∣_ V)] (y : Y) (hy : y ∈ V) :
+    π.finrank y = (letI := φ.toAlgebra; Module.finrank Y.functionField X.functionField) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict.solution
+
+end

@@ -3,8 +3,8 @@ public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
 public import Definitions.Def_HopfAlgebra_HopfKerHopf
 public import Theorems.Thm_HopfOrder_isHopfOrder_comap_hopfKer
-public import Theorems.Thm_HopfOrder_isHopfOrder_map
-public import Theorems.Thm_HopfOrder_finrank_eq_finrank
+public import P2M.Sol.S_HopfOrder_isHopfOrder_map
+public import P2M.Sol.S_HopfOrder_finrank_eq_finrank
 public import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true

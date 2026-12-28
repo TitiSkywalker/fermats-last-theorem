@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X0
-public import Theorems.Thm_LaurentSeries_coeff_pow_char
+public import P2M.Sol.S_LaurentSeries_coeff_pow_char
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_IharaLemma_IdempotentSplitting
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Theorems.Thm_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
+public import P2M.Sol.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 public import Theorems.Thm_CohCarrier_exists_injective_linearMap_baseChange_H1_heckeTL
 set_option backward.proofsInPublic true
 set_option Elab.async true

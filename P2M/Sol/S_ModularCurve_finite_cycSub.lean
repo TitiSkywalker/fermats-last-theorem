@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_EMD
-public import Theorems.Thm_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
+public import P2M.Sol.S_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

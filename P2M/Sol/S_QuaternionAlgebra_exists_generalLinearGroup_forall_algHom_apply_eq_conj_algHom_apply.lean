@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+public import P2M.Sol.S_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -232,3 +235,27 @@ theorem solution
   refine ⟨u, fun x => ?_⟩
   rw [← hφ x]
   exact hu (ι₀ x)
+
+end S_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply
+end P2MW
+end
+
+-- merged from Theorems/Thm_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Quaternion MatrixGroups
+
+theorem QuaternionAlgebra.exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply
+    {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) (K : Type) [Field K] [CharZero K]
+    (ι₀ ι₁ : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) K) :
+    ∃ g : GL (Fin 2) K, ∀ x : ℍ[ℚ, a, b],
+      ι₁ x = (g : Matrix (Fin 2) (Fin 2) K) * ι₀ x * ((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) := by p2m_exact_reverting @_root_.P2MW.S_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply.solution
+
+end

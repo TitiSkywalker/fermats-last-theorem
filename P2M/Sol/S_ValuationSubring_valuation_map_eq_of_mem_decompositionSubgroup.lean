@@ -1,10 +1,13 @@
 module
+
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Definitions.Def_FLTPrelim_FreyPackage
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -127,3 +130,20 @@ theorem solution (A : ValuationSubring (AlgebraicClosure ℚ)) {σ : AlgebraicCl
   have halg : @Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) _ _ (AlgebraicClosure.instAlgebra ℚ) :=
     inferInstance
   exact @NIsoAux.valuation_apply_eq ℚ (AlgebraicClosure ℚ) _ _ _ halg A σ hσ z
+
+end S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem ValuationSubring.valuation_map_eq_of_mem_decompositionSubgroup (A : ValuationSubring (AlgebraicClosure ℚ)) {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.decompositionSubgroup ℚ) (z : AlgebraicClosure ℚ) : A.valuation (σ z) = A.valuation z := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup.solution
+
+end

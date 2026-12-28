@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -257,3 +259,33 @@ theorem solution
       exact sum_map_eq_sum_cnt hφ _ hfd hij LA (fun X hX => hcov' X (List.mem_append_left _ hX))
     · rw [hLBφ φ hφ]
       exact sum_map_eq_sum_cnt hφ _ hfd hij LB (fun X hX => hcov' X (List.mem_append_right _ hX))
+
+end S_Rep_exists_isIrreducible_forall_additive_eq_sum
+end P2MW
+end
+
+-- merged from Theorems/Thm_Rep_exists_isIrreducible_forall_additive_eq_sum.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.exists_isIrreducible_forall_additive_eq_sum
+    {k : Type} [Field k] {G : Type} [Group G]
+    (A B : Rep.{0} k G) [FiniteDimensional k A] [FiniteDimensional k B] :
+    ∃ (r : ℕ) (S : Fin r → Rep.{0} k G) (a b : Fin r → ℕ),
+      (∀ i, FiniteDimensional k (S i) ∧ (S i).ρ.IsIrreducible) ∧
+      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧
+      ∀ φ : Rep.{0} k G → ℤ,
+        (∀ X : ShortComplex (Rep.{0} k G), X.ShortExact → FiniteDimensional k X.X₂ →
+          φ X.X₂ = φ X.X₁ + φ X.X₃) →
+        φ A = ∑ i, (a i : ℤ) * φ (S i) ∧ φ B = ∑ i, (b i : ℤ) * φ (S i) := by p2m_exact_reverting @_root_.P2MW.S_Rep_exists_isIrreducible_forall_additive_eq_sum.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.NumberTheory.ModularForms.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -406,3 +409,21 @@ p2m_reactivate "P2MW.S_CuspForm_finiteDimensional_cuspForm.CuspForm"
 theorem solution (N : ℕ) [NeZero N] (k : ℤ) :
     FiniteDimensional ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) k) :=
   CuspForm.finiteDimensional_Gamma0
+
+end S_CuspForm_finiteDimensional_cuspForm
+end P2MW
+end
+
+-- merged from Theorems/Thm_CuspForm_finiteDimensional_cuspForm.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem CuspForm.finiteDimensional_cuspForm (N : ℕ) [NeZero N] (k : ℤ) :
+    FiniteDimensional ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) k) := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_finiteDimensional_cuspForm.solution
+
+end

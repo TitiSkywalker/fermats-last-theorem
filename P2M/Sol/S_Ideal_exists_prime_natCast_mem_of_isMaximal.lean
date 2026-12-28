@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
@@ -10,6 +11,10 @@ public import Mathlib.RingTheory.Ideal.NatInt
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import P2M.Util
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.RingTheory.Ideal.Maximal
+public import Mathlib.Data.Nat.Prime.Defs
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +44,19 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔪 : Ideal T)
     exact Int.dvd_natAbs_self
   have := Ideal.mem_comap.mp hmemP
   simpa using this
+
+end S_Ideal_exists_prime_natCast_mem_of_isMaximal
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_prime_natCast_mem_of_isMaximal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Ideal.exists_prime_natCast_mem_of_isMaximal {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔪 : Ideal T) (h𝔪 : 𝔪.IsMaximal) : ∃ p : ℕ, p.Prime ∧ (p : T) ∈ 𝔪 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_prime_natCast_mem_of_isMaximal.solution
+
+end

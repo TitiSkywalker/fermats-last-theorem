@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+public import Definitions.Def_HeckeGalois_MazurCase1Bundle
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
 set_option backward.proofsInPublic true

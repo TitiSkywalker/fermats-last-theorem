@@ -1,8 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Definitions.Def_GroupCohomology_CyclicCarry
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -68,3 +70,29 @@ theorem solution (q : ℕ) [Fact q.Prime]
       exact hφ _
     exact (LinearEquiv.ofBijective φ ⟨hinj, hsurj⟩).finrank_eq
   rw [hKE, ← Module.finrank_mul_finrank ℚ_[q] E L, hArtin, Nat.card_eq_fintype_card, mul_comm]
+
+end S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory groupCohomology ExtCitation.LocalLevel
+
+theorem ExtCitation.LocalLevel.finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    (K : IntermediateField ℚ_[q] (PadicAlgCl q)) (hKL : K ≤ L)
+    (hK : ∀ x : L, (x : PadicAlgCl q) ∈ K ↔ ∀ g : G, g • x = x) :
+    Module.finrank ℚ_[q] L = Nat.card G * Module.finrank ℚ_[q] K := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq.solution
+
+end

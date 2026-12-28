@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_X0
-public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
+public import P2M.Sol.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

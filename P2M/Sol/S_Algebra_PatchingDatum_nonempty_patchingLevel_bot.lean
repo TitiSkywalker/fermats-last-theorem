@@ -29,11 +29,11 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 public import Mathlib.Topology.Compactness.Paracompact
 public import Definitions.Def_Algebra_PatchingDatum
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_residue_comp_C_surjective
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-public import Theorems.Thm_IsAdicComplete_map_of_surjective
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_residue_comp_C_surjective
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_IsAdicComplete_map_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

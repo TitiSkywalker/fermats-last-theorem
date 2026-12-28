@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

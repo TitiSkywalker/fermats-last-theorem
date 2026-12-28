@@ -2,8 +2,8 @@ module
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-public import Theorems.Thm_Ihara_ker_eq_bot_of_stem_of_fibre
-public import Theorems.Thm_Ihara_sl2_zmod_sq_congruence_preimage_commute
+public import P2M.Sol.S_Ihara_ker_eq_bot_of_stem_of_fibre
+public import P2M.Sol.S_Ihara_sl2_zmod_sq_congruence_preimage_commute
 public import Theorems.Thm_Ihara_ker_pow_eq_one_of_stem
 set_option backward.proofsInPublic true
 set_option Elab.async true

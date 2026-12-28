@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-public import Theorems.Thm_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
+public import P2M.Sol.S_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

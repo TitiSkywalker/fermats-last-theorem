@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_ClassGroup_ModP
 public import Definitions.Def_Stickelberger_Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true

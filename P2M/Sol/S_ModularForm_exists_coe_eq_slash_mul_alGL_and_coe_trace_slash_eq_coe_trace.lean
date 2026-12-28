@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_ModularForm_AtkinLehnerDatum
 public import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-public import Theorems.Thm_SlashInvariantForm_coe_trace_slash_eq_coe_trace_of_coe_eq_slash
+public import P2M.Sol.S_SlashInvariantForm_coe_trace_slash_eq_coe_trace_of_coe_eq_slash
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

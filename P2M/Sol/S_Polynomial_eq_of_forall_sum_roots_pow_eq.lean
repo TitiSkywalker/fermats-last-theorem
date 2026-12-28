@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -125,3 +127,26 @@ theorem solution {K : Type*} [Field K] [CharZero K]
       (P.roots.map (fun z => z ^ n)).sum = (Q.roots.map (fun z => z ^ n)).sum) :
     P = Q :=
   P2mPowSum.poly_eq P Q hP hQ hPs hQs hdeg h
+
+end S_Polynomial_eq_of_forall_sum_roots_pow_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_eq_of_forall_sum_roots_pow_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Polynomial.eq_of_forall_sum_roots_pow_eq {K : Type*} [Field K] [CharZero K]
+    (P Q : Polynomial K) (hP : P.Monic) (hQ : Q.Monic) (hPs : P.Splits) (hQs : Q.Splits)
+    (hdeg : P.natDegree = Q.natDegree)
+    (h : ∀ n : ℕ, 0 < n →
+      (P.roots.map (fun z => z ^ n)).sum = (Q.roots.map (fun z => z ^ n)).sum) :
+    P = Q := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_eq_of_forall_sum_roots_pow_eq.solution
+
+end

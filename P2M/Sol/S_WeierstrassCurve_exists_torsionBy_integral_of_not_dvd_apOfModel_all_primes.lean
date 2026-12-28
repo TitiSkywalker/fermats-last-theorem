@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_WeierstrassCurve_exists_prePsi_coeff_not_dvd_of_not_dvd_apOfModel
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

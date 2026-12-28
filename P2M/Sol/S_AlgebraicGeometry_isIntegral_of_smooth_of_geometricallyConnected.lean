@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,3 +34,30 @@ theorem solution
     fun x => by
       haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := t) x
       exact IsRegularLocalRing.isDomain _
+
+end S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIntegral_of_smooth_of_geometricallyConnected
+    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (t : X ⟶ Spec (CommRingCat.of k))
+    (hsm : Smooth t) (hgc : GeometricallyConnected t)
+    (e : Spec (CommRingCat.of k) ⟶ X) (he : e ≫ t = 𝟙 _) :
+    IsIntegral X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected.solution
+
+end

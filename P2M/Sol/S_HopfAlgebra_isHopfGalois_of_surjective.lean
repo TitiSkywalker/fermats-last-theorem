@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
-public import Theorems.Thm_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
+public import P2M.Sol.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
 public import Theorems.Thm_HopfAlgebra_canMap_surjective_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true

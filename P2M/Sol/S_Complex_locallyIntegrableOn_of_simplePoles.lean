@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +80,26 @@ theorem solution
       ∀ᶠ z in 𝓝[≠] a, F z = c a / (z - a) + g z) :
     LocallyIntegrableOn F U :=
   SimplePolesLocInt.main U hU F c hloc
+
+end S_Complex_locallyIntegrableOn_of_simplePoles
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_locallyIntegrableOn_of_simplePoles.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Complex MeasureTheory
+open scoped Topology
+
+theorem Complex.locallyIntegrableOn_of_simplePoles
+    (U : Set ℂ) (hU : IsOpen U) (F c : ℂ → ℂ)
+    (hloc : ∀ a ∈ U, ∃ g : ℂ → ℂ, AnalyticAt ℂ g a ∧
+      ∀ᶠ z in 𝓝[≠] a, F z = c a / (z - a) + g z) :
+    LocallyIntegrableOn F U := by p2m_exact_reverting @_root_.P2MW.S_Complex_locallyIntegrableOn_of_simplePoles.solution
+
+end

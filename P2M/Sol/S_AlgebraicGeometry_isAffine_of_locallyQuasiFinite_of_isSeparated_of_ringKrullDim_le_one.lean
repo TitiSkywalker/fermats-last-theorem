@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
+public import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

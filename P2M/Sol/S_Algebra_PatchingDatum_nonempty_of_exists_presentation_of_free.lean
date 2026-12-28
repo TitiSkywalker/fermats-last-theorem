@@ -1,9 +1,9 @@
 module
 public import Definitions.Def_Algebra_PatchingDatum
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_exists_coords_of_quotient_span_finite_free
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

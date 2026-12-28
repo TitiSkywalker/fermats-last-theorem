@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -370,3 +372,26 @@ theorem solution
   haveI : Nontrivial A := inferInstance
   obtain ⟨n, hn⟩ := P2mDimFormula.exists_ringKrullDim_eq_natCast k A
   exact P2mDimFormula.main k n hn P
+
+end S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+    (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
+    [Algebra.FiniteType k A] (P : Ideal A) [P.IsPrime] :
+    (P.height : WithBot ℕ∞) + ringKrullDim (A ⧸ P) = ringKrullDim A := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.solution
+
+end

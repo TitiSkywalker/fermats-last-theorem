@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-public import Theorems.Thm_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed
+public import P2M.Sol.S_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

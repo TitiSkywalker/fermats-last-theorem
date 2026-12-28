@@ -10,7 +10,7 @@ public import Theorems.Thm_ModularCurve_tateCurve_pointX_C_mul_X_pow_eq_nonToric
 public import Theorems.Thm_ModularCurve_tateCurve_pointY_C_mul_X_pow_eq_nonToricPoint_snd
 public import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
 public import Theorems.Thm_ModularCurve_equation_tateBase_nonToricPoint
-public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import P2M.Sol.S_HahnSeries_isAlgClosed_rat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

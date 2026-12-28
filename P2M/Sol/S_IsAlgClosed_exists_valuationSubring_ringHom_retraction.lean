@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
+public import P2M.Sol.S_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -29,3 +32,23 @@ theorem solution
     rfl
   rw [h2] at h1
   exact h1
+
+end S_IsAlgClosed_exists_valuationSubring_ringHom_retraction
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAlgClosed_exists_valuationSubring_ringHom_retraction.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsAlgClosed.exists_valuationSubring_ringHom_retraction
+    (K K' : Type*) [Field K] [IsAlgClosed K] [Field K'] [Algebra K K'] :
+    ∃ (A : ValuationSubring K') (hK : ∀ c : K, algebraMap K K' c ∈ A) (σ : A →+* K),
+      RingHom.ker σ = IsLocalRing.maximalIdeal A ∧
+      ∀ c : K, σ ⟨algebraMap K K' c, hK c⟩ = c := by p2m_exact_reverting @_root_.P2MW.S_IsAlgClosed_exists_valuationSubring_ringHom_retraction.solution
+
+end

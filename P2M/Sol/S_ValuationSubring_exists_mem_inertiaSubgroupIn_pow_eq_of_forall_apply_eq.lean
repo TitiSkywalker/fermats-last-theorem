@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.Valuation.Integral
 public import Mathlib.Algebra.Algebra.ZMod
 public import Mathlib.FieldTheory.Galois.Profinite
-public import Theorems.Thm_ValuationSubring_exists_pow_eq_of_kummer_descent
+public import P2M.Sol.S_ValuationSubring_exists_pow_eq_of_kummer_descent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

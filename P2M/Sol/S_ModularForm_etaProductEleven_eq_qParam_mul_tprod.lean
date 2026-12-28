@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -464,3 +467,25 @@ theorem solution (z : ℂ) :
         ((∏' n : ℕ, (1 - ModularForm.eta_q n z)) ^ 2 *
           (∏' n : ℕ, (1 - ModularForm.eta_q n (11 * z))) ^ 2) :=
   ModularCurve.etaProductEleven_eq_q_prod z
+
+end
+end S_ModularForm_etaProductEleven_eq_qParam_mul_tprod
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_etaProductEleven_eq_qParam_mul_tprod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+theorem ModularForm.etaProductEleven_eq_qParam_mul_tprod (z : ℂ) :
+    ModularForm.eta z ^ 2 * ModularForm.eta (11 * z) ^ 2 =
+      Function.Periodic.qParam 1 z *
+        ((∏' n : ℕ, (1 - ModularForm.eta_q n z)) ^ 2 *
+          (∏' n : ℕ, (1 - ModularForm.eta_q n (11 * z))) ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.solution
+
+end

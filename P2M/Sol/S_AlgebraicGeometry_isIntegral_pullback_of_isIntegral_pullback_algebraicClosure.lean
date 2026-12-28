@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +82,30 @@ theorem solution
       exact isReduced_of_injective (g.stalkMap z).hom hinj
     exact isReduced_of_isReduced_stalk _
   exact isIntegral_of_irreducibleSpace_of_isReduced _
+
+end
+end S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+noncomputable section
+set_option autoImplicit false
+
+theorem AlgebraicGeometry.isIntegral_pullback_of_isIntegral_pullback_algebraicClosure
+    {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R))
+    (K : Type) [Field K] [Algebra R K]
+    (h : IsIntegral ↑(pullback f (Spec.map (CommRingCat.ofHom
+      ((algebraMap K (AlgebraicClosure K)).comp (algebraMap R K)))))) :
+    IsIntegral ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.solution
+
+end

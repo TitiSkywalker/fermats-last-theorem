@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import P2M.Sol.S_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -7,7 +7,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
 public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
 public import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
-public import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
+public import P2M.Sol.S_Ihara_isPerfect_SL2_ZMod_prime_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

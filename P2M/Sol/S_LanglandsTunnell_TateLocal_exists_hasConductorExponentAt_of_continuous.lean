@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-public import Theorems.Thm_LanglandsTunnell_Converse_units_eq_one_of_forall_zpow_norm_sub_one_lt
+public import P2M.Sol.S_LanglandsTunnell_Converse_units_eq_one_of_forall_zpow_norm_sub_one_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

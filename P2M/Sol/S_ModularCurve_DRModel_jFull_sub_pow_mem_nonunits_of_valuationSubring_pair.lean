@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_IgusaScheme
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 public import Theorems.Thm_ModularCurve_transcendental_jq
 public import Theorems.Thm_ModularCurve_exists_sub_mul_sub_eq_natCast_mul_of_coe_eq_qExpand
-public import Theorems.Thm_IntermediateField_not_mem_adjoin_pow_of_transcendental
+public import P2M.Sol.S_IntermediateField_not_mem_adjoin_pow_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
