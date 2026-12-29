@@ -220,7 +220,7 @@ scoped instance isDiscreteValuationRing_gaussRing : IsDiscreteValuationRing (Gau
   rw [associatedPrimes.eq_singleton_of_isPrimary hprim, Set.mem_singleton_iff]
   exact (Ideal.IsPrime.radical (isPrime_gaussPrime N ℓ)).symm
 
-theorem algebraMap_jRing_apply (x : jRing N ℓ) : algebraMap (jRing N ℓ) FN x = x := rfl
+private theorem algebraMap_jRing_apply (x : jRing N ℓ) : algebraMap (jRing N ℓ) FN x = x := rfl
 
 theorem isUnit_algebraMap_primeCompl (s : (gaussPrime N ℓ).primeCompl) :
     IsUnit (algebraMap (jRing N ℓ) FN s) := by

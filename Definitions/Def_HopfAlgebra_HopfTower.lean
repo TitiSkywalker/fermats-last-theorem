@@ -294,7 +294,7 @@ theorem val_mul'_lTensor_antipodeK (z : ↥K ⊗[k] ↥K) :
       simp only [LinearMap.comp_apply, Algebra.linearMap_apply, Subalgebra.coe_algebraMap]
       rw [val_mul'_lTensor_antipodeK, ι₂_comul, mul_antipode_lTensor_comul_apply, counit_coe] }
 
-theorem coe_antipode (s : ↥K) :
+private theorem coe_antipode (s : ↥K) :
     ((letI := hK.hopfAlgebra; antipode k s : ↥K) : H) = antipode k (s : H) := rfl
 
 theorem isHopfTower : letI := hK.hopfAlgebra; IsHopfTower k ↥K H := by

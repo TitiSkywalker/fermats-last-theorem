@@ -18,7 +18,7 @@ set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsDedekindDomain AlgebraicCurve QuaternionAlgebra CerednikDrinfeld CerednikDrinfeld.QM
 open scoped Quaternion TensorProduct NumberField MatrixGroups Topology Pointwise
 
-theorem X0Unit.qmPeriodMap_injective {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hι : Function.Injective ι)
+private theorem X0Unit.qmPeriodMap_injective {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hι : Function.Injective ι)
     (τ : UpperHalfPlane) : Function.Injective (qmPeriodMap ι τ) := by
   intro x y hxy
   rw [← sub_eq_zero] at hxy ⊢

@@ -237,7 +237,7 @@ private lemma _root_.Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing 
 
 p2m_alias "P2MW.S_Module_depth_quotSMulTop_succ_eq.Module.depth_le_depth_of_ringEquiv" "Module.depth_le_depth_of_ringEquiv"
 
-lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
+private lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
     (h : IsCohenMacaulayOfDim R d) : IsCohenMacaulayOfDim S d := by
   refine ⟨(ringKrullDim_eq_of_ringEquiv e).symm.trans h.1, le_antisymm ?_ ?_⟩
   · exact (Module.depth_le_depth_of_ringEquiv e.symm).trans (le_of_eq h.2)
@@ -269,7 +269,7 @@ section DepthCharacterization
 variable (R : Type*) [CommRing R] [IsLocalRing R]
 variable (M : Type*) [AddCommGroup M] [Module R M]
 
-lemma Module.exists_isSMulRegular_of_depth_pos (h : 0 < Module.depth R M) :
+private lemma Module.exists_isSMulRegular_of_depth_pos (h : 0 < Module.depth R M) :
     ∃ x ∈ maximalIdeal R, IsSMulRegular M x := by
   obtain ⟨b, hb, hpos⟩ := lt_sSup_iff.mp h
   obtain ⟨s, hreg, hmem, rfl⟩ := hb
@@ -727,7 +727,7 @@ section DimensionDrop
 
 variable {R : Type*} [CommRing R]
 
-lemma ringKrullDim_quotient_succ_le_of_lt {p q : Ideal R} [p.IsPrime] (hpq : p < q) :
+private lemma ringKrullDim_quotient_succ_le_of_lt {p q : Ideal R} [p.IsPrime] (hpq : p < q) :
     ringKrullDim (R ⧸ q) + 1 ≤ ringKrullDim (R ⧸ p) := by
   obtain ⟨x, hxq, hxp⟩ := SetLike.exists_of_lt hpq
   refine ringKrullDim_succ_le_of_surjective (Ideal.Quotient.factor hpq.le)
@@ -767,7 +767,7 @@ section NakayamaStep
 variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-lemma IsAssociatedPrime.exists_forall_smul_eq_zero_notMem_smul_top
+private lemma IsAssociatedPrime.exists_forall_smul_eq_zero_notMem_smul_top
     [Module.Finite R M] {p : Ideal R} (hp : IsAssociatedPrime p M)
     {x : R} (hx : x ∈ maximalIdeal R) (hxreg : IsSMulRegular M x) :
     ∃ k : M, (∀ a ∈ p, a • k = 0) ∧ k ∉ x • (⊤ : Submodule R M) := by
@@ -818,7 +818,7 @@ lemma IsAssociatedPrime.exists_forall_smul_eq_zero_notMem_smul_top
   rw [hKbot, Submodule.mem_bot] at hzK
   exact hz0 hzK
 
-lemma IsAssociatedPrime.exists_isAssociatedPrime_quotSMulTop_le
+private lemma IsAssociatedPrime.exists_isAssociatedPrime_quotSMulTop_le
     [Module.Finite R M] {p : Ideal R} (hp : IsAssociatedPrime p M)
     {x : R} (hx : x ∈ maximalIdeal R) (hxreg : IsSMulRegular M x) :
     ∃ q : Ideal R, IsAssociatedPrime q (QuotSMulTop x M) ∧ p ≤ q ∧ x ∈ q := by

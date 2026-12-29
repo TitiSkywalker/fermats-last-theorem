@@ -381,7 +381,7 @@ noncomputable def PowTarget.of : torusCoord S d ≃+* PowTarget S d n := RingEqu
 
 variable {S d n}
 
-theorem PowTarget.algebraMap_apply (a : torusCoord S d) :
+private theorem PowTarget.algebraMap_apply (a : torusCoord S d) :
     algebraMap (torusCoord S d) (PowTarget S d n) a = PowTarget.of S d n (powRingHom S d n a) := rfl
 
 theorem PowTarget.smul_def (a : torusCoord S d) (b : PowTarget S d n) :

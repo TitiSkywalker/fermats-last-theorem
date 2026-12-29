@@ -256,10 +256,10 @@ section ArchSC
 variable (K : Type) [Field K] [NumberField K]
 
 omit [NumberField K] in
-theorem secondCountableTopology_completion (v : InfinitePlace K) : SecondCountableTopology v.Completion :=
+private theorem secondCountableTopology_completion (v : InfinitePlace K) : SecondCountableTopology v.Completion :=
   (InfinitePlace.Completion.isometry_extensionEmbedding v).isEmbedding.secondCountableTopology
 
-theorem secondCountableTopology_infiniteAdeleRing : SecondCountableTopology (InfiniteAdeleRing K) := by
+private theorem secondCountableTopology_infiniteAdeleRing : SecondCountableTopology (InfiniteAdeleRing K) := by
   haveI := secondCountableTopology_completion K
   exact inferInstanceAs (SecondCountableTopology ((v : InfinitePlace K) → v.Completion))
 

@@ -51,9 +51,9 @@ def homothety (M : X.Modules) (r : Γ(X, ⊤)) : M ⟶ M :=
         change res r V • (M.val.map i s) = M.val.map i (res r U • s)
         rw [PresheafOfModules.map_smul, res_map] }⟩
 
-def res' (r : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) := X.presheaf.map (homOfLE (le_top (a := U))).op r
+private def res' (r : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) := X.presheaf.map (homOfLE (le_top (a := U))).op r
 
-theorem homothety_app (M : X.Modules) (r : Γ(X, ⊤)) (U : X.Opens) (s : Γ(M, U)) :
+private theorem homothety_app (M : X.Modules) (r : Γ(X, ⊤)) (U : X.Opens) (s : Γ(M, U)) :
     (homothety M r).app U s = res' r U • s := rfl
 
 end homothety

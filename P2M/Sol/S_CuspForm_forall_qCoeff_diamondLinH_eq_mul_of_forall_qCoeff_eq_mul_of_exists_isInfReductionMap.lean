@@ -77,7 +77,7 @@ section Iota
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra (ZMod p) K]
 
-def ofPS : PowerSeries (ZMod p) →ₗ[ZMod p] LaurentSeries (ZMod p) where
+private def ofPS : PowerSeries (ZMod p) →ₗ[ZMod p] LaurentSeries (ZMod p) where
   toFun := HahnSeries.ofPowerSeries ℤ (ZMod p)
   map_add' s t := map_add _ s t
   map_smul' r s := by

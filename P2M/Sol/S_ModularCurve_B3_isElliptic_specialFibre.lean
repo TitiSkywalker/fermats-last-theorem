@@ -54,7 +54,7 @@ variable (K : Type*) [Field K] [IsAlgClosed K]
 
 variable {K}
 
-theorem exists_char_apply_eq (q : ℚ) (hq : q ≠ 0) (u : Kˣ) :
+private theorem exists_char_apply_eq (q : ℚ) (hq : q ≠ 0) (u : Kˣ) :
     ∃ χ : Multiplicative ℚ →* Kˣ, χ (Multiplicative.ofAdd q) = u := by
 
   let ε : ℤ ≃ₗ[ℤ] (ℤ ∙ q) := LinearEquiv.toSpanNonzeroSingleton ℤ ℚ q hq

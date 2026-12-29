@@ -78,7 +78,7 @@ section I
 
 def MInt (M : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) : Prop := ∀ i j, M i j ∈ v.adicCompletionIntegers ℚ
 
-theorem MInt.mul {M M' : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hM : MInt v M) (hM' : MInt v M') : MInt v (M * M') := fun i j => by
+private theorem MInt.mul {M M' : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hM : MInt v M) (hM' : MInt v M') : MInt v (M * M') := fun i j => by
   rw [Matrix.mul_apply]; exact sum_mem fun k _ => mul_mem (hM i k) (hM' k j)
 
 theorem MInt.det_mem {M : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hM : MInt v M) : M.det ∈ v.adicCompletionIntegers ℚ := by

@@ -71,7 +71,7 @@ end WeierstrassCurve
 namespace ModularCurve p2m_export "ModularCurve" "TatePoint.dictOdd TatePoint.Qbar TatePoint.nearCurve TatePoint.CycSubH TatePoint.RootsAt ModularPolynomialData ModularPolynomialData.isRoot_map_j_veluQuotient_j_of_addOrderOf_eq TatePoint.dictN" namespace ModularPolynomialData p2m_export "ModularCurve.ModularPolynomialData" "Φ isRoot_map_j_veluQuotient_j_of_addOrderOf_eq" end ModularCurve.ModularPolynomialData
 p2m_open_scoped "ModularCurve ModularCurve.ModularPolynomialData" in
 
-theorem ModularCurve.ModularPolynomialData.isRoot_map_j_fullKernelQuotient_j_of_odd
+private theorem ModularCurve.ModularPolynomialData.isRoot_map_j_fullKernelQuotient_j_of_odd
     [DecidableEq (HahnSeries ℚ (AlgebraicClosure ℚ))]
     (W : WeierstrassCurve (HahnSeries ℚ (AlgebraicClosure ℚ))) [W.IsElliptic]
     (N : ℕ) [NeZero N] (hN : Odd N) (Q : W.toAffine.Point) (hQ : addOrderOf Q = N)

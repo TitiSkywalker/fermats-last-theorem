@@ -118,7 +118,7 @@ theorem face_idx1_one {a b : K.ι} (hab : a < b) : K.face (idx1 K hab) 1 = idx0 
 theorem eq_idx1 (s : K.Idx 1) : s = idx1 K (lt01 K s) := by
   apply Subtype.ext; funext k; fin_cases k <;> rfl
 
-theorem face2_val (t : K.Idx 2) (j : Fin 3) (k : Fin 2) : (K.face t j).1 k = t.1 (j.succAbove k) := rfl
+private theorem face2_val (t : K.Idx 2) (j : Fin 3) (k : Fin 2) : (K.face t j).1 k = t.1 (j.succAbove k) := rfl
 
 end Idx
 

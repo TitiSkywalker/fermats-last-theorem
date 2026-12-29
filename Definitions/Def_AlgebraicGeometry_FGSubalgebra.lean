@@ -47,9 +47,9 @@ noncomputable def cocone : Cocone (diagram R A) where
   ι := { app A₀ := CommRingCat.ofHom A₀.1.val.toRingHom
          naturality _ _ _ := by ext; rfl }
 
-lemma diagram_obj (A₀ : FGSubalgebra R A) : (diagram R A).obj A₀ = CommRingCat.of A₀.1 := rfl
+private lemma diagram_obj (A₀ : FGSubalgebra R A) : (diagram R A).obj A₀ = CommRingCat.of A₀.1 := rfl
 
-lemma diagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
+private lemma diagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
     (diagram R A).map h =
       CommRingCat.ofHom (Subalgebra.inclusion (R := R) (show A₀.1 ≤ A₁.1 from h.le)).toRingHom := rfl
 
@@ -74,15 +74,15 @@ noncomputable def specOver :
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
 
-lemma specDiagram_obj (A₀ : FGSubalgebra R A) :
+private lemma specDiagram_obj (A₀ : FGSubalgebra R A) :
     (specDiagram R A).obj (op A₀) = Spec (CommRingCat.of A₀.1) := rfl
 
-lemma specDiagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
+private lemma specDiagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
     (specDiagram R A).map h.op =
       Spec.map (CommRingCat.ofHom (Subalgebra.inclusion (R := R) (show A₀.1 ≤ A₁.1 from h.le)).toRingHom) :=
   rfl
 
-lemma specCone_pt : (specCone R A).pt = Spec (CommRingCat.of A) := rfl
+private lemma specCone_pt : (specCone R A).pt = Spec (CommRingCat.of A) := rfl
 
 lemma specCone_π_comp_specOver :
     (specCone R A).π ≫ specOver R A =

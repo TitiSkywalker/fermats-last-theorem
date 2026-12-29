@@ -671,7 +671,7 @@ theorem frob_transpose_mul_mul (κ M : Matrix (Fin 2) (Fin 2) ℝ) (hκ : κ * �
 def rotMatrixOf (k : rowIsometrySubgroup₀ w.Completion) : Matrix (Fin 2) (Fin 2) ℝ :=
   (ringEquivRealOfIsReal hw).toRingHom.mapMatrix ((k : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion)
 
-theorem rotMatrixOf_apply (k : rowIsometrySubgroup₀ w.Completion) (i j : Fin 2) :
+private theorem rotMatrixOf_apply (k : rowIsometrySubgroup₀ w.Completion) (i j : Fin 2) :
     rotMatrixOf hw k i j = ringEquivRealOfIsReal hw (((k : GL (Fin 2) w.Completion) : Matrix _ _ _) i j) := rfl
 
 theorem rotMatrixOf_mul_transpose (k : rowIsometrySubgroup₀ w.Completion) :

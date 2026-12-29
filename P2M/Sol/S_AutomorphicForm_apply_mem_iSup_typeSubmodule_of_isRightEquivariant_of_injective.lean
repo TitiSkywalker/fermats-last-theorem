@@ -37,7 +37,7 @@ def rightRegular (j : H →* K) : Representation ℂ H (K → ℂ) where
     show u (κ * j (k * k')) = u (κ * j k * j k')
     rw [map_mul, mul_assoc]
 
-theorem rightRegular_apply (j : H →* K) (k : H) (u : K → ℂ) :
+private theorem rightRegular_apply (j : H →* K) (k : H) (u : K → ℂ) :
     rightRegular j k u = fun κ => u (κ * j k) :=
   rfl
 

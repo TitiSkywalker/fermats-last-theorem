@@ -22,7 +22,7 @@ def antipodeAlgHom : K →ₐ[R] K :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode R) HopfAlgebra.antipode_one
     (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
 
-theorem antipodeAlgHom_apply (k : K) : antipodeAlgHom (R := R) k = HopfAlgebra.antipode R k :=
+private theorem antipodeAlgHom_apply (k : K) : antipodeAlgHom (R := R) k = HopfAlgebra.antipode R k :=
   rfl
 
 theorem lift_comp_comp (ψ : K →ₐ[R] T) (X Y : K →ₐ[R] K) :

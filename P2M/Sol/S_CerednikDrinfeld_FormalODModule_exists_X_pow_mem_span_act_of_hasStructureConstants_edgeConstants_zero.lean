@@ -264,7 +264,7 @@ theorem subst_lin {τ τ' : Type} (M : Matrix (Fin d) (Fin d) R) (a : Fin d → 
     subst b (lin M a i) = lin M (fun j => subst b (a j)) i := by
   simp only [lin_apply, ← coe_substAlgHom hb, map_sum, map_smul]
 
-theorem linearPart_X : MvFormalGroup.linearPart (fun i : Fin d => (X i : MvPowerSeries (Fin d) R)) = 1 := by
+private theorem linearPart_X : MvFormalGroup.linearPart (fun i : Fin d => (X i : MvPowerSeries (Fin d) R)) = 1 := by
   ext i k
   simp only [MvFormalGroup.linearPart, Matrix.of_apply, coeff_X, Matrix.one_apply]
   by_cases h : i = k

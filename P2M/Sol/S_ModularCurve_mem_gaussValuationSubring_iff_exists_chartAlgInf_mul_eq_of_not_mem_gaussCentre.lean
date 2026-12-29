@@ -142,7 +142,7 @@ theorem adjoin_subset (x : FG Γ) (hx : x ∈ Algebra.adjoin (Rp p) ({j⁻¹} : 
 
 include hj hW₀ in
 
-theorem coe_mem (b : OO Γ p j) : (b : FG Γ) ∈ W₀ := by
+private theorem coe_mem (b : OO Γ p j) : (b : FG Γ) ∈ W₀ := by
   have hb : IsIntegral (Algebra.adjoin (Rp p) ({j⁻¹} : Set (FG Γ))) (b : FG Γ) := b.2
   let φ : ↥(Algebra.adjoin (Rp p) ({j⁻¹} : Set (FG Γ))) →+* ↥W₀ :=
     (algebraMap ↥(Algebra.adjoin (Rp p) ({j⁻¹} : Set (FG Γ))) (FG Γ)).codRestrict W₀.toSubring
@@ -154,12 +154,12 @@ theorem coe_mem (b : OO Γ p j) : (b : FG Γ) ∈ W₀ := by
   rw [← hy]
   exact y.2
 
-def toW₀ : OO Γ p j →+* ↥W₀ :=
+private def toW₀ : OO Γ p j →+* ↥W₀ :=
   (algebraMap (OO Γ p j) (FG Γ)).codRestrict W₀.toSubring (fun b => coe_mem Γ p j hj W₀ hW₀ b)
 
-def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
+private def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
 
-theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
+private theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
   unfold centre
   exact Ideal.comap_isPrime _ _
 

@@ -150,7 +150,7 @@ private theorem _root_.DiaMulBody.mul_apply (a b : (ZMod N)ˣ) (u : ↥(xHFuncti
 
 p2m_export "DiaMulBody" "mul_apply"
 
-theorem one_apply (u : ↥(xHFunctionFieldBar N H)) : diamondAutHBar N H 1 u = u := by
+private theorem one_apply (u : ↥(xHFunctionFieldBar N H)) : diamondAutHBar N H 1 u = u := by
   obtain ⟨ρ, -, hρ⟩ := exists_rho N H
   have key : (diamondAutHBar N H 1).toAlgHom = AlgHom.id (AlgebraicClosure ℚ) _ := by
     refine algHom_ext_laurentBaseChange _ _ _ (fun x => ?_)

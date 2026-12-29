@@ -41,11 +41,11 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral X :=
   GeometricallyIntegral.isIntegral_of_isLocallyNoetherian q
 
-theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral ↑(pullback q q) := by
   haveI : IsIntegral X := isIntegral_of_smooth_of_geometricallyIntegral q
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
@@ -53,7 +53,7 @@ theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
     MorphismProperty.pullback_fst _ _ ‹GeometricallyIntegral q›
   exact GeometricallyIntegral.isIntegral_of_isLocallyNoetherian (pullback.fst q q)
 
-theorem isIntegral_pullback₃ (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_pullback₃ (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] :
     IsIntegral ↑(pullback (pullback.fst q q ≫ q) q) := by
   haveI : IsIntegral ↑(pullback q q) := isIntegral_pullback₂ q
@@ -89,7 +89,7 @@ variable {X} {R : Type u} [CommRing R] (q : X ⟶ Spec (CommRingCat.of R))
 abbrev functionFieldAlgebra : Algebra R X.functionField :=
   (Spec.preimage (genericInclusion X ≫ q)).hom.toAlgebra
 
-theorem genericInclusion_comp :
+private theorem genericInclusion_comp :
     letI := functionFieldAlgebra q
     genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)) := by
   letI := functionFieldAlgebra q
@@ -151,7 +151,7 @@ abbrev fst₃ : X3 q ⟶ pullback q q := pullback.fst (pullback.fst q q ≫ q) q
 
 abbrev snd₃ : X3 q ⟶ X := pullback.snd (pullback.fst q q ≫ q) q
 
-theorem pr₁_over : (fst₃ q ≫ pullback.fst q q) ≫ q = snd₃ q ≫ q :=
+private theorem pr₁_over : (fst₃ q ≫ pullback.fst q q) ≫ q = snd₃ q ≫ q :=
   (Category.assoc _ _ _).trans pullback.condition
 
 theorem pr₂_over : (fst₃ q ≫ pullback.snd q q) ≫ q = snd₃ q ≫ q :=
@@ -172,12 +172,12 @@ def mulRLift : X3 q ⟶ pullback q q :=
 
 abbrev mulR : X3 q ⟶ X := mulRLift q m hm ≫ m
 
-theorem mulL_over : mulL q m hm ≫ q = snd₃ q ≫ q := by
+private theorem mulL_over : mulL q m hm ≫ q = snd₃ q ≫ q := by
   simp only [mulL, mulLLift, Category.assoc]
   rw [hm, pullback.lift_fst_assoc, Category.assoc, hm]
   exact pullback.condition
 
-theorem mulR_over : mulR q m hm ≫ q = snd₃ q ≫ q := by
+private theorem mulR_over : mulR q m hm ≫ q = snd₃ q ≫ q := by
   simp only [mulR, mulRLift, Category.assoc]
   rw [hm, pullback.lift_fst_assoc]
   exact (Category.assoc _ _ _).trans pullback.condition
@@ -190,7 +190,7 @@ section Identities
 variable {q} [IsSeparated q] (m : pullback q q ⟶ X) (hm : m ≫ q = pullback.fst q q ≫ q)
   {P : Type v} [AddCommGroup P]
 
-theorem mulL_eq_mulR [IsIntegral ↑(X3 q)] [Algebra R (X3 q).functionField]
+private theorem mulL_eq_mulR [IsIntegral ↑(X3 q)] [Algebra R (X3 q).functionField]
     (halg : genericInclusion (X3 q) ≫ snd₃ q ≫ q
       = Spec.map (CommRingCat.ofHom (algebraMap R (X3 q).functionField)))
     (e : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (X3 q).functionField))) q → P)
@@ -282,7 +282,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
+private theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W) :
     kw_lrAddMorphism W hcov hcompat houter ≫ projModelStrCR W.toProjective
       = pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective) ≫ projModelStrCR W.toProjective :=
@@ -290,14 +290,14 @@ theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
 
 variable (W : WeierstrassCurve R) (F : Type u) [Field F] [Algebra R F]
 
-noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
+private noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
     SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective) → (kw_lrApt_WF W F).Point :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose
 
-theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
+private theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.1
 
-theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
+private theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
     (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F)
@@ -306,14 +306,14 @@ theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lr
       = (⟦kw_lrApt_chartEval W F i ψ⟧ : WeierstrassCurve.Projective.PointClass F) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.2 x i ψ hfac
 
-theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
+private theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
     ∃ (i : Fin 3) (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F),
       x.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).1 x
 
-theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
+private theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W)
     (x y : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective))
     (h : (pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ kw_lrAddMorphism W hcov hcompat houter) ≫ projModelStrCR W.toProjective = kw_lrAptb_tF (R := R) F) :
@@ -373,7 +373,7 @@ local notation "madd" => kw_lrAddMorphism W hcov hcompat houter
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_assoc :
+private theorem kw_lrDens_assoc :
     Density.mulL π madd (kw_lrAddMorphism_over W hcov hcompat houter)
       = Density.mulR π madd (kw_lrAddMorphism_over W hcov hcompat houter) := by
   haveI : Smooth π := hsm

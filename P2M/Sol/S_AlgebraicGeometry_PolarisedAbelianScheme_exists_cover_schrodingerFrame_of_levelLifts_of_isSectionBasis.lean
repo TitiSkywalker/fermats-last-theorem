@@ -107,7 +107,7 @@ theorem towerAlg (R' : Type) [CommRing R'] [Algebra R R'] :
 
 attribute [local instance] towerAlg
 
-theorem smul_def (r : R) (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
+private theorem smul_def (r : R) (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
     r • s = baseScalar f t r • s := rfl
 
 noncomputable def actLin (θ : ThetaPt f L 𝓛 t) :

@@ -121,7 +121,7 @@ theorem galQuot_mk (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) 
 noncomputable scoped instance instSMulQuot : SMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (EisensteinQuotient p (heckeModuleBar p)) :=
   ⟨fun σ z => galQuot p σ z⟩
 
-theorem smul_mk (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : JZero p) :
+private theorem smul_mk (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : JZero p) :
     σ • eisensteinQuotientMk p (heckeModuleBar p) x = eisensteinQuotientMk p (heckeModuleBar p) (σ • x) :=
   rfl
 

@@ -355,7 +355,7 @@ theorem tateQ_zpow_mul_single_ne_one_of_pos {p j : ℕ} (hj : 0 < j) (hjp : j < 
   · have : (p : ℤ) * n ≤ -(p : ℤ) := by nlinarith
     omega
 
-theorem tateQ_zpow_mul_single_zero_ne_one {p : ℕ} [NeZero p] {c : K} (hc0 : c ≠ 0) (hc1 : c ≠ 1) (n : ℤ) :
+private theorem tateQ_zpow_mul_single_zero_ne_one {p : ℕ} [NeZero p] {c : K} (hc0 : c ≠ 0) (hc1 : c ≠ 1) (n : ℤ) :
     tateQ K p ^ n * HahnSeries.single (0 : ℤ) c ≠ 1 := by
   intro h
   have hv := valued_tateQ_zpow_mul_single p n 0 hc0
@@ -540,35 +540,35 @@ attribute [local instance] rankOneLaurent w4bNormed
 
 variable (K : Type*) [Field K]
 
-theorem single_zero_eq_C (c : K) : HahnSeries.single (0 : ℤ) c = HahnSeries.C c := rfl
+private theorem single_zero_eq_C (c : K) : HahnSeries.single (0 : ℤ) c = HahnSeries.C c := rfl
 
-theorem xfun_single_zero (c : K) :
+private theorem xfun_single_zero (c : K) :
     TateCurve.xfun (HahnSeries.single (0 : ℤ) c) = HahnSeries.single (0 : ℤ) (c / (1 - c) ^ 2) := by
   have h1 : (1 : LaurentSeries K) - HahnSeries.C c = HahnSeries.C (1 - c) := by
     rw [map_sub, map_one]
   rw [single_zero_eq_C, single_zero_eq_C, TateCurve.xfun, h1, ← map_pow, ← map_div₀]
 
-theorem yfun_single_zero (c : K) :
+private theorem yfun_single_zero (c : K) :
     TateCurve.yfun (HahnSeries.single (0 : ℤ) c)
       = HahnSeries.single (0 : ℤ) (c ^ 2 / (1 - c) ^ 3) := by
   have h1 : (1 : LaurentSeries K) - HahnSeries.C c = HahnSeries.C (1 - c) := by
     rw [map_sub, map_one]
   rw [single_zero_eq_C, single_zero_eq_C, TateCurve.yfun, h1, ← map_pow, ← map_pow, ← map_div₀]
 
-theorem xDivTerm_single_zero (c : K) (e : ℕ) :
+private theorem xDivTerm_single_zero (c : K) (e : ℕ) :
     TateCurve.xDivTerm (HahnSeries.single (0 : ℤ) c) e
       = HahnSeries.single (0 : ℤ) ((e : K) * (c ^ e + c⁻¹ ^ e - 2)) := by
   simp only [single_zero_eq_C, TateCurve.xDivTerm, map_mul, map_add, map_sub, map_pow,
     map_inv₀, map_natCast, map_ofNat]
 
-theorem yDivTerm_single_zero (c : K) (e : ℕ) :
+private theorem yDivTerm_single_zero (c : K) (e : ℕ) :
     TateCurve.yDivTerm (HahnSeries.single (0 : ℤ) c) e
       = HahnSeries.single (0 : ℤ)
           (((e.choose 2 : ℕ) : K) * (c ^ e - c⁻¹ ^ e) - (e : K) * c⁻¹ ^ e + (e : K)) := by
   simp only [single_zero_eq_C, TateCurve.yDivTerm, map_mul, map_add, map_sub, map_pow,
     map_inv₀, map_natCast]
 
-theorem xCoeff_single_zero (c : K) (M : ℕ) :
+private theorem xCoeff_single_zero (c : K) (M : ℕ) :
     TateCurve.xCoeff (HahnSeries.single (0 : ℤ) c) M
       = HahnSeries.single (0 : ℤ) (∑ e ∈ M.divisors, (e : K) * (c ^ e + c⁻¹ ^ e - 2)) := by
   rw [TateCurve.xCoeff]
@@ -576,7 +576,7 @@ theorem xCoeff_single_zero (c : K) (M : ℕ) :
   rw [map_sum (HahnSeries.C : K →+* HahnSeries ℤ K) _ M.divisors]
   exact Finset.sum_congr rfl fun e _ => xDivTerm_single_zero K c e
 
-theorem yCoeff_single_zero (c : K) (M : ℕ) :
+private theorem yCoeff_single_zero (c : K) (M : ℕ) :
     TateCurve.yCoeff (HahnSeries.single (0 : ℤ) c) M
       = HahnSeries.single (0 : ℤ) (∑ e ∈ M.divisors,
           (((e.choose 2 : ℕ) : K) * (c ^ e - c⁻¹ ^ e) - (e : K) * c⁻¹ ^ e + (e : K))) := by
@@ -585,7 +585,7 @@ theorem yCoeff_single_zero (c : K) (M : ℕ) :
   rw [map_sum (HahnSeries.C : K →+* HahnSeries ℤ K) _ M.divisors]
   exact Finset.sum_congr rfl fun e _ => yDivTerm_single_zero K c e
 
-theorem single_zero_mul_tateQ_pow_coeff (x : K) (p M' : ℕ) (m : ℤ) :
+private theorem single_zero_mul_tateQ_pow_coeff (x : K) (p M' : ℕ) (m : ℤ) :
     (HahnSeries.single (0 : ℤ) x * (tateQ K p) ^ M').coeff m
       = if m = ((p * M' : ℕ) : ℤ) then x else 0 := by
   rw [tateQ, HahnSeries.single_pow, one_pow, HahnSeries.single_mul_single, zero_add, mul_one,
@@ -593,7 +593,7 @@ theorem single_zero_mul_tateQ_pow_coeff (x : K) (p M' : ℕ) (m : ℤ) :
     HahnSeries.coeff_single]
   split_ifs <;> rfl
 
-theorem toric_tail_hf (p : ℕ) [NeZero p] (x : ℕ → K) :
+private theorem toric_tail_hf (p : ℕ) [NeZero p] (x : ℕ → K) :
     ∀ N : ℕ, ∀ m : ℤ, m < (N : ℤ) * (p : ℤ) →
       (HahnSeries.single (0 : ℤ) (x (N + 1)) * (tateQ K p) ^ (N + 1)).coeff m = 0 := by
   intro N m hm
@@ -606,7 +606,7 @@ theorem toric_tail_hf (p : ℕ) [NeZero p] (x : ℕ → K) :
   push_cast at h2
   omega
 
-theorem toric_tail_hg (p : ℕ) [NeZero p] (x : ℕ → K) (x0 : K) (A : LaurentSeries K)
+private theorem toric_tail_hg (p : ℕ) [NeZero p] (x : ℕ → K) (x0 : K) (A : LaurentSeries K)
     (hA0 : A.coeff 0 = x0)
     (hAneg : ∀ m : ℕ, A.coeff (Int.negSucc m) = 0)
     (hAmul : ∀ {M : ℕ}, M ≠ 0 → A.coeff ((p * M : ℕ) : ℤ) = x M)
@@ -657,7 +657,7 @@ theorem toric_tail_hg (p : ℕ) [NeZero p] (x : ℕ → K) (x0 : K) (A : Laurent
     rw [if_neg]
     omega
 
-theorem tie_toricPoint_fst (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
+private theorem tie_toricPoint_fst (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     TateCurve.pointX (tateQ K p) (HahnSeries.single (0 : ℤ) c) = (toricPoint K p c).1 := by
   have hp : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
   have hts : (∑' N : ℕ, TateCurve.xCoeff (HahnSeries.single (0 : ℤ) c) (N + 1)
@@ -683,7 +683,7 @@ theorem tie_toricPoint_fst (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c
     (nnnorm_tateQ_mul_single_lt_one p 0 hc0) (nnnorm_tateQ_mul_single_inv_lt_one p hp hc0)
   rw [hqX, hts, add_comm, sub_add_cancel]
 
-theorem tie_toricPoint_snd (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
+private theorem tie_toricPoint_snd (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     TateCurve.pointY (tateQ K p) (HahnSeries.single (0 : ℤ) c) = (toricPoint K p c).2 := by
   have hp : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
   have hts : (∑' N : ℕ, TateCurve.yCoeff (HahnSeries.single (0 : ℤ) c) (N + 1)

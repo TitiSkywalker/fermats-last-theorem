@@ -300,7 +300,7 @@ theorem modularRange_le_modularLocalizedAtPoint :
 
 attribute [local instance] modularRangeAlgebra
 
-theorem isScalarTower_modularRange :
+private theorem isScalarTower_modularRange :
     IsScalarTower (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) (LaurentSeries L) :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
@@ -352,7 +352,7 @@ theorem jRing_le_modularRange : jRing A K ≤ modularRange N (coeffSubring A K) 
 
 attribute [local instance] jRingModularRangeAlgebra
 
-theorem isScalarTower_jRing_modularRange :
+private theorem isScalarTower_jRing_modularRange :
     IsScalarTower ↥(jRing A K) ↥(modularRange N (coeffSubring A K)) (LaurentSeries (AlgebraicClosure ℚ)) :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 

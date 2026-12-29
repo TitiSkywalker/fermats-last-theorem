@@ -39,7 +39,7 @@ scoped instance : SMul (Stab W₀) (Fib L W₀) :=
     have hC : (C : WeierstrassCurve.VariableChange Ω) • W₀ = W₀ := C.2
     rwa [hC] at h⟩⟩
 
-theorem smul_val (C : Stab W₀) (x : Fib L W₀) :
+private theorem smul_val (C : Stab W₀) (x : Fib L W₀) :
     (C • x).1 = L.act (C : WeierstrassCurve.VariableChange Ω) x.1 := rfl
 
 scoped instance : MulAction (Stab W₀) (Fib L W₀) where

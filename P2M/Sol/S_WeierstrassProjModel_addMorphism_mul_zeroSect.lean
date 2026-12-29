@@ -42,7 +42,7 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral X :=
   GeometricallyIntegral.isIntegral_of_isLocallyNoetherian q
 
@@ -70,7 +70,7 @@ variable {X} {R : Type u} [CommRing R] (q : X ⟶ Spec (CommRingCat.of R))
 abbrev functionFieldAlgebra : Algebra R X.functionField :=
   (Spec.preimage (genericInclusion X ≫ q)).hom.toAlgebra
 
-theorem genericInclusion_comp :
+private theorem genericInclusion_comp :
     letI := functionFieldAlgebra q
     genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)) := by
   letI := functionFieldAlgebra q
@@ -122,7 +122,7 @@ abbrev onePt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : SchemeHomOve
 
 variable (i : X ⟶ X) (hi : i ≫ q = q)
 
-theorem unit_id_cond : (q ≫ o.1) ≫ q = 𝟙 X ≫ q := by
+private theorem unit_id_cond : (q ≫ o.1) ≫ q = 𝟙 X ≫ q := by
   rw [Category.assoc, o.2, Category.comp_id, Category.id_comp]
 
 end Points
@@ -140,7 +140,7 @@ section Identities
 variable {q} [IsSeparated q] (m : pullback q q ⟶ X) (hm : m ≫ q = pullback.fst q q ≫ q)
   {P : Type v} [AddCommGroup P]
 
-theorem mul_unit_eq_id [IsIntegral X] [Algebra R X.functionField]
+private theorem mul_unit_eq_id [IsIntegral X] [Algebra R X.functionField]
     (halg : genericInclusion X ≫ q
       = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)))
     (o : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) q)
@@ -202,7 +202,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
+private theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W) :
     kw_lrAddMorphism W hcov hcompat houter ≫ projModelStrCR W.toProjective
       = pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective) ≫ projModelStrCR W.toProjective :=
@@ -210,14 +210,14 @@ theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
 
 variable (W : WeierstrassCurve R) (F : Type u) [Field F] [Algebra R F]
 
-noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
+private noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
     SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective) → (kw_lrApt_WF W F).Point :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose
 
-theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
+private theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.1
 
-theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
+private theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
     (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F)
@@ -226,14 +226,14 @@ theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lr
       = (⟦kw_lrApt_chartEval W F i ψ⟧ : WeierstrassCurve.Projective.PointClass F) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.2 x i ψ hfac
 
-theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
+private theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
     ∃ (i : Fin 3) (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F),
       x.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).1 x
 
-theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
+private theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W)
     (x y : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective))
     (h : (pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ kw_lrAddMorphism W hcov hcompat houter) ≫ projModelStrCR W.toProjective = kw_lrAptb_tF (R := R) F) :
@@ -249,7 +249,7 @@ theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
   exact WeierstrassProjModel.kw_a2_map_mul_of_delta_ne_zero W F hΔF hcov hcompat houter i j ψᵢ ψⱼ k ψₖ x y
     hx hy hs
 
-theorem kw_ev_map_one (hΔF : algebraMap R F W.Δ ≠ 0)
+private theorem kw_ev_map_one (hΔF : algebraMap R F W.Δ ≠ 0)
     (h : (kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1) ≫ projModelStrCR W.toProjective = kw_lrAptb_tF (R := R) F) :
     kw_ev_e W F hΔF ⟨kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1, h⟩ = 0 := by
   obtain ⟨k, ψₖ, hs⟩ := kw_ev_factor W F hΔF ⟨kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1, h⟩
@@ -301,7 +301,7 @@ local notation "madd" => kw_lrAddMorphism W hcov hcompat houter
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_unitR :
+private theorem kw_lrDens_unitR :
     pullback.lift (𝟙 E) (π ≫ (kwZeroSect R W).1) (Density.unit_id_cond π (kwZeroSect R W)).symm
       ≫ madd = 𝟙 E := by
   haveI : Smooth π := hsm

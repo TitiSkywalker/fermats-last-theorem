@@ -50,7 +50,7 @@ local notation "F" => p.adicCompletion ℚ
 local notation "G2" => GL (Fin 2) (p.adicCompletion ℚ)
 local notation "K₀" => AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤
 
-theorem borelSpace_units [MeasurableSpace F] [BorelSpace F] : BorelSpace Fˣ := by
+private theorem borelSpace_units [MeasurableSpace F] [BorelSpace F] : BorelSpace Fˣ := by
   constructor
   have h1 : (Units.instMeasurableSpace : MeasurableSpace Fˣ) = MeasurableSpace.comap Units.val (borel F) := by
     rw [← ‹BorelSpace F›.measurable_eq]; rfl
@@ -58,10 +58,10 @@ theorem borelSpace_units [MeasurableSpace F] [BorelSpace F] : BorelSpace Fˣ := 
   congr 1
   exact (Units.isEmbedding_val₀ (G₀ := F)).eq_induced.symm
 
-theorem secondCountableTopology_units : SecondCountableTopology Fˣ :=
+private theorem secondCountableTopology_units : SecondCountableTopology Fˣ :=
   (Units.isEmbedding_val₀ (G₀ := F)).secondCountableTopology
 
-theorem isAddHaarMeasure_selfDualHaarAt :
+private theorem isAddHaarMeasure_selfDualHaarAt :
     letI := localBorel ℚ p
     (selfDualHaarAt ℚ p).IsAddHaarMeasure := by
   letI := localBorel ℚ p

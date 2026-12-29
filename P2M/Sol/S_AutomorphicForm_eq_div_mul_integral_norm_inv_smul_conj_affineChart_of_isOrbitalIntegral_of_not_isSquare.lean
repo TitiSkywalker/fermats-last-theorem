@@ -154,7 +154,7 @@ end Torus
 
 def mat (x : P) : Matrix (Fin 2) (Fin 2) F := !![x 0, x 1; x 2, x 3]
 
-theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
+private theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
   simp [mat]
 
 theorem continuous_mat : Continuous (mat : P → Matrix (Fin 2) (Fin 2) F) := by

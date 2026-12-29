@@ -47,7 +47,7 @@ noncomputable scoped instance Twist.instAlgebra (Ω : Type) [Field Ω] [Algebra 
   ((algebraMap κ Ω).comp ((frobeniusEquiv κ q').symm : κ →+* κ)).toAlgebra
 
 p2m_reactivate "P2MW.S_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius.FrobA.Twist"
-theorem Twist.algebraMap_apply (Ω : Type) [Field Ω] [Algebra κ Ω] (c : κ) :
+private theorem Twist.algebraMap_apply (Ω : Type) [Field Ω] [Algebra κ Ω] (c : κ) :
     algebraMap κ (Twist κ q' Ω) c = (algebraMap κ Ω ((frobeniusEquiv κ q').symm c) : Ω) := rfl
 
 end Twist

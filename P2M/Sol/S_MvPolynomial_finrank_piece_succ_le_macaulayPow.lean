@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 namespace MacaulayRed
 
-def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
+private def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped MonomialOrder
 

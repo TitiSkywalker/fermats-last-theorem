@@ -160,7 +160,7 @@ def toDual (τ : Γℚ →ₜ* GL (Fin 2) (dualNumbers 𝒪)) : Γℚ →* GL (F
   τ.toMonoidHom
 
 omit [IsLocalRing 𝒪] in
-lemma toDual_apply [IsLocalRing 𝒪] (τ : Γℚ →ₜ* GL (Fin 2) (dualNumbers 𝒪)) (σ : Γℚ) :
+private lemma toDual_apply [IsLocalRing 𝒪] (τ : Γℚ →ₜ* GL (Fin 2) (dualNumbers 𝒪)) (σ : Γℚ) :
     toDual τ σ = τ σ := rfl
 
 lemma stdCont_toDual (τ : Γℚ →ₜ* GL (Fin 2) (dualNumbers 𝒪)) :

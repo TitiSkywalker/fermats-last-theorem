@@ -23,7 +23,7 @@ variable {G M : Type*} [Group G] [Fintype G] [CommGroup M] [MulDistribMulAction 
   (hD : ∀ x, D x = g • x / x) (hN : ∀ x, N x = ∏ h : G, h • x)
 
 omit [Fintype G] in
-lemma rho_apply (h : G) (w : Rep.ofMulDistribMulAction G M) :
+private lemma rho_apply (h : G) (w : Rep.ofMulDistribMulAction G M) :
     (Rep.ofMulDistribMulAction G M).ρ h w = Additive.ofMul (h • Additive.toMul (α := M) w) := rfl
 
 omit [Fintype G] in

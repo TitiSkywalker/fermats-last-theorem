@@ -26,7 +26,7 @@ instance moduleFinite : Module.Finite K[X] W.CoordinateRing :=
 instance isIntegral : Algebra.IsIntegral K[X] W.CoordinateRing :=
   Algebra.IsIntegral.of_finite K[X] W.CoordinateRing
 
-theorem algebraMap_eq_mk_C (p : K[X]) : algebraMap K[X] W.CoordinateRing p = mk W (C p) := rfl
+private theorem algebraMap_eq_mk_C (p : K[X]) : algebraMap K[X] W.CoordinateRing p = mk W (C p) := rfl
 
 theorem isMaximal_of_isPrime {P : Ideal W.CoordinateRing} (hP : P ≠ ⊥) [P.IsPrime] :
     P.IsMaximal := by

@@ -226,7 +226,7 @@ theorem etaMultiplier_neg_one : etaMultiplier (-1) = 1 := by
   rw [show ((-1 : ℂ) ^ (2 : ℤ)) = 1 by norm_num, one_mul, div_self]
   exact etaProductEleven_ne_zero (by simp [UpperHalfPlane.coe_I])
 
-lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
+private lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
   rw [Gamma0_mem]
   simp
 

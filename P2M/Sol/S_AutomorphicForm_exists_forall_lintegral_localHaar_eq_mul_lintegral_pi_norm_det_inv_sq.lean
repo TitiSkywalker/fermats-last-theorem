@@ -39,7 +39,7 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
   funext i; fin_cases i <;> rfl
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
-theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
+private theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
   simp [mat]
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in

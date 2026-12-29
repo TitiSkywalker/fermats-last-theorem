@@ -1,9 +1,10 @@
-# Treant performance — 05-modularize
+# Treant performance — 06-privatize
 
 This run uses modularization with `proofs_in_public = "all"`. Each row covers all measured modules after the stage passed its Lake build.
 
 | Stage | Modules | User instructions | Mean peak RSS (GiB) | p99 peak RSS (GiB) | Build (GiB) |
 |---|---:|---:|---:|---:|---:|
 | 05-modularize | 60,475 | 2,929,040,514,064,019 | 3.840 | 6.111 | 419.51 |
+| 06-privatize | 60,475 | 2,928,867,976,605,020 | 3.842 | 6.133 | 405.16 |
 
 Measurements use `det_cost --async`, one Lean thread per module, and `perf instructions:u`. RSS is the peak for each module. Disk includes the allocated Lean library and IR build directories, including linked artifacts.

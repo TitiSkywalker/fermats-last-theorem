@@ -46,7 +46,7 @@ theorem exists_lift (i : Fin r) : ∃ v : V, D.ι v = (D.b i : ℕ → M) 1 := b
   obtain ⟨v, hv⟩ := (D.hιr _).2 h
   exact ⟨v, hv⟩
 
-noncomputable def lift (i : Fin r) : V := (D.exists_lift i).choose
+private noncomputable def lift (i : Fin r) : V := (D.exists_lift i).choose
 
 variable [Module.Finite (ZMod ℓ) V]
 

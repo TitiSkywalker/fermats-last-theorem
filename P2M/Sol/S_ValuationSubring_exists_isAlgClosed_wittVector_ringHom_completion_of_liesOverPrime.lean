@@ -281,7 +281,7 @@ def J : AlgebraicClosure ℚ →+* CA A :=
   (UniformSpace.Completion.coeRingHom : WithVal A.valuation →+* A.valuation.Completion).comp
     (WithVal.equiv A.valuation).symm.toRingHom
 
-theorem J_apply (a : AlgebraicClosure ℚ) : J A a = ((a : AlgebraicClosure ℚ) : CA A) := rfl
+private theorem J_apply (a : AlgebraicClosure ℚ) : J A a = ((a : AlgebraicClosure ℚ) : CA A) := rfl
 
 theorem isAlgClosed_residueField : IsAlgClosed (IsLocalRing.ResidueField ↥(OA A)) := by
   refine IsAlgClosed.of_exists_root _ (fun P hPm hPirr => ?_)

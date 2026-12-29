@@ -82,11 +82,11 @@ theorem IsFinitePlace.coe_ringHom_apply {v : AlgebraicCurve.Place F W.FunctionFi
 
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_eq_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_algHom_eq_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.IsFinitePlace"
 
-def IsFinitePlace.centre {v : AlgebraicCurve.Place F W.FunctionField} (hv : IsFinitePlace v) :
+private def IsFinitePlace.centre {v : AlgebraicCurve.Place F W.FunctionField} (hv : IsFinitePlace v) :
     Ideal W.CoordinateRing :=
   (IsLocalRing.maximalIdeal v.toValuationSubring).comap hv.ringHom
 
-theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
+private theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField}
     (hv : IsFinitePlace v) : hv.centre.IsPrime :=
   Ideal.IsPrime.comap _
 

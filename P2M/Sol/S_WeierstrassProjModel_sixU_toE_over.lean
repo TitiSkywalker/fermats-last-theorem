@@ -55,7 +55,7 @@ set_option quotPrecheck false in
 local notation "𝒜²" k => HomogeneousLocalization.Away (kw_lrComul_biGrading W)
   (Ideal.Quotient.mk (kw_lrComul_biIdeal W).toIdeal (kw_lrAdd_vec W k))
 
-theorem kw_lrChart_away_val (k : Fin 3) (z : 𝒜 k) :
+private theorem kw_lrChart_away_val (k : Fin 3) (z : 𝒜 k) :
     (kw_lrChart_away W k z).val = kw_lrChart_aux W k z := by
   let e := RingEquiv.ofLeftInverse
     (f := algebraMap (𝒜² k) (Localization.Away (mk₆ (kw_lrAdd_vec W k))))
@@ -124,7 +124,7 @@ section Composite
 
 variable (i j k : Fin 3)
 
-theorem kw_lrChart_tensor_mk (n : ℕ) (a : ℬ)
+private theorem kw_lrChart_tensor_mk (n : ℕ) (a : ℬ)
     (ha : a ∈ projModelGradingCR W.toProjective (n • 1)) :
     kw_lrChart_tensor W i j k
         (HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -188,7 +188,7 @@ set_option quotPrecheck false in
 local notation "𝒜²ₛ" k => HomogeneousLocalization.Away (kw_lrComul_biGrading W)
   (Ideal.Quotient.mk (kw_lrComul_biIdeal W).toIdeal (kw_lrSym_vec W k))
 
-theorem kw_lrSymChart_away_val (k : Fin 3) (z : 𝒜 k) :
+private theorem kw_lrSymChart_away_val (k : Fin 3) (z : 𝒜 k) :
     (kw_lrSymChart_away W k z).val = kw_lrSymChart_aux W k z := by
   let e := RingEquiv.ofLeftInverse
     (f := algebraMap (𝒜²ₛ k) (Localization.Away (mk₆ (kw_lrSym_vec W k))))
@@ -246,7 +246,7 @@ section Composite
 
 variable (i j k : Fin 3)
 
-theorem kw_lrSymChart_tensor_mk (n : ℕ) (a : ℬ)
+private theorem kw_lrSymChart_tensor_mk (n : ℕ) (a : ℬ)
     (ha : a ∈ projModelGradingCR W.toProjective (n • 1)) :
     kw_lrSymChart_tensor W i j k
         (HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -309,13 +309,13 @@ section RingHelpers
 
 variable (i j k : Fin 3)
 
-theorem kw_lrAddMorphismOver_awayι_comp :
+private theorem kw_lrAddMorphismOver_awayι_comp :
     Proj.awayι (projModelGradingCR W.toProjective) _ (kw_lrChart_mkX_mem_one W k) one_pos
         ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 k))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective k
 
-theorem kw_lrChart_tensor_comp_algebraMap :
+private theorem kw_lrChart_tensor_comp_algebraMap :
     (kw_lrChart_tensor W i j k).comp (algebraMap R (𝒜 k))
       = (algebraMap ((𝒜 i) ⊗[R] (𝒜 j))
             (Localization.Away (kw_lrChart_u W i j k))).comp
@@ -337,7 +337,7 @@ theorem kw_lrChart_tensor_comp_algebraMap :
       : Submonoid.powers (kw_lrChart_u W i j k)) = 1 := Subtype.ext (pow_zero _)
   rw [h2, hden, Localization.mk_one_eq_algebraMap, RingHom.comp_apply]
 
-theorem kw_lrSymChart_tensor_comp_algebraMap :
+private theorem kw_lrSymChart_tensor_comp_algebraMap :
     (kw_lrSymChart_tensor W i j k).comp (algebraMap R (𝒜 k))
       = (algebraMap ((𝒜 i) ⊗[R] (𝒜 j))
             (Localization.Away (kw_lrSymChart_u W i j k))).comp
@@ -361,7 +361,7 @@ theorem kw_lrSymChart_tensor_comp_algebraMap :
 
 end RingHelpers
 
-theorem kw_lrSixU_toE_over (i j : Fin 3) (l : Fin 3 ⊕ Fin 3) :
+private theorem kw_lrSixU_toE_over (i j : Fin 3) (l : Fin 3 ⊕ Fin 3) :
     kw_lrSixU_toE W i j l ≫ projModelStrCR W.toProjective
       = kw_lrSixU_locMap W i j l
           ≫ Spec.map (CommRingCat.ofHom (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j)))) := by

@@ -44,7 +44,7 @@ theorem fibreMap_fst (φ : X N₀ q ⟶ X N₀ q) (hφ : φ ≫ toBase N₀ q = 
   unfold fibreMap
   rw [pullback.lift_fst]
 
-theorem fibreMap_snd (φ : X N₀ q ⟶ X N₀ q) (hφ : φ ≫ toBase N₀ q = toBase N₀ q) :
+private theorem fibreMap_snd (φ : X N₀ q ⟶ X N₀ q) (hφ : φ ≫ toBase N₀ q = toBase N₀ q) :
     fibreMap φ hφ toκ ≫ pullback.snd (toBase N₀ q) (Spec.map (CommRingCat.ofHom toκ)) =
       pullback.snd (toBase N₀ q) (Spec.map (CommRingCat.ofHom toκ)) := by
   unfold fibreMap

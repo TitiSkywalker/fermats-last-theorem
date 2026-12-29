@@ -342,7 +342,7 @@ def evalAt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R₀)} (x : Pts L t)
   map_zero' := by first | exact congrArg Additive.ofMul (comp_one (L := L) x) | simpa using comp_one (L := L) x
   map_add' β γ := by first | exact congrArg Additive.ofMul (comp_mul (L := L) x β.1 γ.1) | simpa using comp_mul (L := L) x β.1 γ.1
 
-theorem evalAt_apply {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R₀)} (x : Pts L t) (β : EndR L) :
+private theorem evalAt_apply {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R₀)} (x : Pts L t) (β : EndR L) :
     Additive.toMul (evalAt x β) = (show Pts L t from NeronModelInfra.schemeHomOverComp x β.1) := rfl
 
 theorem comp_zsmul {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R₀)} (x : Pts L t) (n : ℤ) (β : EndR L) :

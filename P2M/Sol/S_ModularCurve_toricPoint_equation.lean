@@ -47,7 +47,7 @@ section SlotSubstAPI
 
 variable (K : Type*) [CommRing K]
 
-theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     MvPowerSeries.HasSubst (slotFamily K p c j) := by
   refine MvPowerSeries.hasSubst_of_constantCoeff_zero ?_
   intro s
@@ -57,12 +57,12 @@ theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j 
   · show PowerSeries.constantCoeff (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0
     rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow (Nat.sub_ne_zero_of_lt hjp), mul_zero]
 
-def slotHom (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private def slotHom (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     MvPowerSeries (Fin 2) ℤ →+* LaurentSeries K :=
   (HahnSeries.ofPowerSeries ℤ K).comp
     (MvPowerSeries.substAlgHom (hasSubst_slotFamily K p c j hj hjp)).toRingHom
 
-theorem slotHom_apply (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
+private theorem slotHom_apply (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (f : MvPowerSeries (Fin 2) ℤ) :
     slotHom K p c j hj hjp f = HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) := by
   simp only [slotHom, slotSubst, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
@@ -72,7 +72,7 @@ end SlotSubstAPI
 
 section SpecS0
 
-def reidxLineSet (a b N : ℕ) : Finset (ℕ × ℕ) :=
+private def reidxLineSet (a b N : ℕ) : Finset (ℕ × ℕ) :=
   (Finset.range (N+1) ×ˢ Finset.range (N+1)).filter fun e => a * e.1 + b * e.2 = N
 
 def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e.1, e.2]
@@ -81,20 +81,20 @@ def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm 
 
 @[scoped simp] theorem toFin2_apply_one (e : ℕ × ℕ) : toFin2 e 1 = e.2 := by simp [toFin2]
 
-theorem toFin2_injective : Function.Injective toFin2 := by
+private theorem toFin2_injective : Function.Injective toFin2 := by
   intro x y h
   have h0 := DFunLike.congr_fun h 0
   have h1 := DFunLike.congr_fun h 1
   simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
   exact Prod.ext h0 h1
 
-theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
+private theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
   ext i
   fin_cases i
   · exact toFin2_apply_zero _
   · exact toFin2_apply_one _
 
-theorem mem_reidxLineSet {a b N : ℕ} (ha : 0 < a) (hb : 0 < b) {e : ℕ × ℕ} :
+private theorem mem_reidxLineSet {a b N : ℕ} (ha : 0 < a) (hb : 0 < b) {e : ℕ × ℕ} :
     e ∈ reidxLineSet a b N ↔ a * e.1 + b * e.2 = N := by
   simp only [reidxLineSet, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
     and_iff_right_iff_imp]
@@ -108,11 +108,11 @@ end SpecS0
 
 section SpecS1
 
-theorem prod_pow_fin_two {M : Type*} [CommMonoid M] (a : Fin 2 → M) (d : Fin 2 →₀ ℕ) :
+private theorem prod_pow_fin_two {M : Type*} [CommMonoid M] (a : Fin 2 → M) (d : Fin 2 →₀ ℕ) :
     (d.prod fun s n => a s ^ n) = a 0 ^ (d 0) * a 1 ^ (d 1) := by
   rw [Finsupp.prod_fintype d (fun s n => a s ^ n) fun _ => pow_zero _, Fin.prod_univ_two]
 
-theorem coeff_subst_pair {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+private theorem coeff_subst_pair {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (A B : PowerSeries S) (hA : PowerSeries.constantCoeff A = 0)
     (hB : PowerSeries.constantCoeff B = 0) (f : MvPowerSeries (Fin 2) R) (N : ℕ) :
     PowerSeries.coeff N (MvPowerSeries.subst ![A, B] f : PowerSeries S) =
@@ -157,7 +157,7 @@ section SpecS2
 
 variable (K : Type*) [CommRing K]
 
-theorem coeff_slotSubst (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
+private theorem coeff_slotSubst (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (f : MvPowerSeries (Fin 2) ℤ) (N : ℕ) :
     PowerSeries.coeff N (slotSubst K p c j f) =
       ∑ e ∈ reidxLineSet j (p - j) N,
@@ -183,7 +183,7 @@ section SpecS3
 
 variable (K : Type*) [CommRing K]
 
-theorem coeff_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
+private theorem coeff_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (f : MvPowerSeries (Fin 2) ℤ) (g : PowerSeries ℤ)
     (hf : ∀ e : Fin 2 →₀ ℕ, f e = if e 0 = e 1 then PowerSeries.coeff (e 0) g else 0) (N : ℕ) :
     PowerSeries.coeff N (slotSubst K p c j f) =
@@ -221,7 +221,7 @@ theorem coeff_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < 
       exact hN ⟨e.2, h.symm⟩
     · rw [if_neg h01, Int.cast_zero, zero_mul]
 
-theorem ofPowerSeries_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
+private theorem ofPowerSeries_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     (hjp : j < p) (f : MvPowerSeries (Fin 2) ℤ) (g : PowerSeries ℤ)
     (hf : ∀ e : Fin 2 →₀ ℕ, f e = if e 0 = e 1 then PowerSeries.coeff (e 0) g else 0) :
     HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) = qExpand K p (laurentOfInt K g) := by
@@ -244,12 +244,12 @@ theorem ofPowerSeries_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (h
       rw [HahnSeries.ofPowerSeries_apply_coeff, coeff_slotSubst_diag K p c j hj hjp f g hf,
         if_neg (fun h => hpn (Int.natCast_dvd_natCast.mpr h))]
 
-theorem ofPowerSeries_slotSubst_tateUnivA4 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
+private theorem ofPowerSeries_slotSubst_tateUnivA4 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     (hjp : j < p) :
     HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA4) = (tateBase K p).a₄ :=
   (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA4 tateA4 fun _ => rfl).trans rfl
 
-theorem ofPowerSeries_slotSubst_tateUnivA6 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
+private theorem ofPowerSeries_slotSubst_tateUnivA6 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     (hjp : j < p) :
     HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA6) = (tateBase K p).a₆ :=
   (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA6 tateA6 fun _ => rfl).trans rfl
@@ -260,7 +260,7 @@ section SpecS4
 
 variable (K : Type*) [CommRing K]
 
-theorem tateUnivCurve_map_slotHom (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
+private theorem tateUnivCurve_map_slotHom (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     (hjp : j < p) : tateUnivCurve.map (slotHom K p c j hj hjp) = tateBase K p := by
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
   · change slotHom K p c j hj hjp 1 = qExpand K p (laurentOfInt K 1)
@@ -344,7 +344,7 @@ theorem valued_tateQ_zpow_mul_single (p : ℕ) (n j : ℤ) {c : K} (hc : c ≠ 0
   simp only [smul_eq_mul]
   ring
 
-theorem tateQ_zpow_mul_single_ne_one_of_pos {p j : ℕ} (hj : 0 < j) (hjp : j < p) {c : K} (hc : c ≠ 0)
+private theorem tateQ_zpow_mul_single_ne_one_of_pos {p j : ℕ} (hj : 0 < j) (hjp : j < p) {c : K} (hc : c ≠ 0)
     (n : ℤ) : tateQ K p ^ n * HahnSeries.single (j : ℤ) c ≠ 1 := by
   intro h
   have hv := valued_tateQ_zpow_mul_single p n (j : ℤ) hc
@@ -436,17 +436,17 @@ section GeomHeads
 
 variable (K : Type*) [CommRing K]
 
-def headX (j : ℕ) (c : K) : PowerSeries K :=
+private def headX (j : ℕ) (c : K) : PowerSeries K :=
   PowerSeries.mk fun n => if j ∣ n then ((n / j : ℕ) : K) * c ^ (n / j) else 0
 
-def headY (j : ℕ) (c : K) : PowerSeries K :=
+private def headY (j : ℕ) (c : K) : PowerSeries K :=
   PowerSeries.mk fun n => if j ∣ n then (((n / j).choose 2 : ℕ) : K) * c ^ (n / j) else 0
 
-theorem coeff_headX (j : ℕ) (c : K) (n : ℕ) :
+private theorem coeff_headX (j : ℕ) (c : K) (n : ℕ) :
     PowerSeries.coeff n (headX K j c) = if j ∣ n then ((n / j : ℕ) : K) * c ^ (n / j) else 0 :=
   PowerSeries.coeff_mk _ _
 
-theorem coeff_headY (j : ℕ) (c : K) (n : ℕ) :
+private theorem coeff_headY (j : ℕ) (c : K) (n : ℕ) :
     PowerSeries.coeff n (headY K j c) = if j ∣ n then (((n / j).choose 2 : ℕ) : K) * c ^ (n / j) else 0 :=
   PowerSeries.coeff_mk _ _
 
@@ -720,21 +720,21 @@ attribute [local instance] rankOneLaurent w4bNormed
 
 variable (K : Type*) [Field K]
 
-theorem xfun_single_eq (j : ℕ) (hj : 0 < j) (c : K) :
+private theorem xfun_single_eq (j : ℕ) (hj : 0 < j) (c : K) :
     TateCurve.xfun (HahnSeries.single (j : ℤ) c)
       = HahnSeries.ofPowerSeries ℤ K (headX K j c) := by
   rw [TateCurve.xfun]; exact single_div_one_sub_sq K j hj c
 
-theorem yfun_single_eq (j : ℕ) (hj : 0 < j) (c : K) :
+private theorem yfun_single_eq (j : ℕ) (hj : 0 < j) (c : K) :
     TateCurve.yfun (HahnSeries.single (j : ℤ) c)
       = HahnSeries.ofPowerSeries ℤ K (headY K j c) := by
   rw [TateCurve.yfun]; exact single_sq_div_one_sub_cube K j hj c
 
-theorem single_pow' (j : ℕ) (c : K) (e : ℕ) :
+private theorem single_pow' (j : ℕ) (c : K) (e : ℕ) :
     (HahnSeries.single (j : ℤ) c) ^ e = HahnSeries.single ((j * e : ℕ) : ℤ) (c ^ e) := by
   rw [HahnSeries.single_pow]; congr 1; push_cast [nsmul_eq_mul]; ring
 
-theorem single_inv_pow' (j : ℕ) (c : Kˣ) (e : ℕ) :
+private theorem single_inv_pow' (j : ℕ) (c : Kˣ) (e : ℕ) :
     (HahnSeries.single (j : ℤ) (c : K))⁻¹ ^ e
       = HahnSeries.single (-((j * e : ℕ) : ℤ)) (((c⁻¹ : Kˣ) : K) ^ e) := by
   rw [HahnSeries.inv_single, HahnSeries.single_pow]
@@ -742,16 +742,16 @@ theorem single_inv_pow' (j : ℕ) (c : Kˣ) (e : ℕ) :
   · push_cast [nsmul_eq_mul]; ring
   · rw [Units.val_inv_eq_inv_val, inv_pow]
 
-theorem tateQ_pow_eq_single (p M : ℕ) :
+private theorem tateQ_pow_eq_single (p M : ℕ) :
     (tateQ K p) ^ M = HahnSeries.single ((p * M : ℕ) : ℤ) (1 : K) := by
   rw [tateQ, HahnSeries.single_pow, one_pow]; congr 1; push_cast [nsmul_eq_mul]; ring
 
-theorem two_eq_single_zero_two : (2 : LaurentSeries K) = HahnSeries.single (0 : ℤ) (2 : K) := by
+private theorem two_eq_single_zero_two : (2 : LaurentSeries K) = HahnSeries.single (0 : ℤ) (2 : K) := by
   rw [show (2 : LaurentSeries K) = ((2 : ℕ) : LaurentSeries K) from by norm_num,
     ← HahnSeries.single_zero_natCast]
   norm_num
 
-theorem coeff_xCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : ℕ) (m : ℤ) :
+private theorem coeff_xCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : ℕ) (m : ℤ) :
     (TateCurve.xCoeff (HahnSeries.single (j : ℤ) (c : K)) M' * (tateQ K p) ^ M').coeff m
       = ∑ e ∈ M'.divisors, (e : K) *
           ((if m = ((p * M' + j * e : ℕ) : ℤ) then (c : K) ^ e else 0)
@@ -769,7 +769,7 @@ theorem coeff_xCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : �
   split_ifs with h1 h2 h3 h4 h5 h6 <;>
     (try rfl) <;> exfalso <;> omega
 
-theorem coeff_yCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : ℕ) (m : ℤ) :
+private theorem coeff_yCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : ℕ) (m : ℤ) :
     (TateCurve.yCoeff (HahnSeries.single (j : ℤ) (c : K)) M' * (tateQ K p) ^ M').coeff m
       = ∑ e ∈ M'.divisors,
           ((if m = ((p * M' + j * e : ℕ) : ℤ) then ((e.choose 2 : ℕ) : K) * (c : K) ^ e else 0)
@@ -789,7 +789,7 @@ theorem coeff_yCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : �
     mul_one, zero_add, Nat.cast_add, pascal]
   split_ifs <;> (try ring) <;> exfalso <;> omega
 
-theorem nonToric_x_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem nonToric_x_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     ∀ N : ℕ, ∀ m : ℤ, m < (N : ℤ) * ((1 : ℕ) : ℤ) →
       (TateCurve.xCoeff (HahnSeries.single (j : ℤ) (c : K)) (N + 1)
         * (tateQ K p) ^ (N + 1)).coeff m = 0 := by
@@ -819,7 +819,7 @@ theorem nonToric_x_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
   · rw [hjpe, hpN]; exact fun h => absurd h (by linarith)
   · rw [hpNje]; exact fun h => absurd h (by linarith)
 
-theorem nonToric_y_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem nonToric_y_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     ∀ N : ℕ, ∀ m : ℤ, m < (N : ℤ) * ((1 : ℕ) : ℤ) →
       (TateCurve.yCoeff (HahnSeries.single (j : ℤ) (c : K)) (N + 1)
         * (tateQ K p) ^ (N + 1)).coeff m = 0 := by
@@ -849,13 +849,13 @@ theorem nonToric_y_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
   · rw [hjpe, hpN]; exact fun h => absurd h (by linarith)
   · rw [hpNje]; exact fun h => absurd h (by linarith)
 
-theorem sum_range_shift_of_ends (F : ℕ → K) (n : ℕ) (h0 : F 0 = 0) (htop : F (n + 1) = 0) :
+private theorem sum_range_shift_of_ends (F : ℕ → K) (n : ℕ) (h0 : F 0 = 0) (htop : F (n + 1) = 0) :
     ∑ M ∈ Finset.range (n + 1), F M = ∑ N ∈ Finset.range (n + 1), F (N + 1) := by
   have h2 : ∑ M ∈ Finset.range (n + 2), F M = ∑ M ∈ Finset.range (n + 1), F M := by
     rw [Finset.sum_range_succ, htop, add_zero]
   rw [← h2, Finset.sum_range_succ', h0, add_zero]
 
-theorem nonToric_x_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem nonToric_x_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     ∀ m : ℤ,
       ((nonToricPoint K p c j).1 - TateCurve.xfun (HahnSeries.single (j : ℤ) (c : K))).coeff m
         = ∑ N ∈ Finset.range (m.toNat / 1 + 1),
@@ -912,7 +912,7 @@ theorem nonToric_x_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
     ring
 
-theorem nonToric_y_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem nonToric_y_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     ∀ m : ℤ,
       ((nonToricPoint K p c j).2 - TateCurve.yfun (HahnSeries.single (j : ℤ) (c : K))).coeff m
         = ∑ N ∈ Finset.range (m.toNat / 1 + 1),
@@ -972,7 +972,7 @@ theorem nonToric_y_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
     ring
 
-theorem tie_nonToricPoint_fst (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem tie_nonToricPoint_fst (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     TateCurve.pointX (tateQ K p) (HahnSeries.single (j : ℤ) (c : K)) = (nonToricPoint K p c j).1 := by
   have hc0 : (c : K) ≠ 0 := c.ne_zero
   have hts :=
@@ -983,7 +983,7 @@ theorem tie_nonToricPoint_fst (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 <
     (nnnorm_tateQ_mul_single_lt_one p j hc0) (nnnorm_tateQ_mul_single_inv_lt_one p hjp hc0)
   rw [hqX, hts, add_comm, sub_add_cancel]
 
-theorem tie_nonToricPoint_snd (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
+private theorem tie_nonToricPoint_snd (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     TateCurve.pointY (tateQ K p) (HahnSeries.single (j : ℤ) (c : K)) = (nonToricPoint K p c j).2 := by
   have hc0 : (c : K) ≠ 0 := c.ne_zero
   have hts :=
@@ -1042,15 +1042,15 @@ p2m_reactivate "P2MW.S_ModularCurve_toricPoint_equation.ModularCurve"
 
 section UnivGlue
 
-theorem tateBase_eq_map_slotHom (K : Type*) [CommRing K] (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ)
+private theorem tateBase_eq_map_slotHom (K : Type*) [CommRing K] (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ)
     (hj : 0 < j) (hjp : j < p) :
     tateBase K p = tateUnivCurve.map (slotHom K p c j hj hjp) :=
   (tateUnivCurve_map_slotHom K p c j hj hjp).symm
 
-def genericUnit : (LaurentSeries ℚ)ˣ :=
+private def genericUnit : (LaurentSeries ℚ)ˣ :=
   Units.mk0 (HahnSeries.single (1 : ℤ) (1 : ℚ)) (HahnSeries.single_ne_zero one_ne_zero)
 
-theorem slotHom_generic_injective :
+private theorem slotHom_generic_injective :
     Function.Injective (slotHom (LaurentSeries ℚ) 2 genericUnit 1 one_pos one_lt_two) := by
   intro f g h
   rw [slotHom_apply, slotHom_apply] at h

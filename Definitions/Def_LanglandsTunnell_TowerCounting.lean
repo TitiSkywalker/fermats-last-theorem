@@ -17,7 +17,7 @@ variable {L : Type*} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open scoped Classical in
 
-noncomputable def labelledCount (σ : L ≃ₐ[ℚ] L) (S₀ : Finset ℕ) (m : Fin 8) (ℓ : ℕ) : ℕ :=
+private noncomputable def labelledCount (σ : L ≃ₐ[ℚ] L) (S₀ : Finset ℕ) (m : Fin 8) (ℓ : ℕ) : ℕ :=
   if ℓ ∈ S₀ then 0 else
   if hℓ : ℓ.Prime then
     {𝔮 ∈ (ratPrimeIdeal ℓ).primesOver

@@ -148,11 +148,11 @@ abbrev jGenL : jAdjField L := AdjoinSimple.gen L (jqModC L)
 
 variable {A : Type*} [Field A] [Algebra L A]
 
-def jBaseHom {c : A} (hc : Transcendental L c) : jAdjField L →ₐ[L] A :=
+private def jBaseHom {c : A} (hc : Transcendental L c) : jAdjField L →ₐ[L] A :=
   ((L⟮c⟯.val).comp (RatFunc.algEquivOfTranscendental c hc).toAlgHom).comp
     (RatFunc.algEquivOfTranscendental (jqModC L) (transcendental_jqModC L)).symm.toAlgHom
 
-theorem jBaseHom_jGenL {c : A} (hc : Transcendental L c) : jBaseHom L hc (jGenL L) = c := by
+private theorem jBaseHom_jGenL {c : A} (hc : Transcendental L c) : jBaseHom L hc (jGenL L) = c := by
   have h1 : (RatFunc.algEquivOfTranscendental (jqModC L) (transcendental_jqModC L)).symm
       (jGenL L) = RatFunc.X :=
     RatFunc.algEquivOfTranscendental_symm_gen (jqModC L) (transcendental_jqModC L)

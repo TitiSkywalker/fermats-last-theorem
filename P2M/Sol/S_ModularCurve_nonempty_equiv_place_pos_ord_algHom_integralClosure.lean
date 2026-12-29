@@ -85,7 +85,7 @@ theorem mem_of_ord_nonneg (w : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ w.or
     zpow_natCast]
   exact mul_mem (u : w.toValuationSubring).2 (pow_mem (π : w.toValuationSubring).2 _)
 
-theorem mem_of_ord_sub_pos (w : Place K F) {t : F} {c : K}
+private theorem mem_of_ord_sub_pos (w : Place K F) {t : F} {c : K}
     (h : 0 < w.ord (t - algebraMap K F c)) : t ∈ w.toValuationSubring := by
   have hne : t - algebraMap K F c ≠ 0 := by
     intro h0
@@ -165,7 +165,7 @@ theorem evalHom_eq_iff (t : F) (w : Place K F) (hrat : w.IsRational)
     have h' : algebraMap K w.ResidueField (w.evalAt (a : F)) = algebraMap K w.ResidueField c := h
     exact w.algebraMap_residueField_injective h'
 
-theorem ord_pos_of_evalHom_eq (t : F) (w : Place K F) (hrat : w.IsRational)
+private theorem ord_pos_of_evalHom_eq (t : F) (w : Place K F) (hrat : w.IsRational)
     (ht : t ∈ w.toValuationSubring) {a : normalization K t} {c : K}
     (h : evalHom t w hrat ht a = c) (hne : (a : F) ≠ algebraMap K F c) :
     0 < w.ord ((a : F) - algebraMap K F c) := by
@@ -178,7 +178,7 @@ theorem ord_pos_of_evalHom_eq (t : F) (w : Place K F) (hrat : w.IsRational)
   rw [hcoe]
   exact (evalHom_eq_iff t w hrat ht a c).mp h
 
-theorem evalHom_eq_of_ord_pos (t : F) (w : Place K F) (hrat : w.IsRational)
+private theorem evalHom_eq_of_ord_pos (t : F) (w : Place K F) (hrat : w.IsRational)
     (ht : t ∈ w.toValuationSubring) {a : normalization K t} {c : K}
     (h : 0 < w.ord ((a : F) - algebraMap K F c)) : evalHom t w hrat ht a = c := by
   have hne : (a : F) - algebraMap K F c ≠ 0 := by
@@ -317,7 +317,7 @@ def placesRegularEquiv :
     (a : normalization K t) :
     placesRegularEquiv t htr hdeg w a = w.1.evalAt (a : F) := rfl
 
-def placesOverEquiv (c : K) :
+private def placesOverEquiv (c : K) :
     {w : Place K F // 0 < w.ord (t - algebraMap K F c)} ≃
       {ψ : normalization K t →ₐ[K] K // ψ (gen t) = c} :=
   (Equiv.subtypeSubtypeEquivSubtype (p := fun w : Place K F => t ∈ w.toValuationSubring)
@@ -381,7 +381,7 @@ namespace ModularCurve p2m_export "ModularCurve" "jBar modularFunctionFieldBar d
 p2m_open_scoped "ModularCurve" in
 open B2Places in
 
-def ModularCurve.placesOverEquivAlgHom (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
+private def ModularCurve.placesOverEquivAlgHom (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
     (hdeg : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.deg = 1) :
     {v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
         0 < v.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)} ≃

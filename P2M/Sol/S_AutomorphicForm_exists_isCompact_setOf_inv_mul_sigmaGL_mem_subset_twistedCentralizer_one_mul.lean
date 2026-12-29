@@ -128,7 +128,7 @@ section AdeleSide
 variable (K L : Type) [Field K] [Field L] [NumberField L] [Algebra K L]
   (σ : L ≃ₐ[K] L) (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
 
-theorem coe_unitsAct (τ : L ≃ₐ[K] L) (u : (AdeleRing (𝓞 L) L)ˣ) :
+private theorem coe_unitsAct (τ : L ≃ₐ[K] L) (u : (AdeleRing (𝓞 L) L)ˣ) :
     ((D.unitsAct τ u : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) =
       (D.act τ) (u : AdeleRing (𝓞 L) L) := rfl
 

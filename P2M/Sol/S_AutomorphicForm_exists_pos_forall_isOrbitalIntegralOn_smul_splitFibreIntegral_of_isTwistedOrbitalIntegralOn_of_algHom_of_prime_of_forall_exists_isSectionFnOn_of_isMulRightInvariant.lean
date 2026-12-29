@@ -557,7 +557,7 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [LocallyCompactSpace A] [SecondCountableTopology A] (σ : L ≃ₐ[K] L)
 
 omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] in
-theorem secondCountable_gl : SecondCountableTopology (GL (Fin 2) A) :=
+private theorem secondCountable_gl : SecondCountableTopology (GL (Fin 2) A) :=
   OrbitalCarriers.secondCountableTopology_gl A
 
 omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] in

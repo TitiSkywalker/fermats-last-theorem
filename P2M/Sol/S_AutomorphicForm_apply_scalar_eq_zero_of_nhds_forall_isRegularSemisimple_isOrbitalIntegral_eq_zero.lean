@@ -122,7 +122,7 @@ def torusGL (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) : GL (Fin 2) F where
 @[scoped simp] theorem torusGL_coe (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) :
     ((torusGL ϖ p r h : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = torusMat ϖ p r := rfl
 
-theorem torusGL_inv_coe (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) :
+private theorem torusGL_inv_coe (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) :
     (((torusGL ϖ p r h)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       !![p / (p ^ 2 - ϖ * r ^ 2), -r / (p ^ 2 - ϖ * r ^ 2);
         -(ϖ * r) / (p ^ 2 - ϖ * r ^ 2), p / (p ^ 2 - ϖ * r ^ 2)] := rfl
@@ -559,7 +559,7 @@ variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
 open AutomorphicForm
 
-theorem t2Space_GL : T2Space (GL (Fin 2) (v.adicCompletion K)) := by
+private theorem t2Space_GL : T2Space (GL (Fin 2) (v.adicCompletion K)) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) :=
     inferInstanceAs (T2Space (Fin 2 → Fin 2 → v.adicCompletion K))
   exact Units.isEmbedding_embedProduct.t2Space

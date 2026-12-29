@@ -93,11 +93,11 @@ section Pointwise
 
 variable [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) F)ˣ]
 
-def thetaDual (Φ' : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) (m : AdelicGL2 (𝓞 F) F) (u : (AdeleRing (𝓞 F) F)ˣ) : ℂ :=
+private def thetaDual (Φ' : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) (m : AdelicGL2 (𝓞 F) F) (u : (AdeleRing (𝓞 F) F)ˣ) : ℂ :=
   (((ideleNorm F (Matrix.GeneralLinearGroup.det m))⁻¹ : ℝ) : ℂ) *
     theta Φ' m (u * (Matrix.GeneralLinearGroup.det m)⁻¹)
 
-def upB (ν₀ : Measure (AdeleRing (𝓞 F) F)ˣ) (Ω : Set (AdeleRing (𝓞 F) F)ˣ) (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
+private def upB (ν₀ : Measure (AdeleRing (𝓞 F) F)ˣ) (Ω : Set (AdeleRing (𝓞 F) F)ˣ) (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (Φ' : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) (m : AdelicGL2 (𝓞 F) F) (s' : ℂ) : ℂ :=
   ∫ t in Ω ∩ {t | 1 ≤ ideleNorm F t}, thetaDual Φ' m t * ((χ t : ℂˣ) : ℂ)⁻¹ * ((ideleNorm F t : ℝ) : ℂ) ^ s' ∂ν₀
 

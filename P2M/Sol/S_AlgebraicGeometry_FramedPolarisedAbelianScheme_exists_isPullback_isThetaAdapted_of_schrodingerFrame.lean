@@ -216,7 +216,7 @@ abbrev ub : PolarisedAbelianScheme g (N + 1) n R' := C10PasBc.baseChange (algebr
 
 def σf : Fin (N + 1) → Γ((ub R' u).pol, ⊤) := fun i => F.σ (e i)
 
-theorem σf_apply (i : Fin (N + 1)) : σf δ e R' u F i = F.σ (e i) := rfl
+private theorem σf_apply (i : Fin (N + 1)) : σf δ e R' u F i = F.σ (e i) := rfl
 
 theorem appLE_top_eq : ((ub R' u).f.appLE ⊤ ⊤ le_top) = (ub R' u).f.appTop := by
   simp [Scheme.Hom.appLE, Scheme.Hom.appTop]

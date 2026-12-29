@@ -24,7 +24,7 @@ section PointDictionary
 
 variable {R : Type*} [CommRing R]
 
-theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
+private theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
     {V : WeierstrassCurve.Projective R} {P : Fin 3 → R}
     (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) (hP0 : P ≠ 0) :
     P 0 = 0 ∧ P 1 ≠ 0 := by
@@ -36,7 +36,7 @@ theorem X_eq_zero_and_Y_ne_zero_of_Z_eq_zero [NoZeroDivisors R]
   · exact hy
   · exact hPz
 
-theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
+private theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
     {V : WeierstrassCurve.Projective R} {P : Fin 3 → R}
     (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) :
     P = P 1 • ![0, 1, 0] := by
@@ -101,27 +101,27 @@ local macro "peel_bihom_R" : tactic =>
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xl_pow _ _)
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xr_pow _ _))
 
-theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_X; peel_bihom_R
 
-theorem kw_lrThirdBihom_Y_wR : (kw_lrThird_Y W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_Y_wR : (kw_lrThird_Y W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_Y; peel_bihom_R
 
-theorem kw_lrThirdBihom_Z_wR : (kw_lrThird_Z W).IsWeightedHomogeneous wR 2 := by
+private theorem kw_lrThirdBihom_Z_wR : (kw_lrThird_Z W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_Z; peel_bihom_R
 
 set_option quotPrecheck false in
 local notation "mk₆" => Ideal.Quotient.mk (kw_lrComul_biIdeal W).toIdeal
 
-theorem kw_lrChart_ev'_mk (i j : Fin 3) (a : MvPolynomial (Fin 3 ⊕ Fin 3) R) :
+private theorem kw_lrChart_ev'_mk (i j : Fin 3) (a : MvPolynomial (Fin 3 ⊕ Fin 3) R) :
     kw_lrChart_ev' W i j (mk₆ a) = kw_lrChart_ev W i j a := by
   rfl
 
-theorem kw_lrSixU_inl (i j k : Fin 3) :
+private theorem kw_lrSixU_inl (i j k : Fin 3) :
     kw_lrSixU W i j (Sum.inl k) = kw_lrChart_u W i j k := by
   rfl
 
-theorem kw_lrSixU_inr (i j k : Fin 3) :
+private theorem kw_lrSixU_inr (i j k : Fin 3) :
     kw_lrSixU W i j (Sum.inr k) = kw_lrSymChart_u W i j k := by
   rfl
 
@@ -133,37 +133,37 @@ section Diag
 
 end Diag
 
-theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
+private theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
   refine HomogeneousLocalization.val_injective _ ?_
   rw [kw_lrChart_gen_val, HomogeneousLocalization.val_one]
   exact Localization.mk_self
     (⟨mk₃ (X i : MvPolynomial (Fin 3) R), 1, pow_one _⟩ : Submonoid.powers _)
 
-theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ i = 1 := by
   unfold kw_lrApt_chartEval
   rw [kw_lrApt_gen_self W i, map_one]
 
-theorem kw_lrApt_chartEval_ne_zero (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_ne_zero (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ ≠ 0 := by
   intro h
   exact one_ne_zero ((kw_lrApt_chartEval_self W F i ψ).symm.trans (congr_fun h i))
 
-theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     (aeval (kw_lrApt_chartEval W F i ψ) : MvPolynomial (Fin 3) R →ₐ[R] F)
       = ψ.comp (dehom i) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   show aeval _ (X m) = ψ (aeval _ (X m))
   rw [aeval_X, aeval_X]; rfl
 
-theorem kw_lrApt_eval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F)
+private theorem kw_lrApt_eval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F)
     (p : MvPolynomial (Fin 3) R) :
     eval (kw_lrApt_chartEval W F i ψ) (MvPolynomial.map (algebraMap R F) p) = ψ (dehom i p) := by
   have h := congr_fun (congr_arg DFunLike.coe (kw_lrApt_aeval_chartEval W F i ψ)) p
   rw [AlgHom.comp_apply] at h
   rw [MvPolynomial.eval_map, ← aeval_def, h]
 
-theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     (W_F).Equation (kw_lrApt_chartEval W F i ψ) := by
 
   show eval _ (W_F).polynomial = 0
@@ -173,11 +173,11 @@ theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
 
 section SENonsingularInline
 
-theorem kw_lrApt_WF_Δ : (W.baseChange F).Δ = algebraMap R F W.Δ := W.map_Δ _
+private theorem kw_lrApt_WF_Δ : (W.baseChange F).Δ = algebraMap R F W.Δ := W.map_Δ _
 
 variable {F}
 
-theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ ≠ 0)
+private theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ ≠ 0)
     {P : Fin 3 → F} (hP : (W_F).Equation P) (hne : P ≠ 0) : (W_F).Nonsingular P := by
   have hP' : eval P (W_F).polynomial = 0 := hP
   by_cases hPz : P 2 = 0
@@ -197,7 +197,7 @@ theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ �
 
 end SENonsingularInline
 
-theorem kw_lrApt_ne_zero_of_nonsingular {P : Fin 3 → F} (hP : (W_F).Nonsingular P) : P ≠ 0 := by
+private theorem kw_lrApt_ne_zero_of_nonsingular {P : Fin 3 → F} (hP : (W_F).Nonsingular P) : P ≠ 0 := by
   rintro rfl
   rcases hP with ⟨_, hX | hY | hZ⟩
   · exact hX (by rw [Projective.eval_polynomialX]; simp)
@@ -226,11 +226,11 @@ local macro "simp_N1" : tactic =>
       Sum.elim_inl, Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_fin_one])
 
-theorem kw_lrNineCov_aeval_lrAdd_X (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_X (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_X W) = -(W_F).addX P Q := by
   simp_N1; ring
 
-theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Y W) = -(W_F).addY P Q := by
   rw [show (W_F).addY P Q
       = -(W_F).negAddY P Q - (W_F).a₁ * (W_F).addX P Q - (W_F).a₃ * (W_F).addZ P Q from
@@ -243,11 +243,11 @@ theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     Sum.elim_inl, Sum.elim_inr]
   ring
 
-theorem kw_lrNineCov_aeval_lrAdd_Z (P Q : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_lrAdd_Z (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Z W) = -(W_F).addZ P Q := by
   simp_N1; ring
 
-theorem kw_lrNineCov_aeval_lrAdd_vec (P Q : Fin 3 → F) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_lrAdd_vec (P Q : Fin 3 → F) (k : Fin 3) :
     aeval (Sum.elim P Q) (kw_lrAdd_vec W k) = -(W_F).addXYZ P Q k := by
   fin_cases k
   · exact kw_lrNineCov_aeval_lrAdd_X W F P Q
@@ -265,7 +265,7 @@ local macro "simp_N3" : tactic =>
       kw_lrNineCov_WF_a₆,
       map_add, map_sub, map_neg, map_mul, map_pow, map_ofNat, map_one, aeval_X, aeval_C])
 
-theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblZ W) = (W_F).dblZ P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₃,
@@ -274,7 +274,7 @@ theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     (-(3:F) * P 0 * (algebraMap R F W.a₁) - (6:F) * P 1
       - (3:F) * P 2 * (algebraMap R F W.a₃)) * heq
 
-theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblX W) = (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
@@ -285,7 +285,7 @@ theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
       + (8:F) * P 1 * (algebraMap R F W.a₂) + P 2 * (algebraMap R F W.a₁)^2 * (algebraMap R F W.a₃)
       + (4:F) * P 2 * (algebraMap R F W.a₂) * (algebraMap R F W.a₃))) * heq
 
-theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblY W) = (W_F).dblY P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
@@ -306,7 +306,7 @@ theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
       - (4:F) * P 2 * (algebraMap R F W.a₂) * (algebraMap R F W.a₄)
       + (6:F) * P 2 * (algebraMap R F W.a₃)^2 + (9:F) * P 2 * (algebraMap R F W.a₆)) * heq
 
-theorem kw_lrNineCov_aeval_sym_dbl_vec {P : Fin 3 → F} (hP : (W_F).Equation P) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_sym_dbl_vec {P : Fin 3 → F} (hP : (W_F).Equation P) (k : Fin 3) :
     aeval P (![kw_lrSym_dblX W, kw_lrSym_dblY W, kw_lrSym_dblZ W] k)
       = (W_F).dblXYZ P k := by
   fin_cases k
@@ -318,7 +318,7 @@ end N3
 
 section S
 
-theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Algebra R S]
+private theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Algebra R S]
     (w : σ → ℕ) {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsWeightedHomogeneous w n)
     (t : S) (x : σ → S) :
     aeval (fun i => t ^ w i * x i) φ = t ^ n * aeval x φ := by
@@ -337,7 +337,7 @@ theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Alg
     exact Finset.prod_congr rfl fun i _ => by rw [mul_pow, ← pow_mul, Nat.mul_comm (w i) (d i)]
   rw [hprod]; exact mul_left_comm _ _ _
 
-theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
     aeval (Sum.elim P (u • P)) (kw_lrThird_vec W k)
       = u ^ 2 * aeval (Sum.elim P P) (kw_lrThird_vec W k) := by
   have hwR : (kw_lrThird_vec W k).IsWeightedHomogeneous kw_lrBihom_wR 2 := by
@@ -353,13 +353,13 @@ end S
 
 section Five
 
-theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
+private theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
     (aeval (Sum.elim P P) : MvPolynomial (Fin 3 ⊕ Fin 3) R →ₐ[R] F)
       = (aeval P).comp (aeval (Sum.elim X X)) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   cases m <;> simp [aeval_X, Sum.elim_inl]
 
-theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
+private theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
     aeval (Sum.elim P P) (kw_lrThird_vec W k)
       = aeval P (![kw_lrSym_dblX W, kw_lrSym_dblY W, kw_lrSym_dblZ W] k) := by
   have h0 := DFunLike.congr_fun (kw_lrNineCov_aeval_diag (R := R) F P) (kw_lrThird_vec W k)
@@ -377,7 +377,7 @@ end Five
 
 section A
 
-theorem kw_lrNineCov_psiTens_comp_ev (i j : Fin 3)
+private theorem kw_lrNineCov_psiTens_comp_ev (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) :
     (Algebra.TensorProduct.productMap ψᵢ ψⱼ).comp (kw_lrChart_ev W i j)
       = aeval (Sum.elim (kw_lrApt_chartEval W F i ψᵢ) (kw_lrApt_chartEval W F j ψⱼ)) := by
@@ -390,7 +390,7 @@ theorem kw_lrNineCov_psiTens_comp_ev (i j : Fin 3)
       Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.productMap_apply_tmul,
       map_one, one_mul, kw_lrApt_chartEval]
 
-theorem kw_lrNineCov_psiTens_sixU (i j : Fin 3)
+private theorem kw_lrNineCov_psiTens_sixU (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) (l : Fin 3 ⊕ Fin 3) :
     (Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l)
       = aeval (Sum.elim (kw_lrApt_chartEval W F i ψᵢ) (kw_lrApt_chartEval W F j ψⱼ))
@@ -402,7 +402,7 @@ theorem kw_lrNineCov_psiTens_sixU (i j : Fin 3)
   · rw [kw_lrSixU_inr, kw_lrSymChart_u, kw_lrChart_ev'_mk, Sum.elim_inr]
     exact h (kw_lrSym_vec W k)
 
-theorem kw_lrNineCov_psiTens_u₃ (i j : Fin 3)
+private theorem kw_lrNineCov_psiTens_u₃ (i j : Fin 3)
     (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) (k : Fin 3) :
     (Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrThird_u₃ W i j k)
       = aeval (Sum.elim (kw_lrApt_chartEval W F i ψᵢ) (kw_lrApt_chartEval W F j ψⱼ))
@@ -418,10 +418,10 @@ section W
 
 variable [W.IsElliptic]
 
-theorem kw_lrNineCov_hDelta : algebraMap R F W.Δ ≠ 0 :=
+private theorem kw_lrNineCov_hDelta : algebraMap R F W.Δ ≠ 0 :=
   (W.isUnit_Δ.map (algebraMap R F)).ne_zero
 
-theorem kw_lrNineCoverage_proof (i j : Fin 3) :
+private theorem kw_lrNineCoverage_proof (i j : Fin 3) :
     Ideal.span (Set.range (kw_lrSixU W i j) ∪ Set.range (kw_lrThird_u₃ W i j))
       = (⊤ : Ideal ((𝒜 i) ⊗[R] (𝒜 j))) := by
   by_contra hne

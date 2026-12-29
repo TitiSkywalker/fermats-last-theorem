@@ -614,7 +614,7 @@ variable (q : ℕ) [hq : Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisFiel
   (hφx : φ (CNTAux.xF q k) = CNTAux.xF q k ^ q ^ 2) (hφy : φ (CNTAux.yF q k) = CNTAux.yF q k ^ q ^ 2)
   (p : hSubgroup q)
 
-def Aff (w : Place k (drinfeldFunctionField q k)) : Prop :=
+private def Aff (w : Place k (drinfeldFunctionField q k)) : Prop :=
   CNTAux.xF q k ∈ w.toValuationSubring ∧ CNTAux.yF q k ∈ w.toValuationSubring
 
 noncomputable def Lx (a b : k) : k := sc q k p * (ent q k p 0 0 * a + ent q k p 1 0 * b)

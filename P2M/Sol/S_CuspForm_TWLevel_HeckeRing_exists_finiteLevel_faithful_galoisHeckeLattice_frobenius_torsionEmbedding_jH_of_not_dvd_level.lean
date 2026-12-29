@@ -70,7 +70,7 @@ def ofDual : Module.Dual 𝒪 M ≃ₗ[𝒪] DualLattice act := LinearEquiv.refl
 scoped instance instSMulT : SMul T (DualLattice act) :=
   ⟨fun x y => ofDual act ((toDual act y) ∘ₗ act x)⟩
 
-theorem smul_def (x : T) (y : DualLattice act) :
+private theorem smul_def (x : T) (y : DualLattice act) :
     x • y = ofDual act ((toDual act y) ∘ₗ act x) := rfl
 
 @[scoped simp] theorem toDual_smul (x : T) (y : DualLattice act) :

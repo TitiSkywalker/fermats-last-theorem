@@ -118,7 +118,7 @@ noncomputable def coord (w : v.Extension (𝓞 L)) : L ⊗[K] v.adicCompletion K
   (Pi.evalRingHom (fun w' : v.Extension (𝓞 L) => w'.1.adicCompletion L) w).comp
     (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).toRingEquiv.toRingHom
 
-theorem coord_apply (w : v.Extension (𝓞 L)) (y : L ⊗[K] v.adicCompletion K) :
+private theorem coord_apply (w : v.Extension (𝓞 L)) (y : L ⊗[K] v.adicCompletion K) :
     coord K L v w y = HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v y w := rfl
 
 theorem semiLocalComponent_sigmaAdelicAct_mem [IsGalois K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)

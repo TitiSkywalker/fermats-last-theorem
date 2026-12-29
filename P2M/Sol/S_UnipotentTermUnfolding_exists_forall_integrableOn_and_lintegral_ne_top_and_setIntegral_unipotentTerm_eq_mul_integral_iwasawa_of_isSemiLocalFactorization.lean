@@ -823,7 +823,7 @@ private theorem _root_.BorelWord.coe_map (ι : L →+* A) (γ : GL (Fin 2) L) :
       (γ : Matrix (Fin 2) (Fin 2) L).map ι := rfl
 
 p2m_export "BorelWord" "coe_map"
-theorem coe_unipotentGL2 (x : A) :
+private theorem coe_unipotentGL2 (x : A) :
     ((unipotentGL2 x : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![1, x; 0, 1] := rfl
 
 theorem coe_diagOne (t : Aˣ) :

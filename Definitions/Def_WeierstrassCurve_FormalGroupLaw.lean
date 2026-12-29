@@ -24,7 +24,7 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-theorem coeff_add_mul_of_X_pow_dvd {f g : R⟦X⟧} {a b : ℕ}
+private theorem coeff_add_mul_of_X_pow_dvd {f g : R⟦X⟧} {a b : ℕ}
     (hf : (X : R⟦X⟧) ^ a ∣ f) (hg : (X : R⟦X⟧) ^ b ∣ g) :
     coeff (a + b) (f * g) = coeff a f * coeff b g := by
   obtain ⟨f', rfl⟩ := hf
@@ -34,7 +34,7 @@ theorem coeff_add_mul_of_X_pow_dvd {f g : R⟦X⟧} {a b : ℕ}
   rw [h]
   simp [coeff_X_pow_mul', coeff_zero_eq_constantCoeff_apply]
 
-theorem coeff_add_succ_mul_of_X_pow_dvd {f g : R⟦X⟧} {a b : ℕ}
+private theorem coeff_add_succ_mul_of_X_pow_dvd {f g : R⟦X⟧} {a b : ℕ}
     (hf : (X : R⟦X⟧) ^ a ∣ f) (hg : (X : R⟦X⟧) ^ b ∣ g) :
     coeff (a + b + 1) (f * g)
       = coeff (a + 1) f * coeff b g + coeff a f * coeff (b + 1) g := by
@@ -356,7 +356,7 @@ noncomputable def fgZ3Denom : MvPowerSeries (Fin 2) R :=
     + MvPowerSeries.C W.a₄ * W.fgSlope ^ 2
     + MvPowerSeries.C W.a₆ * W.fgSlope ^ 3
 
-noncomputable def fgZ3Num : MvPowerSeries (Fin 2) R :=
+private noncomputable def fgZ3Num : MvPowerSeries (Fin 2) R :=
   MvPowerSeries.C W.a₁ * W.fgSlope
     + MvPowerSeries.C W.a₃ * W.fgSlope ^ 2
     - MvPowerSeries.C W.a₂ * W.fgNu

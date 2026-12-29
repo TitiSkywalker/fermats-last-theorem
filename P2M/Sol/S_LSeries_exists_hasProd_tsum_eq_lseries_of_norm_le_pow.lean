@@ -44,7 +44,7 @@ theorem loc_zero (hE0 : ∀ i, E i 0 = 1) (p : ℕ) : loc N E p 0 = 1 := by
 theorem loc_of_not (p k : ℕ) (h : ¬ ∃ i, N i = p) (hk : k ≠ 0) : loc N E p k = 0 := by
   rw [loc, dif_neg h, if_neg hk]
 
-theorem coeff_zero : coeff N E 0 = 1 := by simp [coeff]
+private theorem coeff_zero : coeff N E 0 = 1 := by simp [coeff]
 
 theorem coeff_one : coeff N E 1 = 1 := by simp [coeff]
 

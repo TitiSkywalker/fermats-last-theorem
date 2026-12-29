@@ -45,7 +45,7 @@ noncomputable def resEquiv {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V �
   LinearEquiv.ofLinear (F.res h.le) (F.res h.ge) (by rw [← F.res_comp]; exact F.res_refl U)
     (by rw [← F.res_comp]; exact F.res_refl U')
 
-theorem resEquiv_apply {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (F : OModulePresheaf π)
+private theorem resEquiv_apply {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (F : OModulePresheaf π)
     {U U' : V.Opens} (h : U = U') (x : F.obj U') : resEquiv F h x = F.res h.le x := rfl
 
 end L4Strip

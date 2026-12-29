@@ -27,7 +27,7 @@ def placesOf (U : C.Opens) :
   {v | ∃ x : C, x ∈ U ∧ IsClosed ({x} : Set C) ∧
     (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring}
 
-theorem mem_placesOf_iff (U : C.Opens) :
+private theorem mem_placesOf_iff (U : C.Opens) :
     letI := (baseToFunctionField c).toAlgebra
     ∀ v : Place K C.functionField, v ∈ placesOf c U ↔ ∃ x : C, x ∈ U ∧ IsClosed ({x} : Set C) ∧
       (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring :=

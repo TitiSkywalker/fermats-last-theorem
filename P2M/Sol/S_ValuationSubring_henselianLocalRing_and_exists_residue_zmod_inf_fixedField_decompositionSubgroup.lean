@@ -125,7 +125,7 @@ theorem isUnit_iff_incl (hfwd : ∀ x : Z A, A.valuation (x : ℚ̄) < 1 → ¬ 
   rw [← not_iff_not, not_isUnit_iff hfwd, show ((z : ℚ̄)) = ((incl A z : A) : ℚ̄) from rfl,
     ← ValuationSubring.valuation_lt_one_iff, mem_maximalIdeal, _root_.mem_nonunits_iff]
 
-theorem coe_smul (τ : ↥(A.decompositionSubgroup ℚ)) (a : A) : ((τ • a : A) : ℚ̄) = (τ : Gal) (a : ℚ̄) := rfl
+private theorem coe_smul (τ : ↥(A.decompositionSubgroup ℚ)) (a : A) : ((τ • a : A) : ℚ̄) = (τ : Gal) (a : ℚ̄) := rfl
 
 theorem smul_mem_maximalIdeal (τ : ↥(A.decompositionSubgroup ℚ)) {a : A} (ha : a ∈ maximalIdeal A) :
     τ • a ∈ maximalIdeal A := by

@@ -30,7 +30,7 @@ def map (ι : R →+* S) (Φ : HeckeEigensystem F R) : HeckeEigensystem F S wher
 @[simp] theorem map_b (ι : R →+* S) (Φ : HeckeEigensystem F R)
     (v : HeightOneSpectrum (𝓞 F)) : (Φ.map ι).b v = ι (Φ.b v) := rfl
 
-theorem map_id (Φ : HeckeEigensystem F R) : Φ.map (RingHom.id R) = Φ := rfl
+private theorem map_id (Φ : HeckeEigensystem F R) : Φ.map (RingHom.id R) = Φ := rfl
 
 theorem map_twist (ι : R →+* S) (Φ : HeckeEigensystem F R)
     (χ : HeightOneSpectrum (𝓞 F) → R) :

@@ -229,7 +229,7 @@ open IsCohenMacaulayOfDim
 
 variable {R} {d : ℕ}
 
-lemma Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+private lemma Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) :
     Module.depth R R ≤ Module.depth S S := by
   refine sSup_le_sSup ?_
@@ -245,7 +245,7 @@ lemma Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     exact mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal a).mp (hs' a ha))
       (by simpa using hu.map e.symm.toRingHom)
 
-lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
+private lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
     (h : IsCohenMacaulayOfDim R d) : IsCohenMacaulayOfDim S d := by
   refine ⟨(ringKrullDim_eq_of_ringEquiv e).symm.trans h.1, le_antisymm ?_ ?_⟩
   · exact (Module.depth_le_depth_of_ringEquiv e.symm).trans (le_of_eq h.2)

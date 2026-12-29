@@ -221,14 +221,14 @@ def repOfLabel : Option (ZMod 11) → SL(2, ℤ)
 
 @[scoped simp] lemma one_apply_one_one : (1 : SL(2, ℤ)) 1 1 = 1 := rfl
 
-def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
+private def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
   if (g 1 0 : ZMod 11) = 0 then none
   else some ((g 1 1 : ZMod 11) / (g 1 0 : ZMod 11))
 
 private lemma intCast_val (k : ZMod 11) : (((k.val : ℕ) : ℤ) : ZMod 11) = k := by
   exact_mod_cast ZMod.natCast_rightInverse k
 
-def schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ)) : SL(2, ℤ) :=
+private def schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ)) : SL(2, ℤ) :=
   repOfLabel l * s * (repOfLabel (label (repOfLabel l * s)))⁻¹
 
 end Gamma0Eleven

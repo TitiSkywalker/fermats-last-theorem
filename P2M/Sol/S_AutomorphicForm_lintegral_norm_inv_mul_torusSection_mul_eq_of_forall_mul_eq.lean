@@ -35,12 +35,12 @@ local notation "G" => GL (Fin 2) (L ⊗[K] v.adicCompletion K)
 attribute [local instance 9999] Algebra.toModule
 
 theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
 theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -149,7 +149,7 @@ theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopolo
 attribute [local instance] t2Space_GL secondCountableTopology_GL locallyCompactSpace_GL
   isTopologicalGroup_GL measurableSpace_GL
 
-theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
+private theorem borelSpace_GL : BorelSpace G := AutomorphicForm.borelSpace_glBorelOf E
 
 private theorem _root_.SwKit.isHaarMeasure_semiLocalHaar : (AutomorphicForm.semiLocalHaar K L v).IsHaarMeasure :=
   AutomorphicForm.isHaarMeasure_semiLocalHaar K L v
@@ -157,8 +157,8 @@ private theorem _root_.SwKit.isHaarMeasure_semiLocalHaar : (AutomorphicForm.semi
 p2m_export "SwKit" "isHaarMeasure_semiLocalHaar"
 attribute [local instance] borelSpace_GL isHaarMeasure_semiLocalHaar
 
-theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
-theorem measurableInv_GL : MeasurableInv G := inferInstance
+private theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
+private theorem measurableInv_GL : MeasurableInv G := inferInstance
 
 attribute [local instance] measurableMul_GL measurableInv_GL
 

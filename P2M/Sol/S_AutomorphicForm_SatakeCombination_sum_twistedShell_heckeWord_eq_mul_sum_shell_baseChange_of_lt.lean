@@ -280,7 +280,7 @@ section Cells
 
 def ω (R : ℂ) : ℂ := 1 - R⁻¹
 
-def AG (R : ℂ) (d : ℕ) : ℂ := ∑ s ∈ Icc 1 d, (s : ℂ) * R ^ s
+private def AG (R : ℂ) (d : ℕ) : ℂ := ∑ s ∈ Icc 1 d, (s : ℂ) * R ^ s
 
 def lamB (R : ℂ) (ra rb : ℕ) (e : Fin 2 →₀ ℕ) : ℂ :=
   if e 0 + e 1 = ra + rb then (R ^ ra - R ^ (min (min (e 0) (e 1)) ra)) / 2 else 0

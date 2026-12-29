@@ -292,10 +292,10 @@ theorem sigK_mem_A {x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)} (hx : x 
   have := congrArg (fun φ => φ q) (sigK_comp_iota p d)
   exact this.symm
 
-def CongP (s : ℕ) (x y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : Prop :=
+private def CongP (s : ℕ) (x y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : Prop :=
   ∃ z ∈ A p d, x - y = (p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ s * z
 
-theorem CongP.refl (s : ℕ) (x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : CongP p d s x x :=
+private theorem CongP.refl (s : ℕ) (x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : CongP p d s x x :=
   ⟨0, (A p d).zero_mem, by ring⟩
 
 theorem X_mem_A (v : ℕ × Fin d × Fin d) :

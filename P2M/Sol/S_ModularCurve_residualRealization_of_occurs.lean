@@ -194,7 +194,7 @@ scoped instance isScalarTower_integralHeckeRing :
 def IntegralHeckeRing.ofSubalgebra : integralHeckeAlgebra p J ≃+* IntegralHeckeRing p J :=
   RingEquiv.refl _
 
-theorem IntegralHeckeRing.smul_def (a : IntegralHeckeRing p J) (x : TateModule p J) :
+private theorem IntegralHeckeRing.smul_def (a : IntegralHeckeRing p J) (x : TateModule p J) :
     a • x = ((IntegralHeckeRing.ofSubalgebra p J).symm a : Module.End ℤ_[p] (TateModule p J)) x :=
   rfl
 
@@ -228,7 +228,7 @@ scoped instance isScalarTower_rationalHeckeRing :
 def RationalHeckeRing.ofSubalgebra : rationalHeckeAlgebra p J ≃+* RationalHeckeRing p J :=
   RingEquiv.refl _
 
-theorem RationalHeckeRing.smul_def (a : RationalHeckeRing p J) (v : RationalTateModule p J) :
+private theorem RationalHeckeRing.smul_def (a : RationalHeckeRing p J) (v : RationalTateModule p J) :
     a • v = ((RationalHeckeRing.ofSubalgebra p J).symm a :
       Module.End ℚ_[p] (RationalTateModule p J)) v :=
   rfl

@@ -194,7 +194,7 @@ theorem coe_ofFiniteIdele_diagonal_ratUnit_mul (Λ : Submodule ℤ ℍ[ℚ, a, b
 def Pset (Λ : Submodule ℤ ℍ[ℚ, a, b]) (q : ℕ) (k : ℕ) : Set ℍ[ℚ, a, b] :=
   {h | h ∈ Λ ∧ (h = 0 ∨ (k : ℤ) ≤ padicValRat q (nrd h))}
 
-theorem mem_Pset_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (q k : ℕ) (h : ℍ[ℚ, a, b]) :
+private theorem mem_Pset_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (q k : ℕ) (h : ℍ[ℚ, a, b]) :
     h ∈ Pset Λ q k ↔ h ∈ Λ ∧ (h = 0 ∨ (k : ℤ) ≤ padicValRat q (nrd h)) :=
   Iff.rfl
 

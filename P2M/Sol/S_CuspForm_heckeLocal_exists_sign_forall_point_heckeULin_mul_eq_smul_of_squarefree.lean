@@ -489,7 +489,7 @@ theorem qCoeff_sq_eq_one {M : ℕ} [NeZero M] {g : CuspForm (CongruenceSubgroup.
     exact mul_self_eq_one_iff.mp h
   · exact absurd h hg0
 
-def restr {N : ℕ} [NeZero N] {S S' : Set ℕ} (h : S ⊆ S') {B : Type}
+private def restr {N : ℕ} [NeZero N] {S S' : Set ℕ} (h : S ⊆ S') {B : Type}
     [NonAssocSemiring B] (f : CuspForm.heckeAlgebra N 2 S →+* B) :
     CuspForm.heckeAlgebra N 2 S' →+* B where
   toFun t := f (Subalgebra.inclusion (CuspForm.heckeAlgebra_mono h) t)

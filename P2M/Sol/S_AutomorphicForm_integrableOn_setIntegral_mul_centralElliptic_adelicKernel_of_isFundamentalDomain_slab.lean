@@ -52,7 +52,7 @@ scoped instance sigmaCompact_idele : SigmaCompactSpace (AdeleRing (𝓞 K) K)ˣ 
     MulOpposite.opHomeomorph.symm.isClosedEmbedding.sigmaCompactSpace
   exact Units.isClosedEmbedding_embedProduct.sigmaCompactSpace
 
-theorem isHaar : (adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure :=
+private theorem isHaar : (adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure :=
   isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 K) K
 
 attribute [local instance] isHaar

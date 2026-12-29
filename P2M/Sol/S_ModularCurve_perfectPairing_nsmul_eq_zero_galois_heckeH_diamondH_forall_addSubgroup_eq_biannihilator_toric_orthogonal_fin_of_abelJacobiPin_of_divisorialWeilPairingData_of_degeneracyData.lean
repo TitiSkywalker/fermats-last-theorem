@@ -392,7 +392,7 @@ p2m_open "ModularCurve~coeffEmb_jq AlgebraicCurve~separableAlong_of_charZero"
 
 open Classical in
 
-def B0 (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (p : ℕ) [Fact p.Prime]
+private def B0 (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (p : ℕ) [Fact p.Prime]
     [HasPrincipalDivisors (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)]
     (e : DivisorialWeilPairingData (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) p)
     (x y : JH M H) : AlgebraicClosure ℚ :=

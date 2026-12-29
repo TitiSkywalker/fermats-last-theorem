@@ -51,9 +51,9 @@ theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologic
 theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
 theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -207,7 +207,7 @@ theorem lintegral_comp_mul_left (H : E → ℝ≥0∞) (hH : Measurable H) {a : 
 
 end Module
 
-theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
+private theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
 
 theorem secondCountableTopology_GL : SecondCountableTopology G := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) E) :=
@@ -216,7 +216,7 @@ theorem secondCountableTopology_GL : SecondCountableTopology G := by
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
-theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
+private theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
 
 theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
 
@@ -1520,7 +1520,7 @@ def Q0 (g δ : G) (β : G → ℝ) : ℝ≥0∞ :=
 set_option maxHeartbeats 20000000 in
 theorem measurableMul₂_E : MeasurableMul₂ E := inferInstance
 set_option maxHeartbeats 20000000 in
-theorem measurableAdd₂_E : MeasurableAdd₂ E := inferInstance
+private theorem measurableAdd₂_E : MeasurableAdd₂ E := inferInstance
 set_option maxHeartbeats 20000000 in
 theorem measurableSub₂_E : MeasurableSub₂ E := inferInstance
 

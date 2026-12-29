@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 namespace DedekindSumRows
 
-theorem two_mul_sum_range_natCast (k : ℕ) :
+private theorem two_mul_sum_range_natCast (k : ℕ) :
     2 * ∑ r ∈ Finset.range k, (r : ℚ) = k * ((k : ℚ) - 1) := by
   induction k with
   | zero => simp
@@ -29,7 +29,7 @@ theorem two_mul_sum_range_natCast (k : ℕ) :
     push_cast
     ring
 
-theorem six_mul_sum_range_natCast_sq (k : ℕ) :
+private theorem six_mul_sum_range_natCast_sq (k : ℕ) :
     6 * ∑ r ∈ Finset.range k, (r : ℚ) ^ 2 = k * ((k : ℚ) - 1) * (2 * k - 1) := by
   induction k with
   | zero => simp
@@ -53,7 +53,7 @@ theorem dedekindSaw_natCast_div_congr {a b k : ℕ} (hab : a ≡ b [MOD k]) :
   have h : a % k = b % k := hab
   rw [h]
 
-theorem dedekindSaw_natCast_div_ite {ρ k : ℕ} (hρ : ρ < k) :
+private theorem dedekindSaw_natCast_div_ite {ρ k : ℕ} (hρ : ρ < k) :
     dedekindSaw ((ρ : ℚ) / k) = if ρ = 0 then 0 else (ρ : ℚ) / k - 1 / 2 := by
   rcases eq_or_ne ρ 0 with rfl | h0
   · rw [if_pos rfl, Nat.cast_zero, zero_div, dedekindSaw_zero]
@@ -96,7 +96,7 @@ theorem sum_range_mul_mod_of_coprime {M : Type*} [AddCommMonoid M] {h k : ℕ}
       _ = r := h2
   · exact fun r _ => rfl
 
-theorem six_mul_dedekindSum_sq (h k : ℕ) (hk : 0 < k) :
+private theorem six_mul_dedekindSum_sq (h k : ℕ) (hk : 0 < k) :
     6 * (k : ℚ) ^ 2 * dedekindSum h k
       = 6 * (∑ r ∈ Finset.range k, (r : ℚ) * ((h * r % k : ℕ) : ℚ))
         - 3 * (k : ℚ) * (∑ r ∈ Finset.range k, ((h * r % k : ℕ) : ℚ)) := by
@@ -231,7 +231,7 @@ theorem dedekindSum_of_mul_modEq_one {h h' k : ℕ} (hh : h * h' ≡ 1 [MOD k]) 
     exact dedekindSaw_natCast_div_congr (key r)
   rw [c1, c2, mul_comm]
 
-theorem natDiv_eq_card_filter {a b c : ℕ} (hb : 0 < b) (hc : a / b < c) :
+private theorem natDiv_eq_card_filter {a b c : ℕ} (hb : 0 < b) (hc : a / b < c) :
     a / b = (Finset.filter (fun s => s * b ≤ a) (Finset.Ico 1 c)).card := by
   have hext : Finset.Ico 1 (a / b + 1) = Finset.filter (fun s => s * b ≤ a) (Finset.Ico 1 c) := by
     ext x
@@ -246,7 +246,7 @@ theorem natDiv_eq_card_filter {a b c : ℕ} (hb : 0 < b) (hc : a / b < c) :
   rw [← hext, Nat.card_Ico]
   exact (Nat.add_sub_cancel (a / b) 1).symm
 
-theorem mul_le_mul_iff_div_succ_le {h k : ℕ} (hco : Nat.Coprime h k) (hh : 0 < h)
+private theorem mul_le_mul_iff_div_succ_le {h k : ℕ} (hco : Nat.Coprime h k) (hh : 0 < h)
     {s : ℕ} (hs1 : 0 < s) (hsh : s < h) (r : ℕ) :
     s * k ≤ h * r ↔ k * s / h + 1 ≤ r := by
   have hne : s * k ≠ h * r := by
@@ -272,7 +272,7 @@ theorem mul_le_mul_iff_div_succ_le {h k : ℕ} (hco : Nat.Coprime h k) (hh : 0 <
       _ = h * (k * s / h + 1) := by ring
       _ ≤ h * r := h3
 
-theorem swap_count (h k : ℕ) (hco : Nat.Coprime h k) (hh : 0 < h) (hk : 0 < k) :
+private theorem swap_count (h k : ℕ) (hco : Nat.Coprime h k) (hh : 0 < h) (hk : 0 < k) :
     2 * (∑ r ∈ Finset.range k, r * (h * r / k)) + (∑ s ∈ Finset.range h, (k * s / h) ^ 2)
       + (∑ s ∈ Finset.range h, (k * s / h)) + 2 * (∑ r ∈ Finset.range k, r)
     = 2 * h * (∑ r ∈ Finset.range k, r) := by
@@ -350,7 +350,7 @@ theorem swap_count (h k : ℕ) (hco : Nat.Coprime h k) (hh : 0 < h) (hk : 0 < k)
     _ = 2 * ((h - 1 + 1) * ∑ r ∈ Finset.range k, r) := by ring
     _ = 2 * h * (∑ r ∈ Finset.range k, r) := by rw [h1]; ring
 
-theorem dedekindSum_add_dedekindSum (h k : ℕ) (hh : 0 < h) (hk : 0 < k)
+private theorem dedekindSum_add_dedekindSum (h k : ℕ) (hh : 0 < h) (hk : 0 < k)
     (hco : Nat.Coprime h k) :
     dedekindSum h k + dedekindSum k h
       = ((h : ℚ) / k + (k : ℚ) / h + 1 / ((h : ℚ) * k)) / 12 - 1 / 4 := by

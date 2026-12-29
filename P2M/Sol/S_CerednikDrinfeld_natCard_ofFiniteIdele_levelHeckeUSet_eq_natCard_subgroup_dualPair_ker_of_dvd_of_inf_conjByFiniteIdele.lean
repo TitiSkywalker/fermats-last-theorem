@@ -403,10 +403,10 @@ private theorem _root_.GOODEQ.mem_conjByFiniteIdele_iff (Λ : Submodule ℤ ℍ[
 
 p2m_export "GOODEQ" "mem_conjByFiniteIdele_iff"
 
-def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
+private def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
   ∀ v ∉ S, (ev v) (β : ℍ𝔸) = 1
 
-theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
+private theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
     (hγ : IsSupportedOn S γ) : IsSupportedOn S (β * γ) := fun v hv => by
   rw [Units.val_mul, map_mul, hβ v hv, hγ v hv, mul_one]
 
@@ -1142,7 +1142,7 @@ def jker (ℓ : ℕ) (M : AddSubgroup (Pt κ W →+ Pt κ X₀)) : AddSubgroup (
   add_mem' {P Q} hP hQ := ⟨by rw [smul_add, hP.1, hQ.1, add_zero], fun μ hμ => by rw [map_add, hP.2 μ hμ, hQ.2 μ hμ, add_zero]⟩
   neg_mem' {P} hP := ⟨by rw [smul_neg, hP.1, neg_zero], fun μ hμ => by rw [map_neg, hP.2 μ hμ, neg_zero]⟩
 
-theorem mem_jker {ℓ : ℕ} {M : AddSubgroup (Pt κ W →+ Pt κ X₀)} {P : Pt κ W} :
+private theorem mem_jker {ℓ : ℕ} {M : AddSubgroup (Pt κ W →+ Pt κ X₀)} {P : Pt κ W} :
     P ∈ jker ℓ M ↔ (ℓ : ℤ) • P = 0 ∧ ∀ μ ∈ M, μ P = 0 := Iff.rfl
 
 theorem IsKernelFrame.map_top_tr (hF : IsKernelFrame Λ θ χ d x) :

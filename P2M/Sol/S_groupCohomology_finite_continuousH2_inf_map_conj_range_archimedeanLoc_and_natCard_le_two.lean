@@ -256,7 +256,7 @@ p2m_export "P2MArchBr" "val"
 lemma val_ne_zero (x : M U g) : val U g x ≠ 0 :=
   (map_ne_zero (τ g)).2 (unit U g x).ne_zero
 
-lemma val_add (x y : M U g) : val U g (x + y) = val U g x * val U g y := by
+private lemma val_add (x y : M U g) : val U g (x + y) = val U g x * val U g y := by
   rw [val, unit_add, Units.val_mul, map_mul]; rfl
 
 lemma val_sub (x y : M U g) : val U g (x - y) = val U g x / val U g y := by

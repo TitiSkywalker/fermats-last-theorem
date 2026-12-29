@@ -112,12 +112,12 @@ abbrev invPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHom
     SchemeHomOver t q :=
   ⟨x.1 ≫ i, by rw [Category.assoc, hi, x.2]⟩
 
-theorem unit_id_cond : (q ≫ o.1) ≫ q = 𝟙 X ≫ q := by
+private theorem unit_id_cond : (q ≫ o.1) ≫ q = 𝟙 X ≫ q := by
   rw [Category.assoc, o.2, Category.comp_id, Category.id_comp]
 
 include hi in
 
-theorem inv_id_cond : i ≫ q = 𝟙 X ≫ q := by
+private theorem inv_id_cond : i ≫ q = 𝟙 X ≫ q := by
   rw [hi, Category.id_comp]
 
 end Points
@@ -167,7 +167,7 @@ section Yoneda
 variable {q} (m : pullback q q ⟶ X) (hm : m ≫ q = pullback.fst q q ≫ q)
   (o : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) q)
 
-theorem one_mul_of_univ (huniv : pullback.lift (q ≫ o.1) (𝟙 X) (unit_id_cond q o) ≫ m = 𝟙 X)
+private theorem one_mul_of_univ (huniv : pullback.lift (q ≫ o.1) (𝟙 X) (unit_id_cond q o) ≫ m = 𝟙 X)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t q) :
     (addPt q m hm (onePt q o t) x).1 = x.1 := by
   have hfact : pullback.lift (onePt q o t).1 x.1 ((onePt q o t).2.trans x.2.symm)
@@ -178,7 +178,7 @@ theorem one_mul_of_univ (huniv : pullback.lift (q ≫ o.1) (𝟙 X) (unit_id_con
   show pullback.lift _ _ _ ≫ m = x.1
   rw [hfact, Category.assoc, huniv, Category.comp_id]
 
-theorem mul_one_of_univ
+private theorem mul_one_of_univ
     (huniv : pullback.lift (𝟙 X) (q ≫ o.1) (unit_id_cond q o).symm ≫ m = 𝟙 X)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t q) :
     (addPt q m hm x (onePt q o t)).1 = x.1 := by
@@ -190,7 +190,7 @@ theorem mul_one_of_univ
   show pullback.lift _ _ _ ≫ m = x.1
   rw [hfact, Category.assoc, huniv, Category.comp_id]
 
-theorem inv_mul_of_univ (i : X ⟶ X) (hi : i ≫ q = q)
+private theorem inv_mul_of_univ (i : X ⟶ X) (hi : i ≫ q = q)
     (huniv : pullback.lift i (𝟙 X) (inv_id_cond q i hi) ≫ m = q ≫ o.1)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t q) :
     (addPt q m hm (invPt q i hi x) x).1 = (onePt q o t).1 := by
@@ -202,7 +202,7 @@ theorem inv_mul_of_univ (i : X ⟶ X) (hi : i ≫ q = q)
   show pullback.lift _ _ _ ≫ m = t ≫ o.1
   rw [hfact, Category.assoc, huniv, ← Category.assoc, x.2]
 
-theorem assoc_of_univ (huniv : mulL q m hm = mulR q m hm)
+private theorem assoc_of_univ (huniv : mulL q m hm = mulR q m hm)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y z : SchemeHomOver t q) :
     (addPt q m hm (addPt q m hm x y) z).1 = (addPt q m hm x (addPt q m hm y z)).1 := by
   let xyz : T ⟶ X3 q :=
@@ -233,7 +233,7 @@ theorem assoc_of_univ (huniv : mulL q m hm = mulR q m hm)
     _ = pullback.lift x.1 (pullback.lift y.1 z.1 (y.2.trans z.2.symm) ≫ m) _ ≫ m :=
         (congrArg (· ≫ m) hfactR).symm
 
-theorem comm_of_univ
+private theorem comm_of_univ
     (huniv : pullback.lift (pullback.snd q q) (pullback.fst q q) pullback.condition.symm ≫ m = m)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t q) :
     (addPt q m hm x y).1 = (addPt q m hm y x).1 := by
@@ -273,7 +273,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
+private theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W) :
     kw_lrAddMorphism W hcov hcompat houter ≫ projModelStrCR W.toProjective = pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective) ≫ projModelStrCR W.toProjective :=
   WeierstrassProjModel.addMorphism_over W hcov hcompat houter
@@ -290,21 +290,21 @@ variable [IsDomain R] [IsNoetherianRing R] (W : WeierstrassCurve R)
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_unitL :
+private theorem kw_lrDens_unitL :
     pullback.lift (projModelStrCR W.toProjective ≫ (kwZeroSect R W).1) (𝟙 (projModelCR W.toProjective))
         (Density.unit_id_cond (projModelStrCR W.toProjective) (kwZeroSect R W)) ≫ kw_lrAddMorphism W hcov hcompat houter = 𝟙 (projModelCR W.toProjective) :=
   WeierstrassProjModel.addMorphism_zeroSect_mul W hsm hgi hΔ hcov hcompat houter
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_unitR :
+private theorem kw_lrDens_unitR :
     pullback.lift (𝟙 (projModelCR W.toProjective)) (projModelStrCR W.toProjective ≫ (kwZeroSect R W).1)
         (Density.unit_id_cond (projModelStrCR W.toProjective) (kwZeroSect R W)).symm ≫ kw_lrAddMorphism W hcov hcompat houter = 𝟙 (projModelCR W.toProjective) :=
   WeierstrassProjModel.addMorphism_mul_zeroSect W hsm hgi hΔ hcov hcompat houter
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_assoc :
+private theorem kw_lrDens_assoc :
     Density.mulL (projModelStrCR W.toProjective) (kw_lrAddMorphism W hcov hcompat houter) (kw_lrAddMorphism_over W hcov hcompat houter)
       = Density.mulR (projModelStrCR W.toProjective) (kw_lrAddMorphism W hcov hcompat houter) (kw_lrAddMorphism_over W hcov hcompat houter) :=
   WeierstrassProjModel.addMorphism_assoc W hsm hgi hΔ hcov hcompat houter
@@ -312,7 +312,7 @@ theorem kw_lrDens_assoc :
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_comm :
+private theorem kw_lrDens_comm :
     pullback.lift (pullback.snd (projModelStrCR W.toProjective) (projModelStrCR W.toProjective)) (pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective)) pullback.condition.symm
       ≫ kw_lrAddMorphism W hcov hcompat houter = kw_lrAddMorphism W hcov hcompat houter :=
   WeierstrassProjModel.addMorphism_comm W hsm hgi hΔ hcov hcompat houter
@@ -431,7 +431,7 @@ section Assembly
 
 variable {R} (W : WeierstrassCurve R) (addLaw : KwProjWeierstrassAddLawData R W)
 
-def kwProjWeierstrassRelGroupLawSupply :
+private def kwProjWeierstrassRelGroupLawSupply :
     KwProjWeierstrassRelGroupLawSupply R W.toProjective where
   G :=
   { mul := fun t x y => ⟨pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ addLaw.m,
@@ -496,7 +496,7 @@ local notation "π" => projModelStrCR W.toProjective
 set_option quotPrecheck false in
 local notation "madd" => kw_lrAddMorphism W hcov hcompat houter
 
-def kw_projWeierstrassAddLawData_density : KwProjWeierstrassAddLawData R W :=
+private def kw_projWeierstrassAddLawData_density : KwProjWeierstrassAddLawData R W :=
   { m := madd
     m_over := kw_lrAddMorphism_over W hcov hcompat houter
     assoc := fun t x y z =>
@@ -514,11 +514,11 @@ def kw_projWeierstrassAddLawData_density : KwProjWeierstrassAddLawData R W :=
         (WeierstrassProjModel.addMorphism_negMor_mul W hsm hgi hΔ hcov hcompat houter
           (kw_lrAddNegDiag_negMor_over W)) t x }
 
-def kw_lrRelGroupLawSupply_density : KwProjWeierstrassRelGroupLawSupply R W.toProjective :=
+private def kw_lrRelGroupLawSupply_density : KwProjWeierstrassRelGroupLawSupply R W.toProjective :=
   kwProjWeierstrassRelGroupLawSupply W
     (kw_projWeierstrassAddLawData_density W hsm hgi hΔ hcov hcompat houter)
 
-theorem kw_lrRelGroupLawSupply_density_comm {T : Scheme.{u}}
+private theorem kw_lrRelGroupLawSupply_density_comm {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t π) :
     (kw_lrRelGroupLawSupply_density W hsm hgi hΔ hcov hcompat houter).G.mul t x y
       = (kw_lrRelGroupLawSupply_density W hsm hgi hΔ hcov hcompat houter).G.mul t y x :=
@@ -527,7 +527,7 @@ theorem kw_lrRelGroupLawSupply_density_comm {T : Scheme.{u}}
 
 include hsm hgi hΔ in
 
-theorem kw_lrRelGroupLaw_exists_density :
+private theorem kw_lrRelGroupLaw_exists_density :
     ∃ G : WeierstrassProjModel.RelativeGroupLaw R π,
       (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t π),
           (G.mul t x y).1 = pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ madd) ∧

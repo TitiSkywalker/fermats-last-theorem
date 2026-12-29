@@ -6842,7 +6842,7 @@ set_option autoImplicit false
 
 namespace NormalisedTailF2Aux
 
-theorem mul_inv_mul_mul_cancel (K D N : ℂ) (hD : D ≠ 0) : K * D⁻¹ * N * D = K * N := by
+private theorem mul_inv_mul_mul_cancel (K D N : ℂ) (hD : D ≠ 0) : K * D⁻¹ * N * D = K * N := by
   calc K * D⁻¹ * N * D = K * N * (D⁻¹ * D) := by ring
     _ = K * N := by rw [inv_mul_cancel₀ hD, mul_one]
 

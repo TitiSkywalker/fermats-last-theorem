@@ -34,26 +34,26 @@ section Flat
 variable [IsDomain R] [IsDedekindDomain R]
 
 omit [Fact (j ≠ 0)] in
-theorem isTorsionFree_of_injective (hinj : Function.Injective (algebraMap R F)) :
+private theorem isTorsionFree_of_injective (hinj : Function.Injective (algebraMap R F)) :
     Module.IsTorsionFree R F :=
   Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
 
 omit [Fact (j ≠ 0)] in
 
-theorem flat_chartAlg (hinj : Function.Injective (algebraMap R F)) (S : Set F) :
+private theorem flat_chartAlg (hinj : Function.Injective (algebraMap R F)) (S : Set F) :
     Module.Flat R (chartAlg R F S) := by
   haveI := isTorsionFree_of_injective R F hinj
   haveI : Module.IsTorsionFree R (chartAlg R F S) := inferInstance
   infer_instance
 
 omit [Fact (j ≠ 0)] in
-theorem flat_specMap_chartAlg (hinj : Function.Injective (algebraMap R F)) (S : Set F) :
+private theorem flat_specMap_chartAlg (hinj : Function.Injective (algebraMap R F)) (S : Set F) :
     Flat (Spec.map (CommRingCat.ofHom (algebraMap R (chartAlg R F S)))) := by
   haveI := flat_chartAlg R F hinj S
   rw [HasRingHomProperty.Spec_iff (P := @Flat), CommRingCat.hom_ofHom, RingHom.flat_algebraMap_iff]
   infer_instance
 
-noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F j).OpenCover :=
+private noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F j).OpenCover :=
   Scheme.Cover.mkOfCovers Bool (fun b => bif b then XFin R F j else XInf R F j)
     (fun b => match b with
       | true => ιFin R F j
@@ -67,7 +67,7 @@ noncomputable def twoChartOpenCover : (AlgebraicCurve.TwoChartIntegralModel R F 
       · exact isOpenImmersion_ιInf R F j
       · exact isOpenImmersion_ιFin R F j)
 
-theorem flat_toBase_impl (hinj : Function.Injective (algebraMap R F)) : Flat (toBase R F j) := by
+private theorem flat_toBase_impl (hinj : Function.Injective (algebraMap R F)) : Flat (toBase R F j) := by
   refine IsZariskiLocalAtSource.of_openCover (P := @Flat) (twoChartOpenCover R F j) fun b => ?_
   cases b
   · show Flat (ιInf R F j ≫ toBase R F j)

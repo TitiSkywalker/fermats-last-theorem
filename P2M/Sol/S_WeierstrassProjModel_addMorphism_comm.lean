@@ -41,11 +41,11 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral X :=
   GeometricallyIntegral.isIntegral_of_isLocallyNoetherian q
 
-theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
+private theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
     [Smooth q] [GeometricallyIntegral q] : IsIntegral ↑(pullback q q) := by
   haveI : IsIntegral X := isIntegral_of_smooth_of_geometricallyIntegral q
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
@@ -77,7 +77,7 @@ variable {X} {R : Type u} [CommRing R] (q : X ⟶ Spec (CommRingCat.of R))
 abbrev functionFieldAlgebra : Algebra R X.functionField :=
   (Spec.preimage (genericInclusion X ≫ q)).hom.toAlgebra
 
-theorem genericInclusion_comp :
+private theorem genericInclusion_comp :
     letI := functionFieldAlgebra q
     genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)) := by
   letI := functionFieldAlgebra q
@@ -141,7 +141,7 @@ section Identities
 variable {q} [IsSeparated q] (m : pullback q q ⟶ X) (hm : m ≫ q = pullback.fst q q ≫ q)
   {P : Type v} [AddCommGroup P]
 
-theorem swap_mul_eq_mul [IsIntegral ↑(pullback q q)] [Algebra R (pullback q q).functionField]
+private theorem swap_mul_eq_mul [IsIntegral ↑(pullback q q)] [Algebra R (pullback q q).functionField]
     (halg : genericInclusion (pullback q q) ≫ pullback.fst q q ≫ q
       = Spec.map (CommRingCat.ofHom (algebraMap R (pullback q q).functionField)))
     (e : SchemeHomOver
@@ -212,7 +212,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
+private theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W) :
     kw_lrAddMorphism W hcov hcompat houter ≫ projModelStrCR W.toProjective
       = pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective) ≫ projModelStrCR W.toProjective :=
@@ -220,14 +220,14 @@ theorem kw_lrAddMorphism_over (W : WeierstrassCurve R)
 
 variable (W : WeierstrassCurve R) (F : Type u) [Field F] [Algebra R F]
 
-noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
+private noncomputable def kw_ev_e (hΔF : algebraMap R F W.Δ ≠ 0) :
     SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective) → (kw_lrApt_WF W F).Point :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose
 
-theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
+private theorem kw_ev_injective (hΔF : algebraMap R F W.Δ ≠ 0) : Function.Injective (kw_ev_e W F hΔF) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.1
 
-theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
+private theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
     (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F)
@@ -236,14 +236,14 @@ theorem kw_ev_point (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lr
       = (⟦kw_lrApt_chartEval W F i ψ⟧ : WeierstrassCurve.Projective.PointClass F) :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).2.2.choose_spec.2 x i ψ hfac
 
-theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
+private theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) :
     ∃ (i : Fin 3) (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F),
       x.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).1 x
 
-theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
+private theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W)
     (x y : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective))
     (h : (pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ kw_lrAddMorphism W hcov hcompat houter) ≫ projModelStrCR W.toProjective = kw_lrAptb_tF (R := R) F) :
@@ -303,7 +303,7 @@ local notation "madd" => kw_lrAddMorphism W hcov hcompat houter
 
 include hsm hgi hΔ in
 
-theorem kw_lrDens_comm :
+private theorem kw_lrDens_comm :
     pullback.lift (pullback.snd π π) (pullback.fst π π) pullback.condition.symm ≫ madd = madd := by
   haveI : Smooth π := hsm
   haveI : GeometricallyIntegral π := hgi

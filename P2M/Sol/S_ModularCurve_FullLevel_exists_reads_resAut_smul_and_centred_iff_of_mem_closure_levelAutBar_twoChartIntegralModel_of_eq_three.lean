@@ -116,13 +116,13 @@ section Eval
 
 variable {K Fb : Type*} [Field K] [Field Fb] [Algebra K Fb] (P : Place K Fb)
 
-noncomputable def resEquiv (hP : P.IsRational) : K ≃+* P.ResidueField :=
+private noncomputable def resEquiv (hP : P.IsRational) : K ≃+* P.ResidueField :=
   RingEquiv.ofBijective (algebraMap K P.ResidueField) ⟨P.algebraMap_residueField_injective, hP⟩
 
-noncomputable def evalHom (hP : P.IsRational) : P.toValuationSubring →+* K :=
+private noncomputable def evalHom (hP : P.IsRational) : P.toValuationSubring →+* K :=
   (resEquiv P hP).symm.toRingHom.comp (residue P.toValuationSubring)
 
-theorem evalHom_apply (hP : P.IsRational) (f : P.toValuationSubring) :
+private theorem evalHom_apply (hP : P.IsRational) (f : P.toValuationSubring) :
     evalHom P hP f = P.evalAt (f : Fb) := by
   apply (resEquiv P hP).injective
   show resEquiv P hP ((resEquiv P hP).symm (residue _ f)) = algebraMap K P.ResidueField (P.evalAt (f : Fb))
@@ -153,7 +153,7 @@ section GammaH
 open scoped MatrixGroups
 open CongruenceSubgroup
 
-theorem Gamma_le_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
+private theorem Gamma_le_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     Gamma M ≤ CohCarrier.GammaH M H := by
   intro A hA
   rw [CohCarrier.mem_GammaH_iff]
@@ -168,7 +168,7 @@ theorem Gamma_le_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
   rw [this]
   exact one_mem H
 
-theorem GammaH_finiteIndex (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
+private theorem GammaH_finiteIndex (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     (CohCarrier.GammaH M H).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma_le_GammaH M H)
 

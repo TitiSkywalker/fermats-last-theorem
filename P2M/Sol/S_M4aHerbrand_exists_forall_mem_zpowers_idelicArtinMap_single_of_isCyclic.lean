@@ -190,7 +190,7 @@ p2m_export "M4aHerbrand" "infPart finPart coe_finPart_apply idelesTrivialOn mem_
 namespace LocalSum
 p2m_open "M4aHerbrand"
 
-theorem addCircle_div_eq_div_of_dvd {N : ℕ} (hN : 0 < N) {a b : ℤ} (h : (N : ℤ) ∣ a - b) :
+private theorem addCircle_div_eq_div_of_dvd {N : ℕ} (hN : 0 < N) {a b : ℤ} (h : (N : ℤ) ∣ a - b) :
     ((((a : ℚ) / (N : ℚ) : ℚ)) : AddCircle (1 : ℚ)) = ((((b : ℚ) / (N : ℚ) : ℚ)) : AddCircle (1 : ℚ)) := by
   obtain ⟨k, hk⟩ := h
   have hN' : (N : ℚ) ≠ 0 := by exact_mod_cast hN.ne'
@@ -202,7 +202,7 @@ theorem addCircle_div_eq_div_of_dvd {N : ℕ} (hN : 0 < N) {a b : ℤ} (h : (N :
   push_cast
   ring
 
-theorem exists_addMonoidHom_addCircle {M : Type*} [AddCommGroup M] (g : M) (N : ℕ) (hN : 0 < N)
+private theorem exists_addMonoidHom_addCircle {M : Type*} [AddCommGroup M] (g : M) (N : ℕ) (hN : 0 < N)
     (hgen : ∀ c : M, ∃ m : ℤ, c = m • g) (hord : ∀ m : ℤ, m • g = 0 → (N : ℤ) ∣ m) :
     ∃ ι : M →+ AddCircle (1 : ℚ), ∀ (c : M) (m : ℤ), c = m • g →
       ι c = ((((m : ℚ) / (N : ℚ) : ℚ)) : AddCircle (1 : ℚ)) := by
@@ -231,7 +231,7 @@ section Cohomology
 
 variable {G : Type} [Group G]
 
-theorem map_top_subtype_injective (B : Rep ℤ G) :
+private theorem map_top_subtype_injective (B : Rep ℤ G) :
     Function.Injective (groupCohomology.map (⊤ : Subgroup G).subtype (𝟙 (Rep.res (⊤ : Subgroup G).subtype B)) 2).hom := by
   let eT : G →* ↥(⊤ : Subgroup G) := (Subgroup.topEquiv : ↥(⊤ : Subgroup G) ≃* G).symm.toMonoidHom
   have key : groupCohomology.map (⊤ : Subgroup G).subtype (𝟙 (Rep.res (⊤ : Subgroup G).subtype B)) 2 ≫
@@ -249,7 +249,7 @@ theorem map_top_subtype_injective (B : Rep ℤ G) :
 
 variable {A B : Rep ℤ G} (θ : B ⟶ A) (θ' : A ⟶ B) (u : groupCohomology B 2)
 
-theorem exists_eq_zsmul_map_of_span (hθ'θ : θ' ≫ θ = 𝟙 A)
+private theorem exists_eq_zsmul_map_of_span (hθ'θ : θ' ≫ θ = 𝟙 A)
     (hspan : Submodule.span ℤ {(groupCohomology.map (⊤ : Subgroup G).subtype (𝟙 (Rep.res (⊤ : Subgroup G).subtype B)) 2).hom u} = ⊤)
     (c : groupCohomology A 2) :
     ∃ m : ℤ, c = m • (groupCohomology.map (MonoidHom.id G) θ 2).hom u := by
@@ -434,7 +434,7 @@ noncomputable def bd : BridgeDatum E F w := Classical.choice (nonempty_bridgeDat
 noncomputable def gen : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 :=
   (groupCohomology.map (MonoidHom.id ↥(NumberField.PlaceDecomp.decomp E F w)) (bd E F w).θ 2).hom (bd E F w).u
 
-theorem gen_generates (c : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2) :
+private theorem gen_generates (c : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2) :
     ∃ m : ℤ, c = m • gen E F w :=
   exists_eq_zsmul_map_of_span (bd E F w).θ (bd E F w).θ' (bd E F w).u (bd E F w).hθ'θ ((bd E F w).hspan ⊤) c
 
@@ -442,12 +442,12 @@ theorem gen_order (m : ℤ) (hm : m • gen E F w = 0) : (Nat.card ↥(NumberFie
   natCard_dvd_of_zsmul_map_eq_zero (bd E F w).θ (bd E F w).θ' (bd E F w).u (bd E F w).hθθ'
     (fun S => (bd E F w).hcard S) ((bd E F w).hspan ⊤) m hm
 
-theorem exists_iota : ∃ ι : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 →+ AddCircle (1 : ℚ),
+private theorem exists_iota : ∃ ι : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 →+ AddCircle (1 : ℚ),
     ∀ (c : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2) (m : ℤ), c = m • gen E F w →
       ι c = ((((m : ℚ) / (Nat.card ↥(NumberField.PlaceDecomp.decomp E F w) : ℚ) : ℚ)) : AddCircle (1 : ℚ)) :=
   exists_addMonoidHom_addCircle (gen E F w) (Nat.card ↥(NumberField.PlaceDecomp.decomp E F w)) Nat.card_pos (gen_generates E F w) (gen_order E F w)
 
-noncomputable def iota : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 →+ AddCircle (1 : ℚ) :=
+private noncomputable def iota : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 →+ AddCircle (1 : ℚ) :=
   Classical.choose (exists_iota E F w)
 
 end Chosen

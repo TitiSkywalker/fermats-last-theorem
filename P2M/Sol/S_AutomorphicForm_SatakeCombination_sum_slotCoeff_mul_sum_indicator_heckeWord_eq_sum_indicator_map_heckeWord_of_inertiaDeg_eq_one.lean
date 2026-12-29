@@ -152,7 +152,7 @@ def intEquiv : Ow ≃+* Ov where
 theorem algebraMap_intEquiv (x : Ow) :
     algebraMap Ov Fv (intEquiv K L v w e he x) = e (algebraMap Ow Lw x) := rfl
 
-theorem coe_intEquiv (x : Ow) : ((intEquiv K L v w e he x : Ov) : Fv) = e (x : Lw) := rfl
+private theorem coe_intEquiv (x : Ow) : ((intEquiv K L v w e he x : Ov) : Fv) = e (x : Lw) := rfl
 
 def GLe : GL (Fin 2) Lw →* GL (Fin 2) Fv := Matrix.GeneralLinearGroup.map e.toRingHom
 

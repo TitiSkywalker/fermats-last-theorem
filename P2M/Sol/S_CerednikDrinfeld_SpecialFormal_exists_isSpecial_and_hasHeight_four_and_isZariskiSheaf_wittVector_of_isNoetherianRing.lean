@@ -219,7 +219,7 @@ def map (G : P.Germ B ψ hB) {B' : Type u} [CommRing B'] {ψ' : O →+* B'}
       G.map_restr' j _ _ _ _ _ _ _ (g.comp φ) (by rw [RingHom.comp_assoc, hf]) (e _ hj) hj]
     exact G.restr_iso i j _ _ _ _ _
 
-theorem map_n (G : P.Germ B ψ hB) {B' : Type u} [CommRing B'] {ψ' : O →+* B'}
+private theorem map_n (G : P.Germ B ψ hB) {B' : Type u} [CommRing B'] {ψ' : O →+* B'}
     (hB' : IsNilpotent (p : B')) (φ : B →+* B') (hf : φ.comp ψ = ψ') :
     (G.map hB' φ hf).n = G.n := rfl
 

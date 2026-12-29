@@ -204,7 +204,7 @@ noncomputable def valAddHom {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}}
     ProjSpace.twistObj π φ m U →+ (∀ j : Fin (n + 1), Γ(X, U ⊓ ProjSpace.pullbackChart φ j)) :=
   { toFun := ProjSpace.twistObj.val, map_zero' := ProjSpace.twistObj.zero_val, map_add' := ProjSpace.twistObj.add_val }
 
-theorem val_zsmul {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}} (π : X ⟶ Spec (.of R))
+private theorem val_zsmul {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}} (π : X ⟶ Spec (.of R))
     (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) (m : ℕ) (U : X.Opens)
     (z : ℤ) (g : ProjSpace.twistObj π φ m U) : (z • g).val = z • g.val :=
   map_zsmul (valAddHom π φ m U) z g

@@ -37,9 +37,9 @@ theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologic
 theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
 theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -194,7 +194,7 @@ theorem lintegral_comp_mul_left (H : E → ℝ≥0∞) (hH : Measurable H) {a : 
 
 end Module
 
-theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
+private theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
 
 theorem secondCountableTopology_GL : SecondCountableTopology G := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) E) :=
@@ -387,7 +387,7 @@ section Meas
 
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
 
-theorem borelSpace_Q : BorelSpace Q := inferInstance
+private theorem borelSpace_Q : BorelSpace Q := inferInstance
 
 theorem measurableSet_goodT : MeasurableSet (goodT : Set Q) := isOpen_goodT.measurableSet
 

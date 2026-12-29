@@ -134,7 +134,7 @@ def vImg (D : GradedCartierModuleData p K j) (S : Submodule 𝕎 D.M) : Submodul
     rintro w _ ⟨a, ha, rfl⟩
     exact ⟨WittVector.frobenius w • a, S.smul_mem _ ha, (D.smul_verschiebung w a).symm⟩
 
-theorem mem_vImg_iff (D : GradedCartierModuleData p K j) (S : Submodule 𝕎 D.M) (x : D.M) :
+private theorem mem_vImg_iff (D : GradedCartierModuleData p K j) (S : Submodule 𝕎 D.M) (x : D.M) :
     x ∈ vImg D S ↔ ∃ a ∈ S, D.verschiebung a = x := Iff.rfl
 
 theorem vImg_mono (D : GradedCartierModuleData p K j) {S T : Submodule 𝕎 D.M} (h : S ≤ T) :

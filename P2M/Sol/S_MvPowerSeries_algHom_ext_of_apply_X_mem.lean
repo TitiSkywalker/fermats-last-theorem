@@ -157,12 +157,12 @@ variable [IsAdicComplete I A]
 noncomputable def lift : MvPowerSeries σ 𝒪 →+* A :=
   IsAdicComplete.liftRingHom I (evalTrunc 𝒪 a I ha) (fun h => evalTrunc_compat 𝒪 a I ha h)
 
-theorem mk_lift (k : ℕ) (p : MvPowerSeries σ 𝒪) :
+private theorem mk_lift (k : ℕ) (p : MvPowerSeries σ 𝒪) :
     Ideal.Quotient.mk (I ^ k) (lift 𝒪 a I ha p) =
       Ideal.Quotient.mk (I ^ k) (MvPolynomial.aeval (R := 𝒪) a (truncTotal k p)) := by
   rw [lift, IsAdicComplete.mk_liftRingHom, evalTrunc_apply]
 
-theorem lift_coe (P : MvPolynomial σ 𝒪) :
+private theorem lift_coe (P : MvPolynomial σ 𝒪) :
     lift 𝒪 a I ha (P : MvPowerSeries σ 𝒪) = MvPolynomial.aeval (R := 𝒪) a P := by
   refine (IsHausdorff.eq_iff_smodEq (I := I)).mpr fun k => ?_
   rw [smodEq_pow_smul_top_iff, ← Ideal.Quotient.eq, mk_lift, Ideal.Quotient.eq, ← map_sub]

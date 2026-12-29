@@ -253,7 +253,7 @@ noncomputable def evalHom (v : Place K F) (hv : v.IsRational) : v.toValuationSub
       v.algebraMap_evalAt hv f.2, v.algebraMap_evalAt hv g.2, ← map_add]
     rfl
 
-theorem evalHom_apply (v : Place K F) (hv : v.IsRational) (f : v.toValuationSubring) :
+private theorem evalHom_apply (v : Place K F) (hv : v.IsRational) (f : v.toValuationSubring) :
     evalHom v hv f = v.evalAt (f : F) := rfl
 
 theorem evalEval_evalAt_eq_zero (v : Place K F) (hv : v.IsRational) (H : Polynomial (Polynomial K))

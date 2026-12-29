@@ -22,11 +22,11 @@ namespace ModularCurve
 p2m_export "ModularCurve" "nuTwo nuThree cuspCount cuspCount_one genusFormula dedekindPsi dedekindPsi_one ModularPolynomialData ModularPolynomialData.natDegree_eq cuspCount_prime"
 p2m_open "ModularCurve"
 
-theorem not_sq_add_one_eq_zero_zmod_four (y : ZMod 4) : y ^ 2 + 1 ≠ 0 := by
+private theorem not_sq_add_one_eq_zero_zmod_four (y : ZMod 4) : y ^ 2 + 1 ≠ 0 := by
   revert y
   decide
 
-theorem nuTwo_eq_zero_of_four_dvd {N : ℕ} (h : 4 ∣ N) : nuTwo N = 0 := by
+private theorem nuTwo_eq_zero_of_four_dvd {N : ℕ} (h : 4 ∣ N) : nuTwo N = 0 := by
   have hempty : IsEmpty {x : ZMod N // x ^ 2 + 1 = 0} := by
     refine ⟨fun z => ?_⟩
     obtain ⟨x, hx⟩ := z
@@ -39,7 +39,7 @@ section Prime
 
 variable {p : ℕ}
 
-theorem sq_add_one_eq_zero_iff_of_prime (hp : p.Prime) {s x : ZMod p}
+private theorem sq_add_one_eq_zero_iff_of_prime (hp : p.Prime) {s x : ZMod p}
     (hs : s ^ 2 + 1 = 0) : x ^ 2 + 1 = 0 ↔ x = s ∨ x = -s := by
   haveI : Fact p.Prime := ⟨hp⟩
   constructor
@@ -52,13 +52,13 @@ theorem sq_add_one_eq_zero_iff_of_prime (hp : p.Prime) {s x : ZMod p}
     · exact hs
     · linear_combination hs
 
-theorem ne_zero_of_sq_add_one_eq_zero (hp : p.Prime) {s : ZMod p} (hs : s ^ 2 + 1 = 0) :
+private theorem ne_zero_of_sq_add_one_eq_zero (hp : p.Prime) {s : ZMod p} (hs : s ^ 2 + 1 = 0) :
     s ≠ 0 := by
   haveI : Fact p.Prime := ⟨hp⟩
   rintro rfl
   exact one_ne_zero (α := ZMod p) (by linear_combination hs)
 
-theorem ne_neg_self_of_sq_add_one_eq_zero (hp : p.Prime) (hp2 : p ≠ 2) {s : ZMod p}
+private theorem ne_neg_self_of_sq_add_one_eq_zero (hp : p.Prime) (hp2 : p ≠ 2) {s : ZMod p}
     (hs : s ^ 2 + 1 = 0) : s ≠ -s := by
   haveI : Fact p.Prime := ⟨hp⟩
   intro hcontra
@@ -70,7 +70,7 @@ theorem ne_neg_self_of_sq_add_one_eq_zero (hp : p.Prime) (hp2 : p ≠ 2) {s : ZM
     exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hdvd)
   · exact ne_zero_of_sq_add_one_eq_zero hp hs hs0
 
-theorem nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) :
+private theorem nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) :
     nuTwo p = if p % 4 = 1 then 2 else 0 := by
   haveI : Fact p.Prime := ⟨hp⟩
   by_cases h1 : p % 4 = 1
@@ -104,7 +104,7 @@ theorem nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) :
       exact hns ⟨x, by linear_combination -hx⟩
     exact @Nat.card_of_isEmpty _ hempty
 
-theorem nuTwo_eq_zero_of_mod_four_eq_three (hp : p.Prime) (h3 : p % 4 = 3) :
+private theorem nuTwo_eq_zero_of_mod_four_eq_three (hp : p.Prime) (h3 : p % 4 = 3) :
     nuTwo p = 0 := by
   have hp2 : p ≠ 2 := by
     rintro rfl
@@ -112,7 +112,7 @@ theorem nuTwo_eq_zero_of_mod_four_eq_three (hp : p.Prime) (h3 : p % 4 = 3) :
   have hne1 : ¬p % 4 = 1 := by omega
   rw [nuTwo_prime hp hp2, if_neg hne1]
 
-theorem nuTwo_eq_two_of_mod_four_eq_one (hp : p.Prime) (h1 : p % 4 = 1) :
+private theorem nuTwo_eq_two_of_mod_four_eq_one (hp : p.Prime) (h1 : p % 4 = 1) :
     nuTwo p = 2 := by
   have hp2 : p ≠ 2 := by
     rintro rfl
@@ -133,11 +133,11 @@ namespace ModularCurve
 p2m_export "ModularCurve" "nuTwo nuThree cuspCount cuspCount_one genusFormula dedekindPsi dedekindPsi_one ModularPolynomialData ModularPolynomialData.natDegree_eq cuspCount_prime"
 p2m_open "ModularCurve"
 
-theorem not_sq_add_self_add_one_eq_zero_zmod_nine (y : ZMod 9) : y ^ 2 + y + 1 ≠ 0 := by
+private theorem not_sq_add_self_add_one_eq_zero_zmod_nine (y : ZMod 9) : y ^ 2 + y + 1 ≠ 0 := by
   revert y
   decide
 
-theorem nuThree_eq_zero_of_nine_dvd {N : ℕ} (h : 9 ∣ N) : nuThree N = 0 := by
+private theorem nuThree_eq_zero_of_nine_dvd {N : ℕ} (h : 9 ∣ N) : nuThree N = 0 := by
   have hempty : IsEmpty {x : ZMod N // x ^ 2 + x + 1 = 0} := by
     refine ⟨fun z => ?_⟩
     obtain ⟨x, hx⟩ := z
@@ -150,7 +150,7 @@ section Prime
 
 variable {p : ℕ}
 
-theorem sq_add_self_add_one_eq_zero_iff_orderOf_eq_three (hp : p.Prime) (hp3 : p ≠ 3)
+private theorem sq_add_self_add_one_eq_zero_iff_orderOf_eq_three (hp : p.Prime) (hp3 : p ≠ 3)
     (x : ZMod p) : x ^ 2 + x + 1 = 0 ↔ orderOf x = 3 := by
   haveI : Fact p.Prime := ⟨hp⟩
   haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
@@ -176,7 +176,7 @@ theorem sq_add_self_add_one_eq_zero_iff_orderOf_eq_three (hp : p.Prime) (hp3 : p
     · exact absurd (by linear_combination h : x = 1) hx1
     · exact h
 
-theorem sq_add_self_add_one_eq_zero_iff_of_prime (hp : p.Prime) {ζ x : ZMod p}
+private theorem sq_add_self_add_one_eq_zero_iff_of_prime (hp : p.Prime) {ζ x : ZMod p}
     (hζ : ζ ^ 2 + ζ + 1 = 0) : x ^ 2 + x + 1 = 0 ↔ x = ζ ∨ x = -1 - ζ := by
   haveI : Fact p.Prime := ⟨hp⟩
   constructor
@@ -189,7 +189,7 @@ theorem sq_add_self_add_one_eq_zero_iff_of_prime (hp : p.Prime) {ζ x : ZMod p}
     · exact hζ
     · linear_combination hζ
 
-theorem ne_neg_one_sub_of_sq_add_self_add_one_eq_zero (hp : p.Prime) (hp3 : p ≠ 3)
+private theorem ne_neg_one_sub_of_sq_add_self_add_one_eq_zero (hp : p.Prime) (hp3 : p ≠ 3)
     {ζ : ZMod p} (hζ : ζ ^ 2 + ζ + 1 = 0) : ζ ≠ -1 - ζ := by
   haveI : Fact p.Prime := ⟨hp⟩
   intro hcontra
@@ -198,7 +198,7 @@ theorem ne_neg_one_sub_of_sq_add_self_add_one_eq_zero (hp : p.Prime) (hp3 : p �
   have hdvd : p ∣ 3 := (CharP.cast_eq_zero_iff (ZMod p) p 3).mp hcast
   exact hp3 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hdvd)
 
-theorem exists_orderOf_eq_three (hp : p.Prime) (h1 : p % 3 = 1) :
+private theorem exists_orderOf_eq_three (hp : p.Prime) (h1 : p % 3 = 1) :
     ∃ x : ZMod p, orderOf x = 3 := by
   haveI : Fact p.Prime := ⟨hp⟩
   haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
@@ -209,7 +209,7 @@ theorem exists_orderOf_eq_three (hp : p.Prime) (h1 : p % 3 = 1) :
   obtain ⟨u, hu⟩ := exists_prime_orderOf_dvd_card 3 hdvd
   exact ⟨(u : ZMod p), by rw [orderOf_units]; exact hu⟩
 
-theorem nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) :
+private theorem nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) :
     nuThree p = if p % 3 = 1 then 2 else 0 := by
   haveI : Fact p.Prime := ⟨hp⟩
   by_cases h1 : p % 3 = 1
@@ -248,13 +248,13 @@ theorem nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) :
       omega
     exact @Nat.card_of_isEmpty _ hempty
 
-theorem nuThree_eq_zero_of_mod_three_eq_two (hp : p.Prime) (h2 : p % 3 = 2) :
+private theorem nuThree_eq_zero_of_mod_three_eq_two (hp : p.Prime) (h2 : p % 3 = 2) :
     nuThree p = 0 := by
   have hp3 : p ≠ 3 := by rintro rfl; omega
   have hne1 : ¬p % 3 = 1 := by omega
   rw [nuThree_prime hp hp3, if_neg hne1]
 
-theorem nuThree_eq_two_of_mod_three_eq_one (hp : p.Prime) (h1 : p % 3 = 1) :
+private theorem nuThree_eq_two_of_mod_three_eq_one (hp : p.Prime) (h1 : p % 3 = 1) :
     nuThree p = 2 := by
   have hp3 : p ≠ 3 := by rintro rfl; omega
   rw [nuThree_prime hp hp3, if_pos h1]
@@ -283,7 +283,7 @@ theorem squarefreeIndicator_apply {n : ℕ} :
     squarefreeIndicator n = if Squarefree n then 1 else 0 :=
   rfl
 
-theorem squarefree_prime_pow_iff {p : ℕ} (hp : p.Prime) (j : ℕ) :
+private theorem squarefree_prime_pow_iff {p : ℕ} (hp : p.Prime) (j : ℕ) :
     Squarefree (p ^ j) ↔ j ≤ 1 := by
   constructor
   · intro hsq
@@ -295,7 +295,7 @@ theorem squarefree_prime_pow_iff {p : ℕ} (hp : p.Prime) (j : ℕ) :
     · simp
     · simpa using hp.prime.squarefree
 
-theorem filter_squarefree_divisors_prime_pow {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : k ≠ 0) :
+private theorem filter_squarefree_divisors_prime_pow {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : k ≠ 0) :
     {d ∈ (p ^ k).divisors | Squarefree d} = {1, p} := by
   ext d
   simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_insert, Finset.mem_singleton]
@@ -310,7 +310,7 @@ theorem filter_squarefree_divisors_prime_pow {p : ℕ} (hp : p.Prime) {k : ℕ} 
     · exact ⟨⟨one_dvd _, pow_ne_zero _ hp.pos.ne'⟩, squarefree_one⟩
     · exact ⟨⟨dvd_pow_self _ hk, pow_ne_zero _ hp.pos.ne'⟩, hp.prime.squarefree⟩
 
-theorem dedekindPsi_prime_pow (p k : ℕ) (hp : p.Prime) (hk : k ≠ 0) :
+private theorem dedekindPsi_prime_pow (p k : ℕ) (hp : p.Prime) (hk : k ≠ 0) :
     dedekindPsi (p ^ k) = p ^ k + p ^ (k - 1) := by
   have hdiv : p ^ k / p = p ^ (k - 1) := by
     conv_lhs => rw [show k = (k - 1) + 1 by omega, pow_succ]
@@ -359,14 +359,14 @@ private theorem nuTwo_eq_of_card_GenusTab {N : ℕ} [NeZero N] {v : ℕ}
     Nat.card_eq_fintype_card
   rw [hcard, h]
 
-theorem nuTwo_three : nuTwo 3 = 0 := nuTwo_eq_of_card_GenusTab (by decide)
+private theorem nuTwo_three : nuTwo 3 = 0 := nuTwo_eq_of_card_GenusTab (by decide)
 private theorem nuThree_eq_of_card_GenusTab {N : ℕ} [NeZero N] {v : ℕ}
     (h : Fintype.card {x : ZMod N // x ^ 2 + x + 1 = 0} = v) : nuThree N = v := by
   have hcard : nuThree N = Fintype.card {x : ZMod N // x ^ 2 + x + 1 = 0} :=
     Nat.card_eq_fintype_card
   rw [hcard, h]
 
-theorem nuThree_two : nuThree 2 = 0 := nuThree_eq_of_card_GenusTab (by decide)
+private theorem nuThree_two : nuThree 2 = 0 := nuThree_eq_of_card_GenusTab (by decide)
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_genusFormula_isNat.ModularCurve"
 
@@ -378,7 +378,7 @@ p2m_open "ModularCurve"
 
 open Finset
 
-theorem squarefree_iff_forall_Icc {d : ℕ} (hd : d ≠ 0) :
+private theorem squarefree_iff_forall_Icc {d : ℕ} (hd : d ≠ 0) :
     Squarefree d ↔ ∀ m ∈ Finset.Icc 2 d, ¬ m * m ∣ d := by
   constructor
   · intro hsq m hm hmm
@@ -397,19 +397,19 @@ def squarefreeFin (d : ℕ) : Prop := ∀ m ∈ Finset.Icc 2 d, ¬ m * m ∣ d
 
 scoped instance (d : ℕ) : Decidable (squarefreeFin d) := Finset.decidableDforallFinset
 
-def dedekindPsiFin (N : ℕ) : ℕ :=
+private def dedekindPsiFin (N : ℕ) : ℕ :=
   ∑ d ∈ N.divisors with squarefreeFin d, N / d
 
-theorem dedekindPsiFin_eq (N : ℕ) : dedekindPsiFin N = dedekindPsi N := by
+private theorem dedekindPsiFin_eq (N : ℕ) : dedekindPsiFin N = dedekindPsi N := by
   unfold dedekindPsiFin dedekindPsi
   refine Finset.sum_congr ?_ (fun _ _ => rfl)
   refine Finset.filter_congr (fun d hd => ?_)
   exact (squarefree_iff_forall_Icc (Nat.pos_of_mem_divisors hd).ne').symm
 
-def nuTwoFin (N : ℕ) : ℕ :=
+private def nuTwoFin (N : ℕ) : ℕ :=
   ((Finset.range N).filter fun x => (x ^ 2 + 1) % N = 0).card
 
-def nuThreeFin (N : ℕ) : ℕ :=
+private def nuThreeFin (N : ℕ) : ℕ :=
   ((Finset.range N).filter fun x => (x ^ 2 + x + 1) % N = 0).card
 
 private theorem zmod_poly2_eq_zero_iff_GenusOne {N : ℕ} (x : ℕ) :
@@ -422,7 +422,7 @@ private theorem zmod_poly3_eq_zero_iff_GenusOne {N : ℕ} (x : ℕ) :
   rw [show ((x : ZMod N) ^ 2 + (x : ZMod N) + 1 : ZMod N) = ((x ^ 2 + x + 1 : ℕ) : ZMod N) by
     push_cast; ring, ZMod.natCast_eq_zero_iff]
 
-theorem nuTwoFin_eq {N : ℕ} (hN : N ≠ 0) : nuTwoFin N = nuTwo N := by
+private theorem nuTwoFin_eq {N : ℕ} (hN : N ≠ 0) : nuTwoFin N = nuTwo N := by
   haveI : NeZero N := ⟨hN⟩
   unfold nuTwoFin nuTwo
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
@@ -444,7 +444,7 @@ theorem nuTwoFin_eq {N : ℕ} (hN : N ≠ 0) : nuTwoFin N = nuTwo N := by
   · intro y _
     exact ZMod.natCast_zmod_val y
 
-theorem nuThreeFin_eq {N : ℕ} (hN : N ≠ 0) : nuThreeFin N = nuThree N := by
+private theorem nuThreeFin_eq {N : ℕ} (hN : N ≠ 0) : nuThreeFin N = nuThree N := by
   haveI : NeZero N := ⟨hN⟩
   unfold nuThreeFin nuThree
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
@@ -466,7 +466,7 @@ theorem nuThreeFin_eq {N : ℕ} (hN : N ≠ 0) : nuThreeFin N = nuThree N := by
   · intro y _
     exact ZMod.natCast_zmod_val y
 
-def genusFormulaNum (N : ℕ) : ℤ :=
+private def genusFormulaNum (N : ℕ) : ℤ :=
   12 + (dedekindPsiFin N : ℤ) - 3 * (nuTwoFin N : ℤ) - 4 * (nuThreeFin N : ℤ)
     - 6 * (cuspCount N : ℤ)
 
@@ -485,7 +485,7 @@ section HenselFree
 
 variable {p k : ℕ}
 
-theorem ZMod.isUnit_iff_castHom_ne_zero (hp : p.Prime) (hk : 0 < k) (u : ZMod (p ^ k)) :
+private theorem ZMod.isUnit_iff_castHom_ne_zero (hp : p.Prime) (hk : 0 < k) (u : ZMod (p ^ k)) :
     IsUnit u ↔ ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) u ≠ 0 := by
   haveI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.pos.ne'⟩
   have hcast : ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) u = (u.val : ZMod p) := by
@@ -499,7 +499,7 @@ private theorem castHom_sq_add_one_PsiGrowt {p k : ℕ} (hk : 0 < k) {x : ZMod (
   have h := congrArg (ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)) hx
   simpa only [map_add, map_pow, map_one, map_zero] using h
 
-theorem nuTwo_prime_pow_le_nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) (hk : 0 < k) :
+private theorem nuTwo_prime_pow_le_nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) (hk : 0 < k) :
     nuTwo (p ^ k) ≤ nuTwo p := by
   haveI : Fact p.Prime := ⟨hp⟩
   haveI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.pos.ne'⟩
@@ -537,7 +537,7 @@ private theorem castHom_sq_add_self_add_one_PsiGrowt {p k : ℕ} (hk : 0 < k) {x
   have h := congrArg (ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)) hx
   simpa only [map_add, map_pow, map_one, map_zero] using h
 
-theorem nuThree_prime_pow_le_nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) (hk : 0 < k) :
+private theorem nuThree_prime_pow_le_nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) (hk : 0 < k) :
     nuThree (p ^ k) ≤ nuThree p := by
   haveI : Fact p.Prime := ⟨hp⟩
   haveI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.pos.ne'⟩
@@ -574,18 +574,18 @@ section CuspCountPrimePow
 
 variable {p : ℕ}
 
-theorem gcd_pow_pow_eq_pow_min (p a b : ℕ) :
+private theorem gcd_pow_pow_eq_pow_min (p a b : ℕ) :
     Nat.gcd (p ^ a) (p ^ b) = p ^ min a b := by
   rcases le_total a b with h | h
   · rw [min_eq_left h, Nat.gcd_eq_left (pow_dvd_pow p h)]
   · rw [min_eq_right h, Nat.gcd_eq_right (pow_dvd_pow p h)]
 
-theorem sum_totient_pow_range (hp : p.Prime) (m : ℕ) :
+private theorem sum_totient_pow_range (hp : p.Prime) (m : ℕ) :
     ∑ j ∈ Finset.range (m + 1), Nat.totient (p ^ j) = p ^ m := by
   have h := Nat.sum_totient (p ^ m)
   rwa [Nat.sum_divisors_prime_pow hp] at h
 
-theorem cuspCount_prime_pow (hp : p.Prime) {k : ℕ} (hk : 0 < k) :
+private theorem cuspCount_prime_pow (hp : p.Prime) {k : ℕ} (hk : 0 < k) :
     cuspCount (p ^ k) = p ^ (k / 2) + p ^ ((k - 1) / 2) := by
 
   rw [cuspCount, Nat.sum_divisors_prime_pow hp]
@@ -634,7 +634,7 @@ p2m_reactivate "P2MW.S_ModularCurve_genusFormula_isNat.ModularCurve"
 
 section CoprimeSplit
 
-theorem genusFormulaNum_eq {N : ℕ} (hN : N ≠ 0) :
+private theorem genusFormulaNum_eq {N : ℕ} (hN : N ≠ 0) :
     genusFormulaNum N = 12 + (dedekindPsi N : ℤ) - 3 * (nuTwo N : ℤ)
       - 4 * (nuThree N : ℤ) - 6 * (cuspCount N : ℤ) := by
   unfold genusFormulaNum

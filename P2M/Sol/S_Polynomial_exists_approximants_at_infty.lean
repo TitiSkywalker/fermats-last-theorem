@@ -30,7 +30,7 @@ namespace WtLe
 
 variable {w D D₁ D₂ : ℕ} {H H₁ H₂ : K[X][X]}
 
-theorem mul (h₁ : WtLe w D₁ H₁) (h₂ : WtLe w D₂ H₂) : WtLe w (D₁ + D₂) (H₁ * H₂) := by
+private theorem mul (h₁ : WtLe w D₁ H₁) (h₂ : WtLe w D₂ H₂) : WtLe w (D₁ + D₂) (H₁ * H₂) := by
   intro k j hj
   rw [coeff_mul, finsetSum_coeff]
   refine sum_eq_zero fun ab hab => ?_

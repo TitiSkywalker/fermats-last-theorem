@@ -90,7 +90,7 @@ theorem eq_one_of_mul_self {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} 
   rw [← L.mul_assoc, L.inv_mul_cancel, L.one_mul] at h2
   exact h2
 
-theorem IsHom.map_one {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
+private theorem IsHom.map_one {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     {L : RelativeGroupLaw R f} {L' : RelativeGroupLaw R f'} {Φ : A ⟶ A'} {hΦ : Φ ≫ f' = f} (h : IsHom L L' Φ hΦ)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) : mapPt Φ hΦ (L.one t) = L'.one t := by
   apply eq_one_of_mul_self

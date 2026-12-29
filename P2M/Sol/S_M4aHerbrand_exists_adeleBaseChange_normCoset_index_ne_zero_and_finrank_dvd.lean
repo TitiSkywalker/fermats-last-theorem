@@ -319,7 +319,7 @@ section Gates
 
 open HerbrandPair
 
-def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
+private def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
   toFun := Neg.neg
   invFun := Neg.neg
   left_inv := neg_neg
@@ -822,7 +822,7 @@ section Gates
 
 open HerbrandPair in
 
-noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
+private noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
     (P : HerbrandPair A) (R : HerbrandPair C) : HerbrandTriple A (A × C) C where
   P := P
   Q := P.prod R
@@ -874,7 +874,7 @@ noncomputable def intCyclicPair (n : ℕ) : HerbrandPair ℤ :=
   rw [HerbrandPair.ofAddAut_derive_apply]
   simp
 
-theorem intCyclicPair_norm_apply (n : ℕ) (a : ℤ) :
+private theorem intCyclicPair_norm_apply (n : ℕ) (a : ℤ) :
     (intCyclicPair n).norm a = (n : ℤ) * a := by
   show (HerbrandPair.ofAddAut (1 : AddAut ℤ) n (one_pow n)).norm a = (n : ℤ) * a
   rw [HerbrandPair.ofAddAut_norm_apply]
@@ -947,27 +947,27 @@ private theorem _root_.M4aLocalCFT.InducedModule.cast_succ (m : ℕ) : (((m + 1 
   rw [Nat.cast_add, Nat.cast_one]
 
 p2m_export "M4aLocalCFT.InducedModule" "cast_succ"
-theorem shiftAut_pow_apply (k : ℕ) (f : ZMod n → M) (i : ZMod n) :
+private theorem shiftAut_pow_apply (k : ℕ) (f : ZMod n → M) (i : ZMod n) :
     ((shiftAut n M) ^ k) f i = f (i + (k : ZMod n)) := by
   induction k generalizing f with
   | zero => simp
   | succ j ih =>
       rw [pow_succ, AddAut.mul_apply', ih, shiftAut_apply, cast_succ n j, ← add_assoc]
 
-theorem shiftAut_pow_n : (shiftAut n M) ^ n = 1 := by
+private theorem shiftAut_pow_n : (shiftAut n M) ^ n = 1 := by
   refine AddEquiv.ext fun f => funext fun i => ?_
   rw [shiftAut_pow_apply, AddAut.one_apply', ZMod.natCast_self, add_zero]
 
-noncomputable def inducedPair : HerbrandPair (ZMod n → M) :=
+private noncomputable def inducedPair : HerbrandPair (ZMod n → M) :=
   HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)
 
-theorem inducedPair_derive_apply (f : ZMod n → M) (i : ZMod n) :
+private theorem inducedPair_derive_apply (f : ZMod n → M) (i : ZMod n) :
     (inducedPair n M).derive f i = f (i + 1) - f i := by
   show (HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)).derive f i = _
   rw [HerbrandPair.ofAddAut_derive_apply]
   rfl
 
-theorem inducedPair_norm_apply (f : ZMod n → M) (i : ZMod n) :
+private theorem inducedPair_norm_apply (f : ZMod n → M) (i : ZMod n) :
     (inducedPair n M).norm f i = ∑ k ∈ Finset.range n, f (i + (k : ZMod n)) := by
   show (HerbrandPair.ofAddAut (shiftAut n M) n (shiftAut_pow_n n M)).norm f i = _
   rw [HerbrandPair.ofAddAut_norm_apply, Finset.sum_apply]
@@ -985,7 +985,7 @@ private theorem apply_natCast_eq_apply_zero (f : ZMod n → M)
 
 variable [NeZero n]
 
-theorem eq_const_of_derive_eq_zero {f : ZMod n → M}
+private theorem eq_const_of_derive_eq_zero {f : ZMod n → M}
     (hf : (inducedPair n M).derive f = 0) (i : ZMod n) : f i = f 0 := by
   have step : ∀ j : ZMod n, f (j + 1) = f j := by
     intro j
@@ -1128,7 +1128,7 @@ private theorem natCast_eq_zero_iff (j : ℕ) (hj0 : 0 < j) (hj : j < 2 * d) :
 
 omit [NeZero d] in
 
-theorem twistedShiftAut_pow_apply_le (a : ℕ) (ha : a < d) :
+private theorem twistedShiftAut_pow_apply_le (a : ℕ) (ha : a < d) :
     ∀ (k : ℕ), k ≤ d → ∀ (f : ZMod d → M),
       ((twistedShiftAut d τ) ^ k) f ((a : ℕ) : ZMod d)
         = if a + k < d then f (((a + k : ℕ)) : ZMod d)
@@ -1146,7 +1146,7 @@ theorem twistedShiftAut_pow_apply_le (a : ℕ) (ha : a < d) :
       simp only [twistedShiftAut_apply, ← cast_succ, hiff]
       split_ifs <;> first | rfl | (exfalso; omega)
 
-theorem twistedShiftAut_pow_d_apply (f : ZMod d → M) (i : ZMod d) :
+private theorem twistedShiftAut_pow_d_apply (f : ZMod d → M) (i : ZMod d) :
     ((twistedShiftAut d τ) ^ d) f i = τ (f i) := by
   obtain ⟨a, ha, rfl⟩ : ∃ a, a < d ∧ ((a : ℕ) : ZMod d) = i :=
     ⟨i.val, ZMod.val_lt i, ZMod.natCast_rightInverse i⟩
@@ -1154,13 +1154,13 @@ theorem twistedShiftAut_pow_d_apply (f : ZMod d → M) (i : ZMod d) :
     show (((a + d : ℕ)) : ZMod d) = ((a : ℕ) : ZMod d) by
       rw [Nat.cast_add, ZMod.natCast_self, add_zero]]
 
-theorem twistedShiftAut_pow_apply_zero (r : ℕ) (hr : r < d) (f : ZMod d → M) :
+private theorem twistedShiftAut_pow_apply_zero (r : ℕ) (hr : r < d) (f : ZMod d → M) :
     ((twistedShiftAut d τ) ^ r) f 0 = f ((r : ℕ) : ZMod d) := by
   have h0 : (((0 : ℕ)) : ZMod d) = (0 : ZMod d) := Nat.cast_zero
   rw [← h0, twistedShiftAut_pow_apply_le d τ 0 (d_pos d) r (by omega) f,
     if_pos (by omega), Nat.zero_add]
 
-theorem twistedShiftAut_pow_d_mul_apply (q : ℕ) (f : ZMod d → M) (i : ZMod d) :
+private theorem twistedShiftAut_pow_d_mul_apply (q : ℕ) (f : ZMod d → M) (i : ZMod d) :
     ((twistedShiftAut d τ) ^ (d * q)) f i = (τ ^ q) (f i) := by
   induction q generalizing f with
   | zero =>
@@ -1169,19 +1169,19 @@ theorem twistedShiftAut_pow_d_mul_apply (q : ℕ) (f : ZMod d → M) (i : ZMod d
       rw [Nat.mul_succ, pow_add, AddAut.mul_apply', ih, twistedShiftAut_pow_d_apply,
         pow_succ, AddAut.mul_apply']
 
-theorem twistedShiftAut_pow_card (hτ : τ ^ m = 1) :
+private theorem twistedShiftAut_pow_card (hτ : τ ^ m = 1) :
     (twistedShiftAut d τ) ^ (d * m) = 1 := by
   refine AddEquiv.ext fun f => funext fun i => ?_
   rw [twistedShiftAut_pow_d_mul_apply, hτ, AddAut.one_apply', AddAut.one_apply']
 
-noncomputable def coinducedPair (hτ : τ ^ m = 1) : HerbrandPair (ZMod d → M) :=
+private noncomputable def coinducedPair (hτ : τ ^ m = 1) : HerbrandPair (ZMod d → M) :=
   HerbrandPair.ofAddAut (twistedShiftAut d τ) (d * m) (twistedShiftAut_pow_card d m τ hτ)
 
-theorem coinducedPair_derive_apply (hτ : τ ^ m = 1) (f : ZMod d → M) :
+private theorem coinducedPair_derive_apply (hτ : τ ^ m = 1) (f : ZMod d → M) :
     (coinducedPair d m τ hτ).derive f = twistedShiftAut d τ f - f :=
   HerbrandPair.ofAddAut_derive_apply _ _ _ f
 
-theorem apply_eq_apply_zero_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d → M}
+private theorem apply_eq_apply_zero_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d → M}
     (hf : (coinducedPair d m τ hτ).derive f = 0) (i : ZMod d) : f i = f 0 := by
   have hstep : ∀ j : ZMod d, j + 1 ≠ 0 → f (j + 1) = f j := by
     intro j hj
@@ -1206,7 +1206,7 @@ theorem apply_eq_apply_zero_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d →
     ⟨i.val, ZMod.val_lt i, ZMod.natCast_rightInverse i⟩
   exact key a ha
 
-theorem apply_zero_fixed_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d → M}
+private theorem apply_zero_fixed_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d → M}
     (hf : (coinducedPair d m τ hτ).derive f = 0) : τ (f 0) = f 0 := by
   have h := congrFun hf (-1)
   rw [coinducedPair_derive_apply, Pi.sub_apply, Pi.zero_apply, sub_eq_zero,
@@ -1215,7 +1215,7 @@ theorem apply_zero_fixed_of_derive_eq_zero (hτ : τ ^ m = 1) {f : ZMod d → M}
   rw [h]
   exact apply_eq_apply_zero_of_derive_eq_zero d m τ hτ hf (-1)
 
-theorem derive_const_eq_zero (hτ : τ ^ m = 1) {c : M} (hc : τ c = c) :
+private theorem derive_const_eq_zero (hτ : τ ^ m = 1) {c : M} (hc : τ c = c) :
     (coinducedPair d m τ hτ).derive (fun _ => c) = 0 := by
   rw [coinducedPair_derive_apply]
   funext i
@@ -1264,7 +1264,7 @@ private theorem sum_pow_apply_zero (q : ℕ) (f : ZMod d → M) :
       rw [pow_add, AddAut.mul_apply', twistedShiftAut_pow_d_mul_apply,
         twistedShiftAut_pow_apply_zero d τ r (Finset.mem_range.mp hr)]
 
-theorem coinducedPair_norm_apply_zero (hτ : τ ^ m = 1) (f : ZMod d → M) :
+private theorem coinducedPair_norm_apply_zero (hτ : τ ^ m = 1) (f : ZMod d → M) :
     (coinducedPair d m τ hτ).norm f 0
       = (HerbrandPair.ofAddAut τ m hτ).norm (coinducedTrace d f) := by
   rw [show (coinducedPair d m τ hτ).norm f
@@ -1273,7 +1273,7 @@ theorem coinducedPair_norm_apply_zero (hτ : τ ^ m = 1) (f : ZMod d → M) :
   rw [HerbrandPair.ofAddAut_norm_apply, Finset.sum_apply]
   exact sum_pow_apply_zero d τ m f
 
-theorem coinducedPair_norm_apply (hτ : τ ^ m = 1) (f : ZMod d → M) (i : ZMod d) :
+private theorem coinducedPair_norm_apply (hτ : τ ^ m = 1) (f : ZMod d → M) (i : ZMod d) :
     (coinducedPair d m τ hτ).norm f i
       = (HerbrandPair.ofAddAut τ m hτ).norm (coinducedTrace d f) := by
   rw [← coinducedPair_norm_apply_zero d m τ hτ f]
@@ -1332,7 +1332,7 @@ private theorem tateZeroCompare_ker :
 end DegreeZero
 p2m_reactivate "P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule"
 
-theorem coinducedTrace_twistedShiftAut (g : ZMod d → M) :
+private theorem coinducedTrace_twistedShiftAut (g : ZMod d → M) :
     coinducedTrace d (twistedShiftAut d τ g)
       = coinducedTrace d g + (τ (g 0) - g 0) := by
   obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by have := d_pos d; omega⟩
@@ -2281,7 +2281,7 @@ section Helpers
 
 variable {A : Type*} [AddCommGroup A] (σ : AddAut A) {n : ℕ} (h : σ ^ n = 1)
 
-theorem norm_eq_nsmul_of_mem_ker_derive (a : A) (ha : a ∈ (HerbrandPair.ofAddAut σ n h).derive.ker) :
+private theorem norm_eq_nsmul_of_mem_ker_derive (a : A) (ha : a ∈ (HerbrandPair.ofAddAut σ n h).derive.ker) :
     (HerbrandPair.ofAddAut σ n h).norm a = n • a := by
   have hfix : ∀ i, (σ ^ i) a = a := by
     have hσa : σ a = a := by
@@ -2294,7 +2294,7 @@ theorem norm_eq_nsmul_of_mem_ker_derive (a : A) (ha : a ∈ (HerbrandPair.ofAddA
         Finset.sum_congr rfl (fun i _ => hfix i)
     _ = n • a := by rw [Finset.sum_const, card_range]
 
-theorem pow_apply_sub_mem_range_derive (a : A) (i : ℕ) :
+private theorem pow_apply_sub_mem_range_derive (a : A) (i : ℕ) :
     (σ ^ i) a - a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   induction i with
   | zero => simp
@@ -2304,7 +2304,7 @@ theorem pow_apply_sub_mem_range_derive (a : A) (i : ℕ) :
     rw [hstep]
     exact add_mem ⟨(σ ^ k) a, HerbrandPair.ofAddAut_derive_apply σ n h _⟩ ih
 
-theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
+private theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
     (ha : a ∈ (HerbrandPair.ofAddAut σ n h).norm.ker) :
     n • a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   have hid : n • a = ∑ i ∈ range n, (a - (σ ^ i) a) + (HerbrandPair.ofAddAut σ n h).norm a := by
@@ -2325,7 +2325,7 @@ scoped instance instFGAddSubgroup (H : AddSubgroup A) : AddGroup.FG ↥H := by
 
 omit [AddGroup.FG A] in
 
-theorem isTorsion_tateQuot₀ (hn : 0 < n) :
+private theorem isTorsion_tateQuot₀ (hn : 0 < n) :
     AddMonoid.IsTorsion (↥(HerbrandPair.ofAddAut σ n h).derive.ker ⧸
       ((HerbrandPair.ofAddAut σ n h).norm.range.addSubgroupOf (HerbrandPair.ofAddAut σ n h).derive.ker)) := by
   intro q
@@ -2338,7 +2338,7 @@ theorem isTorsion_tateQuot₀ (hn : 0 < n) :
 
 omit [AddGroup.FG A] in
 
-theorem isTorsion_tateQuot₁ (hn : 0 < n) :
+private theorem isTorsion_tateQuot₁ (hn : 0 < n) :
     AddMonoid.IsTorsion (↥(HerbrandPair.ofAddAut σ n h).norm.ker ⧸
       ((HerbrandPair.ofAddAut σ n h).derive.range.addSubgroupOf (HerbrandPair.ofAddAut σ n h).norm.ker)) := by
   intro q
@@ -2352,7 +2352,7 @@ theorem isTorsion_tateQuot₁ (hn : 0 < n) :
 end Helpers
 p2m_reactivate "P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.AtomCycle P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.CyclicRational"
 
-theorem tateCard_ne_zero_of_fg {A : Type*} [AddCommGroup A] [AddGroup.FG A] (σ : AddAut A) {n : ℕ} (hn : 0 < n)
+private theorem tateCard_ne_zero_of_fg {A : Type*} [AddCommGroup A] [AddGroup.FG A] (σ : AddAut A) {n : ℕ} (hn : 0 < n)
     (h : σ ^ n = 1) :
     (HerbrandPair.ofAddAut σ n h).tateCard₀ ≠ 0 ∧ (HerbrandPair.ofAddAut σ n h).tateCard₁ ≠ 0 := by
   have hfin : Module.Finite ℤ A := Module.Finite.iff_addGroup_fg.mpr ‹_›
@@ -5187,7 +5187,7 @@ p2m_open "M4aHerbrand"
 
 open TensorProduct M4aLocalCFT M4aLocalCFT.HerbrandPair
 
-theorem flat_int_rat : Module.Flat ℤ ℚ :=
+private theorem flat_int_rat : Module.Flat ℤ ℚ :=
   IsLocalization.flat ℚ (nonZeroDivisors ℤ)
 
 attribute [local instance] flat_int_rat
@@ -5269,7 +5269,7 @@ theorem hullEnd_eq_baseChange (σ : AddAut A) : hullEnd A σ = (intLin A σ).bas
 @[scoped simp] theorem hullEnd_tmul (σ : AddAut A) (q : ℚ) (a : A) : hullEnd A σ (q ⊗ₜ[ℤ] a) = q ⊗ₜ[ℤ] σ a := by
   rw [hullEnd_eq_baseChange, LinearMap.baseChange_tmul, intLin_apply]
 
-def fixedSubmodule (σ : AddAut A) : Submodule ℤ A :=
+private def fixedSubmodule (σ : AddAut A) : Submodule ℤ A :=
   LinearMap.ker (intLin A σ - 1)
 
 end FixedRanks

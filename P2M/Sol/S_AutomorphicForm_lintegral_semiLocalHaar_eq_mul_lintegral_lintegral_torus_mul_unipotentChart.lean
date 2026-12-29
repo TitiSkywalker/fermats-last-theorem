@@ -33,12 +33,12 @@ local notation "GF" => GL (Fin 2) (v.adicCompletion K)
 attribute [local instance 9999] Algebra.toModule
 
 theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
 theorem locallyCompactSpace_E : LocallyCompactSpace E := AutomorphicForm.locallyCompactSpace_tensor K L F
 theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSMul F E
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem finite_KL : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
 
@@ -157,7 +157,7 @@ theorem continuous_ringInverse_comp {X : Type*} [TopologicalSpace X] {f : X → 
 
 end Inverse
 
-theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
+private theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
 
 theorem secondCountableTopology_GL : SecondCountableTopology G := by
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) E) :=
@@ -166,9 +166,9 @@ theorem secondCountableTopology_GL : SecondCountableTopology G := by
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
-theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
+private theorem locallyCompactSpace_GL : LocallyCompactSpace G := AutomorphicForm.locallyCompactSpace_tensorGL K L F
 
-theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
+private theorem isTopologicalGroup_GL : IsTopologicalGroup G := AutomorphicForm.isTopologicalGroup_tensorGL K L F
 
 @[reducible] def measurableSpace_GL : MeasurableSpace G := AutomorphicForm.glBorelOf E
 
@@ -184,7 +184,7 @@ p2m_export "KcSemiLocalTorusChart" "isHaarMeasure_semiLocalHaar"
 attribute [local instance] borelSpace_GL isHaarMeasure_semiLocalHaar
 
 theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
-theorem measurableInv_GL : MeasurableInv G := inferInstance
+private theorem measurableInv_GL : MeasurableInv G := inferInstance
 
 attribute [local instance] measurableMul_GL measurableInv_GL
 
@@ -201,7 +201,7 @@ open scoped Classical
 
 def mat (x : P) : Matrix (Fin 2) (Fin 2) E := !![x 0, x 1; x 2, x 3]
 
-theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
+private theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
   simp [mat, Matrix.det_fin_two_of]
 
 theorem continuous_mat : Continuous (mat : P → Matrix (Fin 2) (Fin 2) E) := by
@@ -261,8 +261,8 @@ section Meas
 
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
 
-theorem borelSpace_P : BorelSpace P := inferInstance
-theorem borelSpace_Q : BorelSpace Q := inferInstance
+private theorem borelSpace_P : BorelSpace P := inferInstance
+private theorem borelSpace_Q : BorelSpace Q := inferInstance
 
 theorem measurableSet_good : MeasurableSet (good : Set P) := isOpen_good.measurableSet
 

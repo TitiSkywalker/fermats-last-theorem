@@ -45,12 +45,12 @@ local macro "simp_check1" : tactic =>
       Sum.elim_inl, Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_fin_one])
 
-theorem kw_lrApt_aeval_lrAdd_X (P Q : Fin 3 → F) :
+private theorem kw_lrApt_aeval_lrAdd_X (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_X W) = -(W_F).addX P Q := by
   simp_check1
   ring
 
-theorem kw_lrApt_aeval_lrAdd_Y (P Q : Fin 3 → F) :
+private theorem kw_lrApt_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Y W) = -(W_F).addY P Q := by
   rw [show (W_F).addY P Q
       = -(W_F).negAddY P Q - (W_F).a₁ * (W_F).addX P Q - (W_F).a₃ * (W_F).addZ P Q from
@@ -62,7 +62,7 @@ theorem kw_lrApt_aeval_lrAdd_Y (P Q : Fin 3 → F) :
     Sum.elim_inl, Sum.elim_inr]
   ring
 
-theorem kw_lrApt_aeval_lrAdd_Z (P Q : Fin 3 → F) :
+private theorem kw_lrApt_aeval_lrAdd_Z (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Z W) = -(W_F).addZ P Q := by
   simp_check1
   ring
@@ -72,7 +72,7 @@ section Check2b
 
 set_option maxHeartbeats 0 in
 
-theorem kw_lrApt_aeval_lrSym_cross_XZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrApt_aeval_lrSym_cross_XZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval (Sum.elim P P) (kw_lrSym_X W) * (W_F).dblZ P
       = aeval (Sum.elim P P) (kw_lrSym_Z W) * (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP

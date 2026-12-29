@@ -47,8 +47,8 @@ private def _root_.P2MBridge.val (x : SU S) : ℚbˣ := ((Additive.toMul x : ↥
 
 p2m_export "P2MBridge" "val"
 lemma val_injective : Function.Injective (val S) := fun _ _ h => Additive.toMul.injective (Subtype.ext h)
-lemma val_add (x y : SU S) : val S (x + y) = val S x * val S y := rfl
-lemma val_zero : val S 0 = 1 := rfl
+private lemma val_add (x y : SU S) : val S (x + y) = val S x * val S y := rfl
+private lemma val_zero : val S 0 = 1 := rfl
 
 def act (g : ↥U) (x : SU S) : SU S := Additive.ofMul ((g : Γ) • Additive.toMul x)
 

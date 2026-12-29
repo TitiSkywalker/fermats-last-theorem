@@ -39,7 +39,7 @@ section Check2b
 
 set_option maxHeartbeats 0 in
 
-theorem kw_lrApt_aeval_lrSym_cross_YZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
+private theorem kw_lrApt_aeval_lrSym_cross_YZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval (Sum.elim P P) (kw_lrSym_Y W) * (W_F).dblZ P
       = aeval (Sum.elim P P) (kw_lrSym_Z W) * (W_F).dblY P := by
   have heq := (Projective.equation_iff P).mp hP

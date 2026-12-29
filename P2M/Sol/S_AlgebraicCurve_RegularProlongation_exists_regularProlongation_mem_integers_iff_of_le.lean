@@ -33,7 +33,7 @@ def cst : A →+* R.integers :=
 
 @[scoped simp] theorem coe_cst (a : A) : ((cst R a : R.integers) : F) = algebraMap L F a := rfl
 
-theorem residue_cst (a : A) : R.residue (cst R a) = algebraMap (ResidueField A) Fb (residue A a) :=
+private theorem residue_cst (a : A) : R.residue (cst R a) = algebraMap (ResidueField A) Fb (residue A a) :=
   R.residue_algebraMap a
 
 theorem residue_eq_zero_iff_mem (x : R.integers) : R.residue x = 0 ↔ x ∈ maximalIdeal R.integers := by
@@ -137,7 +137,7 @@ def O' : ValuationSubring F where
       rw [this]
       exact smul_mem_of_mem R hcA hcx
 
-theorem mem_O'_iff {x : F} : x ∈ O' hA R ↔ ∃ a : L, A'.valuation a = 1 ∧ a • x ∈ R.integers :=
+private theorem mem_O'_iff {x : F} : x ∈ O' hA R ↔ ∃ a : L, A'.valuation a = 1 ∧ a • x ∈ R.integers :=
   Iff.rfl
 
 theorem le_O' : R.integers ≤ O' hA R := fun _ hx => mem_carrier'_of_mem R hx
@@ -216,7 +216,7 @@ noncomputable def R' : RegularProlongation A' F (ResidueField (O' hA R)) where
 
 @[scoped simp] theorem R'_integers : (R' hA R).integers = O' hA R := rfl
 
-theorem R'_residue : (R' hA R).residue = IsLocalRing.residue (O' hA R) := rfl
+private theorem R'_residue : (R' hA R).residue = IsLocalRing.residue (O' hA R) := rfl
 
 end Basic
 
@@ -226,21 +226,21 @@ variable {L : Type*} [Field L] {A : ValuationSubring L}
 variable {F : Type u} [Field F] [Algebra L F]
 variable {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb]
 
-theorem residue_ne_zero_iff_isUnit (R : RegularProlongation A F Fb) (x : R.integers) :
+private theorem residue_ne_zero_iff_isUnit (R : RegularProlongation A F Fb) (x : R.integers) :
     R.residue x ≠ 0 ↔ IsUnit x :=
   ⟨R.isUnit_of_residue_ne_zero, R.residue_ne_zero_of_isUnit⟩
 
-noncomputable def evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) : R.integers :=
+private noncomputable def evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) : R.integers :=
   r.eval₂ (cst R) x
 
-theorem coe_evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) :
+private theorem coe_evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) :
     ((evalO R x r : R.integers) : F) = aeval (x : F) (r.map A.subtype) := by
   unfold evalO
   rw [show ((r.eval₂ (cst R) x : R.integers) : F) = R.integers.subtype (r.eval₂ (cst R) x)
     from rfl, hom_eval₂, aeval_def, eval₂_map]
   rfl
 
-theorem residue_evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) :
+private theorem residue_evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X]) :
     R.residue (evalO R x r) = aeval (R.residue x) (r.map (IsLocalRing.residue A)) := by
   unfold evalO
   rw [hom_eval₂, aeval_def, eval₂_map]
@@ -248,14 +248,14 @@ theorem residue_evalO (R : RegularProlongation A F Fb) (x : R.integers) (r : A[X
   ext a
   exact residue_cst R a
 
-theorem map_residue_eq_zero_iff (r : A[X]) :
+private theorem map_residue_eq_zero_iff (r : A[X]) :
     r.map (IsLocalRing.residue A) = 0 ↔ ∀ j, A.valuation ((r.coeff j : A) : L) < 1 := by
   rw [Polynomial.ext_iff]
   refine forall_congr' fun j => ?_
   rw [coeff_map, coeff_zero, IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff]
 
 variable (A) in
-theorem exists_map_subtype_eq {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
+private theorem exists_map_subtype_eq {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
     ∃ r : A[X], r.map A.subtype = p := by
   have h : p ∈ lifts A.subtype := by
     rw [lifts_iff_coeff_lifts]
@@ -263,7 +263,7 @@ theorem exists_map_subtype_eq {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
     exact ⟨⟨p.coeff j, hp j⟩, rfl⟩
   exact (mem_lifts _).mp h
 
-theorem isUnit_of_aeval_eq (R : RegularProlongation A F Fb) (x : R.integers)
+private theorem isUnit_of_aeval_eq (R : RegularProlongation A F Fb) (x : R.integers)
     (hx : Transcendental (ResidueField A) (R.residue x)) (q : L[X])
     (hq : ∀ j, q.coeff j ∈ A) (hq1 : ∃ d, A.valuation (q.coeff d) = 1) :
     ∃ h : aeval (x : F) q ∈ R.integers, IsUnit (⟨aeval (x : F) q, h⟩ : R.integers) := by
@@ -283,7 +283,7 @@ theorem isUnit_of_aeval_eq (R : RegularProlongation A F Fb) (x : R.integers)
     exact lt_irrefl _ this
   exact hne (transcendental_iff.mp hx _ h0)
 
-theorem exists_normalize (P : L[X]) (hP : P ≠ 0) :
+private theorem exists_normalize (P : L[X]) (hP : P ≠ 0) :
     ∃ d, P.coeff d ≠ 0 ∧ (∀ j, A.valuation (P.coeff j) ≤ A.valuation (P.coeff d)) ∧
       (∀ j, (C (P.coeff d)⁻¹ * P).coeff j ∈ A) ∧ A.valuation ((C (P.coeff d)⁻¹ * P).coeff d) = 1 := by
   classical
@@ -321,12 +321,12 @@ variable {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb]
 variable (R : RegularProlongation A F Fb)
 
 include hA in
-theorem A'_valuation_le_of_le {x y : L} (h : A.valuation x ≤ A.valuation y) :
+private theorem A'_valuation_le_of_le {x y : L} (h : A.valuation x ≤ A.valuation y) :
     A'.valuation x ≤ A'.valuation y := by
   have := ValuationSubring.monotone_mapOfLE A A' hA h
   rwa [ValuationSubring.mapOfLE_valuation_apply, ValuationSubring.mapOfLE_valuation_apply] at this
 
-theorem transcendental_residue' (f : F) (hf : f ∈ R.integers)
+private theorem transcendental_residue' (f : F) (hf : f ∈ R.integers)
     (htr : Transcendental (ResidueField A) (R.residue ⟨f, hf⟩)) :
     Transcendental (ResidueField A')
       (IsLocalRing.residue (O' hA R) ⟨f, le_O' hA R hf⟩) := by

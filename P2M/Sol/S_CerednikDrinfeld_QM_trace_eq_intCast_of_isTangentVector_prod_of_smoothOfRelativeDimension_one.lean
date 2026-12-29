@@ -281,7 +281,7 @@ def swap (W : View L) : View L where
   pf_one := W.po_one
   po_one := W.pf_one
 
-theorem swap_swap (W : View L) : W.swap.swap = W := rfl
+private theorem swap_swap (W : View L) : W.swap.swap = W := rfl
 
 end View
 

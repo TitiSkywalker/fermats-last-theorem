@@ -114,7 +114,7 @@ theorem algebraMap_integralClosure_injective :
   exact algebraMap_injective K this
 
 include K in
-theorem isTorsionFree_integralClosure : Module.IsTorsionFree C (integralClosure C F) := by
+private theorem isTorsionFree_integralClosure : Module.IsTorsionFree C (integralClosure C F) := by
   rw [Module.isTorsionFree_iff_smul_eq_zero]
   intro r c hrc
   rw [Algebra.smul_def] at hrc
@@ -124,7 +124,7 @@ theorem isTorsionFree_integralClosure : Module.IsTorsionFree C (integralClosure 
 
 include K in
 
-theorem liesOver_maximalIdeal (v : HeightOneSpectrum (integralClosure C F)) :
+private theorem liesOver_maximalIdeal (v : HeightOneSpectrum (integralClosure C F)) :
     v.asIdeal.LiesOver (maximalIdeal C) := by
   haveI := isTorsionFree_integralClosure K (F := F) (C := C)
   refine ⟨(IsLocalRing.eq_maximalIdeal ?_).symm⟩

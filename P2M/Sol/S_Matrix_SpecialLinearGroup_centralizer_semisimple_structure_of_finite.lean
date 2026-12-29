@@ -369,7 +369,7 @@ variable {H : Type} [Group H] {ρ : H →* SL(2, K)} (hρ : Function.Injective �
 
 def IsConjSub (M M' : Subgroup H) : Prop := ∃ s : H, ∀ g : H, g ∈ M' ↔ s⁻¹ * g * s ∈ M
 
-lemma IsConjSub.refl (M : Subgroup H) : IsConjSub M M := ⟨1, fun g => by simp⟩
+private lemma IsConjSub.refl (M : Subgroup H) : IsConjSub M M := ⟨1, fun g => by simp⟩
 
 lemma isConjSub_torus_conj (h s : H) : IsConjSub (torus h) (torus (s * h * s⁻¹)) :=
   ⟨s, fun g => mem_torus_conj_iff s h g⟩

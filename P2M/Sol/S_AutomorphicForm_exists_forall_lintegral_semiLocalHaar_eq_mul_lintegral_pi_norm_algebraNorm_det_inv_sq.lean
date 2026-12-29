@@ -149,7 +149,7 @@ section Measure
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
 variable (ν : Measure (L ⊗[K] v.adicCompletion K)) [ν.IsAddHaarMeasure]
 
-def wt (e : E) : ℝ≥0∞ := ENNReal.ofReal ‖Algebra.norm F e‖
+private def wt (e : E) : ℝ≥0∞ := ENNReal.ofReal ‖Algebra.norm F e‖
 
 end Measure
 
@@ -190,7 +190,7 @@ omit [NumberField L] [MeasurableSpace (L ⊗[K] v.adicCompletion K)]
 
 omit [NumberField L] [MeasurableSpace (L ⊗[K] v.adicCompletion K)]
   [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
+private theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
   simp [mat, Matrix.det_fin_two_of]
 
 omit [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in

@@ -120,7 +120,7 @@ scoped instance : Add (Pt Φ τ) :=
   ⟨fun x y => ⟨fun j => subst (Sum.elim x.val y.val) (Φ.toPowerSeries j),
     constantCoeff_subst_elim Φ x.cc y.cc⟩⟩
 
-theorem val_add (x y : Pt Φ τ) :
+private theorem val_add (x y : Pt Φ τ) :
     (x + y).val = fun j => subst (Sum.elim x.val y.val) (Φ.toPowerSeries j) := rfl
 
 scoped instance [Φ.IsComm] : AddCommMonoid (Pt Φ τ) where

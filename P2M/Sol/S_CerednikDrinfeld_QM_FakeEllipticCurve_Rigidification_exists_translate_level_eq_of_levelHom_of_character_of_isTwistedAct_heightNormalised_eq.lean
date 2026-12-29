@@ -41,7 +41,7 @@ variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
 def Cong (Λ : Submodule ℤ ℍ[ℚ, a, b]) (n : ℕ) (x y : ℍ[ℚ, a, b]) : Prop :=
   ∃ z : ↥Λ, x - y = (n : ℚ) • (z : ℍ[ℚ, a, b])
 
-theorem Cong.refl (n : ℕ) (x : ℍ[ℚ, a, b]) : Cong Λ n x x := ⟨0, by simp⟩
+private theorem Cong.refl (n : ℕ) (x : ℍ[ℚ, a, b]) : Cong Λ n x x := ⟨0, by simp⟩
 
 theorem Cong.symm {n : ℕ} {x y : ℍ[ℚ, a, b]} (h : Cong Λ n x y) : Cong Λ n y x := by
   obtain ⟨z, hz⟩ := h

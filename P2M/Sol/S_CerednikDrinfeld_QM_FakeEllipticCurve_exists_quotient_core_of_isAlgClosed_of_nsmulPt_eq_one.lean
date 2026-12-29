@@ -45,7 +45,7 @@ theorem IsHom.comp {X Y Z : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY
   show mapPt (α.1 ≫ β.1) _ (LX.mul t u v) = LZ.mul t (mapPt (α.1 ≫ β.1) _ u) (mapPt (α.1 ≫ β.1) _ v)
   rw [mapPt_comp α.1 α.2 β.1 β.2, hα, hβ, ← mapPt_comp α.1 α.2 β.1 β.2, ← mapPt_comp α.1 α.2 β.1 β.2]
 
-theorem IsHom.map_one {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
+private theorem IsHom.map_one {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : SchemeHomOver gX gY} (hα : IsHom LX LY α)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : mapPt α.1 α.2 (LX.one t) = LY.one t := by
   have h := hα t (LX.one t) (LX.one t)

@@ -236,7 +236,7 @@ private lemma _root_.Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing 
 
 p2m_alias "P2MW.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.Module.depth_le_depth_of_ringEquiv" "Module.depth_le_depth_of_ringEquiv"
 
-lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
+private lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
     (h : IsCohenMacaulayOfDim R d) : IsCohenMacaulayOfDim S d := by
   refine ⟨(ringKrullDim_eq_of_ringEquiv e).symm.trans h.1, le_antisymm ?_ ?_⟩
   · exact (Module.depth_le_depth_of_ringEquiv e.symm).trans (le_of_eq h.2)

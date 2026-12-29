@@ -31,11 +31,11 @@ local notation "n" => Module.finrank K L
 
 attribute [local instance 9999] Algebra.toModule
 
-theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
-theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
-theorem isScalarTower_FEE : IsScalarTower F E E :=
+private theorem isTopologicalRing_E : IsTopologicalRing E := AutomorphicForm.isTopologicalRing_tensor K L F
+private theorem t2Space_E : T2Space E := AutomorphicForm.t2Space_tensor K L F
+private theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (InfiniteAdeleRing K) L)
-theorem smulCommClass_FEE : SMulCommClass F E E :=
+private theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (InfiniteAdeleRing K) L)
 attribute [local instance] isTopologicalRing_E t2Space_E isScalarTower_FEE smulCommClass_FEE
 

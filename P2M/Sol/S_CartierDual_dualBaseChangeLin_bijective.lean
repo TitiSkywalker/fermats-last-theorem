@@ -29,7 +29,7 @@ namespace P2MMultCDBC
 section ReadOff
 variable {R : Type*} [CommRing R] {X : Type*} [CommRing X] [Bialgebra R X]
 
-theorem cd_add_apply (φ ψ : CartierDual R X) (x : X) : (φ + ψ) x = φ x + ψ x := by
+private theorem cd_add_apply (φ ψ : CartierDual R X) (x : X) : (φ + ψ) x = φ x + ψ x := by
   rw [← CartierDual.toDual_apply (φ + ψ), map_add, LinearMap.add_apply, CartierDual.toDual_apply,
     CartierDual.toDual_apply]
 
@@ -39,7 +39,7 @@ theorem cd_zero_apply (x : X) : (0 : CartierDual R X) x = 0 := by
 theorem cd_one_apply (x : X) : (1 : CartierDual R X) x = counit (R := R) x := by
   rw [CartierDual.one_def, CartierDual.ofDual_apply]
 
-theorem cd_sum_apply {ι : Type*} (s : Finset ι) (φ : ι → CartierDual R X) (x : X) :
+private theorem cd_sum_apply {ι : Type*} (s : Finset ι) (φ : ι → CartierDual R X) (x : X) :
     (∑ i ∈ s, φ i) x = ∑ i ∈ s, φ i x := by
   classical
   induction s using Finset.induction_on with
@@ -52,7 +52,7 @@ theorem cd_mul_apply_repr [Module.Finite R X] [Module.Free R X] (φ ψ : Cartier
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [TensorProduct.dualDistrib_apply, CartierDual.toDual_apply, CartierDual.toDual_apply]
 
-theorem cd_comul_repr_pairing [Module.Finite R X] [Module.Free R X] (φ : CartierDual R X)
+private theorem cd_comul_repr_pairing [Module.Finite R X] [Module.Free R X] (φ : CartierDual R X)
     {ιrr : Type*} (rr : Coalgebra.Repr R φ ιrr) (a b : X) :
     ∑ i ∈ rr.index, rr.left i a * rr.right i b = φ (a * b) := by
   rw [← CartierDual.comul_pairing φ a b, ← rr.eq, map_sum, map_sum, LinearMap.sum_apply]
@@ -135,7 +135,7 @@ noncomputable def bcAlgHom : F ⊗[O] CartierDual O A →ₐ[F] CartierDual F (F
 
 @[scoped simp] theorem bcAlgHom_apply (x : F ⊗[O] CartierDual O A) : bcAlgHom O F A x = CartierDual.dualBaseChangeLin O F A x := rfl
 
-theorem bcLin_surjective : Function.Surjective (CartierDual.dualBaseChangeLin O F A) := by
+private theorem bcLin_surjective : Function.Surjective (CartierDual.dualBaseChangeLin O F A) := by
   classical
   intro ψ
   let b := Module.Free.chooseBasis O A
@@ -163,21 +163,21 @@ private theorem _root_.P2MMultCDBC.finrank_eq : Module.finrank F (F ⊗[O] Carti
   rw [Module.finrank_baseChange, CartierDual.finrank_eq, CartierDual.finrank_eq, Module.finrank_baseChange]
 
 p2m_export "P2MMultCDBC" "finrank_eq"
-theorem bcLin_bijective : Function.Bijective (CartierDual.dualBaseChangeLin O F A) :=
+private theorem bcLin_bijective : Function.Bijective (CartierDual.dualBaseChangeLin O F A) :=
   ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank finrank_eq).mpr bcLin_surjective, bcLin_surjective⟩
 
 variable (O F A) in
 
-noncomputable def bc : F ⊗[O] CartierDual O A ≃ₐ[F] CartierDual F (F ⊗[O] A) :=
+private noncomputable def bc : F ⊗[O] CartierDual O A ≃ₐ[F] CartierDual F (F ⊗[O] A) :=
   AlgEquiv.ofBijective (bcAlgHom O F A) bcLin_bijective
 
-theorem bc_tmul_tmul (c : F) (φ : CartierDual O A) (c' : F) (a : A) :
+private theorem bc_tmul_tmul (c : F) (φ : CartierDual O A) (c' : F) (a : A) :
     bc O F A (c ⊗ₜ[O] φ) (c' ⊗ₜ[O] a) = c * c' * algebraMap O F (φ a) :=
   CartierDual.dualBaseChangeLin_tmul_tmul c φ c' a
 
 set_option maxHeartbeats 3200000 in
 
-theorem pairingAux_sum {ι : Type*} (s : Finset ι)
+private theorem pairingAux_sum {ι : Type*} (s : Finset ι)
     (t : ι → (F ⊗[O] CartierDual O A) ⊗[F] (F ⊗[O] CartierDual O A)) (x y : F ⊗[O] A) :
     TensorProduct.dualDistrib F (F ⊗[O] A) (F ⊗[O] A)
       (TensorProduct.map (CartierDual.toDual F (F ⊗[O] A)).toLinearMap (CartierDual.toDual F (F ⊗[O] A)).toLinearMap
@@ -197,7 +197,7 @@ theorem pairingAux_sum {ι : Type*} (s : Finset ι)
 
 set_option maxHeartbeats 6400000 in
 
-theorem map_bc_comul_pairing (w : F ⊗[O] CartierDual O A) (x y : F ⊗[O] A) :
+private theorem map_bc_comul_pairing (w : F ⊗[O] CartierDual O A) (x y : F ⊗[O] A) :
     TensorProduct.dualDistrib F (F ⊗[O] A) (F ⊗[O] A)
       (TensorProduct.map (CartierDual.toDual F (F ⊗[O] A)).toLinearMap (CartierDual.toDual F (F ⊗[O] A)).toLinearMap
         (TensorProduct.map (bc O F A).toLinearMap (bc O F A).toLinearMap (comul (R := F) w))) (x ⊗ₜ[F] y)
@@ -252,17 +252,17 @@ theorem map_bc_comul_pairing (w : F ⊗[O] CartierDual O A) (x y : F ⊗[O] A) :
     erw [LinearMap.map_add, LinearMap.map_add, LinearMap.map_add, LinearMap.map_add, LinearMap.add_apply, map_add,
       cd_add_apply, h₁, h₂]
 
-theorem map_bc_comul (w : F ⊗[O] CartierDual O A) :
+private theorem map_bc_comul (w : F ⊗[O] CartierDual O A) :
     TensorProduct.map (bc O F A).toLinearMap (bc O F A).toLinearMap (comul (R := F) w) = comul (R := F) (bc O F A w) :=
   CartierDual.tmul_eq_of_pairing_eq fun x y => by rw [map_bc_comul_pairing, CartierDual.comul_pairing]
 
 omit [Module.Finite O A] [Module.Free O A] in
 
-theorem antipode_baseChange_tmul (c : F) (a : A) :
+private theorem antipode_baseChange_tmul (c : F) (a : A) :
     HopfAlgebraStruct.antipode (R := F) (c ⊗ₜ[O] a) = c ⊗ₜ[O] HopfAlgebraStruct.antipode (R := O) a := by
   rfl
 
-theorem bc_one_tmul_antipode (g : CartierDual O A) (x : F ⊗[O] A) :
+private theorem bc_one_tmul_antipode (g : CartierDual O A) (x : F ⊗[O] A) :
     bc O F A ((1 : F) ⊗ₜ[O] HopfAlgebraStruct.antipode (R := O) g) x
       = bc O F A ((1 : F) ⊗ₜ[O] g) (HopfAlgebraStruct.antipode (R := F) x) := by
   induction x using TensorProduct.induction_on with
@@ -278,7 +278,7 @@ p2m_reactivate "P2MW.S_CartierDual_dualBaseChangeLin_bijective.P2MMultCDBC"
 
 namespace P2MMultCDBC
 
-theorem tensorToGenericFibre_comul' {R : Type*} [CommRing R] {F : Type*} [Field F] [Algebra R F]
+private theorem tensorToGenericFibre_comul' {R : Type*} [CommRing R] {F : Type*} [Field F] [Algebra R F]
     {G : Type*} [CommRing G] [Bialgebra R G] (g : G) :
     tensorToGenericFibre R F (Coalgebra.comul (R := R) g) = Coalgebra.comul (R := F) ((1 : F) ⊗ₜ[R] g) := by
   rw [TensorProduct.comul_tmul]

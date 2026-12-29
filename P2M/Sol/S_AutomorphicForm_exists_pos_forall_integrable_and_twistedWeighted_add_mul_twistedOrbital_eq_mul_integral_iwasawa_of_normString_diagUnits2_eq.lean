@@ -255,7 +255,7 @@ theorem P_succ' (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A)) (n : ℕ) :
       _ = δ * sigmaGL K L A σ (P K L A σ δ n * (⇑(sigmaGL K L A σ))^[n] δ) := by rw [map_mul, mul_assoc]
       _ = δ * sigmaGL K L A σ (P K L A σ δ (n + 1)) := by rw [← P_succ]
 
-def Nm (σ : L ≃ₐ[K] L) (n : ℕ) (x : L ⊗[K] A) : L ⊗[K] A :=
+private def Nm (σ : L ≃ₐ[K] L) (n : ℕ) (x : L ⊗[K] A) : L ⊗[K] A :=
   ((List.range n).map fun i => (⇑(sigmaTensor K L A σ))^[i] x).prod
 
 theorem commute_of_normString_eq [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A))
@@ -896,7 +896,7 @@ section Meas
 
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
 
-theorem borelSpace_Q : BorelSpace Q := inferInstance
+private theorem borelSpace_Q : BorelSpace Q := inferInstance
 
 theorem measurableSet_goodT : MeasurableSet (goodT : Set Q) := isOpen_goodT.measurableSet
 

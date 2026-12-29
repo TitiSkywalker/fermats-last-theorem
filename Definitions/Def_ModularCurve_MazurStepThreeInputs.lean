@@ -98,7 +98,7 @@ abbrev JQuot : Type :=
   (W : WeierstrassCurve ℤ) → ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point →
     AlgebraicClosure ℚ
 
-def ModuliPointExists (jQuot : JQuot) : Prop :=
+private def ModuliPointExists (jQuot : JQuot) : Prop :=
   p.Prime →
   ∀ (W : WeierstrassCurve ℤ), W.Δ ≠ 0 →
     (∀ q : ℕ, q.Prime → (q : ℤ) ∣ W.Δ → ¬ (q : ℤ) ∣ W.c₄) →

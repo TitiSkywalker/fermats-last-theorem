@@ -128,14 +128,14 @@ variable {p : ℕ} [Fact p.Prime]
 set_option quotPrecheck false in
 local notation "ℤp" => ↥(GaloisRep.ratLocalizedAt p)
 
-theorem ringHom_ext_zp {P : Type*} [Semiring P] (f g : ℤp →+* P) : f = g := by
+private theorem ringHom_ext_zp {P : Type*} [Semiring P] (f g : ℤp →+* P) : f = g := by
   haveI : (Ideal.span {(p : ℤ)}).IsPrime := by
     rw [Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : p.Prime).ne_zero)]
     exact Nat.prime_iff_prime_int.mp Fact.out
   haveI : IsLocalization.AtPrime ℤp (Ideal.span {(p : ℤ)}) := GaloisRep.isLocalization_ratLocalizedAt Fact.out
   exact IsLocalization.ringHom_ext (Ideal.span {(p : ℤ)}).primeCompl (RingHom.ext_int _ _)
 
-def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
+private def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) : A ⊗[ℤp] M →+ L :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun x => AddMonoidHom.mk' (fun b => F x * G b) (fun b b' => by simp only [map_add, mul_add]))
@@ -147,14 +147,14 @@ def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Alg
       rw [Algebra.smul_def, Algebra.smul_def, map_mul, map_mul, key]
       ring)
 
-theorem tensorAddHom_tmul {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
+private theorem tensorAddHom_tmul {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) (x : A) (b : M) :
     tensorAddHom (p := p) F G (x ⊗ₜ[ℤp] b) = F x * G b := by
   unfold tensorAddHom
   rw [TensorProduct.liftAddHom_tmul]
   rfl
 
-def tensorRingHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
+private def tensorRingHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) : A ⊗[ℤp] M →+* L :=
   { tensorAddHom (p := p) F G with
     map_one' := by
@@ -174,7 +174,7 @@ def tensorRingHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Al
         | add t₁ t₂ h₁ h₂ => rw [mul_add, map_add, map_add, mul_add, h₁, h₂]
       | add s₁ s₂ h₁ h₂ => rw [add_mul, map_add, map_add, add_mul, h₁, h₂] }
 
-theorem tensorRingHom_tmul {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
+private theorem tensorRingHom_tmul {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) (x : A) (b : M) :
     tensorRingHom (p := p) F G (x ⊗ₜ[ℤp] b) = F x * G b :=
   tensorAddHom_tmul (p := p) F G x b

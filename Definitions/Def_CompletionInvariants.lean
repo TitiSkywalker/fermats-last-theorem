@@ -96,7 +96,7 @@ variable {k : Type*} {S₁ : Type*} {S₂ : Type*} [CommSemiring k] [Semiring S�
 
 end FixedTransport
 
-noncomputable def completionTensorFixedEquiv [Finite G] [IsNoetherianRing A]
+private noncomputable def completionTensorFixedEquiv [Finite G] [IsNoetherianRing A]
     [FaithfulSMul A B] [Algebra.IsInvariant A B G] :
     letI := Algebra.TensorProduct.rightMulSemiringAction A (AdicCompletion 𝔭 A) B G
     letI := Algebra.TensorProduct.rightMulSemiringAction_smulCommClass A

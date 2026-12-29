@@ -3504,10 +3504,10 @@ def idelesSplitAt : (AdeleRing (𝓞 F) F)ˣ ≃ₜ* ↥(normOneIdeles F) × ℝ
   continuous_invFun :=
     (continuous_subtype_val.comp continuous_fst).mul ((continuous_normSectionAt w).comp continuous_snd)
 
-theorem idelesSplitAt_apply_fst (x : (AdeleRing (𝓞 F) F)ˣ) :
+private theorem idelesSplitAt_apply_fst (x : (AdeleRing (𝓞 F) F)ˣ) :
     ((idelesSplitAt w x).1 : (AdeleRing (𝓞 F) F)ˣ) = x * (normSectionAt w (ideleNormU F x))⁻¹ := rfl
 
-theorem idelesSplitAt_apply_snd (x : (AdeleRing (𝓞 F) F)ˣ) : (idelesSplitAt w x).2 = ideleNormU F x := rfl
+private theorem idelesSplitAt_apply_snd (x : (AdeleRing (𝓞 F) F)ˣ) : (idelesSplitAt w x).2 = ideleNormU F x := rfl
 
 end Split
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles.NumberField P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles.NumberField.TateGlobal P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles.M4aLocalCFT.LocalZetaUnramified P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles.M4aLocalCFT P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles.NumberField.AdelicCountability"

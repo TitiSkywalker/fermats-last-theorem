@@ -551,7 +551,7 @@ def resHom : gaussRing A hT →+* LaurentSeries kk where
     rw [resL, resL, div_add_div _ _ hf hg, map_add, map_mul, map_mul, map_mul]
     ring
 
-theorem resHom_apply (f : gaussRing A hT) : resHom A hT f = resL A hT f := rfl
+private theorem resHom_apply (f : gaussRing A hT) : resHom A hT f = resL A hT f := rfl
 
 theorem resHom_eq {f : gaussRing A hT} {x y : LaurentSeries A} (hy : ϖ A y ≠ 0)
     (h : ((f : FF) : LaurentSeries L) * ι A y = ι A x) : resHom A hT f = ϖ A x / ϖ A y :=

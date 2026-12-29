@@ -54,17 +54,17 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
+private theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
 
-theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
+private theorem kw_lrApt_gen_self (i : Fin 3) : gen i i = 1 := by
   refine HomogeneousLocalization.val_injective _ ?_
   rw [kw_lrChart_gen_val, HomogeneousLocalization.val_one]
   exact Localization.mk_self
     (⟨mk₃ (X i : MvPolynomial (Fin 3) R), 1, pow_one _⟩ : Submonoid.powers _)
 
-theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
+private theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ i = 1 := by
   unfold kw_lrApt_chartEval
   rw [kw_lrApt_gen_self W i, map_one]
@@ -81,7 +81,7 @@ section LocalZeroSect
 
 open MvPolynomial in
 
-noncomputable def kw_lrAddZeroSect_YEvalRingHom : ProjModelRingCR W.toProjective →+* R :=
+private noncomputable def kw_lrAddZeroSect_YEvalRingHom : ProjModelRingCR W.toProjective →+* R :=
   Ideal.Quotient.lift _ (MvPolynomial.eval ![(0 : R), 1, 0]) fun a ha => by
     refine (Ideal.span_le.mpr ?_ : Ideal.span _ ≤ RingHom.ker _)
       (projModelHomogeneousIdealCR_toIdeal W.toProjective ▸ ha)
@@ -90,12 +90,12 @@ noncomputable def kw_lrAddZeroSect_YEvalRingHom : ProjModelRingCR W.toProjective
 
 open MvPolynomial in
 
-theorem kw_lrAddZeroSect_YEvalRingHom_mk_X1 :
+private theorem kw_lrAddZeroSect_YEvalRingHom_mk_X1 :
     kw_lrAddZeroSect_YEvalRingHom W
         (Ideal.Quotient.mk _ (X 1 : MvPolynomial (Fin 3) R)) = 1 := by
   show (MvPolynomial.eval ![(0:R), 1, 0]) (X 1) = 1; simp
 
-noncomputable def kw_lrAddZeroSect_YChartEval : (𝒜 1) →+* R :=
+private noncomputable def kw_lrAddZeroSect_YChartEval : (𝒜 1) →+* R :=
   (IsLocalization.Away.lift (g := kw_lrAddZeroSect_YEvalRingHom W)
       (Ideal.Quotient.mk _ (MvPolynomial.X 1 : MvPolynomial (Fin 3) R))
       (kw_lrAddZeroSect_YEvalRingHom_mk_X1 W ▸ isUnit_one)).comp
@@ -106,13 +106,13 @@ noncomputable def kw_lrAddZeroSect_YChartEval : (𝒜 1) →+* R :=
 
 open MvPolynomial in
 
-theorem kw_lrAddZeroSect_YEvalRingHom_comp_algebraMap :
+private theorem kw_lrAddZeroSect_YEvalRingHom_comp_algebraMap :
     (kw_lrAddZeroSect_YEvalRingHom W).comp
         (algebraMap R (ProjModelRingCR W.toProjective)) = RingHom.id R := by
   exact RingHom.ext fun r => by
     show (MvPolynomial.eval ![(0:R), 1, 0]) (C r) = r; exact MvPolynomial.eval_C _
 
-theorem kw_lrAddZeroSect_YChartEval_section :
+private theorem kw_lrAddZeroSect_YChartEval_section :
     (kw_lrAddZeroSect_YChartEval W).comp
       ((HomogeneousLocalization.fromZeroRingHom (projModelGradingCR W.toProjective) _).comp
         (algebraMap R (projModelGradingCR W.toProjective 0))) = RingHom.id R := by
@@ -130,17 +130,17 @@ theorem kw_lrAddZeroSect_YChartEval_section :
   rw [hval, IsLocalization.Away.lift, IsLocalization.lift_eq]
   exact RingHom.congr_fun (kw_lrAddZeroSect_YEvalRingHom_comp_algebraMap W) r
 
-noncomputable def kw_lrAddZeroSect_zeroMor : Spec (CommRingCat.of R) ⟶ E :=
+private noncomputable def kw_lrAddZeroSect_zeroMor : Spec (CommRingCat.of R) ⟶ E :=
   Spec.map (CommRingCat.ofHom (kw_lrAddZeroSect_YChartEval W)) ≫
     Proj.awayι (projModelGradingCR W.toProjective) _ (kw_lrChart_mkX_mem_one W 1) one_pos
 
 end LocalZeroSect
 
-noncomputable def kw_lrAddZeroSect_YChartEvalₐ : (𝒜 1) →ₐ[R] R :=
+private noncomputable def kw_lrAddZeroSect_YChartEvalₐ : (𝒜 1) →ₐ[R] R :=
   { kw_lrAddZeroSect_YChartEval W with
     commutes' := fun r => RingHom.congr_fun (kw_lrAddZeroSect_YChartEval_section W) r }
 
-theorem kw_lrAddZeroSect_YChartEval_gen (m : Fin 3) :
+private theorem kw_lrAddZeroSect_YChartEval_gen (m : Fin 3) :
     kw_lrAddZeroSect_YChartEval W (kw_lrChart_gen W 1 m) = ![(0:R), 1, 0] m := by
   show IsLocalization.Away.lift (g := kw_lrAddZeroSect_YEvalRingHom W)
       (Ideal.Quotient.mk _ (MvPolynomial.X 1 : MvPolynomial (Fin 3) R))
@@ -157,7 +157,7 @@ end AddZeroSectInline
 
 section ChartFactorization
 
-theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (hrange : Set.range φ.1 ⊆ Set.range (awayι₃ i)) :
     ∃ ψ : (𝒜 i) →ₐ[R] F,
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
@@ -179,7 +179,7 @@ theorem kw_lrApt_factor_of_range (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     by rw [show (⟨ρ.hom, RingHom.congr_fun hcomm⟩ : (𝒜 i) →ₐ[R] F).toRingHom = ρ.hom from rfl,
         CommRingCat.ofHom_hom, hρ, hgfac]⟩
 
-theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     ∃ (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F),
       φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i := by
 
@@ -191,26 +191,26 @@ theorem kw_lrApt_schemeHom_factor (φ : SchemeHomOver (t_F) π) :
     exact (coverE).covers (φ.1.base pt)
   exact ⟨i, kw_lrApt_factor_of_range W F φ i hrange⟩
 
-noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
+private noncomputable def kw_lrApt_chartIdx (φ : SchemeHomOver (t_F) π) : Fin 3 :=
   (kw_lrApt_schemeHom_factor W F φ).choose
 
-noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_chartHom (φ : SchemeHomOver (t_F) π) :
     (𝒜 (kw_lrApt_chartIdx W F φ)) →ₐ[R] F :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose
 
-theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
+private theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
 
-theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
+private theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
       (kw_lrChart_mkX_mem_one W i) 1 (mk₃ (X m : MvPolynomial (Fin 3) R))
       (kw_lrChart_mk_mem_of_isHomogeneous W 1 (X m) (isHomogeneous_X R m)) := by
   have h := kw_lrChart_dehom_isHomogeneous W i 1 (X m) (isHomogeneous_X R m)
   rw [kw_lrChart_dehom, aeval_X] at h; exact h
 
-theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
+private theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     HomogeneousLocalization.awayMap (projModelGradingCR W.toProjective)
         (kw_lrChart_mkX_mem_one W i)
         (mul_comm (mk₃ (X i : MvPolynomial (Fin 3) R)) (mk₃ (X j : _))) (gen j m)
@@ -228,7 +228,7 @@ theorem kw_lrApt_awayMap_gen_identity (i j m : Fin 3) :
     Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by push_cast; ring⟩
 
-theorem kw_lrApt_chartEval_compat {i j : Fin 3}
+private theorem kw_lrApt_chartEval_compat {i j : Fin 3}
     {ψᵢ : (𝒜 i) →ₐ[R] F} {ψⱼ : (𝒜 j) →ₐ[R] F}
     (hfac_i : ∃ φ : SchemeHomOver (t_F) π,
       φ.1 = Spec.map (CommRingCat.ofHom ψᵢ.toRingHom) ≫ (coverE).f i ∧
@@ -300,14 +300,14 @@ end ChartFactorization
 
 section Forward
 
-noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
+private noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
   kw_lrApt_chartEval W F (kw_lrApt_chartIdx W F φ) (kw_lrApt_chartHom W F φ)
 
-noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
+private noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
     Projective.PointClass F :=
   ⟦kw_lrApt_toVec W F φ⟧
 
-theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
+private theorem kw_lrApt_toPointClass_eq_of_fac (φ : SchemeHomOver (t_F) π) (i : Fin 3)
     (ψ : (𝒜 i) →ₐ[R] F)
     (hfac : φ.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i) :
     kw_lrApt_toPointClass W F φ = ⟦kw_lrApt_chartEval W F i ψ⟧ := by
@@ -323,20 +323,20 @@ local notation "𝒜1" => HomogeneousLocalization.Away (projModelGradingCR W.toP
   (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
     (X 1 : MvPolynomial (Fin 3) R))
 
-noncomputable def kw_lrApt_YChartEvalF : (𝒜1) →ₐ[R] F :=
+private noncomputable def kw_lrApt_YChartEvalF : (𝒜1) →ₐ[R] F :=
   (IsScalarTower.toAlgHom R R F).comp (kw_lrAddZeroSect_YChartEvalₐ W)
 
-theorem kw_lrApt_YChartEvalF_gen (m : Fin 3) :
+private theorem kw_lrApt_YChartEvalF_gen (m : Fin 3) :
     kw_lrApt_YChartEvalF W F (kw_lrChart_gen W 1 m) = ![(0:F), 1, 0] m := by
   show (algebraMap R F) (kw_lrAddZeroSect_YChartEval W (kw_lrChart_gen W 1 m)) = _
   rw [kw_lrAddZeroSect_YChartEval_gen]
   fin_cases m <;> simp
 
-theorem kw_lrApt_chartEval_YChartEvalF :
+private theorem kw_lrApt_chartEval_YChartEvalF :
     kw_lrApt_chartEval W F 1 (kw_lrApt_YChartEvalF W F) = ![(0:F), 1, 0] :=
   funext fun m => kw_lrApt_YChartEvalF_gen W F m
 
-theorem kw_lrApt_G_one_fac :
+private theorem kw_lrApt_G_one_fac :
     (t_F) ≫ (kwZeroSect R W).1
       = Spec.map (CommRingCat.ofHom (kw_lrApt_YChartEvalF W F).toRingHom)
           ≫ (coverE).f (1 : Fin 3) := by

@@ -283,7 +283,7 @@ def diamond (σ : SL(2, ℤ)) (hσ : σ ∈ Gamma0 N) : CuspForm Γ₁(N) k →�
       = c • ((⇑g : ℍ → ℂ) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ σ : GL (Fin 2) ℝ))
     rw [CuspForm.IsGLPos.coe_smul, ← sl_slash, ModularForm.SL_smul_slash, sl_slash]
 
-theorem coe_diamond (σ : SL(2, ℤ)) (hσ : σ ∈ Gamma0 N) (g : CuspForm Γ₁(N) k) :
+private theorem coe_diamond (σ : SL(2, ℤ)) (hσ : σ ∈ Gamma0 N) (g : CuspForm Γ₁(N) k) :
     (⇑(diamond σ hσ g) : ℍ → ℂ)
       = (⇑g : ℍ → ℂ) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ σ : GL (Fin 2) ℝ) := rfl
 

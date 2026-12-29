@@ -49,7 +49,7 @@ local notation "G2" => GL (Fin 2) (p.adicCompletion ℚ)
 
 def X (g : G2) : LocalGL3 p := longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3
 
-theorem diagonal3_coe (a : Fin 3 → Qpˣ) :
+private theorem diagonal3_coe (a : Fin 3 → Qpˣ) :
     ((diagonal3 p a : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp) = Matrix.diagonal fun i => (a i : Qp) := rfl
 
 theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : G2 → G2) := by
@@ -99,7 +99,7 @@ theorem level_zero :
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
 
-theorem selfDualHaarAt_eq :
+private theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
   letI := localBorel ℚ p
@@ -108,7 +108,7 @@ theorem selfDualHaarAt_eq :
   rw [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p]
   simp
 
-theorem isAddHaarMeasure_selfDualHaarAt :
+private theorem isAddHaarMeasure_selfDualHaarAt :
     letI := localBorel ℚ p
     (selfDualHaarAt ℚ p).IsAddHaarMeasure := by
   letI := localBorel ℚ p

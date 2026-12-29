@@ -481,15 +481,15 @@ p2m_open "ModularCurve.PDPairing ModularCurve"
 open CongruenceSubgroup Matrix.SpecialLinearGroup ModularCurve.Sanov
 open scoped MatrixGroups
 
-theorem sanovA_mem : sanovA ∈ sanovSubgroup := Subgroup.subset_closure (Or.inl rfl)
-theorem sanovB_mem : sanovB ∈ sanovSubgroup := Subgroup.subset_closure (Or.inr rfl)
+private theorem sanovA_mem : sanovA ∈ sanovSubgroup := Subgroup.subset_closure (Or.inl rfl)
+private theorem sanovB_mem : sanovB ∈ sanovSubgroup := Subgroup.subset_closure (Or.inr rfl)
 
 noncomputable def sanovEquiv : FreeGroup (Fin 2) ≃* ↥sanovSubgroup :=
   (freeGroupEquivCoprodI (ι := Fin 2)).trans
     ((MonoidHom.ofInjective sanovLift_injective).trans
       (MulEquiv.subgroupCongr sanovSubgroup_eq_range.symm))
 
-theorem coe_sanovEquiv_of (i : Fin 2) :
+private theorem coe_sanovEquiv_of (i : Fin 2) :
     ((sanovEquiv (FreeGroup.of i) : ↥sanovSubgroup) : SL(2, ℤ)) = ![sanovA, sanovB] i := by
   have h1 : (freeGroupEquivCoprodI (ι := Fin 2)) (FreeGroup.of i)
       = Monoid.CoprodI.of (i := i) (FreeGroup.of ()) := by
@@ -506,17 +506,17 @@ noncomputable def sanovBasis : FreeGroupBasis (Fin 2) ↥sanovSubgroup :=
   show sanovEquiv.symm.symm (FreeGroup.of i) = _
   rw [MulEquiv.symm_symm]
 
-theorem coe_sanovBasis (i : Fin 2) :
+private theorem coe_sanovBasis (i : Fin 2) :
     ((sanovBasis i : ↥sanovSubgroup) : SL(2, ℤ)) = ![sanovA, sanovB] i := by
   rw [sanovBasis_apply, coe_sanovEquiv_of]
 
-theorem sanovBasis_zero : sanovBasis 0 = ⟨sanovA, sanovA_mem⟩ :=
+private theorem sanovBasis_zero : sanovBasis 0 = ⟨sanovA, sanovA_mem⟩ :=
   Subtype.ext (by rw [coe_sanovBasis]; rfl)
 
-theorem sanovBasis_one : sanovBasis 1 = ⟨sanovB, sanovB_mem⟩ :=
+private theorem sanovBasis_one : sanovBasis 1 = ⟨sanovB, sanovB_mem⟩ :=
   Subtype.ext (by rw [coe_sanovBasis]; rfl)
 
-theorem closure_sanov_generators_eq_top :
+private theorem closure_sanov_generators_eq_top :
     Subgroup.closure ({⟨sanovA, sanovA_mem⟩, ⟨sanovB, sanovB_mem⟩} : Set ↥sanovSubgroup) = ⊤ := by
   have h := Subgroup.closure_closure_coe_preimage (G := SL(2, ℤ)) (k := {sanovA, sanovB})
   refine Eq.trans (congrArg Subgroup.closure ?_) h
@@ -706,15 +706,15 @@ noncomputable def tBFS (v : V) : G :=
 termination_by depth a v₀ hG htrans v
 decreasing_by exact (parentStep a v₀ hG htrans v hv).2.1
 
-theorem tBFS_root : tBFS a v₀ hG htrans v₀ = 1 := by
+private theorem tBFS_root : tBFS a v₀ hG htrans v₀ = 1 := by
   rw [tBFS, dif_pos rfl]
 
-theorem tBFS_of_ne (v : V) (hv : v ≠ v₀) :
+private theorem tBFS_of_ne (v : V) (hv : v ≠ v₀) :
     tBFS a v₀ hG htrans v = act a ((parentStep a v₀ hG htrans v hv).1.2.1, (parentStep a v₀ hG htrans v hv).1.2.2) *
       tBFS a v₀ hG htrans (parentStep a v₀ hG htrans v hv).1.1 := by
   rw [tBFS, dif_neg hv]
 
-theorem tBFS_smul (v : V) : tBFS a v₀ hG htrans v • v₀ = v := by
+private theorem tBFS_smul (v : V) : tBFS a v₀ hG htrans v • v₀ = v := by
   induction hn : depth a v₀ hG htrans v using Nat.strong_induction_on generalizing v with
   | _ n ih =>
     by_cases hv : v = v₀
@@ -725,13 +725,13 @@ theorem tBFS_smul (v : V) : tBFS a v₀ hG htrans v • v₀ = v := by
 
 open Classical in
 
-noncomputable def treeBFS (v' : V) (i' : ι) : Bool :=
+private noncomputable def treeBFS (v' : V) (i' : ι) : Bool :=
   decide (∃ (v : V) (hv : v ≠ v₀),
     ((parentStep a v₀ hG htrans v hv).1.2.2 = true ∧ (parentStep a v₀ hG htrans v hv).1.1 = v' ∧
         (parentStep a v₀ hG htrans v hv).1.2.1 = i') ∨
     ((parentStep a v₀ hG htrans v hv).1.2.2 = false ∧ v = v' ∧ (parentStep a v₀ hG htrans v hv).1.2.1 = i'))
 
-theorem treeBFS_iff (v' : V) (i' : ι) : treeBFS a v₀ hG htrans v' i' = true ↔ ∃ (v : V) (hv : v ≠ v₀),
+private theorem treeBFS_iff (v' : V) (i' : ι) : treeBFS a v₀ hG htrans v' i' = true ↔ ∃ (v : V) (hv : v ≠ v₀),
     ((parentStep a v₀ hG htrans v hv).1.2.2 = true ∧ (parentStep a v₀ hG htrans v hv).1.1 = v' ∧
         (parentStep a v₀ hG htrans v hv).1.2.1 = i') ∨
     ((parentStep a v₀ hG htrans v hv).1.2.2 = false ∧ v = v' ∧ (parentStep a v₀ hG htrans v hv).1.2.1 = i') := by
@@ -739,7 +739,7 @@ theorem treeBFS_iff (v' : V) (i' : ι) : treeBFS a v₀ hG htrans v' i' = true �
   unfold treeBFS
   rw [decide_eq_true_iff]
 
-theorem child_eqs (v : V) (hv : v ≠ v₀) :
+private theorem child_eqs (v : V) (hv : v ≠ v₀) :
     ((parentStep a v₀ hG htrans v hv).1.2.2 = true →
         tBFS a v₀ hG htrans v =
             a (parentStep a v₀ hG htrans v hv).1.2.1 * tBFS a v₀ hG htrans (parentStep a v₀ hG htrans v hv).1.1 ∧
@@ -760,7 +760,7 @@ theorem child_eqs (v : V) (hv : v ≠ v₀) :
     rw [if_neg hd'] at ht hact
     exact ⟨ht, (inv_smul_eq_iff.mp hact).symm⟩
 
-theorem treeBFS_schreier (v' : V) (i' : ι) (h : treeBFS a v₀ hG htrans v' i' = true) :
+private theorem treeBFS_schreier (v' : V) (i' : ι) (h : treeBFS a v₀ hG htrans v' i' = true) :
     tBFS a v₀ hG htrans (a i' • v') = a i' * tBFS a v₀ hG htrans v' := by
   rw [treeBFS_iff] at h
   obtain ⟨v, hv, hcase⟩ := h
@@ -774,7 +774,7 @@ theorem treeBFS_schreier (v' : V) (i' : ι) (h : treeBFS a v₀ hG htrans v' i' 
     subst hvv
     rw [hact, ht, mul_inv_cancel_left]
 
-noncomputable def bfsTransversal : TreeTransversal a v₀ where
+private noncomputable def bfsTransversal : TreeTransversal a v₀ where
   t := tBFS a v₀ hG htrans
   t_smul := tBFS_smul a v₀ hG htrans
   t_root := tBFS_root a v₀ hG htrans
@@ -1390,7 +1390,7 @@ noncomputable def innerSummand (g : G) (hle : K' ≤ K) (q : ACusp g K) (o : Inn
     ⟨o.out.out⁻¹ * (acuspGen g K q) ^ minimalPeriod ((acuspGen g K q) • ·) o.out * o.out.out,
       QuotientGroup.out_conj_pow_minimalPeriod_mem (K'.subgroupOf K) (acuspGen g K q) o.out⟩
 
-theorem innerSummand_coe (g : G) (hle : K' ≤ K) (q : ACusp g K) (o : InnerOrbit g K' K hle q) :
+private theorem innerSummand_coe (g : G) (hle : K' ≤ K) (q : ACusp g K) (o : InnerOrbit g K' K hle q) :
     ((innerSummand g hle q o : K') : G)
       = ((o.out.out : K) : G)⁻¹ * ((acuspGen g K q : K) : G) ^
           minimalPeriod ((acuspGen g K q) • ·) o.out * ((o.out.out : K) : G) := by
@@ -3489,7 +3489,7 @@ abbrev VΦ : Type := ↥sanovSubgroup ⧸ Φ.subgroupOf sanovSubgroup
 
 noncomputable abbrev sanL : Fin 2 → ↥sanovSubgroup := fun i => sanovBasis i
 
-theorem range_sanL : Set.range sanL = {⟨sanovA, sanovA_mem⟩, ⟨sanovB, sanovB_mem⟩} := by
+private theorem range_sanL : Set.range sanL = {⟨sanovA, sanovA_mem⟩, ⟨sanovB, sanovB_mem⟩} := by
   ext x
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
@@ -3501,24 +3501,24 @@ theorem range_sanL : Set.range sanL = {⟨sanovA, sanovA_mem⟩, ⟨sanovB, sano
     · exact ⟨0, sanovBasis_zero⟩
     · exact ⟨1, sanovBasis_one⟩
 
-theorem closure_range_sanL : Subgroup.closure (Set.range sanL) = ⊤ := by
+private theorem closure_range_sanL : Subgroup.closure (Set.range sanL) = ⊤ := by
   rw [range_sanL]; exact closure_sanov_generators_eq_top
 
 def v0 : VΦ Φ := ((1 : ↥sanovSubgroup) : VΦ Φ)
 
-theorem sanov_transitive (v : VΦ Φ) : ∃ g : ↥sanovSubgroup, g • v0 Φ = v := by
+private theorem sanov_transitive (v : VΦ Φ) : ∃ g : ↥sanovSubgroup, g • v0 Φ = v := by
   induction v using QuotientGroup.induction_on with
   | H g => exact ⟨g, by rw [v0, Quotient.smul_coe, smul_eq_mul, mul_one]⟩
 
-noncomputable def treeT : TreeTransversal sanL (v0 Φ) :=
+private noncomputable def treeT : TreeTransversal sanL (v0 Φ) :=
   bfsTransversal sanL (v0 Φ) closure_range_sanL (sanov_transitive Φ)
 
-noncomputable def gOf : Fin 3 → ↥sanovSubgroup
+private noncomputable def gOf : Fin 3 → ↥sanovSubgroup
   | 0 => 1
   | 1 => 1
   | 2 => sanovBasis 0
 
-noncomputable def pOf (i : Fin 3) (v : VΦ Φ) : ↥(Gamma 2) :=
+private noncomputable def pOf (i : Fin 3) (v : VΦ Φ) : ↥(Gamma 2) :=
   Subgroup.inclusion sanovSubgroup_le_Gamma_two (gOf i * (treeT Φ).t v)
 
 variable [Φ.FiniteIndex]
